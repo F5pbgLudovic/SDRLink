@@ -1043,6 +1043,8 @@ The settings do not move (they are in `%APPDATA%\SDRLink`). If something fails (
 
 Settings: `%APPDATA%\SDRLink\settings.ini`. Log: `%APPDATA%\SDRLink\sdrlink.log`. The log is cleared at each launch and contains the connection status and, for HRD, the list of modes received.
 
+**Antivirus flagging SDRLink** (for example Norton "IDP.Generic", behavioral protection): this is a **false alarm**. SDRLink is not digitally signed and not widespread, and it does things an antivirus watches: it places its decoders (FreeDV, digital modes, WebView2 loader) in `%LOCALAPPDATA%\SDRLink\runtime` and loads them, it updates itself and may download WebView2 / .NET. What to do: restore the file, add an exclusion for the SDRLink folder and for `%LOCALAPPDATA%\SDRLink` (Norton: Settings > Antivirus > Scans and Risks > Items to Exclude), and if possible report the false positive to the vendor (Norton: https://submit.norton.com). Only download SDRLink from the official GitHub page; the full source code is available there.
+
 Message "Unhandled exception… 0x8007139F" when clicking a `.html` file in the "Import favorites" window: it comes from the **Monaco** preview of **PowerToys**, not from SDRLink (click Continue, the import works). To avoid it: **Alt+P** in the open dialog (hides the preview pane), or in PowerToys > File Explorer add-ons, disable the source code preview (Monaco).
 
 ## Licence

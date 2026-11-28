@@ -1042,6 +1042,8 @@ Les réglages ne bougent pas (ils sont dans `%APPDATA%\SDRLink`). Si quelque cho
 
 Réglages : `%APPDATA%\SDRLink\settings.ini`. Journal : `%APPDATA%\SDRLink\sdrlink.log`. Le journal est remis à zéro à chaque lancement et contient l'état de la connexion et, pour HRD, la liste des modes reçue.
 
+**Antivirus qui signale SDRLink** (par exemple Norton « IDP.Generic », protection comportementale) : c'est une **fausse alerte**. SDRLink n'est pas signé numériquement et peu répandu, et il fait des choses qu'un antivirus surveille : il place ses décodeurs (FreeDV, modes numériques, chargeur WebView2) dans `%LOCALAPPDATA%\SDRLink\runtime` puis les charge, il se met à jour lui-même et peut télécharger WebView2 / .NET. Que faire : restaurer le fichier, ajouter une exclusion pour le dossier de SDRLink et pour `%LOCALAPPDATA%\SDRLink` (Norton : Paramètres > Antivirus > Analyses et risques > Éléments à exclure), et si possible signaler la fausse alerte à l'éditeur (Norton : https://submit.norton.com). Ne télécharger SDRLink que depuis la page GitHub officielle ; le code source complet y est disponible.
+
 Message « Unhandled exception… 0x8007139F » en cliquant sur un fichier `.html` dans la fenêtre « Importer des favoris » : il vient de l'aperçu **Monaco** de **PowerToys**, pas de SDRLink (cliquer sur Continue, l'import fonctionne). Pour l'éviter : **Alt+P** dans la fenêtre d'ouverture (masque le volet d'aperçu), ou dans PowerToys > Extensions de l'Explorateur de fichiers, désactiver l'aperçu du code source (Monaco).
 
 ## Licence
