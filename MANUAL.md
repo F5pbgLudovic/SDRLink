@@ -21,8 +21,8 @@ To rebuild after a change: `powershell -ExecutionPolicy Bypass -File build.ps1` 
 
 Overview; each feature is detailed further down in its own section.
 
-1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, Hamlib), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
-2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**, **Virtual COM port…** (rig sharing, since 1.49); or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
+1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
+2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**, **Virtual COM port…** (rig sharing, since 1.49); or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
 5. **5th row (WebSDR)**: **WebSDR** address (favorites list, suggestions while typing), favorites **list** shown, **Go**, **◀ Back**, **Reload**, **★ Add to favorites**, **Remove from favorites**, **Manage favorites…**, **Find WebSDRs…**, **FreeDV auto V1 / V2** (since 1.24), **digital modes** button (SSTV, FT8, CW, WEFAX…, since 1.25), **Mode?** (search for the mode being heard, since 1.38).
@@ -89,6 +89,7 @@ Overview; each feature is detailed further down in its own section.
 | TCI | Host / port (40001 by default) | ExpertSDR (SunSDR), Thetis… enable the TCI server |
 | Ham Radio Deluxe | Host / port (7809 by default) | Enable the IP server in HRD Rig Control |
 | Hamlib (rigctld) | Host / port (4532 by default), "Start rigctld", Hamlib model no. | See below |
+| wfview | Host / port (4533 by default) | Enable rigctld in wfview; see below (since 1.61) |
 
 ### Connect button and link check (since 1.34)
 
@@ -350,6 +351,15 @@ The audio row, always at the start of the row below the WebSDR bar, reads from l
 All the volumes kept by SDRLink are part of settings export and import.
 
 **1 % steps** (since 1.47): on all these sliders (WebSDR / FreeDV volume, TRX volume on PC, TRX volume, ExpertSDR volume, HDSDR volume), one **wheel** notch, one **arrow key** or one **click** beside the thumb changes the volume by **1 %**. Before, the wheel moved by the number of lines set in Windows (often 3 or 6), and a click by 10 %. The thumb can still be dragged with the mouse to go fast.
+
+## wfview (since 1.61)
+
+wfview is the free remote control software for Icom rigs (and a few Kenwood and Yaesu rigs), connected by USB or remotely over the network. SDRLink drives the rig through wfview, which must be running and connected to the rig.
+- **In wfview**: Settings > External Control, tick **Enable RigCtld** (port **4533** by default); leave the virtual serial port on "None".
+- **In SDRLink**: Interface **wfview**, **Host** 127.0.0.1 (or the address of the PC running wfview), **Port** 4533 (the same as in wfview), then **Connect**. Without an answer, the status bar recalls the setting to make in wfview.
+- Functions: frequency, mode, PTT, transmit state, VFO B, preamp and power (if wfview handles them for this rig), as with Hamlib.
+- **Mute TRX and TRX volume** set the volume of **wfview in the Windows volume mixer** (as for ColibrinanoLink), not the rig's AF gain, which does not change the audio wfview receives. They are available as soon as wfview plays audio; the volume is restored on disconnection.
+- **Audio**: wfview plays the rig audio on the output chosen in its audio settings (for example the PC speakers) and takes the transmit audio from the chosen input. To use the rig audio in SDRLink (REC, FreeDV auto, digital modes, "Also listen to the rig on the PC"), set wfview's output to a **virtual audio cable** and choose that cable as the **rig sound card**. For TUNE or "PC microphone to the rig", set wfview's input to another virtual cable and choose it as the **rig transmit sound card**.
 
 ## Muting and rig volume
 
@@ -1053,6 +1063,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.61**
+  - **wfview interface**: the rig is driven through wfview (its rigctld server, port 4533); Mute TRX and TRX volume set wfview's volume in the Windows mixer.
 - **1.60**
   - **Transceiver controlled by TCI**: Mute TRX and TRX volume set the Thetis receiver 1 volume, which also acts on the VAC sound (Brick SDR heard through VAC1); before, only the Master AF changed, with no effect on the VAC.
 - **1.59**

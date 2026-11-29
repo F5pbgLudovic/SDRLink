@@ -268,8 +268,8 @@ namespace SDRLink
 
             // Ligne 1 : interface, marque, modèle, connexion
             FlowLayoutPanel row1 = rowConn = Row();
-            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)" },
-                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)" });
+            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)", "wfview" },
+                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)", "wfview" });
             cbInterface.SelectedIndexChanged += delegate { UpdateInterfacePanels(); };
             row1.Controls.Add(Lbl("Interface :", "Interface:"));
             row1.Controls.Add(cbInterface);
@@ -1548,8 +1548,8 @@ namespace SDRLink
             if (i != lastInterfaceShown && i >= 2)
             {
                 if (lastInterfaceShown >= 2) StoreNetSettings(lastInterfaceShown);
-                txtHost.Text = i == 2 ? settings.TciHost : i == 3 ? settings.HrdHost : settings.HamlibHost;
-                numNetPort.Value = i == 2 ? settings.TciPort : i == 3 ? settings.HrdPort : settings.HamlibPort;
+                txtHost.Text = i == 2 ? settings.TciHost : i == 3 ? settings.HrdHost : i == 5 ? settings.WfviewHost : settings.HamlibHost;
+                numNetPort.Value = i == 2 ? settings.TciPort : i == 3 ? settings.HrdPort : i == 5 ? settings.WfviewPort : settings.HamlibPort;
             }
             lastInterfaceShown = i;
         }
@@ -1562,6 +1562,7 @@ namespace SDRLink
             if (i == 2) { settings.TciHost = txtHost.Text.Trim(); settings.TciPort = (int)numNetPort.Value; }
             if (i == 3) { settings.HrdHost = txtHost.Text.Trim(); settings.HrdPort = (int)numNetPort.Value; }
             if (i == 4) { settings.HamlibHost = txtHost.Text.Trim(); settings.HamlibPort = (int)numNetPort.Value; }
+            if (i == 5) { settings.WfviewHost = txtHost.Text.Trim(); settings.WfviewPort = (int)numNetPort.Value; }
         }
 
         void BrowseRigctld()
@@ -1620,7 +1621,7 @@ namespace SDRLink
             loading = true;
             cbLang.SelectedIndex = Math.Max(0, Array.IndexOf(Lang.Codes, Lang.Code));
             chkHamlibLaunch.Checked = settings.HamlibLaunch;
-            cbInterface.SelectedIndex = Math.Max(0, Math.Min(4, settings.Interface));
+            cbInterface.SelectedIndex = Math.Max(0, Math.Min(5, settings.Interface));
             cbBrand.SelectedItem = settings.Brand;
             if (cbBrand.SelectedIndex < 0) cbBrand.SelectedIndex = 0;
             FillModels();
@@ -1767,6 +1768,13 @@ namespace SDRLink
                 case 4:
                     if (!PrepareHamlib(out factory)) return;
                     break;
+                case 5:
+                {
+                    // 1.61 : wfview (rigctld intégré, Mute et Volume par le mélangeur de Windows).
+                    string h = settings.WfviewHost; int p = settings.WfviewPort;
+                    factory = delegate { return new WfviewRig(h, p); };
+                    break;
+                }
                 default:
                 {
                     string h = settings.HrdHost; int p = settings.HrdPort;

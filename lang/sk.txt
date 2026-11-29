@@ -385,6 +385,8 @@ Rig on the PC back	Počúvanie stanice na PC obnovené
 Mutes ignored by ⇄ (stay muted, two at most):	Stlmenia, ktoré ⇄ preskakuje (zostanú stlmené, najviac dve):
 None	Žiadne
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR nehrá cez zvuk Windows (príjem zastavený alebo zvuk cez ASIO): SDRLink ho nemôže stlmiť.
+Mute ExpertSDR	Stlmiť ExpertSDR
+ExpertSDR volume:	Hlasitosť ExpertSDR:
 ExpertSDR TCI port	Port TCI programu ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Port servera TCI (ExpertSDR, Options > TCI):
 Add memory	Pridať pamäť
@@ -520,7 +522,6 @@ Step:	Krok:
 WebSDR:	WebSDR:
 TRX volume:	Hlasitosť TRX:
 TRX volume on PC:	Hlasitosť TRX na PC:
-ExpertSDR volume:	Hlasitosť ExpertSDR:
 HDSDR volume:	Hlasitosť HDSDR:
 Open log	Otvoriť denník
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Stlmiť WebSDR
 Mute TRX	Stlmiť TRX
 ⇄	⇄
-Mute ExpertSDR	Stlmiť ExpertSDR
 Mute HDSDR	Stlmiť HDSDR
 Auto-connect at startup	Automaticky pripojiť pri štarte
 Dark mode	Tmavý režim
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	Tlačidlá MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Tlačidlá MOX/VOX/TX/PTT
 Both ways	Obojsmerne
@@ -1003,3 +1004,4 @@ typed position: {0}	zadaná poloha: {0}
 computer: {0}	počítač: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Zobrazené prijímače: {0}, začiarknuté: {1}, skryté (už v obľúbených): {2}   —   zdroje: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Pridané obľúbené: {0} (zoznam „{1}“). Môžete ich premenovať v „Spravovať obľúbené…“.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Na {0}:{1} nie je wfview (vo wfview: Settings > External Control, začiarknite „Enable RigCtld“, port {1}).

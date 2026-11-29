@@ -385,6 +385,8 @@ Rig on the PC back	Funkgerät am PC wieder da
 Mutes ignored by ⇄ (stay muted, two at most):	Von ⇄ ignorierte Stummschaltungen (bleiben stumm, höchstens zwei):
 None	Keine
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR gibt den Ton nicht über Windows aus (Empfang gestoppt oder Ton über ASIO): SDRLink kann es nicht stummschalten.
+Mute ExpertSDR	ExpertSDR stumm
+ExpertSDR volume:	ExpertSDR-Lautstärke:
 ExpertSDR TCI port	TCI-Port von ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	TCI-Server-Port (ExpertSDR, Options > TCI):
 Add memory	Speicher hinzufügen
@@ -520,7 +522,6 @@ Step:	Schritt:
 WebSDR:	WebSDR:
 TRX volume:	TRX-Lautst.:
 TRX volume on PC:	TRX-Lautst. am PC:
-ExpertSDR volume:	ExpertSDR-Lautstärke:
 HDSDR volume:	HDSDR-Lautstärke:
 Open log	Log öffnen
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	WebSDR stumm
 Mute TRX	TRX stumm
 ⇄	⇄
-Mute ExpertSDR	ExpertSDR stumm
 Mute HDSDR	HDSDR stumm
 Auto-connect at startup	Beim Start automatisch verbinden
 Dark mode	Dunkelmodus
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-Tasten
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT-Tasten
 Both ways	Beide Richtungen
@@ -1003,3 +1004,4 @@ typed position: {0}	eingegebener Standort: {0}
 computer: {0}	Computer: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} Empfänger angezeigt, {1} markiert, {2} bereits in Favoriten ausgeblendet   —   Quellen: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} Favorit(en) zu „{1}“ hinzugefügt. Sie können sie unter „Favoriten verwalten…“ umbenennen.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Kein wfview auf {0}:{1} (in wfview: Settings > External Control, „Enable RigCtld“ ankreuzen, Port {1}).

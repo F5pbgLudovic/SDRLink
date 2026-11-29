@@ -385,6 +385,8 @@ Rig on the PC back	Η ακρόαση του πομποδέκτη στον υπο
 Mutes ignored by ⇄ (stay muted, two at most):	Σιγάσεις που αγνοεί το ⇄ (μένουν σε σίγαση, έως δύο):
 None	Καμία
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	Το HDSDR δεν παίζει μέσω του ήχου των Windows (λήψη σταματημένη ή ήχος μέσω ASIO): το SDRLink δεν μπορεί να το θέσει σε σίγαση.
+Mute ExpertSDR	Σίγαση ExpertSDR
+ExpertSDR volume:	Ένταση ExpertSDR:
 ExpertSDR TCI port	Θύρα TCI του ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Θύρα διακομιστή TCI (ExpertSDR, Options > TCI):
 Add memory	Προσθήκη μνήμης
@@ -520,7 +522,6 @@ Step:	Βήμα:
 WebSDR:	WebSDR:
 TRX volume:	Ένταση TRX:
 TRX volume on PC:	Ένταση TRX στον Η/Υ:
-ExpertSDR volume:	Ένταση ExpertSDR:
 HDSDR volume:	Ένταση HDSDR:
 Open log	Άνοιγμα ημερολογίου
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Σίγαση WebSDR
 Mute TRX	Σίγαση TRX
 ⇄	⇄
-Mute ExpertSDR	Σίγαση ExpertSDR
 Mute HDSDR	Σίγαση HDSDR
 Auto-connect at startup	Αυτόματη σύνδεση κατά την εκκίνηση
 Dark mode	Σκούρα λειτουργία
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	Κουμπιά MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Κουμπιά MOX/VOX/TX/PTT
 Both ways	Αμφίδρομα
@@ -1003,3 +1004,4 @@ typed position: {0}	θέση που πληκτρολογήθηκε: {0}
 computer: {0}	υπολογιστής: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} δέκτες εμφανίζονται, {1} σημειωμένοι, {2} ήδη στα αγαπημένα κρυμμένα   —   πηγές: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Προστέθηκαν {0} αγαπημένα στο «{1}». Μπορείτε να τα μετονομάσετε στη «Διαχείριση αγαπημένων…».
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Δεν υπάρχει wfview στο {0}:{1} (στο wfview: Settings > External Control, επιλέξτε «Enable RigCtld», θύρα {1}).

@@ -385,6 +385,8 @@ Rig on the PC back	Stoties klausymas kompiuteryje atkurtas
 Mutes ignored by ⇄ (stay muted, two at most):	Nutildymai, kurių ⇄ nepaiso (lieka nutildyti, ne daugiau kaip du):
 None	Jokio
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR negroja per Windows garsą (priėmimas sustabdytas arba garsas per ASIO): SDRLink negali jo nutildyti.
+Mute ExpertSDR	Nutildyti ExpertSDR
+ExpertSDR volume:	ExpertSDR garsumas:
 ExpertSDR TCI port	ExpertSDR TCI prievadas
 TCI server port (ExpertSDR, Options > TCI):	TCI serverio prievadas (ExpertSDR, Options > TCI):
 Add memory	Pridėti atmintį
@@ -520,7 +522,6 @@ Step:	Žingsnis:
 WebSDR:	WebSDR:
 TRX volume:	TRX garsumas:
 TRX volume on PC:	TRX garsumas PC:
-ExpertSDR volume:	ExpertSDR garsumas:
 HDSDR volume:	HDSDR garsumas:
 Open log	Atidaryti žurnalą
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Nutildyti WebSDR
 Mute TRX	Nutildyti TRX
 ⇄	⇄
-Mute ExpertSDR	Nutildyti ExpertSDR
 Mute HDSDR	Nutildyti HDSDR
 Auto-connect at startup	Autom. jungtis paleidžiant
 Dark mode	Tamsus režimas
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	Mygtukai MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Mygtukai MOX/VOX/TX/PTT
 Both ways	Abiem kryptimis
@@ -1003,3 +1004,4 @@ typed position: {0}	įvesta vieta: {0}
 computer: {0}	kompiuteris: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Rodoma imtuvų: {0}, pažymėta: {1}, paslėpta (jau parankiniuose) – {2}   —   šaltiniai: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Į sąrašą „{1}“ įtraukta parankinių: {0}. Juos galite pervardyti lange „Tvarkyti parankinius…“.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nėra wfview adresu {0}:{1} (wfview: Settings > External Control, pažymėkite „Enable RigCtld“, prievadas {1}).

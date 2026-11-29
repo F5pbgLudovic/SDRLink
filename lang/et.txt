@@ -385,6 +385,8 @@ Rig on the PC back	Raadiojaama kuulamine arvutis taastatud
 Mutes ignored by ⇄ (stay muted, two at most):	Vaigistused, mida ⇄ eirab (jäävad vaigistatuks, kõige rohkem kaks):
 None	Puudub
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR ei kasuta Windowsi heli (vastuvõtt peatatud või heli ASIO kaudu): SDRLink ei saa seda vaigistada.
+Mute ExpertSDR	Vaigista ExpertSDR
+ExpertSDR volume:	ExpertSDR-i helitugevus:
 ExpertSDR TCI port	ExpertSDR-i TCI-port
 TCI server port (ExpertSDR, Options > TCI):	TCI-serveri port (ExpertSDR, Options > TCI):
 Add memory	Lisa mälu
@@ -520,7 +522,6 @@ Step:	Samm:
 WebSDR:	WebSDR:
 TRX volume:	TRX helitugevus:
 TRX volume on PC:	TRX helitugevus arvutis:
-ExpertSDR volume:	ExpertSDR-i helitugevus:
 HDSDR volume:	HDSDR-i helitugevus:
 Open log	Ava logi
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Vaigista WebSDR
 Mute TRX	Vaigista TRX
 ⇄	⇄
-Mute ExpertSDR	Vaigista ExpertSDR
 Mute HDSDR	Vaigista HDSDR
 Auto-connect at startup	Ühenda käivitamisel automaatselt
 Dark mode	Tume režiim
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT nupud
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT nupud
 Both ways	Mõlemas suunas
@@ -1003,3 +1004,4 @@ typed position: {0}	sisestatud asukoht: {0}
 computer: {0}	arvuti: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Kuvatud {0} vastuvõtja(t), märgitud {1}, {2} juba lemmikutes peidetud   —   allikad: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Loendisse „{1}“ lisati {0} lemmik(ut). Saate need ümber nimetada jaotises „Halda lemmikuid…“.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Aadressil {0}:{1} pole wfview'd (wfview: Settings > External Control, märgi „Enable RigCtld“, port {1}).

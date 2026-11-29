@@ -28,6 +28,8 @@ namespace SDRLink
         public int HrdTxDetect;            // HrdRig.TxDetect
         public string HamlibHost = "127.0.0.1";
         public int HamlibPort = 4532;
+        public string WfviewHost = "127.0.0.1";   // 1.61 : rigctld de wfview
+        public int WfviewPort = 4533;
         public bool HamlibLaunch = true;   // SDRLink lance rigctld lui-même (poste, port COM et vitesse ci-dessus)
         public string RigctldPath = "";
         public int HamlibModel;            // numéro de modèle Hamlib (0 = d'après le modèle choisi)
@@ -255,6 +257,8 @@ namespace SDRLink
                     case "HrdTxDetect": s.HrdTxDetect = Int(v, 0) > 0 ? 1 : 0; break;
                     case "HamlibHost": s.HamlibHost = v; break;
                     case "HamlibPort": s.HamlibPort = Int(v, 4532); break;
+                    case "WfviewHost": s.WfviewHost = v; break;
+                    case "WfviewPort": s.WfviewPort = Int(v, 4533); break;
                     case "HamlibLaunch": s.HamlibLaunch = v == "1"; break;
                     case "RigctldPath": s.RigctldPath = v; break;
                     case "HamlibModel": s.HamlibModel = Int(v, 0); break;
@@ -482,6 +486,8 @@ namespace SDRLink
             Line(sb, "HrdTxDetect", HrdTxDetect);
             Line(sb, "HamlibHost", HamlibHost);
             Line(sb, "HamlibPort", HamlibPort);
+            Line(sb, "WfviewHost", WfviewHost);
+            Line(sb, "WfviewPort", WfviewPort);
             Line(sb, "HamlibLaunch", HamlibLaunch ? 1 : 0);
             Line(sb, "RigctldPath", RigctldPath);
             Line(sb, "HamlibModel", HamlibModel);

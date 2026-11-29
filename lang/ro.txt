@@ -385,6 +385,8 @@ Rig on the PC back	Ascultarea stației pe PC restabilită
 Mutes ignored by ⇄ (stay muted, two at most):	Dezactivări de sunet ignorate de ⇄ (rămân fără sunet, cel mult două):
 None	Niciuna
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR nu redă prin sunetul Windows (recepție oprită sau sunet prin ASIO): SDRLink nu îi poate opri sunetul.
+Mute ExpertSDR	Mut ExpertSDR
+ExpertSDR volume:	Volum ExpertSDR:
 ExpertSDR TCI port	Portul TCI al ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Portul serverului TCI (ExpertSDR, Options > TCI):
 Add memory	Adaugă memorie
@@ -520,7 +522,6 @@ Step:	Pas:
 WebSDR:	WebSDR:
 TRX volume:	Volum TRX:
 TRX volume on PC:	Volum TRX pe PC:
-ExpertSDR volume:	Volum ExpertSDR:
 HDSDR volume:	Volum HDSDR:
 Open log	Deschidere jurnal
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Mut WebSDR
 Mute TRX	Mut TRX
 ⇄	⇄
-Mute ExpertSDR	Mut ExpertSDR
 Mute HDSDR	Mut HDSDR
 Auto-connect at startup	Conectare automată la pornire
 Dark mode	Mod întunecat
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	Butoane MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Butoane MOX/VOX/TX/PTT
 Both ways	Bidirecțional
@@ -1003,3 +1004,4 @@ typed position: {0}	poziție tastată: {0}
 computer: {0}	computer: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} receptor(i) afișat(i), {1} bifat(i), {2} deja în favorite ascuns(e)   —   surse: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favorit(e) adăugat(e) în „{1}”. Le puteți redenumi în „Gestionare favorite…”.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Niciun wfview la {0}:{1} (în wfview: Settings > External Control, bifați „Enable RigCtld”, port {1}).

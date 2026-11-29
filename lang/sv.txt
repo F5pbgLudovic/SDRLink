@@ -385,6 +385,8 @@ Rig on the PC back	Riggen i datorn är tillbaka
 Mutes ignored by ⇄ (stay muted, two at most):	Ljudavstängningar som ⇄ ignorerar (förblir avstängda, högst två):
 None	Ingen
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR spelar inte via Windows-ljudet (mottagning stoppad eller ljud via ASIO): SDRLink kan inte stänga av ljudet.
+Mute ExpertSDR	Tysta ExpertSDR
+ExpertSDR volume:	ExpertSDR-volym:
 ExpertSDR TCI port	TCI-port för ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	TCI-serverns port (ExpertSDR, Options > TCI):
 Add memory	Lägg till minne
@@ -520,7 +522,6 @@ Step:	Steg:
 WebSDR:	WebSDR:
 TRX volume:	Riggvolym:
 TRX volume on PC:	Riggvolym i datorn:
-ExpertSDR volume:	ExpertSDR-volym:
 HDSDR volume:	HDSDR-volym:
 Open log	Öppna logg
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Tysta WebSDR
 Mute TRX	Tysta rigg
 ⇄	⇄
-Mute ExpertSDR	Tysta ExpertSDR
 Mute HDSDR	Tysta HDSDR
 Auto-connect at startup	Anslut automatiskt vid start
 Dark mode	Mörkt läge
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-knappar
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT-knappar
 Both ways	Båda hållen
@@ -1003,3 +1004,4 @@ typed position: {0}	skriven position: {0}
 computer: {0}	dator: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} mottagare visas, {1} bockade, {2} redan i favoriter dolda   —   källor: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favorit(er) tillagda i ”{1}”. Du kan byta namn på dem i ”Hantera favoriter…”.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Inget wfview på {0}:{1} (i wfview: Settings > External Control, kryssa i ”Enable RigCtld”, port {1}).

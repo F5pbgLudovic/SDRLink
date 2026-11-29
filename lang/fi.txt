@@ -385,6 +385,8 @@ Rig on the PC back	Radion kuuntelu tietokoneella palautettu
 Mutes ignored by ⇄ (stay muted, two at most):	Mykistykset, jotka ⇄ ohittaa (pysyvät mykistettyinä, enintään kaksi):
 None	Ei mitään
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR ei soita Windowsin äänen kautta (vastaanotto pysäytetty tai ääni ASIO:n kautta): SDRLink ei voi mykistää sitä.
+Mute ExpertSDR	Mykistä ExpertSDR
+ExpertSDR volume:	ExpertSDR:n äänenvoimakkuus:
 ExpertSDR TCI port	ExpertSDR:n TCI-portti
 TCI server port (ExpertSDR, Options > TCI):	TCI-palvelimen portti (ExpertSDR, Options > TCI):
 Add memory	Lisää muisti
@@ -520,7 +522,6 @@ Step:	Askel:
 WebSDR:	WebSDR:
 TRX volume:	TRX-voimakkuus:
 TRX volume on PC:	TRX-voimakkuus PC:llä:
-ExpertSDR volume:	ExpertSDR:n äänenvoimakkuus:
 HDSDR volume:	HDSDR:n äänenvoimakkuus:
 Open log	Avaa loki
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Mykistä WebSDR
 Mute TRX	Mykistä TRX
 ⇄	⇄
-Mute ExpertSDR	Mykistä ExpertSDR
 Mute HDSDR	Mykistä HDSDR
 Auto-connect at startup	Yhdistä automaattisesti käynnistettäessä
 Dark mode	Tumma tila
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-painikkeet
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT-painikkeet
 Both ways	Molempiin suuntiin
@@ -1003,3 +1004,4 @@ typed position: {0}	kirjoitettu sijainti: {0}
 computer: {0}	tietokone: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} vastaanotin(ta) näkyvissä, {1} merkitty, {2} jo suosikeissa piilotettu   —   lähteet: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} suosikki(a) lisätty luetteloon ”{1}”. Voit nimetä ne uudelleen kohdassa ”Hallitse suosikkeja…”.
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Ei wfviewiä osoitteessa {0}:{1} (wfview: Settings > External Control, valitse ”Enable RigCtld”, portti {1}).

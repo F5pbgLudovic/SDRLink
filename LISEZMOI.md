@@ -20,8 +20,8 @@ Pour recompiler après une modification : `powershell -ExecutionPolicy Bypass -F
 
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
 
-1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, Hamlib), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
-2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR**, **Port COM virtuel…** (partage du poste, depuis la 1.49) ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
+1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
+2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR**, **Port COM virtuel…** (partage du poste, depuis la 1.49) ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
 5. **5e ligne (WebSDR)** : adresse **WebSDR** (liste des favoris, propositions pendant la frappe), **liste** de favoris affichée, **Aller**, **◀ Retour**, **Recharger**, **★ Ajouter aux favoris**, **Retirer des favoris**, **Gérer les favoris…**, **Rechercher des WebSDR…**, **FreeDV auto V1 / V2** (depuis la 1.24), bouton des **modes numériques** (SSTV, FT8, CW, WEFAX…, depuis la 1.25), **Mode ?** (recherche du mode écouté, depuis la 1.38).
@@ -88,6 +88,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | TCI | Hôte / port (40001 par défaut) | ExpertSDR (SunSDR), Thetis… activer le serveur TCI |
 | Ham Radio Deluxe | Hôte / port (7809 par défaut) | Activer le serveur IP dans HRD Rig Control |
 | Hamlib (rigctld) | Hôte / port (4532 par défaut), « Lancer rigctld », n° de modèle Hamlib | Voir ci-dessous |
+| wfview | Hôte / port (4533 par défaut) | Activer rigctld dans wfview ; voir ci-dessous (depuis la 1.61) |
 
 ### Bouton Connecter et contrôle de la liaison (depuis la 1.34)
 
@@ -349,6 +350,15 @@ La ligne de son, toujours en début de ligne sous la barre WebSDR, se lit de gau
 Tous les volumes gardés par SDRLink font partie de l'export et de l'import des réglages.
 
 **Pas de 1 %** (depuis la 1.47) : sur tous ces curseurs (Volume WebSDR / FreeDV, Volume TX sur PC, Volume TX, Volume ExpertSDR, Volume HDSDR), un cran de **molette**, une **flèche du clavier** ou un **clic** à côté du curseur change le volume de **1 %**. Avant, la molette avançait du nombre de lignes réglé dans Windows (souvent 3 ou 6), et le clic de 10 %. Le curseur se tire toujours à la souris pour aller vite.
+
+## wfview (depuis la 1.61)
+
+wfview est le logiciel libre de télécommande des postes Icom (et de quelques Kenwood et Yaesu), branchés en USB ou à distance par le réseau. SDRLink pilote le poste à travers wfview, qui doit être lancé et relié au poste.
+- **Dans wfview** : Settings > External Control, cocher **Enable RigCtld** (port **4533** par défaut) ; laisser le port série virtuel sur « None ».
+- **Dans SDRLink** : Interface **wfview**, **Hôte** 127.0.0.1 (ou l'adresse du PC où tourne wfview), **Port** 4533 (le même que dans wfview), puis **Connecter**. Sans réponse, la barre d'état rappelle le réglage à faire dans wfview.
+- Fonctions : fréquence, mode, PTT, état émission, VFO B, préampli et puissance (si wfview les gère pour ce poste), comme avec Hamlib.
+- **Mute TX et Volume TX** règlent le volume de **wfview dans le mélangeur de volume de Windows** (comme pour ColibrinanoLink), et non le gain AF du poste, qui ne change pas le son que wfview reçoit. Ils sont disponibles dès que wfview joue du son ; le volume est rendu à la déconnexion.
+- **Son** : wfview joue le son du poste sur la sortie choisie dans ses réglages audio (par exemple les haut-parleurs du PC) et prend le son d'émission sur l'entrée choisie. Pour utiliser le son du poste dans SDRLink (REC, FreeDV auto, modes numériques, « Écouter aussi le poste sur le PC »), régler la sortie de wfview sur un **câble audio virtuel** et choisir ce câble comme **carte son du poste**. Pour TUNE ou « Micro du PC vers le poste », régler l'entrée de wfview sur un autre câble virtuel et le choisir comme **carte son d'émission du poste**.
 
 ## Coupure du son et volume du poste
 
@@ -1052,6 +1062,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.61**
+  - **Interface wfview** : le poste est piloté à travers wfview (son serveur rigctld, port 4533) ; Mute TX et Volume TX règlent le volume de wfview dans le mélangeur de Windows.
 - **1.60**
   - **Émetteur commandé par TCI** : Mute TX et Volume TX règlent le volume du récepteur 1 de Thetis, qui agit aussi sur le son du VAC (Brick SDR écouté par le VAC1) ; avant, seul le Master AF changeait, sans effet sur le VAC.
 - **1.59**

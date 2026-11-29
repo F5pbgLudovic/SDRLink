@@ -385,6 +385,8 @@ Rig on the PC back	Raiduztvērēja klausīšanās datorā atjaunota
 Mutes ignored by ⇄ (stay muted, two at most):	Apklusināšanas, ko ⇄ ignorē (paliek apklusinātas, ne vairāk kā divas):
 None	Nav
 HDSDR does not play through Windows sound (reception stopped, or audio through ASIO): SDRLink cannot mute it.	HDSDR neatskaņo caur Windows skaņu (uztveršana apturēta vai skaņa caur ASIO): SDRLink nevar to apklusināt.
+Mute ExpertSDR	Klusināt ExpertSDR
+ExpertSDR volume:	ExpertSDR skaļums:
 ExpertSDR TCI port	ExpertSDR TCI ports
 TCI server port (ExpertSDR, Options > TCI):	TCI servera ports (ExpertSDR, Options > TCI):
 Add memory	Pievienot atmiņu
@@ -520,7 +522,6 @@ Step:	Solis:
 WebSDR:	WebSDR:
 TRX volume:	TRX skaļums:
 TRX volume on PC:	TRX skaļums datorā:
-ExpertSDR volume:	ExpertSDR skaļums:
 HDSDR volume:	HDSDR skaļums:
 Open log	Atvērt žurnālu
 Look ▾	Look ▾
@@ -547,7 +548,6 @@ FreeDV auto	FreeDV auto
 Mute WebSDR	Klusināt WebSDR
 Mute TRX	Klusināt TRX
 ⇄	⇄
-Mute ExpertSDR	Klusināt ExpertSDR
 Mute HDSDR	Klusināt HDSDR
 Auto-connect at startup	Autom. savienot startējot
 Dark mode	Tumšais režīms
@@ -565,6 +565,7 @@ OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 Hamlib (rigctld)	Hamlib (rigctld)
+wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT pogas
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT pogas
 Both ways	Abos virzienos
@@ -1003,3 +1004,4 @@ typed position: {0}	ievadītā atrašanās vieta: {0}
 computer: {0}	dators: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Parādīti uztvērēji: {0}, atzīmēti: {1}, paslēpti (jau izlasē) – {2}   —   avoti: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Sarakstam "{1}" pievienoti izlases vienumi: {0}. Tos var pārdēvēt sadaļā "Pārvaldīt izlasi…".
+No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nav wfview uz {0}:{1} (wfview: Settings > External Control, atzīmējiet «Enable RigCtld», ports {1}).
