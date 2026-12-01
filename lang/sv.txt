@@ -1003,6 +1003,7 @@ testing…	testar…
 key accepted ✓	nyckeln godkänd ✓
 Translation: Google free quota reached, new try in 1 minute	Översättning: Googles gratiskvot är slut, nytt försök om 1 minut
 Translation: Google key refused (right-click Translation > Settings)	Översättning: Google-nyckeln nekades (högerklicka på Översättning > Inställningar)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Översättning: Googles servrar är överbelastade (inget kvotproblem), nytt försök om några sekunder
 Translation: no answer from Google (Internet connection?)	Översättning: inget svar från Google (internetanslutning?)
 no answer from Google (Internet connection?)	inget svar från Google (internetanslutning?)
 key refused by Google	nyckeln nekades av Google

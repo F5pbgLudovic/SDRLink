@@ -1003,6 +1003,7 @@ testing…	testen…
 key accepted ✓	sleutel geaccepteerd ✓
 Translation: Google free quota reached, new try in 1 minute	Vertaling: gratis Google-quotum bereikt, nieuwe poging over 1 minuut
 Translation: Google key refused (right-click Translation > Settings)	Vertaling: Google-sleutel geweigerd (rechtsklik op Vertaling > Instellingen)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Vertaling: Google-servers overbelast (geen quotaprobleem), nieuwe poging over enkele seconden
 Translation: no answer from Google (Internet connection?)	Vertaling: geen antwoord van Google (internetverbinding?)
 no answer from Google (Internet connection?)	geen antwoord van Google (internetverbinding?)
 key refused by Google	sleutel geweigerd door Google

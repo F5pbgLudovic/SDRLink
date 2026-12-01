@@ -1003,6 +1003,7 @@ testing…	pārbauda…
 key accepted ✓	atslēga pieņemta ✓
 Translation: Google free quota reached, new try in 1 minute	Tulkojums: sasniegta Google bezmaksas kvota, jauns mēģinājums pēc 1 minūtes
 Translation: Google key refused (right-click Translation > Settings)	Tulkojums: Google atslēga noraidīta (labais klikšķis uz Tulkojums > Iestatījumi)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Tulkojums: Google serveri ir pārslogoti (tā nav kvotas problēma), jauns mēģinājums pēc dažām sekundēm
 Translation: no answer from Google (Internet connection?)	Tulkojums: nav atbildes no Google (interneta savienojums?)
 no answer from Google (Internet connection?)	nav atbildes no Google (interneta savienojums?)
 key refused by Google	Google noraidīja atslēgu

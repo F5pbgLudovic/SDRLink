@@ -1003,6 +1003,7 @@ testing…	tikrinama…
 key accepted ✓	raktas priimtas ✓
 Translation: Google free quota reached, new try in 1 minute	Vertimas: pasiekta nemokama Google kvota, naujas bandymas po 1 minutės
 Translation: Google key refused (right-click Translation > Settings)	Vertimas: Google raktas atmestas (dešiniuoju spustelėkite Vertimas > Nustatymai)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Vertimas: Google serveriai perkrauti (tai ne kvotos problema), naujas bandymas po kelių sekundžių
 Translation: no answer from Google (Internet connection?)	Vertimas: nėra Google atsakymo (interneto ryšys?)
 no answer from Google (Internet connection?)	nėra Google atsakymo (interneto ryšys?)
 key refused by Google	Google atmetė raktą

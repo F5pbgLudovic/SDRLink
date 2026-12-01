@@ -805,6 +805,7 @@ In the window:
 - **Voice**: played by the WebSDR page, so on the same output as the WebSDR, regardless of its volume and of Mute WebSDR. One sentence at a time; if several arrive, only the latest one waits its turn. While reading (option ticked at first), the WebSDR and the rig heard on the PC are muted, but the reception is still listened to and translated; the voice is never translated again. If Windows has no voice for the language, a message says so (Windows Settings > Time & language > Speech).
 - **Splitting**: a sentence ends after 0.8 s of silence (15 s at most); noise alone is not sent; one request every 4 s at most (waiting sentences are sent together).
 - **Transmitting**: if the translation listens to the rig, nothing is listened to or read while transmitting. A WebSDR is still translated (another program may transmit FT8 meanwhile).
+- **Google servers overloaded** (503 "high demand" error, since 1.63): this is not a quota problem. Message "Google servers overloaded (not a quota problem), new try in a few seconds"; the sentence is sent again once 4 s later, then dropped if Google is still overloaded.
 - **Free quota**: per-minute quota reached = "new try in 1 minute". Daily quota used up on both models = "resumes around HH:mm" message, nothing more is sent, **orange** button, then automatic restart (reset by Google at midnight Pacific time, 9 am in France).
 - The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.
 
@@ -1079,6 +1080,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.63**
+  - **Translation**: Google 503 error (servers overloaded) explained in plain words, sentence sent again once instead of being lost.
 - **1.62**
   - **Translation of received speech** (**Translation** button after EQ) by Google Gemini (free key), shown and read aloud by a Windows voice, received audio muted while reading, free quota handled (one model takes over from the other, orange button).
 - **1.61**

@@ -135,6 +135,7 @@ namespace SDRLink
         volatile bool stopped;
         DateTime lastSend = DateTime.MinValue, pauseUntil = DateTime.MinValue;
         bool thinking = true;
+        float[] retried;   // phrase déjà renvoyée une fois après une surcharge de Google
         string lastProblem;
 
         public void Stop()
@@ -182,6 +183,7 @@ namespace SDRLink
                 }
             }
             if (parts.Count == 0) return null;
+            if (parts.Count == 1) return parts[0];   // phrase seule : même tableau (une phrase renvoyée se reconnaît)
             float[] r = new float[total];
             int pos = 0;
             foreach (float[] p in parts)
@@ -242,6 +244,13 @@ namespace SDRLink
                 if (!next || i == models.Count - 1)
                 {
                     Log.Write("Traduction : " + models[i] + " HTTP " + status + " " + Short(resp));
+                    if (status >= 500)
+                    {
+                        // Serveurs de Google surchargés (503 « high demand ») : la phrase est renvoyée une fois, 4 s plus tard.
+                        if (pcm != retried) { retried = pcm; lock (queue) queue.Insert(0, pcm); wake.Set(); }
+                        Fail(Lang.T("Traduction : serveurs de Google surchargés (pas un problème de quota), nouvel essai dans quelques secondes", "Translation: Google servers overloaded (not a quota problem), new try in a few seconds"), 0);
+                        return;
+                    }
                     Fail(status == 0 ? Lang.T("Traduction : pas de réponse de Google (connexion Internet ?)", "Translation: no answer from Google (Internet connection?)")
                         : Lang.F("Traduction : Google a répondu {0}", "Translation: Google answered {0}", "HTTP " + status), status == 0 ? 10 : 20);
                     return;

@@ -1003,6 +1003,7 @@ testing…	proovin…
 key accepted ✓	võti aktsepteeritud ✓
 Translation: Google free quota reached, new try in 1 minute	Tõlge: Google'i tasuta kvoot täis, uus katse 1 minuti pärast
 Translation: Google key refused (right-click Translation > Settings)	Tõlge: Google lükkas võtme tagasi (paremklõps Tõlge > Seaded)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Tõlge: Google'i serverid on ülekoormatud (pole kvoodi probleem), uus katse mõne sekundi pärast
 Translation: no answer from Google (Internet connection?)	Tõlge: Google ei vasta (internetiühendus?)
 no answer from Google (Internet connection?)	Google ei vasta (internetiühendus?)
 key refused by Google	Google lükkas võtme tagasi

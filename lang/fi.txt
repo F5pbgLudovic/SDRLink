@@ -1003,6 +1003,7 @@ testing…	kokeillaan…
 key accepted ✓	avain hyväksytty ✓
 Translation: Google free quota reached, new try in 1 minute	Käännös: Googlen ilmainen kiintiö täynnä, uusi yritys 1 minuutin kuluttua
 Translation: Google key refused (right-click Translation > Settings)	Käännös: Google hylkäsi avaimen (oikea painike Käännös > Asetukset)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Käännös: Googlen palvelimet ruuhkautuneet (ei kiintiöongelma), uusi yritys muutaman sekunnin kuluttua
 Translation: no answer from Google (Internet connection?)	Käännös: ei vastausta Googlelta (Internet-yhteys?)
 no answer from Google (Internet connection?)	ei vastausta Googlelta (Internet-yhteys?)
 key refused by Google	Google hylkäsi avaimen

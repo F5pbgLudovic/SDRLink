@@ -804,6 +804,7 @@ Bouton **Traduction**, sur la ligne de son juste après EQ. La parole reçue est
 - **Voix** : jouée par la page du WebSDR, donc sur la même sortie que le WebSDR, sans dépendre de son volume ni de Mute WebSDR. Une phrase à la fois ; si plusieurs arrivent, seule la plus récente attend son tour. Pendant la lecture (option cochée au départ), le WebSDR et le poste écouté sur le PC sont coupés, mais la réception continue d'être écoutée et traduite ; la voix n'est jamais retraduite. S'il n'y a pas de voix de la langue dans Windows, un message l'indique (Paramètres de Windows > Heure et langue > Voix).
 - **Découpage** : une phrase se termine après 0,8 s de silence (15 s au plus) ; le bruit seul n'est pas envoyé ; une demande toutes les 4 s au plus (les phrases en attente partent ensemble).
 - **Émission** : si la traduction écoute le poste, rien n'est écouté ni lu pendant l'émission. Un WebSDR continue d'être traduit (un autre logiciel peut émettre en FT8 pendant ce temps).
+- **Serveurs de Google surchargés** (erreur 503 « high demand », depuis la 1.63) : ce n'est pas un problème de quota. Message « serveurs de Google surchargés (pas un problème de quota), nouvel essai dans quelques secondes » ; la phrase est renvoyée une fois 4 s plus tard, puis abandonnée si Google est encore surchargé.
 - **Quota gratuit** : quota par minute atteint = « nouvel essai dans 1 minute ». Quota du jour épuisé sur les deux modèles = message « reprise vers HH:mm », plus rien n'est envoyé, bouton **orange**, puis reprise automatique (remise à zéro chez Google à minuit heure du Pacifique, 9 h en France).
 - Le son reçu est envoyé à Google pendant la traduction. Bon résultat sur un signal fort et propre ; sur un signal faible, la reconnaissance se trompe.
 
@@ -1078,6 +1079,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.63**
+  - **Traduction** : erreur 503 de Google (serveurs surchargés) expliquée en clair, phrase renvoyée une fois au lieu d'être perdue.
 - **1.62**
   - **Traduction de la parole reçue** (bouton **Traduction** après EQ) par Google Gemini (clé gratuite), affichée et lue à voix haute par une voix de Windows, son reçu coupé pendant la lecture, quota gratuit géré (relais d'un modèle à l'autre, bouton orange).
 - **1.61**

@@ -1003,6 +1003,7 @@ testing…	preizkušam…
 key accepted ✓	ključ sprejet ✓
 Translation: Google free quota reached, new try in 1 minute	Prevod: dosežena brezplačna kvota Google, nov poskus čez 1 minuto
 Translation: Google key refused (right-click Translation > Settings)	Prevod: ključ Google zavrnjen (desni klik na Prevod > Nastavitve)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Prevod: Googlovi strežniki preobremenjeni (ne gre za kvoto), nov poskus čez nekaj sekund
 Translation: no answer from Google (Internet connection?)	Prevod: Google ne odgovarja (internetna povezava?)
 no answer from Google (Internet connection?)	Google ne odgovarja (internetna povezava?)
 key refused by Google	Google je zavrnil ključ

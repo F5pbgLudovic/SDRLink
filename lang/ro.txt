@@ -1003,6 +1003,7 @@ testing…	încercare…
 key accepted ✓	cheie acceptată ✓
 Translation: Google free quota reached, new try in 1 minute	Traducere: cota gratuită Google a fost atinsă, nouă încercare peste 1 minut
 Translation: Google key refused (right-click Translation > Settings)	Traducere: cheia Google a fost refuzată (clic dreapta pe Traducere > Setări)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Traducere: serverele Google sunt supraîncărcate (nu e o problemă de cotă), nouă încercare în câteva secunde
 Translation: no answer from Google (Internet connection?)	Traducere: niciun răspuns de la Google (conexiune la Internet?)
 no answer from Google (Internet connection?)	niciun răspuns de la Google (conexiune la Internet?)
 key refused by Google	cheie refuzată de Google

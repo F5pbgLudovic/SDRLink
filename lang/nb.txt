@@ -1003,6 +1003,7 @@ testing…	tester…
 key accepted ✓	nøkkelen godtatt ✓
 Translation: Google free quota reached, new try in 1 minute	Oversettelse: Googles gratiskvote er brukt opp, nytt forsøk om 1 minutt
 Translation: Google key refused (right-click Translation > Settings)	Oversettelse: Google-nøkkelen ble avvist (høyreklikk på Oversettelse > Innstillinger)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Oversettelse: Googles servere er overbelastet (ikke et kvoteproblem), nytt forsøk om noen sekunder
 Translation: no answer from Google (Internet connection?)	Oversettelse: ikke svar fra Google (Internett-tilkobling?)
 no answer from Google (Internet connection?)	ikke svar fra Google (Internett-tilkobling?)
 key refused by Google	nøkkelen ble avvist av Google

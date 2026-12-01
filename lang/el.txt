@@ -1003,6 +1003,7 @@ testing…	δοκιμή…
 key accepted ✓	το κλειδί έγινε δεκτό ✓
 Translation: Google free quota reached, new try in 1 minute	Μετάφραση: εξαντλήθηκε το δωρεάν όριο της Google, νέα προσπάθεια σε 1 λεπτό
 Translation: Google key refused (right-click Translation > Settings)	Μετάφραση: η Google απέρριψε το κλειδί (δεξί κλικ στη Μετάφραση > Ρυθμίσεις)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Μετάφραση: οι διακομιστές της Google είναι υπερφορτωμένοι (δεν είναι θέμα ορίου), νέα προσπάθεια σε λίγα δευτερόλεπτα
 Translation: no answer from Google (Internet connection?)	Μετάφραση: καμία απάντηση από την Google (σύνδεση στο Internet;)
 no answer from Google (Internet connection?)	καμία απάντηση από την Google (σύνδεση στο Internet;)
 key refused by Google	η Google απέρριψε το κλειδί

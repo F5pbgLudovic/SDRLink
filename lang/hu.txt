@@ -1003,6 +1003,7 @@ testing…	próba…
 key accepted ✓	kulcs elfogadva ✓
 Translation: Google free quota reached, new try in 1 minute	Fordítás: elfogyott az ingyenes Google-keret, új próba 1 perc múlva
 Translation: Google key refused (right-click Translation > Settings)	Fordítás: a Google elutasította a kulcsot (jobb gomb a Fordítás gombon > Beállítások)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Fordítás: a Google szerverei túlterheltek (nem keretprobléma), új próba néhány másodperc múlva
 Translation: no answer from Google (Internet connection?)	Fordítás: nincs válasz a Google-tól (internetkapcsolat?)
 no answer from Google (Internet connection?)	nincs válasz a Google-tól (internetkapcsolat?)
 key refused by Google	a Google elutasította a kulcsot

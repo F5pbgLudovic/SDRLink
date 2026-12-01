@@ -1003,6 +1003,7 @@ testing…	probando…
 key accepted ✓	clave aceptada ✓
 Translation: Google free quota reached, new try in 1 minute	Traducción: cuota gratuita de Google alcanzada, nuevo intento en 1 minuto
 Translation: Google key refused (right-click Translation > Settings)	Traducción: clave de Google rechazada (clic derecho en Traducción > Ajustes)
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Traducción: servidores de Google saturados (no es un problema de cuota), nuevo intento en unos segundos
 Translation: no answer from Google (Internet connection?)	Traducción: sin respuesta de Google (¿conexión a Internet?)
 no answer from Google (Internet connection?)	sin respuesta de Google (¿conexión a Internet?)
 key refused by Google	clave rechazada por Google
