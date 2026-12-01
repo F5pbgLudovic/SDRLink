@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	Lydløs TRX 
 rig	radio
 FreeDV auto off	FreeDV auto slået fra
  (FreeDV 3, under development)	 (FreeDV 3, under udvikling)
+Translation	Oversættelse
 FreeDV: end of speech, back to normal audio	FreeDV: slut på talen, tilbage til normal lyd
 sound card to choose	lydkort skal vælges
 Rig sound card…	Radioens lydkort…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scanning sat på pause på {0}
 Back one step: {0}	Et trin tilbage: {0}
 Voice command unavailable: {0}	Stemmestyring ikke tilgængelig: {0}
 Voice command: "{0}"	Stemmekommando: „{0}“
+Translation on	Oversættelse til
+Settings (free Google key, language, voice)…	Indstillinger (gratis Google-nøgle, sprog, stemme)…
+Read the translation aloud	Læs oversættelsen højt
+Mute received audio while reading	Slå modtaget lyd fra under oplæsningen
+Show the translation window	Vis oversættelsesvinduet
+Colour when translation is off	Farve når oversættelsen er fra
+Colour when translation is on	Farve når oversættelsen er til
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Oversættelse af modtaget tale (radio eller WebSDR) med Google Gemini, vist og læst højt hvis du ønsker det. Klik: til / fra. Højreklik: indstillinger (gratis Google-nøgle, sprog, stemme), knappens farver
+Translation off	Oversættelse fra
+translating…	oversætter…
+Translation on (into: {0})	Oversættelse til (på: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: sender en 1500 Hz-tone til at justere antennetuneren eller forstærkeren (PTT via CAT, lyd sendt til radioens sendelydkort). Klik: til / fra. Højreklik: radioens sendelydkort, tonens niveau, varighed (5 s til 1 min), farver
 Rig transmit sound card (PC output connected to the rig):	Radioens sendelydkort (PC-udgang forbundet til radioen):
 Keying during Tune:	Tastning under Tune:
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — udsendelsen fortsætter efter billedets bund: billedet ruller opad
 No TCI server at 	Ingen TCI-server på 
 TCI connection lost	TCI-forbindelse mistet
+Translation — SDRLink	Oversættelse — SDRLink
+Read aloud	Læs højt
+Clear	Ryd
+Settings…	Indstillinger…
+listening…	lytter…
+Translation settings — SDRLink	Indstillinger for oversættelse — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Modtaget tale (radio eller WebSDR) skrives ned og oversættes af Google Gemini, gratis med en personlig nøgle (daglig kvote). Den modtagne lyd sendes til Google under oversættelsen. Godt resultat på et stærkt, rent signal; på et svagt signal tager genkendelsen fejl.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Opret en gratis nøgle (Google-konto): åbn siden nedenfor, »Create API key«, og kopiér nøglen.
+2. Paste the key here:	2. Indsæt nøglen her:
+Show	Vis
+Test the key	Afprøv nøglen
+Translate into:	Oversæt til:
+Gemini model:	Gemini-model:
+(the other one takes over if needed)	(den anden tager over ved behov)
+Read the translation aloud (Windows voice, on the default sound output)	Læs oversættelsen højt (Windows-stemme, på standardlydudgangen)
+Voice:	Stemme:
+Automatic (translation language)	Automatisk (oversættelsens sprog)
+Speed:	Hastighed:
+(-10 slow, 0 normal, 10 fast)	(-10 langsom, 0 normal, 10 hurtig)
+paste the key first	indsæt nøglen først
+testing…	afprøver…
+key accepted ✓	nøglen godkendt ✓
+Translation: Google free quota reached, new try in 1 minute	Oversættelse: Googles gratis kvote er opbrugt, nyt forsøg om 1 minut
+Translation: Google key refused (right-click Translation > Settings)	Oversættelse: Google-nøglen afvist (højreklik på Oversættelse > Indstillinger)
+Translation: no answer from Google (Internet connection?)	Oversættelse: intet svar fra Google (internetforbindelse?)
+no answer from Google (Internet connection?)	intet svar fra Google (internetforbindelse?)
+key refused by Google	nøglen afvist af Google
+Translation: {0}	Oversættelse: {0}
+Translation: Google answered {0}	Oversættelse: Google svarede {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Oversættelse: Googles dagskvote er opbrugt, intet mere sendes; fortsætter omkring {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Oversættelse: ingen stemme »{0}« i Windows (Indstillinger > Klokkeslæt og sprog > Tale)
+model "{0}" unknown to Google	modellen »{0}« er ukendt for Google
 the downloaded file has disappeared (antivirus?)	den hentede fil er forsvundet (antivirus?)
 SHA-256 fingerprint differs from the one published on GitHub	SHA-256-fingeraftrykket afviger fra det, der er offentliggjort på GitHub
 Checking the file…	Kontrollerer filen…

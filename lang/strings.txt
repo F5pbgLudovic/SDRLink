@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	Mute TX reti
 rig	poste
 FreeDV auto off	FreeDV auto arrêté
  (FreeDV 3, under development)	 (FreeDV 3, en développement)
+Translation	Traduction
 FreeDV: end of speech, back to normal audio	FreeDV : fin de la parole, retour au son normal
 sound card to choose	carte son à choisir
 Rig sound card…	Carte son du poste…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scan en pause sur {0} : signal
 Back one step: {0}	Retour d'un pas : {0}
 Voice command unavailable: {0}	Commande vocale impossible : {0}
 Voice command: "{0}"	Commande vocale : « {0} »
+Translation on	Traduction en marche
+Settings (free Google key, language, voice)…	Paramètres (clé Google gratuite, langue, voix)…
+Read the translation aloud	Lire la traduction à voix haute
+Mute received audio while reading	Couper le son reçu pendant la lecture
+Show the translation window	Afficher la fenêtre de traduction
+Colour when translation is off	Couleur traduction arrêtée
+Colour when translation is on	Couleur traduction en marche
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Traduction de la parole reçue (poste ou WebSDR) par Google Gemini, affichée et lue à voix haute si vous le voulez. Clic : marche / arrêt. Clic droit : paramètres (clé Google gratuite, langue, voix), couleurs du bouton
+Translation off	Traduction arrêtée
+translating…	traduction…
+Translation on (into: {0})	Traduction en marche (vers : {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune : émission d'une tonalité de 1500 Hz pour accorder la boîte d'accord ou l'amplificateur (PTT par CAT, son envoyé sur la carte son d'émission du poste). Clic : marche / arrêt. Clic droit : carte son d'émission du poste, niveau de la tonalité, durée (5 s à 1 min), couleurs
 Rig transmit sound card (PC output connected to the rig):	Carte son d'émission du poste (sortie du PC reliée au poste) :
 Keying during Tune:	Passage en émission pendant Tune :
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV : {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV : {0} — l'émission continue après le bas de l'image : l'image remonte
 No TCI server at 	Pas de serveur TCI sur 
 TCI connection lost	Connexion TCI perdue
+Translation — SDRLink	Traduction — SDRLink
+Read aloud	Lire à voix haute
+Clear	Effacer
+Settings…	Paramètres…
+listening…	à l'écoute…
+Translation settings — SDRLink	Paramètres de la traduction — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	La parole reçue (poste ou WebSDR) est transcrite et traduite par Google Gemini, gratuit avec une clé personnelle (quota limité chaque jour). Le son reçu est envoyé à Google pendant la traduction. Bon résultat sur un signal fort et propre ; sur un signal faible, la reconnaissance se trompe.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Créer une clé gratuite (compte Google) : ouvrir la page ci-dessous, « Create API key », puis copier la clé.
+2. Paste the key here:	2. Coller la clé ici :
+Show	Afficher
+Test the key	Essayer la clé
+Translate into:	Traduire en :
+Gemini model:	Modèle Gemini :
+(the other one takes over if needed)	(l'autre prend le relais si besoin)
+Read the translation aloud (Windows voice, on the default sound output)	Lire la traduction à voix haute (voix de Windows, sur la sortie son par défaut)
+Voice:	Voix :
+Automatic (translation language)	Automatique (langue de la traduction)
+Speed:	Vitesse :
+(-10 slow, 0 normal, 10 fast)	(-10 lent, 0 normal, 10 rapide)
+paste the key first	collez d'abord la clé
+testing…	essai…
+key accepted ✓	clé acceptée ✓
+Translation: Google free quota reached, new try in 1 minute	Traduction : quota gratuit de Google atteint, nouvel essai dans 1 minute
+Translation: Google key refused (right-click Translation > Settings)	Traduction : clé Google refusée (clic droit sur Traduction > Paramètres)
+Translation: no answer from Google (Internet connection?)	Traduction : pas de réponse de Google (connexion Internet ?)
+no answer from Google (Internet connection?)	pas de réponse de Google (connexion Internet ?)
+key refused by Google	clé refusée par Google
+Translation: {0}	Traduction : {0}
+Translation: Google answered {0}	Traduction : Google a répondu {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Traduction : quota du jour de Google atteint, plus rien n'est envoyé ; reprise vers {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Traduction : aucune voix « {0} » dans Windows (Paramètres > Heure et langue > Voix)
+model "{0}" unknown to Google	modèle « {0} » inconnu de Google
 the downloaded file has disappeared (antivirus?)	le fichier téléchargé a disparu (antivirus ?)
 SHA-256 fingerprint differs from the one published on GitHub	empreinte SHA-256 différente de celle publiée sur GitHub
 Checking the file…	Vérification du fichier…

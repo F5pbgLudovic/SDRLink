@@ -26,7 +26,7 @@ Overview; each feature is detailed further down in its own section.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
 5. **5th row (WebSDR)**: **WebSDR** address (favorites list, suggestions while typing), favorites **list** shown, **Go**, **◀ Back**, **Reload**, **★ Add to favorites**, **Remove from favorites**, **Manage favorites…**, **Find WebSDRs…**, **FreeDV auto V1 / V2** (since 1.24), **digital modes** button (SSTV, FT8, CW, WEFAX…, since 1.25), **Mode?** (search for the mode being heard, since 1.38).
-6. **Audio row**: **⇄**, **Mute WebSDR**, **Mute TRX**, **Mute ExpertSDR**, **Mute HDSDR**, **WebSDR volume** ("FreeDV volume" during FreeDV speech, since 1.45), **TRX volume on PC** (when "Also hear the rig on the PC" is ticked, since 1.45), **TRX volume**, **ExpertSDR volume**, **HDSDR volume** (only the sounds available), then **REC**, **Reset WebSDR** (since 1.31) and the **Diversity** button (since 1.40), followed, when diversity is set **on two WebSDRs**, by the **second WebSDR** box (since 1.44), then the **EQ** button (10-band equalizer, since 1.54).
+6. **Audio row**: **⇄**, **Mute WebSDR**, **Mute TRX**, **Mute ExpertSDR**, **Mute HDSDR**, **WebSDR volume** ("FreeDV volume" during FreeDV speech, since 1.45), **TRX volume on PC** (when "Also hear the rig on the PC" is ticked, since 1.45), **TRX volume**, **ExpertSDR volume**, **HDSDR volume** (only the sounds available), then **REC**, **Reset WebSDR** (since 1.31) and the **Diversity** button (since 1.40), followed, when diversity is set **on two WebSDRs**, by the **second WebSDR** box (since 1.44), then the **EQ** button (10-band equalizer, since 1.54) and the **Translation** button (since 1.62).
 7. **The WebSDR page** with its **share**, **+** and **−** round buttons (since 1.43), then the **status bar** (messages, update link).
 
 ## All right-clicks
@@ -62,6 +62,7 @@ Overview; each feature is detailed further down in its own section.
 | Reset WebSDR | **Auto** (restart when the sound is lost) and its time, **full reset** of the current WebSDR, colours of both states (since 1.37) |
 | Diversity | reception put in the other ear (rig, ExpertSDR, HDSDR on Windows 11, or **On two WebSDRs** since 1.44), **WebSDR in the right ear**, measured delay (since 1.40), colour when off / measuring the delay / locked (since 1.41) |
 | EQ | **receive** equalizer (WebSDR and rig heard on the PC) or **transmit** equalizer (PC microphone), colour when off / on (since 1.54) |
+| Translation | on, **Settings** (free Google key, language, model, voice), read aloud, mute received audio while reading, translation window, colours when off / on (since 1.62) |
 | WebSDR page | **Hide the WebSDR address** at the top of the page menu (since 1.43) |
 | Share, +, − round buttons on the page | **position of the buttons** (6 places, vertical or horizontal), **Page zoom: automatic**, **Hide the WebSDR address** (since 1.43) |
 | Status bar | last 20 messages, message types to hide |
@@ -443,6 +444,7 @@ Right-clicking most buttons offers their **background colour**. If the button al
   - **Mode?**: idle / while searching (since 1.41);
   - **Diversity**: off / measuring the delay / locked (since 1.41);
   - **EQ**: equalizer off / on (since 1.54; green by default when on);
+  - **Translation**: off / on (since 1.62; green by default when on, orange when Google's daily quota is used up);
   - **digital modes** button (SSTV, FT8…): decoding off / on / signal being received (since 1.41).
 - **FreeDV auto** has no colour setting: its right-click switches straight between RADE V1 and V2, without a menu.
 - Colours offered: **Default** (the original colour, which follows dark mode and the palette), navy blue, blue, sky blue, teal, green, red, burgundy, purple, pink, brown, grey, black, yellow, orange, white, or any colour with **Other colour…**.
@@ -792,6 +794,20 @@ In the window:
 - Each setting applies at once and is kept after a restart (and in the settings export).
 - The button shows what is on: **EQ RX** (receive), **EQ TX** (transmit, microphone sent to the rig), **EQ RX+TX**; it is green when either one runs (colours of your choice, right-click).
 
+## Translation of received speech (since 1.62)
+
+**Translation** button, on the audio row just after EQ. Received speech is transcribed and translated by **Google Gemini**, shown, and read aloud by a Windows voice if you wish.
+
+- **Free key (once)**: right-click Translation > **Settings**, open https://aistudio.google.com/apikey (Google account), "Create API key", paste the key, then **Test the key**. The key is stored encrypted for your Windows account: unreadable in settings.ini, to be pasted again after importing the settings on another PC.
+- **Click Translation**: on / off (without a key, the settings open). The translation window opens on SDRLink's screen: time, language heard, text heard in grey, translation in bold (text only if it is already in your language). Buttons **Read aloud**, **Always on top**, **Clear**, **Settings…**. **Closing the window stops the translation.**
+- **Reception listened to**: the same as the decoders (FreeDV, digital modes): the rig, otherwise the WebSDR, ExpertSDR or HDSDR. On the WebSDR, the audio is taken after the notch and the DNR.
+- **Settings**: translation language (the interface language at first), Gemini model (gemini-3.5-flash-lite; gemini-3.5-flash takes over if the first one is overloaded or has used up its quota), voice (automatic: the first Windows voice of the language) and speed, **Read the translation aloud**, **Mute received audio while reading**.
+- **Voice**: played by the WebSDR page, so on the same output as the WebSDR, regardless of its volume and of Mute WebSDR. One sentence at a time; if several arrive, only the latest one waits its turn. While reading (option ticked at first), the WebSDR and the rig heard on the PC are muted, but the reception is still listened to and translated; the voice is never translated again. If Windows has no voice for the language, a message says so (Windows Settings > Time & language > Speech).
+- **Splitting**: a sentence ends after 0.8 s of silence (15 s at most); noise alone is not sent; one request every 4 s at most (waiting sentences are sent together).
+- **Transmitting**: if the translation listens to the rig, nothing is listened to or read while transmitting. A WebSDR is still translated (another program may transmit FT8 meanwhile).
+- **Free quota**: per-minute quota reached = "new try in 1 minute". Daily quota used up on both models = "resumes around HH:mm" message, nothing more is sent, **orange** button, then automatic restart (reset by Google at midnight Pacific time, 9 am in France).
+- The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.
+
 ## Frequency memories
 
 - **Memories** button (frequency row, after Save): opens the memories window.
@@ -1063,6 +1079,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.62**
+  - **Translation of received speech** (**Translation** button after EQ) by Google Gemini (free key), shown and read aloud by a Windows voice, received audio muted while reading, free quota handled (one model takes over from the other, orange button).
 - **1.61**
   - **wfview interface**: the rig is driven through wfview (its rigctld server, port 4533); Mute TRX and TRX volume set wfview's volume in the Windows mixer.
 - **1.60**

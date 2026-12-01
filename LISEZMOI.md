@@ -25,7 +25,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
 5. **5e ligne (WebSDR)** : adresse **WebSDR** (liste des favoris, propositions pendant la frappe), **liste** de favoris affichée, **Aller**, **◀ Retour**, **Recharger**, **★ Ajouter aux favoris**, **Retirer des favoris**, **Gérer les favoris…**, **Rechercher des WebSDR…**, **FreeDV auto V1 / V2** (depuis la 1.24), bouton des **modes numériques** (SSTV, FT8, CW, WEFAX…, depuis la 1.25), **Mode ?** (recherche du mode écouté, depuis la 1.38).
-6. **Ligne de son** : **⇄**, **Mute WebSDR**, **Mute TX**, **Mute ExpertSDR**, **Mute HDSDR**, **Volume WebSDR** (« Volume FreeDV » pendant une parole FreeDV, depuis la 1.45), **Volume TX sur PC** (quand « Écouter aussi le poste sur le PC » est coché, depuis la 1.45), **Volume TX**, **Volume ExpertSDR**, **Volume HDSDR** (seulement les sons disponibles), puis **REC**, **Réinit WebSDR** (depuis la 1.31) et le bouton **Diversité** (depuis la 1.40), suivi, quand la diversité est réglée **sur deux WebSDR**, de la case du **second WebSDR** (depuis la 1.44), puis le bouton **EQ** (égaliseur 10 bandes, depuis la 1.54).
+6. **Ligne de son** : **⇄**, **Mute WebSDR**, **Mute TX**, **Mute ExpertSDR**, **Mute HDSDR**, **Volume WebSDR** (« Volume FreeDV » pendant une parole FreeDV, depuis la 1.45), **Volume TX sur PC** (quand « Écouter aussi le poste sur le PC » est coché, depuis la 1.45), **Volume TX**, **Volume ExpertSDR**, **Volume HDSDR** (seulement les sons disponibles), puis **REC**, **Réinit WebSDR** (depuis la 1.31) et le bouton **Diversité** (depuis la 1.40), suivi, quand la diversité est réglée **sur deux WebSDR**, de la case du **second WebSDR** (depuis la 1.44), puis le bouton **EQ** (égaliseur 10 bandes, depuis la 1.54) et le bouton **Traduction** (depuis la 1.62).
 7. **La page du WebSDR** avec ses ronds **partage**, **+** et **−** (depuis la 1.43), puis la **barre d'état** (messages, lien de mise à jour).
 
 ## Tous les clics droits
@@ -61,6 +61,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Réinit WebSDR | **Auto** (relance quand le son est perdu) et son délai, **réinitialisation totale** du WebSDR en cours, couleurs des deux états (depuis la 1.37) |
 | Diversité | réception mise dans l'autre oreille (poste, ExpertSDR, HDSDR sous Windows 11, ou **Sur deux WebSDR** depuis la 1.44), **WebSDR dans l'oreille droite**, retard mesuré (depuis la 1.40), couleur arrêtée / recherche du retard / calée (depuis la 1.41) |
 | EQ | égaliseur de la **réception** (WebSDR et poste écouté sur le PC) ou de l'**émission** (micro du PC), couleur arrêté / en marche (depuis la 1.54) |
+| Traduction | marche, **Paramètres** (clé Google gratuite, langue, modèle, voix), lire à voix haute, couper le son reçu pendant la lecture, fenêtre de traduction, couleurs arrêtée / en marche (depuis la 1.62) |
 | Page du WebSDR | **Masquer l'adresse du WebSDR** en tête du menu de la page (depuis la 1.43) |
 | Ronds partage, +, − sur la page | **position des boutons** (6 places, verticale ou horizontale), **Zoom de la page : automatique**, **Masquer l'adresse du WebSDR** (depuis la 1.43) |
 | Barre d'état | 20 derniers messages, types de messages à ne plus afficher |
@@ -442,6 +443,7 @@ Un clic droit sur la plupart des boutons propose leur **couleur de fond**. Si le
   - **Mode ?** : au repos / pendant la recherche (depuis la 1.41) ;
   - **Diversité** : arrêtée / recherche du retard / calée (depuis la 1.41) ;
   - **EQ** : égaliseur arrêté / en marche (depuis la 1.54 ; vert par défaut en marche) ;
+  - **Traduction** : arrêtée / en marche (depuis la 1.62 ; vert par défaut en marche, orange quand le quota du jour de Google est épuisé) ;
   - bouton des **modes numériques** (SSTV, FT8…) : décodage arrêté / en marche / signal en cours de réception (depuis la 1.41).
 - **FreeDV auto** n'a pas de couleur réglable : son clic droit passe directement de RADE V1 à V2, sans menu.
 - Couleurs proposées : **Par défaut** (couleur d'origine, qui suit le mode sombre et la palette), bleu marine, bleu, bleu ciel, bleu canard, vert, rouge, bordeaux, violet, rose, marron, gris, noir, jaune, orange, blanc, ou **Autre couleur…** au choix.
@@ -791,6 +793,20 @@ Dans la fenêtre :
 - Chaque réglage agit tout de suite et il est gardé après redémarrage (et dans l'export des réglages).
 - Le bouton affiche ce qui est en marche : **EQ RX** (réception), **EQ TX** (émission, micro envoyé au poste), **EQ RX+TX** ; il est vert quand l'un des deux tourne (couleurs au choix, clic droit).
 
+## Traduction de la parole reçue (depuis la 1.62)
+
+Bouton **Traduction**, sur la ligne de son juste après EQ. La parole reçue est transcrite et traduite par **Google Gemini**, affichée, et lue à voix haute par une voix de Windows si on le veut.
+
+- **Clé gratuite (une seule fois)** : clic droit sur Traduction > **Paramètres**, ouvrir https://aistudio.google.com/apikey (compte Google), « Create API key », coller la clé, puis **Essayer la clé**. La clé est enregistrée chiffrée pour votre compte Windows : illisible dans settings.ini, à recoller après un import des réglages sur un autre PC.
+- **Clic sur Traduction** : marche / arrêt (sans clé, les paramètres s'ouvrent). La fenêtre de traduction s'ouvre sur l'écran de SDRLink : heure, langue entendue, texte entendu en gris, traduction en gras (texte seul s'il est déjà dans votre langue). Boutons **Lire à voix haute**, **Au premier plan**, **Effacer**, **Paramètres…**. **Fermer la fenêtre arrête la traduction.**
+- **Réception écoutée** : la même que les décodeurs (FreeDV, modes numériques) : le poste, sinon le WebSDR, ExpertSDR ou HDSDR. Sur le WebSDR, le son est pris après le notch et le DNR.
+- **Paramètres** : langue de la traduction (celle de l'interface au départ), modèle Gemini (gemini-3.5-flash-lite ; gemini-3.5-flash prend le relais si le premier est surchargé ou a épuisé son quota), voix (automatique : la première voix Windows de la langue) et vitesse, **Lire la traduction à voix haute**, **Couper le son reçu pendant la lecture**.
+- **Voix** : jouée par la page du WebSDR, donc sur la même sortie que le WebSDR, sans dépendre de son volume ni de Mute WebSDR. Une phrase à la fois ; si plusieurs arrivent, seule la plus récente attend son tour. Pendant la lecture (option cochée au départ), le WebSDR et le poste écouté sur le PC sont coupés, mais la réception continue d'être écoutée et traduite ; la voix n'est jamais retraduite. S'il n'y a pas de voix de la langue dans Windows, un message l'indique (Paramètres de Windows > Heure et langue > Voix).
+- **Découpage** : une phrase se termine après 0,8 s de silence (15 s au plus) ; le bruit seul n'est pas envoyé ; une demande toutes les 4 s au plus (les phrases en attente partent ensemble).
+- **Émission** : si la traduction écoute le poste, rien n'est écouté ni lu pendant l'émission. Un WebSDR continue d'être traduit (un autre logiciel peut émettre en FT8 pendant ce temps).
+- **Quota gratuit** : quota par minute atteint = « nouvel essai dans 1 minute ». Quota du jour épuisé sur les deux modèles = message « reprise vers HH:mm », plus rien n'est envoyé, bouton **orange**, puis reprise automatique (remise à zéro chez Google à minuit heure du Pacifique, 9 h en France).
+- Le son reçu est envoyé à Google pendant la traduction. Bon résultat sur un signal fort et propre ; sur un signal faible, la reconnaissance se trompe.
+
 ## Mémoires de fréquences
 
 - Bouton **Mémoires** (ligne des fréquences, après Save) : ouvre la fenêtre des mémoires.
@@ -1062,6 +1078,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.62**
+  - **Traduction de la parole reçue** (bouton **Traduction** après EQ) par Google Gemini (clé gratuite), affichée et lue à voix haute par une voix de Windows, son reçu coupé pendant la lecture, quota gratuit géré (relais d'un modèle à l'autre, bouton orange).
 - **1.61**
   - **Interface wfview** : le poste est piloté à travers wfview (son serveur rigctld, port 4533) ; Mute TX et Volume TX règlent le volume de wfview dans le mélangeur de Windows.
 - **1.60**

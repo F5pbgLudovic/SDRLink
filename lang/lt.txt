@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	TRX nutildym
 rig	stotis
 FreeDV auto off	FreeDV auto išjungtas
  (FreeDV 3, under development)	 (FreeDV 3, kuriama)
+Translation	Vertimas
 FreeDV: end of speech, back to normal audio	FreeDV: kalbos pabaiga, grįžtama prie įprasto garso
 sound card to choose	reikia pasirinkti garso plokštę
 Rig sound card…	Stoties garso plokštė…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenavimas pristabdytas ties {
 Back one step: {0}	Vienas žingsnis atgal: {0}
 Voice command unavailable: {0}	Balso komanda negalima: {0}
 Voice command: "{0}"	Balso komanda: „{0}“
+Translation on	Vertimas įjungtas
+Settings (free Google key, language, voice)…	Nustatymai (nemokamas Google raktas, kalba, balsas)…
+Read the translation aloud	Skaityti vertimą garsiai
+Mute received audio while reading	Nutildyti priimamą garsą skaitymo metu
+Show the translation window	Rodyti vertimo langą
+Colour when translation is off	Spalva, kai vertimas išjungtas
+Colour when translation is on	Spalva, kai vertimas įjungtas
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Priimamos kalbos (stotis arba WebSDR) vertimas su Google Gemini, rodomas ir, jei norite, skaitomas garsiai. Spustelėjimas: įjungti / išjungti. Dešinysis spustelėjimas: nustatymai (nemokamas Google raktas, kalba, balsas), mygtuko spalvos
+Translation off	Vertimas išjungtas
+translating…	verčiama…
+Translation on (into: {0})	Vertimas įjungtas (į: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: perduoda 1500 Hz toną antenos derintuvui ar stiprintuvui sureguliuoti (PTT per CAT, garsas siunčiamas į radijo stoties perdavimo garso plokštę). Spustelėjimas: įjungti / išjungti. Spustelėjimas dešiniuoju klavišu: radijo stoties perdavimo garso plokštė, tono lygis, trukmė (nuo 5 s iki 1 min.), spalvos
 Rig transmit sound card (PC output connected to the rig):	Radijo stoties perdavimo garso plokštė (kompiuterio išvestis, prijungta prie radijo stoties):
 Keying during Tune:	Perjungimas į siuntimą per Tune:
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — siuntimas tęsiasi už apatinio vaizdo krašto: vaizdas slenka aukštyn
 No TCI server at 	Nėra TCI serverio adresu 
 TCI connection lost	TCI ryšys nutrūko
+Translation — SDRLink	Vertimas — SDRLink
+Read aloud	Skaityti garsiai
+Clear	Išvalyti
+Settings…	Nustatymai…
+listening…	klausomasi…
+Translation settings — SDRLink	Vertimo nustatymai — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Priimamą kalbą (stotis arba WebSDR) užrašo ir išverčia Google Gemini, nemokamai su asmeniniu raktu (dienos kvota). Priimamas garsas vertimo metu siunčiamas į Google. Geras rezultatas esant stipriam, švariam signalui; esant silpnam signalui, atpažinimas klysta.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Sukurkite nemokamą raktą (Google paskyra): atidarykite toliau nurodytą puslapį, „Create API key“, tada nukopijuokite raktą.
+2. Paste the key here:	2. Įklijuokite raktą čia:
+Show	Rodyti
+Test the key	Išbandyti raktą
+Translate into:	Versti į:
+Gemini model:	Gemini modelis:
+(the other one takes over if needed)	(prireikus perima kitas)
+Read the translation aloud (Windows voice, on the default sound output)	Skaityti vertimą garsiai (Windows balsas, numatytojoje garso išvestyje)
+Voice:	Balsas:
+Automatic (translation language)	Automatinis (vertimo kalba)
+Speed:	Greitis:
+(-10 slow, 0 normal, 10 fast)	(-10 lėtai, 0 įprastai, 10 greitai)
+paste the key first	pirmiausia įklijuokite raktą
+testing…	tikrinama…
+key accepted ✓	raktas priimtas ✓
+Translation: Google free quota reached, new try in 1 minute	Vertimas: pasiekta nemokama Google kvota, naujas bandymas po 1 minutės
+Translation: Google key refused (right-click Translation > Settings)	Vertimas: Google raktas atmestas (dešiniuoju spustelėkite Vertimas > Nustatymai)
+Translation: no answer from Google (Internet connection?)	Vertimas: nėra Google atsakymo (interneto ryšys?)
+no answer from Google (Internet connection?)	nėra Google atsakymo (interneto ryšys?)
+key refused by Google	Google atmetė raktą
+Translation: {0}	Vertimas: {0}
+Translation: Google answered {0}	Vertimas: Google atsakė {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Vertimas: pasiekta Google dienos kvota, daugiau nieko nesiunčiama; bus tęsiama apie {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Vertimas: Windows nėra balso „{0}“ (Parametrai > Laikas ir kalba > Kalbėjimas)
+model "{0}" unknown to Google	Google nežino modelio „{0}“
 the downloaded file has disappeared (antivirus?)	atsisiųstas failas dingo (antivirusinė programa?)
 SHA-256 fingerprint differs from the one published on GitHub	SHA-256 atspaudas skiriasi nuo paskelbto GitHub
 Checking the file…	Tikrinamas failas…

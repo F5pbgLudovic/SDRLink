@@ -1197,6 +1197,54 @@ namespace SDRLink
       }
       if (!running && !L.everRan) L.lastSound = now;
     }, 1000);
+
+    // Voix de la traduction (1.62) : WAV fabriqué par SDRLink, joué ici pour sortir là où sort le WebSDR, directement vers
+    // la sortie (ni volume ni Mute WebSDR, pas dans la dérivation : jamais retraduite). Une phrase à la fois ; une seule en
+    // attente, la plus récente.
+    // Option « couper le son reçu pendant la lecture » : WebSDR coupé ici, SDRLink prévenu (say|1 / say|0) pour le poste.
+    var sayDuck = function (on) {
+      if (!!L.sayDucked === on) return;
+      L.sayDucked = on;
+      L.setVolume(L.volume);
+      try { window.chrome.webview.postMessage('say|' + (on ? '1' : '0')); } catch (e) { }
+    };
+    var sayPlay = function (c, buf) {
+      var s = c.createBufferSource();
+      s.buffer = buf;
+      origConnect.call(s, c.destination);
+      L.saySrc = s;
+      if (L.sayDuckOn) sayDuck(true);
+      s.onended = function () {
+        if (L.saySrc !== s) return;
+        L.saySrc = null;
+        var n = L.sayNext;
+        L.sayNext = null;
+        if (n) sayPlay(n.c, n.buf);
+        else sayDuck(false);
+      };
+      s.start();
+    };
+    L.say = function (b64, duck) {
+      L.sayDuckOn = !!duck;
+      try {
+        var c = L.ctxs.length && L.ctxs[0].state !== 'closed' ? L.ctxs[0] : L.sayCtx;
+        if (!c || c.state === 'closed') c = L.sayCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (c.state === 'suspended') c.resume();
+        var bin = atob(b64), u = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        c.decodeAudioData(u.buffer, function (buf) {
+          if (L.saySrc) { L.sayNext = { c: c, buf: buf }; return; }
+          sayPlay(c, buf);
+        }, function () { });
+      } catch (e) { }
+    };
+    L.sayStop = function () {
+      L.sayNext = null;
+      var s = L.saySrc;
+      L.saySrc = null;
+      try { if (s) s.stop(); } catch (e) { }
+      sayDuck(false);
+    };
   }
   // Durée (ms) sans son ; -2 si le volume de la page est à zéro ou son bouton « mute » enfoncé (choix de l'opérateur) ;
   // -1 si rien à surveiller (pas de son dans la page).
@@ -1225,11 +1273,13 @@ namespace SDRLink
     return Date.now() - L.lastSound;
   };
   // v : 0 à 1. Agit aussi sur les éléments <audio>/<video> éventuels.
+  // Pendant la voix de la traduction (L.sayDucked), le son du WebSDR est coupé sans perdre le volume choisi.
   L.setVolume = function (v) {
     L.volume = v;
-    for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = v;
+    var gv = L.sayDucked ? 0 : v;
+    for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = gv;
     var media = document.querySelectorAll('audio,video');
-    for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, v);
+    for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, gv);
   };
 
   function detect() {

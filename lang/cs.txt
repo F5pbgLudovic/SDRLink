@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	Ztlumení TR
 rig	transceiver
 FreeDV auto off	FreeDV auto vypnuto
  (FreeDV 3, under development)	 (FreeDV 3, ve vývoji)
+Translation	Překlad
 FreeDV: end of speech, back to normal audio	FreeDV: konec řeči, návrat k normálnímu zvuku
 sound card to choose	zvukovou kartu je třeba vybrat
 Rig sound card…	Zvuková karta stanice…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenování pozastaveno na {0}
 Back one step: {0}	Zpět o krok: {0}
 Voice command unavailable: {0}	Hlasové ovládání není k dispozici: {0}
 Voice command: "{0}"	Hlasový příkaz: „{0}“
+Translation on	Překlad zapnut
+Settings (free Google key, language, voice)…	Nastavení (bezplatný klíč Google, jazyk, hlas)…
+Read the translation aloud	Číst překlad nahlas
+Mute received audio while reading	Ztlumit přijímaný zvuk během čtení
+Show the translation window	Zobrazit okno překladu
+Colour when translation is off	Barva při vypnutém překladu
+Colour when translation is on	Barva při zapnutém překladu
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Překlad přijímané řeči (transceiver nebo WebSDR) pomocí Google Gemini, zobrazený a na přání čtený nahlas. Klepnutí: zapnout / vypnout. Pravé tlačítko: nastavení (bezplatný klíč Google, jazyk, hlas), barvy tlačítka
+Translation off	Překlad vypnut
+translating…	překládám…
+Translation on (into: {0})	Překlad zapnut (do: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: vysílá tón 1500 Hz pro naladění anténního tuneru nebo zesilovače (PTT přes CAT, zvuk se posílá na vysílací zvukovou kartu transceiveru). Klik: zap / vyp. Pravé tlačítko: vysílací zvuková karta transceiveru, úroveň tónu, doba (5 s až 1 min), barvy
 Rig transmit sound card (PC output connected to the rig):	Vysílací zvuková karta transceiveru (výstup PC připojený k transceiveru):
 Keying during Tune:	Klíčování během Tune:
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — vysílání pokračuje za spodním okrajem obrázku: obrázek se posouvá nahoru
 No TCI server at 	Žádný server TCI na 
 TCI connection lost	Spojení TCI ztraceno
+Translation — SDRLink	Překlad — SDRLink
+Read aloud	Číst nahlas
+Clear	Vymazat
+Settings…	Nastavení…
+listening…	poslouchám…
+Translation settings — SDRLink	Nastavení překladu — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Přijímanou řeč (transceiver nebo WebSDR) přepisuje a překládá Google Gemini, zdarma s osobním klíčem (denní kvóta). Přijímaný zvuk se během překladu posílá do Google. Dobrý výsledek při silném, čistém signálu; při slabém signálu se rozpoznávání mýlí.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Vytvořte bezplatný klíč (účet Google): otevřete stránku níže, „Create API key“, a klíč zkopírujte.
+2. Paste the key here:	2. Sem vložte klíč:
+Show	Zobrazit
+Test the key	Vyzkoušet klíč
+Translate into:	Překládat do:
+Gemini model:	Model Gemini:
+(the other one takes over if needed)	(v případě potřeby převezme druhý)
+Read the translation aloud (Windows voice, on the default sound output)	Číst překlad nahlas (hlas Windows, na výchozím zvukovém výstupu)
+Voice:	Hlas:
+Automatic (translation language)	Automaticky (jazyk překladu)
+Speed:	Rychlost:
+(-10 slow, 0 normal, 10 fast)	(-10 pomalu, 0 normálně, 10 rychle)
+paste the key first	nejdříve vložte klíč
+testing…	zkouším…
+key accepted ✓	klíč přijat ✓
+Translation: Google free quota reached, new try in 1 minute	Překlad: dosažena bezplatná kvóta Google, nový pokus za 1 minutu
+Translation: Google key refused (right-click Translation > Settings)	Překlad: klíč Google odmítnut (pravé tlačítko na Překlad > Nastavení)
+Translation: no answer from Google (Internet connection?)	Překlad: Google neodpovídá (připojení k internetu?)
+no answer from Google (Internet connection?)	Google neodpovídá (připojení k internetu?)
+key refused by Google	klíč odmítnut společností Google
+Translation: {0}	Překlad: {0}
+Translation: Google answered {0}	Překlad: Google odpověděl {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Překlad: dosažena denní kvóta Google, nic dalšího se neposílá; pokračování kolem {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Překlad: ve Windows chybí hlas „{0}“ (Nastavení > Čas a jazyk > Řeč)
+model "{0}" unknown to Google	model „{0}“ Google nezná
 the downloaded file has disappeared (antivirus?)	stažený soubor zmizel (antivirus?)
 SHA-256 fingerprint differs from the one published on GitHub	otisk SHA-256 se liší od otisku zveřejněného na GitHubu
 Checking the file…	Kontrola souboru…

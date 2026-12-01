@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	TRX némít�
 rig	rádió
 FreeDV auto off	FreeDV auto kikapcsolva
  (FreeDV 3, under development)	 (FreeDV 3, fejlesztés alatt)
+Translation	Fordítás
 FreeDV: end of speech, back to normal audio	FreeDV: a beszéd vége, vissza a normál hanghoz
 sound card to choose	hangkártyát kell választani
 Rig sound card…	A rádió hangkártyája…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Pásztázás szünetel itt: {0
 Back one step: {0}	Egy lépés vissza: {0}
 Voice command unavailable: {0}	A hangvezérlés nem érhető el: {0}
 Voice command: "{0}"	Hangparancs: „{0}”
+Translation on	Fordítás be
+Settings (free Google key, language, voice)…	Beállítások (ingyenes Google-kulcs, nyelv, hang)…
+Read the translation aloud	Fordítás felolvasása
+Mute received audio while reading	A vett hang némítása felolvasás közben
+Show the translation window	Fordítási ablak megjelenítése
+Colour when translation is off	Szín kikapcsolt fordításnál
+Colour when translation is on	Szín bekapcsolt fordításnál
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	A vett beszéd fordítása (rádió vagy WebSDR) a Google Gemini segítségével, megjelenítve és igény szerint felolvasva. Kattintás: be / ki. Jobb gomb: beállítások (ingyenes Google-kulcs, nyelv, hang), a gomb színei
+Translation off	Fordítás ki
+translating…	fordítás…
+Translation on (into: {0})	Fordítás be (nyelv: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: 1500 Hz-es hangot ad az antennahangoló vagy a végfok beállításához (PTT CAT-on keresztül, a hang a rádió adási hangkártyájára megy). Kattintás: be / ki. Jobb kattintás: a rádió adási hangkártyája, hangszint, időtartam (5 s – 1 perc), színek
 Rig transmit sound card (PC output connected to the rig):	A rádió adási hangkártyája (a rádióhoz csatlakoztatott PC-kimenet):
 Keying during Tune:	Kulcsolás Tune: alatt
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — az adás a kép alsó szélén túl is folytatódik: a kép felfelé gördül
 No TCI server at 	Nincs TCI-szerver itt: 
 TCI connection lost	A TCI-kapcsolat megszakadt
+Translation — SDRLink	Fordítás — SDRLink
+Read aloud	Felolvasás
+Clear	Törlés
+Settings…	Beállítások…
+listening…	figyelés…
+Translation settings — SDRLink	A fordítás beállításai — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	A vett beszédet (rádió vagy WebSDR) a Google Gemini leírja és lefordítja, ingyenesen, saját kulccsal (napi keret). A vett hang a fordítás alatt a Google-hoz kerül. Erős, tiszta jelnél jó az eredmény; gyenge jelnél a felismerés téved.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Hozzon létre ingyenes kulcsot (Google-fiók): nyissa meg az alábbi oldalt, „Create API key”, majd másolja ki a kulcsot.
+2. Paste the key here:	2. Illessze be ide a kulcsot:
+Show	Mutat
+Test the key	Kulcs kipróbálása
+Translate into:	Fordítás erre:
+Gemini model:	Gemini modell:
+(the other one takes over if needed)	(szükség esetén a másik veszi át)
+Read the translation aloud (Windows voice, on the default sound output)	Fordítás felolvasása (Windows-hang, az alapértelmezett hangkimeneten)
+Voice:	Hang:
+Automatic (translation language)	Automatikus (a fordítás nyelve)
+Speed:	Sebesség:
+(-10 slow, 0 normal, 10 fast)	(-10 lassú, 0 normál, 10 gyors)
+paste the key first	előbb illessze be a kulcsot
+testing…	próba…
+key accepted ✓	kulcs elfogadva ✓
+Translation: Google free quota reached, new try in 1 minute	Fordítás: elfogyott az ingyenes Google-keret, új próba 1 perc múlva
+Translation: Google key refused (right-click Translation > Settings)	Fordítás: a Google elutasította a kulcsot (jobb gomb a Fordítás gombon > Beállítások)
+Translation: no answer from Google (Internet connection?)	Fordítás: nincs válasz a Google-tól (internetkapcsolat?)
+no answer from Google (Internet connection?)	nincs válasz a Google-tól (internetkapcsolat?)
+key refused by Google	a Google elutasította a kulcsot
+Translation: {0}	Fordítás: {0}
+Translation: Google answered {0}	Fordítás: a Google válasza {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Fordítás: elfogyott a Google napi kerete, nem megy el több kérés; folytatás kb. {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Fordítás: nincs „{0}” hang a Windowsban (Gépház > Idő és nyelv > Beszéd)
+model "{0}" unknown to Google	a(z) „{0}” modellt a Google nem ismeri
 the downloaded file has disappeared (antivirus?)	a letöltött fájl eltűnt (víruskereső?)
 SHA-256 fingerprint differs from the one published on GitHub	a SHA-256 ujjlenyomat eltér a GitHubon közzétettől
 Checking the file…	A fájl ellenőrzése…

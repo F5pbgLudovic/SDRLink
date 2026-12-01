@@ -194,6 +194,7 @@ namespace SDRLink
                 CloseScan();
                 if (probe != null) StopProbe(null, null);
                 StopDecoders();
+                StopTranslator();
                 CloseDigiWin();
                 if (cableSink != null) { cableSink.Dispose(); cableSink = null; }
                 // ExpertSDR coupé par SDRLink : son rétabli (Windows garde la coupure d'un logiciel d'une fois sur l'autre).
@@ -933,6 +934,7 @@ namespace SDRLink
             CreateDiversityButton();
             CreateDiv2Combo();   // second WebSDR de la diversité (1.44), juste après le bouton
             CreateEqButton();    // égaliseur 10 bandes (1.54), après la diversité
+            CreateTranslateButton();   // traduction de la parole reçue (1.62), après EQ
             // Ordre : ⇄, les quatre Mute, puis chaque volume (libellé, réglette, valeur), et REC.
             // Les volumes masqués ne prennent pas de place : REC suit toujours le dernier volume affiché.
             audioOrder = new Control[]
@@ -943,7 +945,7 @@ namespace SDRLink
                 lblRigVolumeCaption, trkRigVolume, lblRigVolume,
                 lblEsdrVolumeCaption, trkEsdrVolume, lblEsdrVolume,
                 lblHdsdrVolumeCaption, trkHdsdrVolume, lblHdsdrVolume,
-                btnRec, btnReinit, chkDiversity, cbUrl2, btnEq,
+                btnRec, btnReinit, chkDiversity, cbUrl2, btnEq, btnTr,
             };
             audio.Controls.AddRange(audioOrder);
 
@@ -3040,6 +3042,7 @@ namespace SDRLink
             string msg;
             try { msg = e.TryGetWebMessageAsString(); } catch { return; }
             if (msg != null && msg.StartsWith("pcm|")) { OnPcm(msg); return; }
+            if (msg == "say|1" || msg == "say|0") { OnTranslateDuck(msg == "say|1"); return; }
             if (msg == "click") { OnPageClick(); return; }
             if (msg == "kept") { if (reinitPending) { reinitPending = false; ShowStatus(Lang.T("WebSDR relancé : filtre et zoom remis comme avant", "WebSDR restarted: filter and zoom restored")); } return; }
             string[] p = (msg ?? "").Split('|');
@@ -3272,9 +3275,11 @@ namespace SDRLink
         // décodeurs gardent le son brut.
         void UpdatePageTap()
         {
-            bool raw = cableSink != null || (DecodingOn && fdvSource == 0);
-            tapPost = !raw && diversity != null;
-            SetPageTap(raw || diversity != null);
+            bool raw = cableSink != null || ((freedv != null || DigiRunning || probe != null) && fdvSource == 0);
+            // Traduction seule sur le WebSDR : son après notch et réducteur de bruit (plus facile à reconnaître).
+            bool trWeb = translator != null && fdvSource == 0;
+            tapPost = !raw && (diversity != null || trWeb);
+            SetPageTap(raw || diversity != null || trWeb);
         }
 
         bool tapPost;
@@ -3543,7 +3548,7 @@ namespace SDRLink
         bool fdvVoice;               // parole FreeDV en cours
         System.Windows.Forms.Timer fdvTimer;
 
-        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1); } }
+        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1) || trDucking; } }
 
         string FreeDvName { get { return "RADE " + (settings.FreeDvV2 ? "V2" : "V1"); } }
 
@@ -3610,6 +3615,7 @@ namespace SDRLink
                 }
             }
             UpdateDigiEngine();
+            TranslateTick();
             if (!DecodingOn) { StopDecodeSource(); UpdateFreeDvButton(); UpdateSstvButton(); return; }
             if (fdvTimer == null)
             {
@@ -3660,6 +3666,7 @@ namespace SDRLink
             fdvSource = src;
             FreeDvEngine fe = freedv;
             if (fe != null) fe.Reset();
+            if (translator != null) translator.Reset();
             DigiReset();
             UpdatePageTap();
             if (src == 1) fdvTap = new AudioTap(settings.RecCardId, 0, settings.RecCardName, DecodeFeed);
@@ -3686,9 +3693,9 @@ namespace SDRLink
             Log.Write(DecodersName + " : décodage de " + (src < 0 ? "aucune réception (toutes coupées)" : FreeDvSourceName(src)));
         }
 
-        bool DecodingOn { get { return freedv != null || DigiRunning || probe != null; } }
+        bool DecodingOn { get { return freedv != null || DigiRunning || probe != null || translator != null; } }
 
-        string DecodersName { get { string d = digiRun != null ? DigiName(digiRun) : DigiName(CurDigiMode); return freedv != null && DigiRunning ? "FreeDV / " + d : DigiRunning ? d : "FreeDV"; } }
+        string DecodersName { get { if (freedv == null && !DigiRunning && probe == null) return Lang.T("Traduction", "Translation"); string d = digiRun != null ? DigiName(digiRun) : DigiName(CurDigiMode); return freedv != null && DigiRunning ? "FreeDV / " + d : DigiRunning ? d : "FreeDV"; } }
 
         // Son de la réception décodée (fil de capture, ou page WebSDR) vers les décodeurs en marche.
         void DecodeFeed(int rate, float[] x, int n)
@@ -3698,6 +3705,8 @@ namespace SDRLink
             DigiFeed(rate, x, n);
             ModeProbe pr = probe;
             if (pr != null) pr.Feed(rate, x, n);
+            Translator tr = translator;
+            if (tr != null) tr.Feed(rate, x, n);
         }
 
         // Programme le plus ancien du groupe (le principal ; ses sous-processus sont capturés avec lui).

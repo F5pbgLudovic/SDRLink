@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	TRX vaigistu
 rig	raadio
 FreeDV auto off	FreeDV auto välja lülitatud
  (FreeDV 3, under development)	 (FreeDV 3, arendamisel)
+Translation	Tõlge
 FreeDV: end of speech, back to normal audio	FreeDV: kõne lõpp, tagasi tavalise heli juurde
 sound card to choose	helikaart tuleb valida
 Rig sound card…	Raadiojaama helikaart…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skannimine peatatud sagedusel 
 Back one step: {0}	Üks samm tagasi: {0}
 Voice command unavailable: {0}	Häälkäsklus pole saadaval: {0}
 Voice command: "{0}"	Häälkäsk: „{0}“
+Translation on	Tõlge sees
+Settings (free Google key, language, voice)…	Seaded (tasuta Google'i võti, keel, hääl)…
+Read the translation aloud	Loe tõlge ette
+Mute received audio while reading	Vaigista vastuvõetud heli ettelugemise ajaks
+Show the translation window	Näita tõlkeakent
+Colour when translation is off	Värv, kui tõlge on väljas
+Colour when translation is on	Värv, kui tõlge on sees
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Vastuvõetud kõne (raadio või WebSDR) tõlge Google Geminiga, kuvatakse ja soovi korral loetakse ette. Klõps: sisse / välja. Paremklõps: seaded (tasuta Google'i võti, keel, hääl), nupu värvid
+Translation off	Tõlge väljas
+translating…	tõlgin…
+Translation on (into: {0})	Tõlge sees (keelde: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: saadab 1500 Hz tooni antennituuneri või võimendi häälestamiseks (PTT CAT kaudu, heli saadetakse seadme saate-helikaardile). Klõps: sees / väljas. Parem klõps: seadme saate-helikaart, tooni tase, kestus (5 s kuni 1 min), värvid
 Rig transmit sound card (PC output connected to the rig):	Seadme saate-helikaart (arvuti väljund, mis on ühendatud seadmega):
 Keying during Tune:	Võtmine Tune: ajal
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — saade jätkub pärast pildi alumist serva: pilt kerib üles
 No TCI server at 	TCI serverit pole aadressil 
 TCI connection lost	TCI ühendus katkes
+Translation — SDRLink	Tõlge — SDRLink
+Read aloud	Loe ette
+Clear	Tühjenda
+Settings…	Seaded…
+listening…	kuulan…
+Translation settings — SDRLink	Tõlke seaded — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Vastuvõetud kõne (raadio või WebSDR) kirjutab üles ja tõlgib Google Gemini, tasuta isikliku võtmega (päevane kvoot). Vastuvõetud heli saadetakse tõlkimise ajal Google'ile. Hea tulemus tugeva ja puhta signaaliga; nõrga signaaliga eksib tuvastus.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Looge tasuta võti (Google'i konto): avage allolev leht, „Create API key“, seejärel kopeerige võti.
+2. Paste the key here:	2. Kleepige võti siia:
+Show	Näita
+Test the key	Proovi võtit
+Translate into:	Tõlgi keelde:
+Gemini model:	Gemini mudel:
+(the other one takes over if needed)	(vajadusel võtab teine üle)
+Read the translation aloud (Windows voice, on the default sound output)	Loe tõlge ette (Windowsi hääl, vaikimisi heliväljundis)
+Voice:	Hääl:
+Automatic (translation language)	Automaatne (tõlke keel)
+Speed:	Kiirus:
+(-10 slow, 0 normal, 10 fast)	(-10 aeglane, 0 tavaline, 10 kiire)
+paste the key first	kleepige esmalt võti
+testing…	proovin…
+key accepted ✓	võti aktsepteeritud ✓
+Translation: Google free quota reached, new try in 1 minute	Tõlge: Google'i tasuta kvoot täis, uus katse 1 minuti pärast
+Translation: Google key refused (right-click Translation > Settings)	Tõlge: Google lükkas võtme tagasi (paremklõps Tõlge > Seaded)
+Translation: no answer from Google (Internet connection?)	Tõlge: Google ei vasta (internetiühendus?)
+no answer from Google (Internet connection?)	Google ei vasta (internetiühendus?)
+key refused by Google	Google lükkas võtme tagasi
+Translation: {0}	Tõlge: {0}
+Translation: Google answered {0}	Tõlge: Google vastas {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Tõlge: Google'i päevane kvoot täis, midagi enam ei saadeta; jätkub umbes {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Tõlge: Windowsis pole häält „{0}“ (Sätted > Kellaaeg ja keel > Kõne)
+model "{0}" unknown to Google	Google ei tunne mudelit „{0}“
 the downloaded file has disappeared (antivirus?)	allalaaditud fail on kadunud (viirusetõrje?)
 SHA-256 fingerprint differs from the one published on GitHub	SHA-256 sõrmejälg erineb GitHubis avaldatust
 Checking the file…	Faili kontrollimine…

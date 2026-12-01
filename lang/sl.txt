@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	Utišanje TR
 rig	postaja
 FreeDV auto off	FreeDV auto izklopljen
  (FreeDV 3, under development)	 (FreeDV 3, v razvoju)
+Translation	Prevod
 FreeDV: end of speech, back to normal audio	FreeDV: konec govora, vrnitev na običajni zvok
 sound card to choose	zvočno kartico je treba izbrati
 Rig sound card…	Zvočna kartica postaje…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Iskanje v premoru na {0}: sign
 Back one step: {0}	Korak nazaj: {0}
 Voice command unavailable: {0}	Glasovni ukaz ni na voljo: {0}
 Voice command: "{0}"	Glasovni ukaz: „{0}“
+Translation on	Prevod vklopljen
+Settings (free Google key, language, voice)…	Nastavitve (brezplačni ključ Google, jezik, glas)…
+Read the translation aloud	Prevod beri na glas
+Mute received audio while reading	Utišaj sprejeti zvok med branjem
+Show the translation window	Prikaži okno prevoda
+Colour when translation is off	Barva pri izklopljenem prevodu
+Colour when translation is on	Barva pri vklopljenem prevodu
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Prevod sprejetega govora (postaja ali WebSDR) z Google Gemini, prikazan in po želji prebran na glas. Klik: vklop / izklop. Desni klik: nastavitve (brezplačni ključ Google, jezik, glas), barve gumba
+Translation off	Prevod izklopljen
+translating…	prevajam…
+Translation on (into: {0})	Prevod vklopljen (v: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: oddaja ton 1500 Hz za nastavitev antenskega uglaševalnika ali ojačevalnika (PTT prek CAT, zvok se pošilja na zvočno kartico za oddajanje radia). Klik: vklop / izklop. Desni klik: zvočna kartica za oddajanje radia, raven tona, trajanje (5 s do 1 min), barve
 Rig transmit sound card (PC output connected to the rig):	Zvočna kartica za oddajanje radia (izhod PC, povezan z radiem):
 Keying during Tune:	Tipkanje med Tune:
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — oddaja se nadaljuje čez spodnji rob slike: slika se pomika navzgor
 No TCI server at 	Ni strežnika TCI na 
 TCI connection lost	Povezava TCI izgubljena
+Translation — SDRLink	Prevod — SDRLink
+Read aloud	Beri na glas
+Clear	Počisti
+Settings…	Nastavitve…
+listening…	poslušam…
+Translation settings — SDRLink	Nastavitve prevoda — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Sprejeti govor (postaja ali WebSDR) zapiše in prevede Google Gemini, brezplačno z osebnim ključem (dnevna kvota). Sprejeti zvok se med prevajanjem pošilja Googlu. Dober rezultat pri močnem, čistem signalu; pri šibkem signalu se prepoznavanje moti.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Ustvarite brezplačni ključ (račun Google): odprite spodnjo stran, »Create API key«, nato kopirajte ključ.
+2. Paste the key here:	2. Sem prilepite ključ:
+Show	Prikaži
+Test the key	Preizkusi ključ
+Translate into:	Prevedi v:
+Gemini model:	Model Gemini:
+(the other one takes over if needed)	(po potrebi prevzame drugi)
+Read the translation aloud (Windows voice, on the default sound output)	Prevod beri na glas (glas Windows, na privzetem zvočnem izhodu)
+Voice:	Glas:
+Automatic (translation language)	Samodejno (jezik prevoda)
+Speed:	Hitrost:
+(-10 slow, 0 normal, 10 fast)	(-10 počasi, 0 običajno, 10 hitro)
+paste the key first	najprej prilepite ključ
+testing…	preizkušam…
+key accepted ✓	ključ sprejet ✓
+Translation: Google free quota reached, new try in 1 minute	Prevod: dosežena brezplačna kvota Google, nov poskus čez 1 minuto
+Translation: Google key refused (right-click Translation > Settings)	Prevod: ključ Google zavrnjen (desni klik na Prevod > Nastavitve)
+Translation: no answer from Google (Internet connection?)	Prevod: Google ne odgovarja (internetna povezava?)
+no answer from Google (Internet connection?)	Google ne odgovarja (internetna povezava?)
+key refused by Google	Google je zavrnil ključ
+Translation: {0}	Prevod: {0}
+Translation: Google answered {0}	Prevod: Google je odgovoril {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Prevod: dosežena dnevna kvota Google, nič več se ne pošilja; nadaljevanje okoli {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Prevod: v Windows ni glasu »{0}« (Nastavitve > Čas in jezik > Govor)
+model "{0}" unknown to Google	model »{0}« Googlu ni znan
 the downloaded file has disappeared (antivirus?)	prenesena datoteka je izginila (protivirusni program?)
 SHA-256 fingerprint differs from the one published on GitHub	prstni odtis SHA-256 se razlikuje od objavljenega na GitHubu
 Checking the file…	Preverjanje datoteke…

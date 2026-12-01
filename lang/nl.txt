@@ -370,6 +370,7 @@ Mute TRX released: the rig will get its volume back after diversity	TRX dempen o
 rig	transceiver
 FreeDV auto off	FreeDV auto uitgeschakeld
  (FreeDV 3, under development)	 (FreeDV 3, in ontwikkeling)
+Translation	Vertaling
 FreeDV: end of speech, back to normal audio	FreeDV: einde van de spraak, terug naar normaal geluid
 sound card to choose	geluidskaart nog te kiezen
 Rig sound card…	Geluidskaart van de transceiver…
@@ -806,6 +807,17 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scan gepauzeerd op {0}: signaa
 Back one step: {0}	Eén stap terug: {0}
 Voice command unavailable: {0}	Spraakbesturing niet beschikbaar: {0}
 Voice command: "{0}"	Spraakcommando: „{0}”
+Translation on	Vertaling aan
+Settings (free Google key, language, voice)…	Instellingen (gratis Google-sleutel, taal, stem)…
+Read the translation aloud	Vertaling hardop voorlezen
+Mute received audio while reading	Ontvangen geluid dempen tijdens het voorlezen
+Show the translation window	Vertaalvenster tonen
+Colour when translation is off	Kleur bij vertaling uit
+Colour when translation is on	Kleur bij vertaling aan
+Translation of received speech (rig or WebSDR) by Google Gemini, shown and read aloud if you wish. Click: on / off. Right-click: settings (free Google key, language, voice), button colours	Vertaling van ontvangen spraak (transceiver of WebSDR) door Google Gemini, getoond en desgewenst voorgelezen. Klik: aan / uit. Rechtsklik: instellingen (gratis Google-sleutel, taal, stem), kleuren van de knop
+Translation off	Vertaling uit
+translating…	vertalen…
+Translation on (into: {0})	Vertaling aan (naar: {0})
 Tune: transmits a 1500 Hz tone to adjust the antenna tuner or the amplifier (PTT by CAT, sound sent to the rig's transmit sound card). Click: on / off. Right-click: rig transmit sound card, tone level, duration (5 s to 1 min), colours	Tune: zendt een toon van 1500 Hz uit om de antennetuner of de eindtrap af te stellen (PTT via CAT, geluid naar de zendgeluidskaart van de rig). Klik: aan / uit. Rechtsklik: zendgeluidskaart van de rig, toonniveau, duur (5 s tot 1 min), kleuren
 Rig transmit sound card (PC output connected to the rig):	Zendgeluidskaart van de rig (PC-uitgang verbonden met de rig):
 Keying during Tune:	Keying tijdens Tune:
@@ -967,6 +979,38 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — de uitzending gaat door na de onderkant van het beeld: het beeld schuift omhoog
 No TCI server at 	Geen TCI-server op 
 TCI connection lost	TCI-verbinding verbroken
+Translation — SDRLink	Vertaling — SDRLink
+Read aloud	Voorlezen
+Clear	Wissen
+Settings…	Instellingen…
+listening…	luisteren…
+Translation settings — SDRLink	Instellingen van de vertaling — SDRLink
+Received speech (rig or WebSDR) is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Ontvangen spraak (transceiver of WebSDR) wordt door Google Gemini uitgeschreven en vertaald, gratis met een persoonlijke sleutel (dagelijks quotum). Het ontvangen geluid wordt tijdens het vertalen naar Google gestuurd. Goed resultaat bij een sterk, schoon signaal; bij een zwak signaal maakt de herkenning fouten.
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Maak een gratis sleutel (Google-account): open de pagina hieronder, "Create API key", en kopieer de sleutel.
+2. Paste the key here:	2. Plak de sleutel hier:
+Show	Tonen
+Test the key	Sleutel testen
+Translate into:	Vertalen naar:
+Gemini model:	Gemini-model:
+(the other one takes over if needed)	(het andere neemt het zo nodig over)
+Read the translation aloud (Windows voice, on the default sound output)	Vertaling hardop voorlezen (Windows-stem, op de standaard geluidsuitgang)
+Voice:	Stem:
+Automatic (translation language)	Automatisch (taal van de vertaling)
+Speed:	Snelheid:
+(-10 slow, 0 normal, 10 fast)	(-10 langzaam, 0 normaal, 10 snel)
+paste the key first	plak eerst de sleutel
+testing…	testen…
+key accepted ✓	sleutel geaccepteerd ✓
+Translation: Google free quota reached, new try in 1 minute	Vertaling: gratis Google-quotum bereikt, nieuwe poging over 1 minuut
+Translation: Google key refused (right-click Translation > Settings)	Vertaling: Google-sleutel geweigerd (rechtsklik op Vertaling > Instellingen)
+Translation: no answer from Google (Internet connection?)	Vertaling: geen antwoord van Google (internetverbinding?)
+no answer from Google (Internet connection?)	geen antwoord van Google (internetverbinding?)
+key refused by Google	sleutel geweigerd door Google
+Translation: {0}	Vertaling: {0}
+Translation: Google answered {0}	Vertaling: Google antwoordde {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Vertaling: dagquotum van Google bereikt, er wordt niets meer verstuurd; hervat rond {0}
+Translation: no "{0}" voice in Windows (Settings > Time & language > Speech)	Vertaling: geen stem "{0}" in Windows (Instellingen > Tijd en taal > Spraak)
+model "{0}" unknown to Google	model "{0}" onbekend bij Google
 the downloaded file has disappeared (antivirus?)	het gedownloade bestand is verdwenen (antivirus?)
 SHA-256 fingerprint differs from the one published on GitHub	SHA-256-vingerafdruk wijkt af van die op GitHub
 Checking the file…	Bestand controleren…

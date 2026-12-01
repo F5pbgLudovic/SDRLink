@@ -18,6 +18,7 @@ SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le V
   - bouton REC sur la ligne de son : enregistrement du son des haut-parleurs (ou de la carte son du poste) en MP3, WAV ou FLAC, même taille que Mute WebSDR, couleur réglable ;
   - bouton Réinit WebSDR : relance un WebSDR arrêté (délai d'inactivité) en gardant ses réglages (fréquence, mode, filtre, zoom), ou automatiquement quand son son est perdu (Réinit Auto WebSDR, clic droit : Auto et délai de 10 à 60 s, jamais quand le son est coupé dans la page, même avec Mute WebSDR ou le volume de SDRLink à 0) ; réinitialisation totale au clic droit ;
   - **égaliseur 10 bandes** du son du WebSDR et du poste écouté sur le PC (bouton EQ, préréglages, courbe de réponse) ;
+  - **traduction de la parole reçue** par Google Gemini (clé gratuite), affichée et lue à voix haute par une voix de Windows (bouton Traduction, depuis la 1.62) ;
   - écoute en diversité (bouton Diversité, notch auto et DNR compris) : le WebSDR dans une oreille, le poste, ExpertSDR ou HDSDR dans l'autre, le son local retardé automatiquement pour tomber en même temps que le WebSDR ; ou **deux WebSDR**, un dans chaque oreille (le second écouté sans être affiché, calé tout seul) ;
   - affichages réduit, mini et ptt (bouton PTT seul, avec la case Avant plan) ; fenêtre redimensionnable en conservant les proportions (tout suit sa taille, comme le plein écran en plus petit) ;
   - propositions pendant la frappe dans la barre WebSDR (nom ou adresse, liste choisie) ;
@@ -78,6 +79,7 @@ SDRLink keeps a **WebSDR** locked to your **transceiver**. The WebSDR follows th
   - REC button on the audio row: records the speaker sound (or the rig sound card) to MP3, WAV or FLAC, same size as Mute WebSDR, adjustable colour;
   - Reset WebSDR button: restarts a stopped WebSDR (idle timeout) keeping its settings (frequency, mode, filter, zoom), or automatically when its sound is lost (Auto Reset WebSDR, right-click: Auto and a time of 10 to 60 s, never when the sound is cut in the page, even with Mute WebSDR or SDRLink's volume at 0); full reset from the right-click menu;
   - **10-band equalizer** for the WebSDR audio and the rig heard on the PC (EQ button, presets, response curve);
+  - **translation of received speech** by Google Gemini (free key), shown and read aloud by a Windows voice (Translation button, since 1.62);
   - diversity listening (Diversity button, auto notch and DNR included): the WebSDR in one ear, the rig, ExpertSDR or HDSDR in the other, the local audio delayed automatically to match the WebSDR; or **two WebSDRs**, one in each ear (the second one heard without being displayed, aligned by itself);
   - reduced, mini and PTT (PTT button only, with the Always on top box) views; window resizable keeping the proportions (everything follows its size, like the full-screen view, only smaller);
   - suggestions while typing in the WebSDR bar (name or address, chosen list);

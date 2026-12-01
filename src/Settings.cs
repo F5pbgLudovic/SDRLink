@@ -143,6 +143,10 @@ namespace SDRLink
         public bool MicRoute;
         public string MicRouteId = "", MicRouteName = "";
         public string FxRx = "", FxTx = "";   // égaliseur 10 bandes : réception du WebSDR, micro du PC vers le poste (1.54 ; FxSet)
+        // Traduction de la parole reçue (1.62) : clé Gemini chiffrée (DPAPI), langue ("" = celle de l'interface), modèle ("" = le premier), voix, fenêtre.
+        public string TrKey = "", TrTarget = "", TrModel = "", TrVoice = "", TrWin = "";
+        public bool TrSpeak, TrOnTop, TrDuck = true;
+        public int TrRate = 1;
         public bool TuneVox;               // Tune : passage en émission par le VOX du poste (tonalité seule) au lieu du PTT par CAT (1.49)
         // Pas de la molette et bande passante de réception retenus par mode (clés cw, ssb, am, fm, digi) ; bande passante 0 = filtre
         // d'origine du WebSDR. Les valeurs absentes prennent celles par défaut (ModeStep, ModeBw).
@@ -376,6 +380,15 @@ namespace SDRLink
                     case "MicRouteName": s.MicRouteName = v; break;
                     case "FxRx": s.FxRx = v; break;
                     case "FxTx": s.FxTx = v; break;
+                    case "TrKey": s.TrKey = v; break;
+                    case "TrTarget": s.TrTarget = v; break;
+                    case "TrModel": s.TrModel = v; break;
+                    case "TrVoice": s.TrVoice = v; break;
+                    case "TrWin": s.TrWin = v; break;
+                    case "TrSpeak": s.TrSpeak = v == "1"; break;
+                    case "TrOnTop": s.TrOnTop = v == "1"; break;
+                    case "TrDuck": s.TrDuck = v == "1"; break;
+                    case "TrRate": s.TrRate = Math.Max(-10, Math.Min(10, Int(v, 1))); break;
                     case "ModeStep": { int c = v.IndexOf(':'); if (c > 0) s.ModeSteps[v.Substring(0, c)] = Math.Max(1, Int(v.Substring(c + 1), 500)); } break;
                     case "ModeBw": { int c = v.IndexOf(':'); if (c > 0) s.ModeBws[v.Substring(0, c)] = Math.Max(0, Math.Min(20000, Int(v.Substring(c + 1), 0))); } break;
                     case "DigiAutoQsy": s.DigiAutoQsy = v == "1"; break;
@@ -576,6 +589,15 @@ namespace SDRLink
             Line(sb, "MicRouteName", MicRouteName);
             Line(sb, "FxRx", FxRx);
             Line(sb, "FxTx", FxTx);
+            Line(sb, "TrKey", TrKey);
+            Line(sb, "TrTarget", TrTarget);
+            Line(sb, "TrModel", TrModel);
+            Line(sb, "TrVoice", TrVoice);
+            Line(sb, "TrWin", TrWin);
+            Line(sb, "TrSpeak", TrSpeak ? 1 : 0);
+            Line(sb, "TrOnTop", TrOnTop ? 1 : 0);
+            Line(sb, "TrDuck", TrDuck ? 1 : 0);
+            Line(sb, "TrRate", TrRate);
             foreach (KeyValuePair<string, int> p in ModeSteps) Line(sb, "ModeStep", p.Key + ":" + p.Value);
             foreach (KeyValuePair<string, int> p in ModeBws) Line(sb, "ModeBw", p.Key + ":" + p.Value);
             Line(sb, "DigiAutoQsy", DigiAutoQsy ? 1 : 0);
