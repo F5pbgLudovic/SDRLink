@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenēšana apturēta uz {0}: 
 Back one step: {0}	Viens solis atpakaļ: {0}
 Voice command unavailable: {0}	Balss komanda nav pieejama: {0}
 Voice command: "{0}"	Balss komanda: „{0}”
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Labais klikšķis: WebSDR trokšņu slāpētājs FM režīmā (nogriež troksni starp raidījumiem)
+0: open (squelch off)	0: atvērts (slāpētājs izslēgts)
+10: the most demanding	10: visstingrākais
+FM squelch	FM trokšņu slāpētājs
+Squelch level: 	Slāpētāja līmenis: 
+FM squelch off	FM trokšņu slāpētājs izslēgts
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Trokšņu slāpētājs apklusina skaļruni, kamēr WebSDR dod tikai troksni, un atveras no jauna, tiklīdz parādās stacija. Tas darbojas tikai tad, kad WebSDR ir FM režīmā. 0 = vienmēr atvērts; jo augstāks līmenis, jo spēcīgākai stacijai jābūt, lai to atvērtu. Iestatīšana: sāciet zemu un palieliniet, līdz troksnis pazūd. SDRLINK kabelis, dekoderi un tulkojums vienmēr saņem skaņu.
+level {0}	līmenis {0}
+FM squelch: level {0}	FM trokšņu slāpētājs: līmenis {0}
 Translation on	Tulkojums ieslēgts
 Settings (free Google key, language, voice)…	Iestatījumi (bezmaksas Google atslēga, valoda, balss)…
 Read the translation aloud	Lasīt tulkojumu skaļi

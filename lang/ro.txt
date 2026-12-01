@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scanare în pauză pe {0}: sem
 Back one step: {0}	Înapoi cu un pas: {0}
 Voice command unavailable: {0}	Comanda vocală nu este disponibilă: {0}
 Voice command: "{0}"	Comandă vocală: „{0}”
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clic dreapta: squelch-ul WebSDR în FM (taie zgomotul dintre emisiuni)
+0: open (squelch off)	0: deschis (squelch oprit)
+10: the most demanding	10: cel mai exigent
+FM squelch	Squelch FM
+Squelch level: 	Nivelul squelch-ului: 
+FM squelch off	Squelch FM oprit
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelch-ul oprește difuzorul cât timp WebSDR-ul dă doar zgomot și se redeschide imediat ce intră o stație. Acționează doar când WebSDR-ul este în FM. 0 = mereu deschis; cu cât nivelul e mai mare, cu atât stația trebuie să fie mai puternică pentru a-l deschide. Reglaj: începeți de jos și urcați până se taie zgomotul. Cablul SDRLINK, decodoarele și traducerea primesc mereu sunetul.
+level {0}	nivel {0}
+FM squelch: level {0}	Squelch FM: nivel {0}
 Translation on	Traducere pornită
 Settings (free Google key, language, voice)…	Setări (cheie Google gratuită, limbă, voce)…
 Read the translation aloud	Citește traducerea cu voce tare

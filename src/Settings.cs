@@ -44,7 +44,7 @@ namespace SDRLink
         public int ScanFreqDwell = 5000, ScanMemDwell = 5000;
         public int ScanPause;          // pause sur signal, en secondes (0 = scan classique)
         public int ScanSnr = 12;       // seuil du signal pour la pause (S/N en dB, 3 à 40)
-        public int ScanBack = 1;       // pas en arrière avant la pause sur signal (1 à 99)
+        public int ScanBack = 1;       // pas en arrière avant la pause sur signal (0 à 99, 0 = aucun recul)
         public string ScanMode = "";   // mode du scan de fréquences ("" = mode en cours)
         public bool ScanMediaKeys;     // touches multimédia (casque, clavier) : arrêt / reprise du scan, retour d'un pas
         public bool ScanVoice;         // commande vocale du scan (« stop », « start », « plus un », « moins un »)
@@ -147,6 +147,7 @@ namespace SDRLink
         public string TrKey = "", TrTarget = "", TrModel = "", TrVoice = "", TrWin = "";
         public bool TrSpeak, TrOnTop, TrDuck = true;
         public int TrRate = 1;
+        public int FmSquelch;              // squelch du WebSDR en FM (1.64) : 0 = ouvert, 1 à 10 = de plus en plus exigeant
         public bool TuneVox;               // Tune : passage en émission par le VOX du poste (tonalité seule) au lieu du PTT par CAT (1.49)
         // Pas de la molette et bande passante de réception retenus par mode (clés cw, ssb, am, fm, digi) ; bande passante 0 = filtre
         // d'origine du WebSDR. Les valeurs absentes prennent celles par défaut (ModeStep, ModeBw).
@@ -281,7 +282,7 @@ namespace SDRLink
                     case "ScanMemDwellMs": s.ScanMemDwell = Math.Max(50, Int(v, 5000)); break;
                     case "ScanPause": s.ScanPause = Math.Max(0, Int(v, 0)); break;
                     case "ScanSnr": { int d = Int(v, 12); if (d >= 3 && d <= 40) s.ScanSnr = d; } break;
-                    case "ScanBack": { int d = Int(v, 1); if (d >= 1 && d <= 99) s.ScanBack = d; } break;
+                    case "ScanBack": { int d = Int(v, 1); if (d >= 0 && d <= 99) s.ScanBack = d; } break;
                     case "BandModes": case "PhoneBandModes": ReadBandModes(v); break;
                     case "ScanMode": s.ScanMode = Array.IndexOf(ScanDialog.ModeList, v.Trim()) >= 0 ? v.Trim() : ""; break;
                     case "ScanMediaKeys": s.ScanMediaKeys = v == "1"; break;
@@ -389,6 +390,7 @@ namespace SDRLink
                     case "TrOnTop": s.TrOnTop = v == "1"; break;
                     case "TrDuck": s.TrDuck = v == "1"; break;
                     case "TrRate": s.TrRate = Math.Max(-10, Math.Min(10, Int(v, 1))); break;
+                    case "FmSquelch": s.FmSquelch = Math.Max(0, Math.Min(10, Int(v, 0))); break;
                     case "ModeStep": { int c = v.IndexOf(':'); if (c > 0) s.ModeSteps[v.Substring(0, c)] = Math.Max(1, Int(v.Substring(c + 1), 500)); } break;
                     case "ModeBw": { int c = v.IndexOf(':'); if (c > 0) s.ModeBws[v.Substring(0, c)] = Math.Max(0, Math.Min(20000, Int(v.Substring(c + 1), 0))); } break;
                     case "DigiAutoQsy": s.DigiAutoQsy = v == "1"; break;
@@ -598,6 +600,7 @@ namespace SDRLink
             Line(sb, "TrOnTop", TrOnTop ? 1 : 0);
             Line(sb, "TrDuck", TrDuck ? 1 : 0);
             Line(sb, "TrRate", TrRate);
+            Line(sb, "FmSquelch", FmSquelch);
             foreach (KeyValuePair<string, int> p in ModeSteps) Line(sb, "ModeStep", p.Key + ":" + p.Value);
             foreach (KeyValuePair<string, int> p in ModeBws) Line(sb, "ModeBw", p.Key + ":" + p.Value);
             Line(sb, "DigiAutoQsy", DigiAutoQsy ? 1 : 0);

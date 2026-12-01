@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skanning satt på pause på {0
 Back one step: {0}	Ett steg tilbake: {0}
 Voice command unavailable: {0}	Talestyring ikke tilgjengelig: {0}
 Voice command: "{0}"	Stemmekommando: «{0}»
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Høyreklikk: WebSDR-ens squelch i FM (fjerner støyen mellom sendingene)
+0: open (squelch off)	0: åpen (squelch av)
+10: the most demanding	10: den strengeste
+FM squelch	FM-squelch
+Squelch level: 	Squelch-nivå: 
+FM squelch off	FM-squelch av
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelchen demper høyttaleren så lenge WebSDR-en bare gir støy, og åpner igjen så snart en stasjon kommer inn. Den virker bare når WebSDR-en er i FM. 0 = alltid åpen; jo høyere nivå, desto sterkere må en stasjon være for å åpne den. Innstilling: begynn lavt og øk til støyen er borte. SDRLINK-kabelen, dekoderne og oversettelsen får alltid lyden.
+level {0}	nivå {0}
+FM squelch: level {0}	FM-squelch: nivå {0}
 Translation on	Oversettelse på
 Settings (free Google key, language, voice)…	Innstillinger (gratis Google-nøkkel, språk, stemme)…
 Read the translation aloud	Les oversettelsen høyt

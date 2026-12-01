@@ -31,6 +31,7 @@ namespace SDRLink
         void SetPageNotch()
         {
             notchSent = null;
+            sqSent = null;
             dnrSent = null;
             RefreshNotch();
             SendPageEq();

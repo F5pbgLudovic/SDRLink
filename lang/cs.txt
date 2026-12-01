@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenování pozastaveno na {0}
 Back one step: {0}	Zpět o krok: {0}
 Voice command unavailable: {0}	Hlasové ovládání není k dispozici: {0}
 Voice command: "{0}"	Hlasový příkaz: „{0}“
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Pravé tlačítko: squelch WebSDR v FM (potlačí šum mezi relacemi)
+0: open (squelch off)	0: otevřený (squelch vypnutý)
+10: the most demanding	10: nejpřísnější
+FM squelch	Squelch FM
+Squelch level: 	Úroveň squelche: 
+FM squelch off	Squelch FM vypnutý
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelch ztlumí reproduktor, dokud WebSDR dává jen šum, a znovu se otevře, jakmile se objeví stanice. Působí jen tehdy, když je WebSDR v FM. 0 = vždy otevřený; čím vyšší úroveň, tím silnější musí stanice být, aby ho otevřela. Nastavení: začít nízko a zvyšovat, dokud šum nezmizí. Kabel SDRLINK, dekodéry a překlad dostávají zvuk vždy.
+level {0}	úroveň {0}
+FM squelch: level {0}	Squelch FM: úroveň {0}
 Translation on	Překlad zapnut
 Settings (free Google key, language, voice)…	Nastavení (bezplatný klíč Google, jazyk, hlas)…
 Read the translation aloud	Číst překlad nahlas

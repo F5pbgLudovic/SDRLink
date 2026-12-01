@@ -648,6 +648,7 @@ namespace SDRLink
                 b.FlatAppearance.BorderColor = Color.FromArgb(0, 150, 75);
                 b.Tag = Theme.Custom;
                 b.Click += delegate { OnModeButton(mode); };
+                if (mode == Modes.FM) CreateSquelchHooks(b);   // clic droit : niveau du squelch (1.64)
                 modeButtons[i] = b;
                 rowDisplay.Controls.Add(b);
             }
@@ -2216,7 +2217,7 @@ namespace SDRLink
             // Retour en réception pendant Tune : la tonalité s'arrête aussi.
             if (!on && tuneTone != null) { tunePttOwned = false; StopTune(Lang.T("Tune arrêté", "Tune stopped")); }
             if (on) pttSince = DateTime.UtcNow;
-            if (on && scanning) StopScan(Lang.T("émission", "transmitting"));
+            if (on && scanning && !SdrAlone) StopScan(Lang.T("émission", "transmitting"));   // synchro désactivée : le scan ne règle que le WebSDR (1.64)
             pttActive = on;
             if (worker != null) worker.SetPtt(on);
             UpdatePttButton();
@@ -2623,7 +2624,8 @@ namespace SDRLink
             lastRigFam = fam;
             // VFO du poste tourné pendant le scan (1.52) : le scan s'arrête, le WebSDR suit la nouvelle fréquence. Avant le test
             // de l'écho : aux durées courtes, le scan commande le poste sans arrêt.
-            if (scanning && prevRigF > 0 && Math.Abs(f - prevRigF) > Tolerance && ScanOperatorTuned(f, true))
+            // Synchro désactivée (1.64) : le scan ne touche que le WebSDR, le poste peut changer de fréquence sans l'arrêter.
+            if (scanning && !SdrAlone && prevRigF > 0 && Math.Abs(f - prevRigF) > Tolerance && ScanOperatorTuned(f, true))
             {
                 if (RigToSdr) PushToSdr();
                 return;
@@ -2807,6 +2809,7 @@ namespace SDRLink
             if (lblRig.ForeColor != c) lblRig.ForeColor = c;
             // Mode WebSDR en forme courte (USB, LSB, CW, AM, FM) : le mode exact est montré par les boutons.
             string fam = Modes.SdrFamily(sdrM);
+            RefreshSquelch(fam);
             string sdrMode = fam != "" ? fam.ToUpperInvariant() : (sdrM ?? "").ToUpperInvariant();
             SetFreqText(lblSdr, "WEBSDR " + (sdrKind != "" ? FormatFreq(shownSdr) + " " + sdrMode : "---"));
             ScanBandFollow();

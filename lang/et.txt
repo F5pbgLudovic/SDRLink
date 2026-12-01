@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skannimine peatatud sagedusel 
 Back one step: {0}	Üks samm tagasi: {0}
 Voice command unavailable: {0}	Häälkäsklus pole saadaval: {0}
 Voice command: "{0}"	Häälkäsk: „{0}“
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Paremklõps: WebSDR-i mürasulg FM-is (lõikab saadete vahelise müra)
+0: open (squelch off)	0: avatud (mürasulg väljas)
+10: the most demanding	10: kõige rangem
+FM squelch	FM-mürasulg
+Squelch level: 	Mürasulu tase: 
+FM squelch off	FM-mürasulg väljas
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Mürasulg vaigistab kõlari seni, kuni WebSDR annab ainult müra, ja avaneb uuesti kohe, kui jaam tuleb eetrisse. See toimib ainult siis, kui WebSDR on FM-is. 0 = alati avatud; mida kõrgem tase, seda tugevam peab jaam olema, et seda avada. Seadistus: alustage madalalt ja tõstke, kuni müra kaob. SDRLINK-kaabel, dekoodrid ja tõlge saavad heli alati.
+level {0}	tase {0}
+FM squelch: level {0}	FM-mürasulg: tase {0}
 Translation on	Tõlge sees
 Settings (free Google key, language, voice)…	Seaded (tasuta Google'i võti, keel, hääl)…
 Read the translation aloud	Loe tõlge ette

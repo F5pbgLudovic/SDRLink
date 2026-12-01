@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenavimas pristabdytas ties {
 Back one step: {0}	Vienas žingsnis atgal: {0}
 Voice command unavailable: {0}	Balso komanda negalima: {0}
 Voice command: "{0}"	Balso komanda: „{0}“
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Dešinysis spustelėjimas: WebSDR triukšmo slopintuvas FM režimu (nukerpa triukšmą tarp laidų)
+0: open (squelch off)	0: atidarytas (slopintuvas išjungtas)
+10: the most demanding	10: griežčiausias
+FM squelch	FM triukšmo slopintuvas
+Squelch level: 	Slopintuvo lygis: 
+FM squelch off	FM triukšmo slopintuvas išjungtas
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Triukšmo slopintuvas nutildo garsiakalbį, kol WebSDR duoda tik triukšmą, ir vėl atsidaro, kai tik pasirodo stotis. Jis veikia tik tada, kai WebSDR yra FM režimu. 0 = visada atidarytas; kuo aukštesnis lygis, tuo stipresnė turi būti stotis, kad jį atidarytų. Nustatymas: pradėkite nuo žemo ir didinkite, kol triukšmas dings. SDRLINK kabelis, dekoderiai ir vertimas visada gauna garsą.
+level {0}	lygis {0}
+FM squelch: level {0}	FM triukšmo slopintuvas: lygis {0}
 Translation on	Vertimas įjungtas
 Settings (free Google key, language, voice)…	Nustatymai (nemokamas Google raktas, kalba, balsas)…
 Read the translation aloud	Skaityti vertimą garsiai

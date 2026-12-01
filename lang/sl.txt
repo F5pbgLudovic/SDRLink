@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Iskanje v premoru na {0}: sign
 Back one step: {0}	Korak nazaj: {0}
 Voice command unavailable: {0}	Glasovni ukaz ni na voljo: {0}
 Voice command: "{0}"	Glasovni ukaz: „{0}“
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Desni klik: squelch WebSDR v FM (odreže šum med oddajami)
+0: open (squelch off)	0: odprt (squelch izklopljen)
+10: the most demanding	10: najstrožji
+FM squelch	Squelch FM
+Squelch level: 	Raven squelcha: 
+FM squelch off	Squelch FM izklopljen
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelch utiša zvočnik, dokler WebSDR daje le šum, in se znova odpre, ko se oglasi postaja. Deluje le, ko je WebSDR v FM. 0 = vedno odprt; višja kot je raven, močnejša mora biti postaja, da ga odpre. Nastavitev: začnite nizko in višajte, dokler šum ne izgine. Kabel SDRLINK, dekoderji in prevod vedno dobijo zvok.
+level {0}	raven {0}
+FM squelch: level {0}	Squelch FM: raven {0}
 Translation on	Prevod vklopljen
 Settings (free Google key, language, voice)…	Nastavitve (brezplačni ključ Google, jezik, glas)…
 Read the translation aloud	Prevod beri na glas

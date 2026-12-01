@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skanning pausad på {0}: signa
 Back one step: {0}	Ett steg tillbaka: {0}
 Voice command unavailable: {0}	Röststyrning inte tillgänglig: {0}
 Voice command: "{0}"	Röstkommando: ”{0}”
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Högerklick: WebSDR:ns brusspärr i FM (tar bort bruset mellan sändningarna)
+0: open (squelch off)	0: öppen (brusspärr av)
+10: the most demanding	10: den strängaste
+FM squelch	FM-brusspärr
+Squelch level: 	Brusspärrens nivå: 
+FM squelch off	FM-brusspärr av
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Brusspärren tystar högtalaren så länge WebSDR bara ger brus och öppnar igen så snart en station kommer in. Den verkar bara när WebSDR är i FM. 0 = alltid öppen; ju högre nivå, desto starkare måste en station vara för att öppna den. Inställning: börja lågt och höj tills bruset försvinner. SDRLINK-kabeln, avkodarna och översättningen får alltid ljudet.
+level {0}	nivå {0}
+FM squelch: level {0}	FM-brusspärr: nivå {0}
 Translation on	Översättning på
 Settings (free Google key, language, voice)…	Inställningar (gratis Google-nyckel, språk, röst)…
 Read the translation aloud	Läs upp översättningen

@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Η σάρωση σε παύσ�
 Back one step: {0}	Πίσω κατά ένα βήμα: {0}
 Voice command unavailable: {0}	Η φωνητική εντολή δεν είναι διαθέσιμη: {0}
 Voice command: "{0}"	Φωνητική εντολή: «{0}»
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Δεξί κλικ: squelch του WebSDR σε FM (κόβει τον θόρυβο ανάμεσα στις εκπομπές)
+0: open (squelch off)	0: ανοιχτό (squelch κλειστό)
+10: the most demanding	10: το πιο αυστηρό
+FM squelch	Squelch FM
+Squelch level: 	Στάθμη squelch: 
+FM squelch off	Squelch FM κλειστό
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Το squelch σιγάζει το ηχείο όσο το WebSDR δίνει μόνο θόρυβο και ανοίγει ξανά μόλις μπει ένας σταθμός. Λειτουργεί μόνο όταν το WebSDR είναι σε FM. 0 = πάντα ανοιχτό· όσο υψηλότερη η στάθμη, τόσο ισχυρότερος πρέπει να είναι ο σταθμός για να το ανοίξει. Ρύθμιση: ξεκινήστε χαμηλά και ανεβείτε μέχρι να κοπεί ο θόρυβος. Το καλώδιο SDRLINK, οι αποκωδικοποιητές και η μετάφραση λαμβάνουν πάντα τον ήχο.
+level {0}	στάθμη {0}
+FM squelch: level {0}	Squelch FM: στάθμη {0}
 Translation on	Μετάφραση ενεργή
 Settings (free Google key, language, voice)…	Ρυθμίσεις (δωρεάν κλειδί Google, γλώσσα, φωνή)…
 Read the translation aloud	Ανάγνωση της μετάφρασης φωναχτά

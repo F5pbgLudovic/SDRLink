@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skannaus tauolla taajuudella {
 Back one step: {0}	Yksi askel taaksepäin: {0}
 Voice command unavailable: {0}	Puheohjaus ei käytettävissä: {0}
 Voice command: "{0}"	Äänikomento: ”{0}”
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Oikea napsautus: WebSDR:n kohinasalpa FM:ssä (leikkaa kohinan lähetysten välillä)
+0: open (squelch off)	0: auki (kohinasalpa pois)
+10: the most demanding	10: tiukin
+FM squelch	FM-kohinasalpa
+Squelch level: 	Kohinasalvan taso: 
+FM squelch off	FM-kohinasalpa pois
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Kohinasalpa mykistää kaiuttimen niin kauan kuin WebSDR antaa vain kohinaa, ja avautuu heti kun asema tulee kuuluviin. Se toimii vain, kun WebSDR on FM:ssä. 0 = aina auki; mitä korkeampi taso, sitä vahvemman aseman pitää olla avatakseen sen. Säätö: aloita matalalta ja nosta, kunnes kohina katoaa. SDRLINK-kaapeli, dekooderit ja käännös saavat äänen aina.
+level {0}	taso {0}
+FM squelch: level {0}	FM-kohinasalpa: taso {0}
 Translation on	Käännös päällä
 Settings (free Google key, language, voice)…	Asetukset (ilmainen Google-avain, kieli, ääni)…
 Read the translation aloud	Lue käännös ääneen

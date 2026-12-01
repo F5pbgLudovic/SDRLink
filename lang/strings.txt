@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scan en pause sur {0} : signal
 Back one step: {0}	Retour d'un pas : {0}
 Voice command unavailable: {0}	Commande vocale impossible : {0}
 Voice command: "{0}"	Commande vocale : « {0} »
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clic droit : squelch du WebSDR en FM (coupe le souffle entre les passages)
+0: open (squelch off)	0 : ouvert (squelch arrêté)
+10: the most demanding	10 : le plus exigeant
+FM squelch	Squelch FM
+Squelch level: 	Niveau du squelch : 
+FM squelch off	Squelch FM arrêté
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Le squelch coupe le haut-parleur tant que le WebSDR ne rend que du souffle, et le rouvre dès qu'une station passe. Il agit seulement quand le WebSDR est en FM. 0 = toujours ouvert ; plus le niveau est haut, plus il faut une station forte pour l'ouvrir. Réglage : commencer bas et monter jusqu'à ce que le souffle soit coupé. Le câble SDRLINK, les décodeurs et la traduction reçoivent toujours le son.
+level {0}	niveau {0}
+FM squelch: level {0}	Squelch FM : niveau {0}
 Translation on	Traduction en marche
 Settings (free Google key, language, voice)…	Paramètres (clé Google gratuite, langue, voix)…
 Read the translation aloud	Lire la traduction à voix haute

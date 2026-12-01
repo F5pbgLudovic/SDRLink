@@ -140,7 +140,8 @@ namespace SDRLink
         // dans une zone non scannée), de la mémoire cochée sur la fréquence actuelle ; sinon du début.
         void StartScan(bool resume = false)
         {
-            if (Transmitting) { ShowStatus(Lang.T("Scan impossible en émission", "No scan while transmitting")); return; }
+            // Synchro désactivée (1.64) : le scan ne règle que le WebSDR, l'émission du poste ne le concerne pas.
+            if (Transmitting && !SdrAlone) { ShowStatus(Lang.T("Scan impossible en émission", "No scan while transmitting")); return; }
             if (scanning) StopScan(null);
             long cur = resume ? CurrentFreq() : -1;
             scanRun = settings.CurrentScan("");
@@ -268,7 +269,7 @@ namespace SDRLink
         void ScanNext()
         {
             if (!scanning) return;
-            if (Transmitting) { StopScan(Lang.T("émission", "transmitting")); return; }
+            if (Transmitting && !SdrAlone) { StopScan(Lang.T("émission", "transmitting")); return; }
             scanFirst = false;
             if (settings.ScanType == 0) scanHz = scanRun.NextFreq(scanHz);
             else scanIndex = (scanIndex + 1) % scanMems.Count;
@@ -388,14 +389,14 @@ namespace SDRLink
                 // Le signal mesuré vient en fait de la fréquence précédente (le son arrive après le réglage) : retour d'un pas.
                 // Sauf sur la première fréquence du scan : il n'y a pas de fréquence précédente (7040 renvoyait à 7200).
                 if (scanFirst) { }
-                // « Pas en arrière » de Conf scan (1 à 99, PhoneSDRLink 1.33).
+                // « Pas en arrière » de Conf scan (0 = aucun recul, 1 à 99 ; PhoneSDRLink 1.33).
                 else if (settings.ScanType == 0)
                 {
                     long f = scanHz;
-                    for (int i = 0; i < Math.Max(1, scanRun.Back); i++) { long g = scanRun.PrevFreq(f); if (g < 0 || g > f) break; f = g; }   // sans repasser par la fin de la plage
+                    for (int i = 0; i < scanRun.Back; i++) { long g = scanRun.PrevFreq(f); if (g < 0 || g > f) break; f = g; }   // sans repasser par la fin de la plage
                     if (f != scanHz) { scanHz = f; ScanTune(); }
                 }
-                else if (scanMems.Count > 1) { int n = scanMems.Count; scanIndex = ((scanIndex - Math.Max(1, scanRun.Back)) % n + n) % n; ScanTune(); }
+                else if (scanMems.Count > 1 && scanRun.Back > 0) { int n = scanMems.Count; scanIndex = ((scanIndex - scanRun.Back) % n + n) % n; ScanTune(); }
                 scanHolding = true;
                 holdStart = now;
                 holdShownSec = -1;

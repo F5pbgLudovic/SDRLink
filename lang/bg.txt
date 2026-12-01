@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Сканиране на пау
 Back one step: {0}	Назад с една стъпка: {0}
 Voice command unavailable: {0}	Гласовата команда е недостъпна: {0}
 Voice command: "{0}"	Гласова команда: „{0}“
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Десен клик: шумоподтискане на WebSDR при FM (реже шума между предаванията)
+0: open (squelch off)	0: отворено (шумоподтискането е изключено)
+10: the most demanding	10: най-взискателно
+FM squelch	Шумоподтискане FM
+Squelch level: 	Ниво на шумоподтискането: 
+FM squelch off	Шумоподтискането FM е изключено
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Шумоподтискането заглушава високоговорителя, докато WebSDR дава само шум, и се отваря отново щом се появи станция. Действа само когато WebSDR е на FM. 0 = винаги отворено; колкото по-високо е нивото, толкова по-силна трябва да е станцията, за да го отвори. Настройка: започнете ниско и увеличавайте, докато шумът изчезне. Кабелът SDRLINK, декодерите и преводът винаги получават звука.
+level {0}	ниво {0}
+FM squelch: level {0}	Шумоподтискане FM: ниво {0}
 Translation on	Преводът е включен
 Settings (free Google key, language, voice)…	Настройки (безплатен ключ на Google, език, глас)…
 Read the translation aloud	Четене на превода на глас

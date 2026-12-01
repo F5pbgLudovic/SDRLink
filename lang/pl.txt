@@ -807,6 +807,15 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skanowanie wstrzymane na {0}: 
 Back one step: {0}	Wstecz o jeden krok: {0}
 Voice command unavailable: {0}	Sterowanie głosowe niedostępne: {0}
 Voice command: "{0}"	Komenda głosowa: „{0}”
+FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Prawy klik: blokada szumów WebSDR w FM (wycina szum między relacjami)
+0: open (squelch off)	0: otwarta (blokada wyłączona)
+10: the most demanding	10: najbardziej wymagająca
+FM squelch	Blokada szumów FM
+Squelch level: 	Poziom blokady szumów: 
+FM squelch off	Blokada szumów FM wyłączona
+The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Blokada szumów wycisza głośnik, dopóki WebSDR daje tylko szum, i otwiera się, gdy tylko pojawi się stacja. Działa tylko, gdy WebSDR jest w FM. 0 = zawsze otwarta; im wyższy poziom, tym silniejsza musi być stacja, by ją otworzyć. Ustawienie: zacząć nisko i zwiększać, aż szum zniknie. Kabel SDRLINK, dekodery i tłumaczenie zawsze otrzymują dźwięk.
+level {0}	poziom {0}
+FM squelch: level {0}	Blokada szumów FM: poziom {0}
 Translation on	Tłumaczenie włączone
 Settings (free Google key, language, voice)…	Ustawienia (darmowy klucz Google, język, głos)…
 Read the translation aloud	Czytaj tłumaczenie na głos

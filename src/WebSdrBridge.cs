@@ -25,12 +25,14 @@ namespace SDRLink
         ctx.__sdrlinkLinks = [[input, g]];
         ctx.__sdrlinkIn = input;
         ctx.__sdrlinkOut = g;
+        ctx.__sdrlinkSq = ctx.createGain();   // squelch FM (1.64) : juste avant le gain de sortie, ouvert (1) par défaut
         L.gains.push(g);
         L.ctxs.push(ctx);
         if (L.tapOn) tap(ctx);
         if (L.notchOn) { if (L.notchAlgo === 0) notch(ctx, true); nf(ctx, L.notchAlgo > 0); }
         if (L.dnrOn) dnr(ctx, true);
         if (L.eqOn) eq(ctx);
+        rewire(ctx);
         watch(ctx);
         if (L.snrOn) snrNode(ctx);
       }
@@ -91,6 +93,7 @@ namespace SDRLink
       if (d && d.on && d.node) { link(prev, d.node); prev = d.node; }
       var e = ctx.__sdrlinkEq;
       if (e && e.on) { link(prev, e.f[0]); prev = e.f[9]; }
+      if (ctx.__sdrlinkSq) { link(prev, ctx.__sdrlinkSq); prev = ctx.__sdrlinkSq; }
       link(prev, out);
       retap(ctx);
     };
@@ -1183,6 +1186,91 @@ namespace SDRLink
       }
       return Math.round(best * 10) / 10;
     };
+    // Squelch FM (1.64) : coupe le haut-parleur tant que le WebSDR ne rend que du souffle. Pas de niveau HF dans la page, donc
+    // un « squelch de bruit » sur le son, comme dans un poste FM : toutes les 50 ms, un analyseur sur l'entrée commune regarde
+    // 400 à 3000 Hz par tranches de 500 Hz.
+    //   - Planéité (moyenne des dB moins dB de la moyenne, par tranche, puis moyenne des tranches) : le souffle est plat (près
+    //     de 0 dB), la voix a des harmoniques (nettement en dessous). Les tranches rendent la mesure insensible à la pente du souffle.
+    //   - Silencieux (dB) : quand une porteuse arrive, le souffle baisse. Référence = niveau du souffle seul tenu 300 ms (squelch
+    //     fermé, suit vite un souffle plus fort ; ne redescend que de 0,05 dB/s) ; une baisse nette sous cette référence = porteuse présente, même sans modulation.
+    // Niveau 1 à 10 : il faut une voix plus nette et un souffle plus réduit pour ouvrir. Ouverture après 100 ms de signal,
+    // fermeture après 600 ms sans signal (les pauses entre les mots passent). Seul le haut-parleur est coupé : câble SDRLINK,
+    // décodeurs et traduction reçoivent toujours le son. 0 ou mode autre que FM : ouvert.
+    L.sqLvl = 0; L.sqActive = false;
+    var sqDecide = function (buf, hz, s, lvl) {
+      var tf = -(3 + (lvl - 1) * 0.7), tq = 3 + (lvl - 1) * 1.5, fsum = 0, fn = 0, ptot = 0, ntot = 0;
+      for (var b0 = 400; b0 < 3000; b0 += 500) {
+        var lo = Math.max(1, Math.round(b0 / hz)), hi = Math.min(buf.length - 1, Math.round((b0 + 500) / hz) - 1);
+        if (hi - lo < 3) continue;
+        var sd = 0, sp = 0, n = 0;
+        for (var k = lo; k <= hi; k++) { var d = Math.max(-160, buf[k]); sd += d; sp += Math.pow(10, d / 10); n++; }
+        fsum += sd / n - 10 * Math.log(sp / n) / Math.LN10; fn++; ptot += sp; ntot += n;
+      }
+      if (!fn) return s.open;
+      var flat = fsum / fn, level = 10 * Math.log(ptot / ntot) / Math.LN10;
+      s.flat = flat; s.level = level;
+      if (level < -120) { s.sig = 0; return s.open; }   // rien ne tourne : on ne change rien
+      var noisy = flat > -2;
+      s.nz = noisy ? (s.nz || 0) + 1 : 0;   // souffle tenu 300 ms : pas une consonne sifflante isolée
+      if (s.nz >= 6) {
+        if (s.ref === undefined) s.ref = level;
+        else if (level > s.ref && !s.open) s.ref += (level - s.ref) * 0.2;   // ouvert : une voix forte ne la fausse pas
+        else s.ref -= 0.0025;
+      }
+      var q = s.ref === undefined ? 0 : s.ref - level;
+      s.q = q;
+      var sig = flat < tf || q > (s.open ? tq - 2 : tq);
+      if (sig) { s.sig = (s.sig || 0) + 1; s.quiet = 0; } else { s.quiet = (s.quiet || 0) + 1; s.sig = 0; }
+      if (!s.open && s.sig >= 2) s.open = true;
+      else if (s.open && s.quiet >= 12) s.open = false;
+      return s.open;
+    };
+    L.sqDecide = sqDecide;
+    var sqGate = function (c, open) {
+      var g = c.__sdrlinkSq;
+      if (!g || g.__open === open) return;
+      g.__open = open;
+      try { g.gain.setTargetAtTime(open ? 1 : 0, c.currentTime, 0.01); } catch (e) { g.gain.value = open ? 1 : 0; }
+    };
+    L.setSq = function (lvl, active) {
+      L.sqLvl = Math.max(0, Math.min(10, lvl | 0));
+      L.sqActive = !!active;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i];
+        if (L.sqLvl > 0 && L.sqActive) {
+          if (!c.__sdrlinkSqAn && c.createAnalyser) {
+            var a = c.__sdrlinkSqAn = c.createAnalyser();
+            a.fftSize = c.sampleRate > 24000 ? 4096 : 1024;   // raies de 12 Hz environ : harmoniques de la voix séparées
+            a.smoothingTimeConstant = 0.3;
+            origConnect.call(c.__sdrlinkIn, a);
+            a.buf = new Float32Array(a.frequencyBinCount);
+          }
+        } else {
+          if (c.__sdrlinkSqAn) { try { origDisconnect.call(c.__sdrlinkIn, c.__sdrlinkSqAn); } catch (e) { } c.__sdrlinkSqAn = null; }
+          c.__sdrlinkSqS = null;
+          sqGate(c, true);
+        }
+      }
+    };
+    // État pour SDRLink (et les essais) : 'off', 'open' ou 'closed'.
+    L.sqState = function () {
+      if (!(L.sqLvl > 0 && L.sqActive)) return 'off';
+      for (var i = 0; i < L.ctxs.length; i++) if (L.ctxs[i].__sdrlinkSq && L.ctxs[i].__sdrlinkSq.__open === false) return 'closed';
+      return 'open';
+    };
+    setInterval(function () {
+      if (!(L.sqLvl > 0 && L.sqActive)) return;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i], a = c.__sdrlinkSqAn;
+        if (!a) { L.setSq(L.sqLvl, L.sqActive); a = c.__sdrlinkSqAn; }   // contexte arrivé après le réglage
+        if (!a || c.state !== 'running') continue;
+        try {
+          a.getFloatFrequencyData(a.buf);
+          var s = c.__sdrlinkSqS || (c.__sdrlinkSqS = { open: false });
+          sqGate(c, sqDecide(a.buf, c.sampleRate / a.fftSize, s, L.sqLvl));
+        } catch (e) { }
+      }
+    }, 50);
     setInterval(function () {
       var running = false, now = Date.now();
       for (var i = 0; i < L.ctxs.length; i++) {

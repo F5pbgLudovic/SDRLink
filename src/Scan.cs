@@ -17,7 +17,7 @@ namespace SDRLink
         public int FreqDwell = 5000, MemDwell = 5000;   // millisecondes
         public int PauseSec;                // 0 = scan classique ; sinon pause sur signal de tant de secondes
         public int SnrDb = 12;              // seuil du signal (S/N en dB) pour la pause
-        public int Back = 1;                // pas en arrière avant la pause sur signal (1 à 99, PhoneSDRLink 1.33)
+        public int Back = 1;                // pas en arrière avant la pause sur signal (0 à 99 depuis la 1.64 ; 1 à 99 dans PhoneSDRLink 1.33)
         public string Mode = "";            // mode du scan de fréquences ("" = mode en cours)
         public List<long[]> Skips = new List<long[]>();   // zones non scannées { début, fin } en Hz, début <= fin
         public List<string> Mems = new List<string>();    // mémoires cochées (MemKey)
@@ -114,7 +114,7 @@ namespace SDRLink
             if (p.Length > 9 && Array.IndexOf(ScanDialog.ModeList, p[9].Trim()) >= 0) s.Mode = p[9].Trim();
             if (p.Length > 10 && int.TryParse(p[10], NumberStyles.Integer, CultureInfo.InvariantCulture, out i) && i > 0) s.PauseSec = i;
             if (p.Length > 12 && int.TryParse(p[12], NumberStyles.Integer, CultureInfo.InvariantCulture, out i) && i >= 3 && i <= 40) s.SnrDb = i;
-            if (p.Length > 13 && int.TryParse(p[13], NumberStyles.Integer, CultureInfo.InvariantCulture, out i) && i >= 1 && i <= 99) s.Back = i;
+            if (p.Length > 13 && int.TryParse(p[13], NumberStyles.Integer, CultureInfo.InvariantCulture, out i) && i >= 0 && i <= 99) s.Back = i;
             return s;
         }
 
@@ -255,10 +255,10 @@ namespace SDRLink
             Label lSnr = new Label { Text = Lang.T("Seuil du signal (S/N) :", "Signal threshold (S/N):"), Location = new Point(30, 42), AutoSize = true };
             cbSnr.SetBounds(210, 38, 120, 23);
             for (int db = 3; db <= 40; db++) cbSnr.Items.Add(db + " dB");
-            // Pas en arrière (1 à 99) : le scan recule de tant de pas avant la pause (PhoneSDRLink 1.33).
+            // Pas en arrière (0 à 99 depuis la 1.64) : le scan recule de tant de pas avant la pause (PhoneSDRLink 1.33).
             Label lBack = new Label { Text = Lang.T("Pas en arrière :", "Steps back:"), Location = new Point(345, 42), AutoSize = true };
             cbBack.SetBounds(455, 38, 60, 23);
-            for (int n = 1; n <= 99; n++) cbBack.Items.Add(n.ToString(CultureInfo.InvariantCulture));
+            for (int n = 0; n <= 99; n++) cbBack.Items.Add(n.ToString(CultureInfo.InvariantCulture));
             chkPause.CheckedChanged += delegate { cbPause.Enabled = cbSnr.Enabled = cbBack.Enabled = chkPause.Checked; };
             pnlPause.Controls.AddRange(new Control[] { chkPause, cbPause, lSnr, cbSnr, lBack, cbBack });
 
@@ -420,7 +420,7 @@ namespace SDRLink
             int pi = Array.IndexOf(Pauses, p.PauseSec);
             cbPause.SelectedIndex = pi >= 0 ? pi : Array.IndexOf(Pauses, DefaultPause);
             cbSnr.SelectedIndex = Math.Max(3, Math.Min(40, p.SnrDb)) - 3;
-            cbBack.SelectedIndex = Math.Max(1, Math.Min(99, p.Back)) - 1;
+            cbBack.SelectedIndex = Math.Max(0, Math.Min(99, p.Back));
             cbPause.Enabled = cbSnr.Enabled = cbBack.Enabled = chkPause.Checked;
             for (int i = 0; i < mems.Count; i++) clbMem.SetItemChecked(i, p.Mems.Contains(ScanProfile.MemKey(mems[i])));
             ClearZones();
@@ -523,7 +523,7 @@ namespace SDRLink
             p.Mode = cbMode.SelectedIndex > 0 ? ModeList[cbMode.SelectedIndex - 1] : "";
             p.PauseSec = chkPause.Checked ? Pauses[Math.Max(0, cbPause.SelectedIndex)] : 0;
             p.SnrDb = cbSnr.SelectedIndex + 3;
-            p.Back = Math.Max(0, cbBack.SelectedIndex) + 1;
+            p.Back = Math.Max(0, cbBack.SelectedIndex);   // 0 = pas de recul (1.64)
             // Zones non scannées : une ligne vide est ignorée, une ligne à moitié remplie est une erreur.
             for (int i = 0; i < zoneRows.Count; i++)
             {
