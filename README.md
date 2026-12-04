@@ -39,6 +39,35 @@ SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le V
 
 **[Télécharger la dernière version](https://github.com/F5pbgLudovic/SDRLink/releases/latest)** (`SDRLink.exe`, ou le `.zip` qui contient aussi la notice en français et en anglais). C'est un seul fichier, sans installation, pour Windows 10 et 11. Si un antivirus (Norton « IDP.Generic »…) le signale, c'est une fausse alerte : voir « Dépannage » dans la notice.
 
+## Linux (Wine)
+
+SDRLink est un programme Windows ; il fonctionne sous Linux avec [Wine](https://www.winehq.org/). Configuration testée : SDRLink 1.66, Wine 11.23, WebView2 148.0.3967.83, Arch Linux (Hyprland / XWayland, cartes NVIDIA).
+
+1. Installez Wine avec le gestionnaire de paquets de votre distribution. Si Wine propose d'installer **Wine Mono** (.NET), acceptez.
+2. Lancez SDRLink depuis le dossier où il se trouve, et acceptez l'installation de **WebView2** s'il la propose :
+
+   ```bash
+   wine SDRLink.exe
+   ```
+
+3. Fermez SDRLink, puis passez **WebView2 seul** en mode Windows 7 (à faire une fois) :
+
+   ```bash
+   wine reg add 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /t REG_SZ /d win7 /f
+   ```
+
+4. Relancez SDRLink.
+
+**Pourquoi l'étape 3 ?** Sans elle, la fenêtre s'ouvre mais la zone du WebSDR reste vide : WebView2 utilise DirectComposition, que Wine n'implémente pas encore. Son processus graphique plante six fois de suite, puis WebView2 s'arrête. Le réglage ne change pas la version de Windows vue par SDRLink et les autres programmes ; il s'applique à tous les programmes du même préfixe Wine qui utilisent WebView2. Microsoft ne prend plus en charge WebView2 sous Windows 7 : une version future de WebView2 pourrait ne plus fonctionner ainsi. Pour annuler :
+
+```bash
+wine reg delete 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /f
+```
+
+Les nombreuses lignes `fixme:` affichées dans le terminal sont normales. Si vous utilisez un préfixe Wine particulier, ajoutez `WINEPREFIX=/chemin/du/préfixe` devant chaque commande.
+
+**Non testé sous Linux** : la liaison avec le transceiver (toutes les interfaces), l'émission et le câble audio virtuel.
+
 ## Notice
 
 Voir [LISEZMOI.md](LISEZMOI.md) (notice complète en anglais : [MANUAL.md](MANUAL.md)).
@@ -101,6 +130,35 @@ SDRLink keeps a **WebSDR** locked to your **transceiver**. The WebSDR follows th
 ### Download
 
 **[Download the latest version](https://github.com/F5pbgLudovic/SDRLink/releases/latest)** (`SDRLink.exe`, or the `.zip` that also contains the manual in English and French). It is a single file, no installation, for Windows 10 and 11. On first launch, SDRLink checks for .NET Framework 4.6.2+ and Microsoft Edge WebView2 and offers to install them if they are missing. If an antivirus (Norton "IDP.Generic"…) flags it, it is a false alarm: see "Troubleshooting" in the manual.
+
+### Linux (Wine)
+
+SDRLink is a Windows program; it runs on Linux with [Wine](https://www.winehq.org/). Tested setup: SDRLink 1.66, Wine 11.23, WebView2 148.0.3967.83, Arch Linux (Hyprland / XWayland, NVIDIA cards).
+
+1. Install Wine with your distribution's package manager. If Wine offers to install **Wine Mono** (.NET), accept.
+2. Start SDRLink from the folder it is in, and accept the **WebView2** installation if it offers it:
+
+   ```bash
+   wine SDRLink.exe
+   ```
+
+3. Close SDRLink, then switch **WebView2 only** to Windows 7 mode (once):
+
+   ```bash
+   wine reg add 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /t REG_SZ /d win7 /f
+   ```
+
+4. Start SDRLink again.
+
+**Why step 3?** Without it, the window opens but the WebSDR area stays empty: WebView2 uses DirectComposition, which Wine does not implement yet. Its GPU process crashes six times in a row, then WebView2 exits. The setting does not change the Windows version seen by SDRLink and other programs; it applies to every program in the same Wine prefix that uses WebView2. Microsoft no longer supports WebView2 on Windows 7, so a future WebView2 version may stop working this way. To undo it:
+
+```bash
+wine reg delete 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /f
+```
+
+The many `fixme:` lines printed in the terminal are normal. If you use a specific Wine prefix, add `WINEPREFIX=/path/to/prefix` before each command.
+
+**Not tested on Linux**: the link with the transceiver (all interfaces), transmitting and the virtual audio cable.
 
 ### Manual
 
