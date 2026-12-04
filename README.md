@@ -20,6 +20,7 @@ SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le V
   - **égaliseur 10 bandes** du son du WebSDR et du poste écouté sur le PC (bouton EQ, préréglages, courbe de réponse) ;
   - **traduction de la parole reçue** par Google Gemini (clé gratuite), affichée et lue à voix haute par une voix de Windows (bouton Traduction, depuis la 1.62) ;
   - **squelch FM** du WebSDR, réglé par clic droit sur le bouton FM (depuis la 1.64) ;
+  - fenêtres **jamais bloquantes** : SDRLink reste cliquable et se ferme toujours (depuis la 1.65) ;
   - écoute en diversité (bouton Diversité, notch auto et DNR compris) : le WebSDR dans une oreille, le poste, ExpertSDR ou HDSDR dans l'autre, le son local retardé automatiquement pour tomber en même temps que le WebSDR ; ou **deux WebSDR**, un dans chaque oreille (le second écouté sans être affiché, calé tout seul) ;
   - affichages réduit, mini et ptt (bouton PTT seul, avec la case Avant plan) ; fenêtre redimensionnable en conservant les proportions (tout suit sa taille, comme le plein écran en plus petit) ;
   - propositions pendant la frappe dans la barre WebSDR (nom ou adresse, liste choisie) ;
@@ -82,6 +83,7 @@ SDRLink keeps a **WebSDR** locked to your **transceiver**. The WebSDR follows th
   - **10-band equalizer** for the WebSDR audio and the rig heard on the PC (EQ button, presets, response curve);
   - **translation of received speech** by Google Gemini (free key), shown and read aloud by a Windows voice (Translation button, since 1.62);
   - WebSDR **FM squelch**, set by right-clicking the FM button (since 1.64);
+  - windows that **never block**: SDRLink stays clickable and always closes (since 1.65);
   - diversity listening (Diversity button, auto notch and DNR included): the WebSDR in one ear, the rig, ExpertSDR or HDSDR in the other, the local audio delayed automatically to match the WebSDR; or **two WebSDRs**, one in each ear (the second one heard without being displayed, aligned by itself);
   - reduced, mini and PTT (PTT button only, with the Always on top box) views; window resizable keeping the proportions (everything follows its size, like the full-screen view, only smaller);
   - suggestions while typing in the WebSDR bar (name or address, chosen list);

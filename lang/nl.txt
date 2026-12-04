@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: tweede WebSDR kan niet
 Colour when the equalizer is off	Kleur als de equalizer uit staat
 Colour when the equalizer is on	Kleur als de equalizer aan staat
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10-bands equalizer. Klik: ontvangst (WebSDR en zendontvanger, gehoord op de PC). Rechtsklik: ontvangst of zenden (pc-microfoon naar de zendontvanger, met noisegate en compressor / limiter), knopkleuren
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	De transceiver antwoordt niet: SDRLink gaat voor deze sessie naar „Niet verbonden” (de WebSDR blijft los bruikbaar).
+Last message: 	Laatste melding: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Controleer of de transceiver aanstaat en de verbindingsinstellingen, en klik dan op „Verbinden”. Bij de volgende start probeert het vakje „Automatisch verbinden bij start” opnieuw te verbinden.
 The rig is still not answering: check that it is switched on and the link settings	De transceiver antwoordt nog steeds niet: controleer of hij aanstaat en de verbindingsinstellingen
 SDRLink: no link with OmniRig	SDRLink: geen verbinding met OmniRig
-Last message: 	Laatste melding: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink gaat voor deze sessie naar „Niet verbonden” (de WebSDR blijft los bruikbaar). Bij de volgende start probeert het vakje „Automatisch verbinden bij start” opnieuw te verbinden.
 Things to try:	Om te proberen:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Gebruik versie 1 van OmniRig (OmniRig 1.x van VE3NEA), te downloaden via de pagina hieronder.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Sluit OmniRig en SDRLink en start ze daarna allebei opnieuw als administrator: rechtsklik op het programma, dan "Als administrator uitvoeren".
 SDRLink is currently running as administrator.	SDRLink draait op dit moment als administrator.
 SDRLink is not currently running as administrator.	SDRLink draait op dit moment niet als administrator.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. Controleer in OmniRig (Rig 1 of Rig 2, die in SDRLink gekozen is) het model van de transceiver, de COM-poort en de snelheid; geen ander programma mag deze COM-poort gebruiken.
+Then click “Connect”.	Klik dan op „Verbinden”.
 Then click the “Connecting...” button to stop, then click “Connect”.	Klik daarna op de knop "Verbinden..." om te stoppen en vervolgens op "Verbinden".
 Link lost: the rig has not answered for {0} s	Verbinding verloren: de transceiver antwoordt al {0} s niet meer
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink kan niet met de transceiver communiceren via OmniRig (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Zoeken… {0} s
 Searching for the mode being heard ({0} s at most)…	Zoeken naar de gehoorde mode (maximaal {0} s)…
 Mode found: {0} ({1})	Mode gevonden: {0} ({1})
 BW:	BB:
+No	Nee
+Yes	Ja
  (right-click: position of the buttons)	 (rechtsklik: positie van de knoppen)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Frequentie delen: kopieert een link naar deze WebSDR met deze frequentie en modus naar het klembord. De link opent SDRLink op dezelfde plek, of biedt aan in de browser te luisteren of SDRLink te downloaden
 Zoom in the WebSDR page	WebSDR-pagina vergroten

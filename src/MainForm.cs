@@ -163,8 +163,14 @@ namespace SDRLink
             Load += delegate
             {
                 InitWebView();
+                StartWindowGuard();   // 1.65 : fenêtres jamais bloquantes
                 ShareLink.Listen(delegate(string l) { BeginInvokeSafe(delegate { OpenShareText(l); }); });
-                if (settings.AutoConnect) Connect();
+                if (settings.AutoConnect)
+                {
+                    Connect();
+                    // 1.65 : sans réponse du poste au premier contrôle (15 s), SDRLink passe en déconnecté pour cette session.
+                    startupConnect = worker != null;
+                }
             };
             Shown += delegate
             {
@@ -187,6 +193,9 @@ namespace SDRLink
                 if (recorder != null) StopRecording(true);
                 // Affichage ptt : on revient d'abord à l'affichage d'avant, celui qui est enregistré.
                 if (pttView) SetPttView(false);
+                // 1.65 : plus aucune question à poser ; si la suite reste bloquée (pilote du poste), arrêt forcé au bout de 15 s.
+                closingApp = true;
+                StartExitWatchdog();
                 StopDiversity(null);   // sons rendus à chaque réception avant de fermer
                 Disconnect();
                 StopRigMonitor();
@@ -1724,7 +1733,7 @@ namespace SDRLink
                 case 0:
                 {
                     RigModel model = cbModel.SelectedItem as RigModel;
-                    if (model == null) { MessageBox.Show(Lang.T("Choisissez un modèle de poste.", "Please choose a rig model.")); return; }
+                    if (model == null) { Notice(Lang.T("Choisissez un modèle de poste.", "Please choose a rig model."), MessageBoxIcon.Warning, null); return; }
                     SerialSettings ss = new SerialSettings();
                     ss.Port = settings.Port;
                     ss.Baud = settings.Baud;
@@ -1735,7 +1744,7 @@ namespace SDRLink
                     if (model.Protocol == RigProtocol.Icom &&
                         !byte.TryParse(settings.Civ.Replace("0x", ""), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out civ))
                     {
-                        MessageBox.Show(Lang.T("Adresse CI-V invalide (ex. 70 pour l'IC-7000).", "Invalid CI-V address (e.g. 70 for the IC-7000)."));
+                        Notice(Lang.T("Adresse CI-V invalide (ex. 70 pour l'IC-7000).", "Invalid CI-V address (e.g. 70 for the IC-7000)."), MessageBoxIcon.Warning, null);
                         return;
                     }
                     factory = delegate
@@ -1841,17 +1850,17 @@ namespace SDRLink
                 string exe = Rigctld.FindExe(settings.RigctldPath);
                 if (exe == null)
                 {
-                    if (MessageBox.Show(this, Lang.T("rigctld.exe (Hamlib) est introuvable. Indiquez son emplacement avec le bouton « … », " +
+                    Notice(Lang.T("rigctld.exe (Hamlib) est introuvable. Indiquez son emplacement avec le bouton « … », " +
                             "ou installez Hamlib (gratuit).\n\nOuvrir la page de téléchargement de Hamlib ?",
                             "rigctld.exe (Hamlib) was not found. Set its location with the \"…\" button, " +
                             "or install Hamlib (free).\n\nOpen the Hamlib download page?"),
-                            "SDRLink", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes) OpenHamlibDownload();
+                            MessageBoxIcon.Question, OpenHamlibDownload);
                     return false;
                 }
                 txtRigctld.Text = settings.RigctldPath = exe;
                 if (settings.Port == "")
                 {
-                    MessageBox.Show(this, Lang.T("Choisissez le port COM du poste.", "Please choose the rig's COM port."), "SDRLink");
+                    Notice(Lang.T("Choisissez le port COM du poste.", "Please choose the rig's COM port."), MessageBoxIcon.Warning, null);
                     return false;
                 }
                 // Options série : celles de la ligne de réglages (RTS/DTR seulement s'ils sont cochés).
@@ -1869,7 +1878,7 @@ namespace SDRLink
                 try { Rigctld.Start(exe, args); }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(this, Lang.T("Impossible de lancer rigctld : ", "Cannot start rigctld: ") + ex.Message, "SDRLink");
+                    Notice(Lang.T("Impossible de lancer rigctld : ", "Cannot start rigctld: ") + ex.Message, MessageBoxIcon.Error, null);
                     return false;
                 }
                 host = "127.0.0.1";
@@ -1880,6 +1889,7 @@ namespace SDRLink
 
         void Disconnect()
         {
+            startupConnect = false;
             if (worker == null) return;
             StopTune(null);
             // Diversité sur le poste : arrêtée d'abord (son du poste rendu tant que la liaison existe).
@@ -2954,8 +2964,7 @@ namespace SDRLink
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Lang.T("Impossible de démarrer WebView2 (Edge) :\n", "Cannot start WebView2 (Edge):\n") + ex.Message,
-                    "SDRLink", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Notice(Lang.T("Impossible de démarrer WebView2 (Edge) :\n", "Cannot start WebView2 (Edge):\n") + ex.Message, MessageBoxIcon.Error, null);
             }
         }
 
@@ -5549,7 +5558,7 @@ namespace SDRLink
         void OpenUrl(string url)
         {
             try { System.Diagnostics.Process.Start(url); }
-            catch (Exception ex) { MessageBox.Show(this, ex.Message, "SDRLink"); }
+            catch (Exception ex) { Notice(ex.Message, MessageBoxIcon.Warning, null); }
         }
 
         // Fenêtre de mise à jour : version utilisée, dernière version publiée, lien direct vers la page de cette
@@ -5558,10 +5567,12 @@ namespace SDRLink
         void ShowUpdateWindow(string latest, string url, Updater.Asset asset)
         {
             if (IsDisposed) return;
-            DialogResult r;
-            using (Form f = UpdateWindow(Font, latest, url, asset, chkUpdates.Checked, OpenUrl)) r = f.ShowDialog(this);
-            if (r == DialogResult.OK) OpenUrl(url);
-            else if (r == DialogResult.Yes) AutoUpdate(latest, url, asset);
+            // 1.65 : non bloquante (ouverte d'elle-même au démarrage), fermée seule au bout de 2 minutes.
+            ShowFloating(UpdateWindow(Font, latest, url, asset, chkUpdates.Checked, OpenUrl), delegate(DialogResult r)
+            {
+                if (r == DialogResult.OK) OpenUrl(url);
+                else if (r == DialogResult.Yes) AutoUpdate(latest, url, asset);
+            });
         }
 
         // Mise à jour automatique : téléchargement et contrôle de SDRLink.exe, remplacement de l'exe utilisé
@@ -5613,10 +5624,9 @@ namespace SDRLink
         void AutoUpdateFailed(string version, string url, string reason)
         {
             Log.Write("Mise à jour automatique : échec (" + reason + ")");
-            if (MessageBox.Show(this, Lang.F("La mise à jour automatique n'a pas abouti : {0}\r\n\r\nSDRLink n'a pas été modifié. Ouvrir la page de téléchargement de la V{1} ?",
+            Notice(Lang.F("La mise à jour automatique n'a pas abouti : {0}\r\n\r\nSDRLink n'a pas été modifié. Ouvrir la page de téléchargement de la V{1} ?",
                     "The automatic update did not complete: {0}\r\n\r\nSDRLink has not been changed. Open the download page of V{1}?", reason, version),
-                    "SDRLink", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                OpenUrl(url ?? ReleasesUrl + "/latest");
+                    MessageBoxIcon.Warning, delegate { OpenUrl(url ?? ReleasesUrl + "/latest"); });
         }
 
         // autoCheck : case du bouton « Vérifier les mises à jour » (vérification automatique au démarrage).
@@ -5652,7 +5662,7 @@ namespace SDRLink
                     // bloquent un programme qui se remplace lui-même).
                     auto = new LinkLabel { AutoSize = true, Location = new Point(14, y), Font = new Font(font, FontStyle.Bold),
                         Text = Lang.F("➜ Mettre à jour automatiquement en V{0} maintenant", "➜ Update to V{0} automatically now", latest) };
-                    auto.LinkClicked += delegate { f.DialogResult = DialogResult.Yes; };
+                    auto.LinkClicked += delegate { f.DialogResult = DialogResult.Yes; if (!f.Modal) f.Close(); };
                     f.Controls.Add(auto);
                     y += 24;
                     f.Controls.Add(new Label { AutoSize = true, Location = new Point(14, y), Text =

@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: nie można otworzyć d
 Colour when the equalizer is off	Kolor przy wyłączonym korektorze
 Colour when the equalizer is on	Kolor przy włączonym korektorze
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10-pasmowy korektor. Kliknięcie: odbiór (WebSDR i transceiver słyszany na PC). Kliknięcie prawym przyciskiem: odbiór lub nadawanie (mikrofon komputera do transceivera, z bramką szumów i kompresorem / limiterem), kolory przycisku
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Radio nie odpowiada: SDRLink przechodzi na tę sesję w stan „Rozłączono” (WebSDR nadal można używać samodzielnie).
+Last message: 	Ostatni komunikat: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Sprawdź, czy radio jest włączone, oraz ustawienia połączenia, a następnie kliknij „Połącz”. Przy następnym uruchomieniu pole „Połącz automatycznie przy starcie” ponownie spróbuje się połączyć.
 The rig is still not answering: check that it is switched on and the link settings	Radio nadal nie odpowiada: sprawdź, czy jest włączone, oraz ustawienia połączenia
 SDRLink: no link with OmniRig	SDRLink: brak połączenia z OmniRig
-Last message: 	Ostatni komunikat: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink przechodzi na tę sesję w stan „Rozłączono” (WebSDR nadal można używać samodzielnie). Przy następnym uruchomieniu pole „Połącz automatycznie przy starcie” ponownie spróbuje się połączyć.
 Things to try:	Do sprawdzenia:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Użyj wersji 1 programu OmniRig (OmniRig 1.x autorstwa VE3NEA), do pobrania ze strony poniżej.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Zamknij OmniRig i SDRLink, a następnie uruchom oba ponownie jako administrator: prawy klik na programie, potem „Uruchom jako administrator”.
 SDRLink is currently running as administrator.	SDRLink działa teraz jako administrator.
 SDRLink is not currently running as administrator.	SDRLink nie działa teraz jako administrator.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. W OmniRig (Rig 1 lub Rig 2, wybrany w SDRLink) sprawdź model radia, port COM i prędkość; żaden inny program nie może używać tego portu COM.
+Then click “Connect”.	Następnie kliknij „Połącz”.
 Then click the “Connecting...” button to stop, then click “Connect”.	Następnie kliknij przycisk „Łączenie...”, aby zatrzymać, a potem „Połącz”.
 Link lost: the rig has not answered for {0} s	Połączenie utracone: radio nie odpowiada od {0} s
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink nie może komunikować się z radiem przez OmniRig (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Szukanie… {0} s
 Searching for the mode being heard ({0} s at most)…	Szukanie słyszanej emisji (maks. {0} s)…
 Mode found: {0} ({1})	Znaleziono emisję: {0} ({1})
 BW:	SP:
+No	Nie
+Yes	Tak
  (right-click: position of the buttons)	 (prawy klik: położenie przycisków)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Udostępnij częstotliwość: kopiuje do schowka link do tego WebSDR z tą częstotliwością i emisją. Link otwiera SDRLink w tym samym miejscu albo proponuje słuchanie w przeglądarce lub pobranie SDRLink
 Zoom in the WebSDR page	Powiększ stronę WebSDR

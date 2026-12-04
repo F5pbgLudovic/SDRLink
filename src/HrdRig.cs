@@ -296,7 +296,7 @@ namespace SDRLink
                 else if (n == "PRE2" || n == "PRE2A") btnPre2 = b;
                 else if (n == "PREMAIN" && btnPre == null) btnPre = b; // « Pre (MAIN) » (TS-990 dans HRD = PA00 / PA01)
             }
-            // FT-2000 (et d'autres Yaesu) dans HRD : deux boutons « Pre 1 » et « Pre 2 » (relevé de F5PBG dans WSJT-WWA,
+            // FT-2000 (et d'autres Yaesu) dans HRD : deux boutons « Pre 1 » et « Pre 2 » (relevé de F5PBG,
             // vérifié sur le vrai poste) : IPO = les deux éteints, AMP1 = Pre 1 seul, AMP2 = Pre 2 seul.
             if (btnPre1 != null && btnPre2 != null)
             {
@@ -332,8 +332,8 @@ namespace SDRLink
             string trace = "HRD : préampli " + preamps.LabelOf(preTarget) + ", passage " + prePass + " : Pre1=" + (was1 ? 1 : 0) + " Pre2=" + (was2 ? 1 : 0);
             // Le poste n'a qu'une position de préampli : allumer Pre 1 (ou Pre 2) l'y place directement, sans IPO, mais HRD
             // peut continuer à afficher l'AUTRE bouton allumé ; l'éteindre enverrait le poste en IPO. On ne l'éteint donc
-            // JAMAIS pour aller vers AMP1 / AMP2 ; seul l'aller vers IPO éteint le bouton allumé (correctif de F5PBG dans
-            // WSJT-WWA, vérifié sur le FT-2000). Réussi = bouton voulu allumé (ou les deux éteints pour IPO).
+            // JAMAIS pour aller vers AMP1 / AMP2 ; seul l'aller vers IPO éteint le bouton allumé (correctif de F5PBG,
+            // vérifié sur le FT-2000). Réussi = bouton voulu allumé (ou les deux éteints pour IPO).
             bool ok = !want1 && !want2 ? !was1 && !was2 : want1 ? was1 : was2;
             if (ok)
             {

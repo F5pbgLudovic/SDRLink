@@ -19,6 +19,7 @@ namespace SDRLink
         string lastRigMsg;          // dernier message de la boucle du poste (repris dans l'aide OmniRig)
         bool omniHelpShown;         // aide OmniRig déjà montrée pour cette connexion
         Form omniHelp;
+        bool startupConnect;        // connexion lancée au démarrage (case « Connexion auto »), pas encore contrôlée
 
         void StartLinkCheck()
         {
@@ -46,7 +47,24 @@ namespace SDRLink
             int last = worker.LastOkTick;
             int age = unchecked(Environment.TickCount - last);
             bool fresh = last != 0 && age >= 0 && age < LinkMaxSilenceMs;
+            bool atStartup = startupConnect;
+            startupConnect = false;
             if (rigOnline && fresh) return;
+            if (atStartup)
+            {
+                // 1.65 : pas de synchro au démarrage : déconnecté pour cette session, sans toucher à la case
+                // « Connexion auto au démarrage » (le prochain démarrage réessaiera). Message non bloquant.
+                string why = lastRigMsg;
+                Log.Write("Démarrage : le poste ne répond pas" + (why != null ? " (" + why + ")" : "") + ", SDRLink passe en déconnecté pour cette session");
+                Disconnect();
+                if (settings.Interface == 1) { ShowOmniRigHelp(true); return; }
+                Notice(Lang.T("Le poste ne répond pas : SDRLink passe en « déconnecté » pour cette session (le WebSDR reste utilisable seul).", "The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).") +
+                    (why != null ? "\r\n\r\n" + Lang.T("Dernier message : ", "Last message: ") + why : "") + "\r\n\r\n" +
+                    Lang.T("Vérifiez que le poste est allumé et le réglage de la liaison, puis cliquez sur « Connecter ». Au prochain démarrage, la case « Connexion auto au démarrage » relancera la connexion.",
+                           "Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again."),
+                    MessageBoxIcon.Warning, null);
+                return;
+            }
             if (rigOnline)
             {
                 // Le poste était vu en ligne mais plus aucune lecture n'aboutit : liaison figée.
@@ -64,7 +82,7 @@ namespace SDRLink
                 ShowStatus(Lang.T("Le poste ne répond toujours pas : vérifiez qu'il est allumé et le réglage de la liaison", "The rig is still not answering: check that it is switched on and the link settings") +
                     (lastRigMsg != null ? " (" + lastRigMsg + ")" : ""));
             }
-            if (settings.Interface == 1 && !omniHelpShown) ShowOmniRigHelp();
+            if (settings.Interface == 1 && !omniHelpShown) ShowOmniRigHelp(false);
         }
 
         static bool RunningAsAdmin()
@@ -73,8 +91,9 @@ namespace SDRLink
             catch { return false; }
         }
 
-        // Fenêtre d'aide au premier plan, non bloquante : SDRLink continue d'essayer pendant qu'on suit les conseils.
-        void ShowOmniRigHelp()
+        // Fenêtre d'aide non bloquante : SDRLink continue d'essayer pendant qu'on suit les conseils.
+        // offline : appelée au démarrage sans réponse, SDRLink est passé en déconnecté pour cette session.
+        void ShowOmniRigHelp(bool offline)
         {
             omniHelpShown = true;
             Log.Write("Aide OmniRig affichée");
@@ -83,8 +102,6 @@ namespace SDRLink
             f.Text = Lang.T("SDRLink : pas de liaison avec OmniRig", "SDRLink: no link with OmniRig");
             f.FormBorderStyle = FormBorderStyle.FixedDialog;
             f.MaximizeBox = f.MinimizeBox = false;
-            f.ShowInTaskbar = false;
-            f.TopMost = true;
 
             f.Font = Font;
             f.Icon = Icon;
@@ -99,6 +116,8 @@ namespace SDRLink
                 return l;
             };
             add(Lang.F("SDRLink n'arrive pas à dialoguer avec le poste par OmniRig (Rig {0}).", "SDRLink cannot talk to the rig through OmniRig (Rig {0}).", settings.OmniRigNumber), true);
+            if (offline) add(Lang.T("SDRLink passe en « déconnecté » pour cette session (le WebSDR reste utilisable seul). Au prochain démarrage, la case « Connexion auto au démarrage » relancera la connexion.",
+                "SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again."), false);
             if (!string.IsNullOrEmpty(lastRigMsg)) add(Lang.T("Dernier message : ", "Last message: ") + lastRigMsg, false);
             y += 4;
             add(Lang.T("À essayer :", "Things to try:"), true);
@@ -111,7 +130,8 @@ namespace SDRLink
                 : Lang.T("SDRLink ne tourne pas en ce moment en mode administrateur.", "SDRLink is not currently running as administrator.")), false);
             add(Lang.T("3. Dans OmniRig (Rig 1 ou Rig 2, celui choisi dans SDRLink), vérifiez le modèle du poste, le port COM et la vitesse ; aucun autre programme ne doit utiliser ce port COM.",
                        "3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port."), false);
-            add(Lang.T("Ensuite, cliquez sur le bouton « Connexion... » pour arrêter, puis sur « Connecter ».",
+            if (offline) add(Lang.T("Ensuite, cliquez sur « Connecter ».", "Then click “Connect”."), false);
+            else add(Lang.T("Ensuite, cliquez sur le bouton « Connexion... » pour arrêter, puis sur « Connecter ».",
                        "Then click the “Connecting...” button to stop, then click “Connect”."), false);
             LinkLabel link = new LinkLabel { AutoSize = true, Location = new Point(14, y), Text = OmniRigPage };
             link.LinkClicked += delegate { OpenUrl(OmniRigPage); };
@@ -126,15 +146,10 @@ namespace SDRLink
             f.ClientSize = new Size(W, y + 44);
             Theme.Apply(f);
             link.LinkColor = link.ActiveLinkColor = link.VisitedLinkColor = Theme.RigFreq;
-            // Centrée sur SDRLink (CenterParent ne joue pas pour une fenêtre non bloquante), sans sortir de l'écran.
-            Rectangle area = WorkArea;
-            f.StartPosition = FormStartPosition.Manual;
-            f.Location = new Point(Math.Max(area.Left, Math.Min(area.Right - f.Width, Left + (Width - f.Width) / 2)),
-                                   Math.Max(area.Top, Math.Min(area.Bottom - f.Height, Top + (Height - f.Height) / 2)));
-            f.FormClosed += delegate { if (omniHelp == f) omniHelp = null; f.Dispose(); };
+            // 1.65 : non bloquante et plus « toujours au premier plan » : centrée sur SDRLink (sur son écran), fermée seule au bout de 2 min.
+            f.FormClosed += delegate { if (omniHelp == f) omniHelp = null; };
             omniHelp = f;
-            f.Show(this);
-            f.Activate();
+            ShowFloating(f, null);
         }
     }
 }

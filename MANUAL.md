@@ -99,7 +99,14 @@ Overview; each feature is detailed further down in its own section.
 - **Connecting...** (orange): the link is started but the rig has not answered yet, or no longer answers. A click stops the attempt.
 - **Disconnect**: the rig really answers; a click closes the link.
 - The link is checked **15 s after "Connect", then every minute**. If the rig does not answer, the status bar says so with the last error message. A frozen link (OmniRig or a COM port that no longer answers) is seen as lost: "Link lost: the rig has not answered for X s", the button goes back to "Connecting..." and returns to "Disconnect" by itself when the rig answers again. Each problem is written to the log.
-- **With OmniRig**, if the rig does not answer, a **help window** opens on top (once per connection, without blocking SDRLink): use **OmniRig version 1**, start **both OmniRig and SDRLink as administrator** (it says whether SDRLink already is), check the model, COM port and baud rate in OmniRig; with the link to the OmniRig page.
+- **Auto-connect at startup without an answer** (since 1.65): if the rig does not answer at the first check (15 s), SDRLink switches to **"disconnected" for this session** (the WebSDR can still be used on its own) and says so in a message, with the last error message. The **Auto-connect at startup** box stays ticked: the next start tries again. To try again at once: **Connect**.
+- **With OmniRig**, if the rig does not answer, a **help window** opens (once per connection, without blocking SDRLink): use **OmniRig version 1**, start **both OmniRig and SDRLink as administrator** (it says whether SDRLink already is), check the model, COM port and baud rate in OmniRig; with the link to the OmniRig page.
+
+### Windows never block (since 1.65)
+
+- No window opened by SDRLink prevents clicking in the main window or **closing SDRLink**: messages, settings (Scan setup…), file choice.
+- **Messages** (rig link, Hamlib, update…) open **in the middle of SDRLink, on its screen**; you can move them elsewhere. Without an answer, they close **by themselves after 2 minutes**. Settings windows never close by themselves.
+- If closing gets stuck (rig driver no longer answering), SDRLink stops anyway after 15 s. If the window stops responding for 10 s, the log says so (line "Fenêtre de SDRLink figée").
 
 ### VFO A or B (since 1.49)
 
@@ -832,7 +839,7 @@ In the window:
 - Through the **other interfaces**:
   - **Hamlib**: `L PREAMP`, from the preamp list given by rigctld, only for a rig of the list above (the FTdx5000's IPO2 is not available through Hamlib);
   - **OmniRig**: the command of the model chosen in OmniRig is sent as is (Icom: the model's default CI-V address);
-  - **Ham Radio Deluxe**: HRD has no preamp command; SDRLink uses the preamp drop-down list or buttons of the rig's HRD window (IPO, AMP 1, AMP 2, P.AMP…; on the **FT-2000**, the **Pre 1** and **Pre 2** buttons: IPO = both off, AMP1 = Pre 1, AMP2 = Pre 2), found when connecting and written to the log. To go to AMP1 or AMP2, only the wanted button is switched on and the other one is **never** switched off (HRD may leave it shown as on; switching it off would send the rig to IPO): AMP1 ↔ AMP2 goes straight across, without IPO in between. Only going back to IPO switches off the button that is on (fix taken from WSJT-WWA, checked on the FT-2000). The buttons' state is read before writing, then read again at +0.5 s, +1.5 s and +3 s and sent again if the rig reloaded its per-band preamp memory after the frequency change;
+  - **Ham Radio Deluxe**: HRD has no preamp command; SDRLink uses the preamp drop-down list or buttons of the rig's HRD window (IPO, AMP 1, AMP 2, P.AMP…; on the **FT-2000**, the **Pre 1** and **Pre 2** buttons: IPO = both off, AMP1 = Pre 1, AMP2 = Pre 2), found when connecting and written to the log. To go to AMP1 or AMP2, only the wanted button is switched on and the other one is **never** switched off (HRD may leave it shown as on; switching it off would send the rig to IPO): AMP1 ↔ AMP2 goes straight across, without IPO in between. Only going back to IPO switches off the button that is on (checked on the FT-2000). The buttons' state is read before writing, then read again at +0.5 s, +1.5 s and +3 s and sent again if the rig reloaded its per-band preamp memory after the frequency change;
   - **TCI** (ExpertSDR, Thetis…): the TCI protocol (up to version 2.1) has no preamp command: nothing is sent.
 - **Commands found in HRD 6.8** (the program's internal tables), identical to the manuals: FT-2000 "Pre 1" = `PA01;`, "Pre 2" = `PA02;`, both off = `PA00;` (IPO); FTdx5000 list "IPO 1, Amp 1, Amp 2, IPO 2" = `PA00;` `PA01;` `PA02;` `PA03;` (receiver B: `PA10;`…`PA13;`); Kenwood "Pre" = `PA0;` / `PA1;`; TS-990 "Pre (MAIN)" = `PA00;` / `PA01;`. The HRD IP server has no raw CAT command: SDRLink goes through these buttons and lists, recognised by their name or by their choices (IPO, Amp, P.AMP, Pre).
 - If the rig or interface cannot change the preamp, the memory is recalled without it and the status bar says so.
@@ -1082,6 +1089,9 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.65**
+  - **Auto-connect at startup** without an answer from the rig: disconnected for the session, new attempt at the next start.
+  - **Windows never block**: SDRLink stays clickable and always closes; messages on SDRLink's screen, closed by themselves after 2 minutes.
 - **1.64**
   - WebSDR **FM squelch**: right-click the FM button, slider 0 to 10, also with the mouse wheel.
   - **Scan with sync off**: neither transmitting nor the rig frequency stops it.
@@ -1176,7 +1186,7 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
   - **Control panel** button: the panel (from the Interface row to the Mute row) moves from the top of the window to below the WebSDR page, and back; the status bar stays at the bottom, the position is kept.
 - **1.34**
   - **Rig link checked**: the button shows "Connecting..." (orange) as long as the rig has not answered, "Disconnect" only when it answers; check 15 s after connecting then every minute, frozen link detected.
-  - **OmniRig help** on top if the rig does not answer (OmniRig version 1, OmniRig and SDRLink run as administrator).
+  - **OmniRig help** if the rig does not answer (OmniRig version 1, OmniRig and SDRLink run as administrator).
 - **1.33**
   - **Look ▾** button: 7 button styles to choose from (Classic, Win3.11, AI Neon, Modern, Glass, Terminal, Metal), without changing the size of the buttons.
 - **1.32**

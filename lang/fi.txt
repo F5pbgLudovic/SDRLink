@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: toista WebSDR:ää ei 
 Colour when the equalizer is off	Väri, kun taajuuskorjain on pois
 Colour when the equalizer is on	Väri, kun taajuuskorjain on päällä
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10-kaistainen taajuuskorjain. Napsautus: vastaanotto (WebSDR ja radio, joka kuuluu PC:llä). Hiiren kakkospainike: vastaanotto tai lähetys (tietokoneen mikrofoni radiolle, kohinaportilla ja kompressorilla / rajoittimella), painikkeen värit
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Radio ei vastaa: SDRLink siirtyy tämän istunnon ajaksi tilaan ”Ei yhteyttä” (WebSDR:ää voi yhä käyttää yksinään).
+Last message: 	Viimeisin viesti: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Tarkista, että radio on päällä, sekä yhteyden asetukset, ja napsauta sitten ”Yhdistä”. Seuraavalla käynnistyskerralla valintaruutu ”Yhdistä automaattisesti käynnistettäessä” yrittää yhdistää uudelleen.
 The rig is still not answering: check that it is switched on and the link settings	Radio ei vieläkään vastaa: tarkista, että se on päällä, sekä yhteyden asetukset
 SDRLink: no link with OmniRig	SDRLink: ei yhteyttä OmniRigiin
-Last message: 	Viimeisin viesti: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink siirtyy tämän istunnon ajaksi tilaan ”Ei yhteyttä” (WebSDR:ää voi yhä käyttää yksinään). Seuraavalla käynnistyskerralla valintaruutu ”Yhdistä automaattisesti käynnistettäessä” yrittää yhdistää uudelleen.
 Things to try:	Kokeile näitä:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Käytä OmniRigin versiota 1 (VE3NEA:n OmniRig 1.x), ladattavissa alla olevalta sivulta.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Sulje OmniRig ja SDRLink ja käynnistä sitten molemmat uudelleen järjestelmänvalvojana: napsauta ohjelmaa hiiren oikealla painikkeella ja valitse ”Suorita järjestelmänvalvojana”.
 SDRLink is currently running as administrator.	SDRLink on nyt käynnissä järjestelmänvalvojana.
 SDRLink is not currently running as administrator.	SDRLink ei ole nyt käynnissä järjestelmänvalvojana.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. Tarkista OmniRigissä (Rig 1 tai Rig 2, SDRLinkissä valittu) radion malli, COM-portti ja nopeus; mikään muu ohjelma ei saa käyttää tätä COM-porttia.
+Then click “Connect”.	Napsauta sitten ”Yhdistä”.
 Then click the “Connecting...” button to stop, then click “Connect”.	Napsauta sitten painiketta ”Yhdistetään...” keskeyttääksesi ja sen jälkeen ”Yhdistä”.
 Link lost: the rig has not answered for {0} s	Yhteys menetetty: radio ei ole vastannut {0} s:iin
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink ei saa yhteyttä radioon OmniRigin kautta (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Haetaan… {0} s
 Searching for the mode being heard ({0} s at most)…	Haetaan kuultavaa lähetelajia (enintään {0} s)…
 Mode found: {0} ({1})	Lähetelaji löytyi: {0} ({1})
 BW:	KL:
+No	Ei
+Yes	Kyllä
  (right-click: position of the buttons)	 (hiiren kakkospainike: painikkeiden sijainti)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Jaa taajuus: kopioi leikepöydälle linkin tähän WebSDR:ään tällä taajuudella ja moodilla. Linkki avaa SDRLinkin samaan kohtaan tai tarjoaa kuuntelun selaimessa tai SDRLinkin latauksen
 Zoom in the WebSDR page	Suurenna WebSDR-sivua

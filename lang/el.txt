@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: δεν είναι δυ
 Colour when the equalizer is off	Χρώμα όταν ο ισοσταθμιστής είναι κλειστός
 Colour when the equalizer is on	Χρώμα όταν ο ισοσταθμιστής είναι ανοιχτός
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	Ισοσταθμιστής 10 ζωνών. Κλικ: λήψη (WebSDR και πομποδέκτης που ακούγονται στο PC). Δεξί κλικ: λήψη ή εκπομπή (μικρόφωνο PC προς τον πομποδέκτη, με πύλη θορύβου και συμπιεστή / περιοριστή), χρώματα κουμπιού
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Ο πομποδέκτης δεν απαντά: το SDRLink περνά σε «Αποσυνδέθηκε» για αυτή τη συνεδρία (το WebSDR μπορεί να χρησιμοποιηθεί και μόνο του).
+Last message: 	Τελευταίο μήνυμα: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Ελέγξτε ότι ο πομποδέκτης είναι αναμμένος και τις ρυθμίσεις σύνδεσης, και μετά κάντε κλικ στο «Σύνδεση». Στην επόμενη εκκίνηση, το πλαίσιο «Αυτόματη σύνδεση κατά την εκκίνηση» θα προσπαθήσει ξανά να συνδεθεί.
 The rig is still not answering: check that it is switched on and the link settings	Ο πομποδέκτης εξακολουθεί να μην απαντά: ελέγξτε ότι είναι αναμμένος και τις ρυθμίσεις σύνδεσης
 SDRLink: no link with OmniRig	SDRLink: καμία σύνδεση με το OmniRig
-Last message: 	Τελευταίο μήνυμα: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	Το SDRLink περνά σε «Αποσυνδέθηκε» για αυτή τη συνεδρία (το WebSDR μπορεί να χρησιμοποιηθεί και μόνο του). Στην επόμενη εκκίνηση, το πλαίσιο «Αυτόματη σύνδεση κατά την εκκίνηση» θα προσπαθήσει ξανά να συνδεθεί.
 Things to try:	Τι να δοκιμάσετε:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Χρησιμοποιήστε την έκδοση 1 του OmniRig (OmniRig 1.x του VE3NEA), διαθέσιμη από την παρακάτω σελίδα.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Κλείστε το OmniRig και το SDRLink και ξεκινήστε ξανά και τα δύο ως διαχειριστής: δεξί κλικ στο πρόγραμμα και μετά «Εκτέλεση ως διαχειριστής».
 SDRLink is currently running as administrator.	Το SDRLink εκτελείται αυτή τη στιγμή ως διαχειριστής.
 SDRLink is not currently running as administrator.	Το SDRLink δεν εκτελείται αυτή τη στιγμή ως διαχειριστής.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. Στο OmniRig (Rig 1 ή Rig 2, αυτό που επιλέχθηκε στο SDRLink), ελέγξτε το μοντέλο του πομποδέκτη, τη θύρα COM και την ταχύτητα· κανένα άλλο πρόγραμμα δεν πρέπει να χρησιμοποιεί αυτή τη θύρα COM.
+Then click “Connect”.	Μετά κάντε κλικ στο «Σύνδεση».
 Then click the “Connecting...” button to stop, then click “Connect”.	Έπειτα κάντε κλικ στο κουμπί «Σύνδεση...» για διακοπή και μετά στο «Σύνδεση».
 Link lost: the rig has not answered for {0} s	Η σύνδεση χάθηκε: ο πομποδέκτης δεν απαντά εδώ και {0} s
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	Το SDRLink δεν μπορεί να επικοινωνήσει με τον πομποδέκτη μέσω του OmniRig (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Αναζήτηση… {0} s
 Searching for the mode being heard ({0} s at most)…	Αναζήτηση του τρόπου που ακούγεται (το πολύ {0} s)…
 Mode found: {0} ({1})	Βρέθηκε τρόπος: {0} ({1})
 BW:	ΕΖ:
+No	Όχι
+Yes	Ναι
  (right-click: position of the buttons)	 (δεξί κλικ: θέση των κουμπιών)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Κοινοποίηση συχνότητας: αντιγράφει στο πρόχειρο έναν σύνδεσμο προς αυτό το WebSDR, με αυτή τη συχνότητα και λειτουργία. Ο σύνδεσμος ανοίγει το SDRLink στο ίδιο σημείο ή προτείνει ακρόαση στον περιηγητή ή λήψη του SDRLink
 Zoom in the WebSDR page	Μεγέθυνση της σελίδας του WebSDR

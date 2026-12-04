@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diverzita: druhý WebSDR sa nedá
 Colour when the equalizer is off	Farba pri vypnutom ekvalizéri
 Colour when the equalizer is on	Farba pri zapnutom ekvalizéri
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10-pásmový ekvalizér. Kliknutie: príjem (WebSDR a transceiver počuteľný na PC). Pravé tlačidlo: príjem alebo vysielanie (mikrofón počítača k transceiveru, so šumovou bránou a kompresorom / limiterom), farby tlačidla
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Transceiver neodpovedá: SDRLink prechádza pre túto reláciu do stavu „Odpojené“ (WebSDR sa dá ďalej používať samostatne).
+Last message: 	Posledná správa: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Skontrolujte, či je transceiver zapnutý, a nastavenie spojenia, potom kliknite na „Pripojiť“. Pri ďalšom spustení sa začiarkavacie políčko „Automaticky pripojiť pri štarte“ pokúsi znova pripojiť.
 The rig is still not answering: check that it is switched on and the link settings	Transceiver stále neodpovedá: skontrolujte, či je zapnutý, a nastavenie spojenia
 SDRLink: no link with OmniRig	SDRLink: žiadne spojenie s OmniRig
-Last message: 	Posledná správa: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink prechádza pre túto reláciu do stavu „Odpojené“ (WebSDR sa dá ďalej používať samostatne). Pri ďalšom spustení sa začiarkavacie políčko „Automaticky pripojiť pri štarte“ pokúsi znova pripojiť.
 Things to try:	Čo skúsiť:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Použite verziu 1 programu OmniRig (OmniRig 1.x od VE3NEA), na stiahnutie na stránke nižšie.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Zatvorte OmniRig aj SDRLink a spustite ich znova oba ako správca: pravé tlačidlo na programe, potom „Spustiť ako správca“.
 SDRLink is currently running as administrator.	SDRLink teraz beží ako správca.
 SDRLink is not currently running as administrator.	SDRLink teraz nebeží ako správca.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. V OmniRig (Rig 1 alebo Rig 2, ten zvolený v SDRLink) skontrolujte model transceivera, port COM a rýchlosť; žiadny iný program nesmie tento port COM používať.
+Then click “Connect”.	Potom kliknite na „Pripojiť“.
 Then click the “Connecting...” button to stop, then click “Connect”.	Potom kliknite na tlačidlo „Pripája sa...“ na zastavenie a potom na „Pripojiť“.
 Link lost: the rig has not answered for {0} s	Spojenie stratené: transceiver neodpovedá už {0} s
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink nedokáže komunikovať s transceiverom cez OmniRig (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Hľadá sa… {0} s
 Searching for the mode being heard ({0} s at most)…	Hľadá sa počutý druh prevádzky (najviac {0} s)…
 Mode found: {0} ({1})	Nájdený druh prevádzky: {0} ({1})
 BW:	ŠP:
+No	Nie
+Yes	Áno
  (right-click: position of the buttons)	 (pravé tlačidlo: poloha tlačidiel)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Zdieľať frekvenciu: skopíruje do schránky odkaz na tento WebSDR s touto frekvenciou a režimom. Odkaz otvorí SDRLink na rovnakom mieste, alebo ponúkne počúvanie v prehliadači či stiahnutie SDRLink
 Zoom in the WebSDR page	Zväčšiť stránku WebSDR

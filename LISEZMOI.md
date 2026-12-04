@@ -98,7 +98,14 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 - **Connexion...** (orange) : la liaison est lancée mais le poste n'a pas encore répondu, ou ne répond plus. Un clic arrête la tentative.
 - **Déconnecter** : le poste répond vraiment ; un clic coupe la liaison.
 - La liaison est contrôlée **15 s après « Connecter », puis chaque minute**. Si le poste ne répond pas, la barre d'état le dit avec le dernier message d'erreur. Une liaison figée (OmniRig ou port COM qui ne répond plus) est vue perdue : « Liaison perdue : le poste ne répond plus depuis X s », le bouton repasse à « Connexion... » puis revient seul à « Déconnecter » quand le poste répond de nouveau. Chaque problème est noté dans le journal.
-- **Avec OmniRig**, si le poste ne répond pas, une **fenêtre d'aide** s'ouvre au premier plan (une fois par connexion, sans bloquer SDRLink) : utiliser **OmniRig version 1**, relancer **OmniRig et SDRLink en mode administrateur** (elle indique si SDRLink l'est déjà), vérifier dans OmniRig le modèle, le port COM et la vitesse ; avec le lien vers la page d'OmniRig.
+- **Connexion auto au démarrage sans réponse** (depuis la 1.65) : si le poste ne répond pas au premier contrôle (15 s), SDRLink passe en **« déconnecté » pour cette session** (le WebSDR reste utilisable seul) et l'explique dans un message, avec le dernier message d'erreur. La case **Connexion auto au démarrage** reste cochée : le prochain démarrage réessaie. Pour réessayer tout de suite : **Connecter**.
+- **Avec OmniRig**, si le poste ne répond pas, une **fenêtre d'aide** s'ouvre (une fois par connexion, sans bloquer SDRLink) : utiliser **OmniRig version 1**, relancer **OmniRig et SDRLink en mode administrateur** (elle indique si SDRLink l'est déjà), vérifier dans OmniRig le modèle, le port COM et la vitesse ; avec le lien vers la page d'OmniRig.
+
+### Fenêtres jamais bloquantes (depuis la 1.65)
+
+- Aucune fenêtre ouverte par SDRLink n'empêche de cliquer dans la fenêtre principale ni de **fermer SDRLink** : messages, réglages (Conf scan…), choix d'un fichier.
+- Les **messages** (liaison avec le poste, Hamlib, mise à jour…) s'ouvrent **au milieu de SDRLink, sur son écran** ; on peut les déplacer ailleurs. Sans réponse, ils se ferment **seuls au bout de 2 minutes**. Les fenêtres de réglage, elles, ne se ferment jamais seules.
+- Si la fermeture reste bloquée (pilote du poste qui ne répond plus), SDRLink s'arrête quand même au bout de 15 s. Si la fenêtre ne répond plus pendant 10 s, le journal le note (« Fenêtre de SDRLink figée »).
 
 ### VFO A ou B (depuis la 1.49)
 
@@ -831,7 +838,7 @@ Bouton **Traduction**, sur la ligne de son juste après EQ. La parole reçue est
 - Par les **autres interfaces** :
   - **Hamlib** : `L PREAMP`, d'après la liste de préamplis donnée par rigctld, seulement pour un poste de la liste ci-dessus (IPO2 du FTdx5000 non disponible par Hamlib) ;
   - **OmniRig** : la commande du modèle choisi dans OmniRig est envoyée telle quelle (Icom : adresse CI-V par défaut du modèle) ;
-  - **Ham Radio Deluxe** : HRD n'a pas de commande préampli ; SDRLink utilise la liste déroulante ou les boutons de préampli de la fenêtre HRD du poste (IPO, AMP 1, AMP 2, P.AMP… ; sur le **FT-2000**, les boutons **Pre 1** et **Pre 2** : IPO = les deux éteints, AMP1 = Pre 1, AMP2 = Pre 2), trouvés à la connexion et notés dans le journal. Pour aller en AMP1 ou AMP2, seul le bouton voulu est allumé, l'autre n'est **jamais** éteint (HRD peut le laisser affiché allumé ; l'éteindre renverrait le poste en IPO) : AMP1 ↔ AMP2 passe directement, sans IPO entre les deux. Seul le retour en IPO éteint le bouton allumé (correctif repris de WSJT-WWA, vérifié sur le FT-2000). L'état des boutons est lu avant d'écrire, puis relu à +0,5 s, +1,5 s et +3 s et renvoyé si le poste a rechargé sa mémoire de préampli par bande après le changement de fréquence ;
+  - **Ham Radio Deluxe** : HRD n'a pas de commande préampli ; SDRLink utilise la liste déroulante ou les boutons de préampli de la fenêtre HRD du poste (IPO, AMP 1, AMP 2, P.AMP… ; sur le **FT-2000**, les boutons **Pre 1** et **Pre 2** : IPO = les deux éteints, AMP1 = Pre 1, AMP2 = Pre 2), trouvés à la connexion et notés dans le journal. Pour aller en AMP1 ou AMP2, seul le bouton voulu est allumé, l'autre n'est **jamais** éteint (HRD peut le laisser affiché allumé ; l'éteindre renverrait le poste en IPO) : AMP1 ↔ AMP2 passe directement, sans IPO entre les deux. Seul le retour en IPO éteint le bouton allumé (vérifié sur le FT-2000). L'état des boutons est lu avant d'écrire, puis relu à +0,5 s, +1,5 s et +3 s et renvoyé si le poste a rechargé sa mémoire de préampli par bande après le changement de fréquence ;
   - **TCI** (ExpertSDR, Thetis…) : le protocole TCI (jusqu'à la version 2.1) ne contient pas de commande de préampli : rien n'est envoyé.
 - **Commandes relevées dans HRD 6.8** (tables internes du programme) et identiques aux manuels : FT-2000 « Pre 1 » = `PA01;`, « Pre 2 » = `PA02;`, les deux éteints = `PA00;` (IPO) ; FTdx5000 liste « IPO 1, Amp 1, Amp 2, IPO 2 » = `PA00;` `PA01;` `PA02;` `PA03;` (récepteur B : `PA10;`…`PA13;`) ; Kenwood « Pre » = `PA0;` / `PA1;` ; TS-990 « Pre (MAIN) » = `PA00;` / `PA01;`. Le serveur IP de HRD n'a pas de commande CAT brute : SDRLink passe par ces boutons et listes, reconnus par leur nom ou par leurs choix (IPO, Amp, P.AMP, Pre).
 - Si le poste ou l'interface ne permet pas de changer le préampli, la mémoire est rappelée sans lui et la barre d'état le dit.
@@ -1081,6 +1088,9 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.65**
+  - **Connexion auto au démarrage** sans réponse du poste : déconnecté pour la session, nouvel essai au prochain démarrage.
+  - **Fenêtres jamais bloquantes** : SDRLink reste cliquable et se ferme toujours ; messages sur l'écran de SDRLink, fermés seuls au bout de 2 minutes.
 - **1.64**
   - **Squelch FM** du WebSDR : clic droit sur le bouton FM, curseur de 0 à 10 réglable à la molette.
   - **Scan, synchro désactivée** : ni l'émission ni la fréquence du poste ne l'arrêtent.
@@ -1175,7 +1185,7 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
   - Bouton **Panneau de commande** : le panneau (de la ligne Interface à la ligne des Mute) passe du haut de la fenêtre à sous la page du WebSDR, et inversement ; la barre d'état reste en bas, la position est retenue.
 - **1.34**
   - **Liaison avec le poste vérifiée** : le bouton affiche « Connexion... » (orange) tant que le poste n'a pas répondu, « Déconnecter » seulement quand il répond ; contrôle 15 s après la connexion puis chaque minute, liaison figée détectée.
-  - **Aide OmniRig** au premier plan si le poste ne répond pas (OmniRig version 1, mode administrateur pour OmniRig et SDRLink).
+  - **Aide OmniRig** si le poste ne répond pas (OmniRig version 1, mode administrateur pour OmniRig et SDRLink).
 - **1.33**
   - Bouton **Look ▾** : 7 allures de boutons au choix (Classique, Win3.11, Néon IA, Moderne, Verre, Terminal, Métal), sans changer la taille des boutons.
 - **1.32**

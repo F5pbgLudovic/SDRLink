@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: zweiter WebSDR lässt 
 Colour when the equalizer is off	Farbe bei ausgeschaltetem Equalizer
 Colour when the equalizer is on	Farbe bei eingeschaltetem Equalizer
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10-Band-Equalizer. Klick: Empfang (WebSDR und Funkgerät, am PC gehört). Rechtsklick: Empfang oder Senden (PC-Mikrofon zum Funkgerät, mit Noise-Gate und Kompressor / Limiter), Farben der Schaltfläche
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Das Funkgerät antwortet nicht: SDRLink wechselt für diese Sitzung zu „Getrennt“ (der WebSDR bleibt allein nutzbar).
+Last message: 	Letzte Meldung: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Prüfen Sie, ob das Funkgerät eingeschaltet ist, und die Verbindungseinstellungen, und klicken Sie dann auf „Verbinden“. Beim nächsten Start versucht das Kästchen „Beim Start automatisch verbinden“ erneut die Verbindung.
 The rig is still not answering: check that it is switched on and the link settings	Das Funkgerät antwortet immer noch nicht: prüfen Sie, ob es eingeschaltet ist, und die Verbindungseinstellungen
 SDRLink: no link with OmniRig	SDRLink: keine Verbindung mit OmniRig
-Last message: 	Letzte Meldung: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink wechselt für diese Sitzung zu „Getrennt“ (der WebSDR bleibt allein nutzbar). Beim nächsten Start versucht das Kästchen „Beim Start automatisch verbinden“ erneut die Verbindung.
 Things to try:	Zum Ausprobieren:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Verwenden Sie Version 1 von OmniRig (OmniRig 1.x von VE3NEA), erhältlich auf der Seite unten.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Schließen Sie OmniRig und SDRLink und starten Sie beide erneut als Administrator: Rechtsklick auf das Programm, dann „Als Administrator ausführen“.
 SDRLink is currently running as administrator.	SDRLink läuft gerade als Administrator.
 SDRLink is not currently running as administrator.	SDRLink läuft gerade nicht als Administrator.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. Prüfen Sie in OmniRig (Rig 1 oder Rig 2, das in SDRLink gewählte) das Funkgerätemodell, den COM-Port und die Baudrate; kein anderes Programm darf diesen COM-Port verwenden.
+Then click “Connect”.	Klicken Sie dann auf „Verbinden“.
 Then click the “Connecting...” button to stop, then click “Connect”.	Klicken Sie dann auf die Schaltfläche „Verbinden...“, um abzubrechen, und danach auf „Verbinden“.
 Link lost: the rig has not answered for {0} s	Verbindung verloren: das Funkgerät antwortet seit {0} s nicht mehr
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink kann über OmniRig nicht mit dem Funkgerät kommunizieren (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Suche… {0} s
 Searching for the mode being heard ({0} s at most)…	Suche nach der gehörten Betriebsart (höchstens {0} s)…
 Mode found: {0} ({1})	Betriebsart gefunden: {0} ({1})
 BW:	BB:
+No	Nein
+Yes	Ja
  (right-click: position of the buttons)	 (Rechtsklick: Position der Schaltflächen)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Frequenz teilen: kopiert einen Link zu diesem WebSDR mit dieser Frequenz und Betriebsart in die Zwischenablage. Der Link öffnet SDRLink an derselben Stelle oder bietet an, im Browser zu hören oder SDRLink herunterzuladen
 Zoom in the WebSDR page	WebSDR-Seite vergrößern

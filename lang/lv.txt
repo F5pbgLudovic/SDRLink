@@ -654,15 +654,19 @@ Diversity: cannot open the second WebSDR ({0})	Diversity: otro WebSDR nevar atv�
 Colour when the equalizer is off	Krāsa, kad ekvalaizers izslēgts
 Colour when the equalizer is on	Krāsa, kad ekvalaizers ieslēgts
 10-band equalizer. Click: receive (WebSDR and rig heard on the PC). Right-click: receive or transmit (PC microphone to the rig, with noise gate and compressor / limiter), button colours	10 joslu ekvalaizers. Klikšķis: uztveršana (WebSDR un raiduztvērējs, kas dzirdams datorā PC). Labais klikšķis: uztveršana vai raidīšana (datora mikrofons uz raiduztvērēju, ar trokšņu vārtiem un kompresoru / limitētāju), pogas krāsas
+The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).	Raidītājs neatbild: SDRLink šai sesijai pāriet stāvoklī “Atvienots” (WebSDR joprojām var lietot atsevišķi).
+Last message: 	Pēdējais ziņojums: 
+Check that the rig is switched on and the link settings, then click “Connect”. At the next start, the “Auto-connect at startup” box will try to connect again.	Pārbaudiet, vai raidītājs ir ieslēgts, un savienojuma iestatījumus, pēc tam noklikšķiniet uz “Savienot”. Nākamajā startēšanā izvēles rūtiņa “Autom. savienot startējot” atkal mēģinās izveidot savienojumu.
 The rig is still not answering: check that it is switched on and the link settings	Raidītājs joprojām neatbild: pārbaudiet, vai tas ir ieslēgts, un savienojuma iestatījumus
 SDRLink: no link with OmniRig	SDRLink: nav savienojuma ar OmniRig
-Last message: 	Pēdējais ziņojums: 
+SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own). At the next start, the “Auto-connect at startup” box will try to connect again.	SDRLink šai sesijai pāriet stāvoklī “Atvienots” (WebSDR joprojām var lietot atsevišķi). Nākamajā startēšanā izvēles rūtiņa “Autom. savienot startējot” atkal mēģinās izveidot savienojumu.
 Things to try:	Ko izmēģināt:
 1. Use version 1 of OmniRig (OmniRig 1.x by VE3NEA), available from the page below.	1. Izmantojiet OmniRig 1. versiju (OmniRig 1.x no VE3NEA), kas pieejama zemāk norādītajā lapā.
 2. Close OmniRig and SDRLink, then start both of them again as administrator: right-click the program, then “Run as administrator”.	2. Aizveriet OmniRig un SDRLink, pēc tam palaidiet abus vēlreiz kā administrators: labais klikšķis uz programmas, pēc tam “Palaist kā administratoram”.
 SDRLink is currently running as administrator.	SDRLink pašlaik darbojas kā administrators.
 SDRLink is not currently running as administrator.	SDRLink pašlaik nedarbojas kā administrators.
 3. In OmniRig (Rig 1 or Rig 2, the one chosen in SDRLink), check the rig model, the COM port and the baud rate; no other program may use this COM port.	3. OmniRig (Rig 1 vai Rig 2, tas, kas izvēlēts SDRLink) pārbaudiet raidītāja modeli, COM portu un ātrumu; neviena cita programma nedrīkst izmantot šo COM portu.
+Then click “Connect”.	Pēc tam noklikšķiniet uz “Savienot”.
 Then click the “Connecting...” button to stop, then click “Connect”.	Pēc tam noklikšķiniet uz pogas “Savieno...”, lai apturētu, un pēc tam uz “Savienot”.
 Link lost: the rig has not answered for {0} s	Savienojums zaudēts: raidītājs neatbild jau {0} s
 SDRLink cannot talk to the rig through OmniRig (Rig {0}).	SDRLink nevar sazināties ar raidītāju caur OmniRig (Rig {0}).
@@ -739,6 +743,8 @@ Searching… {0} s	Meklē… {0} s
 Searching for the mode being heard ({0} s at most)…	Meklē dzirdamo darba veidu (ne ilgāk kā {0} s)…
 Mode found: {0} ({1})	Atrasts darba veids: {0} ({1})
 BW:	JP:
+No	Nē
+Yes	Jā
  (right-click: position of the buttons)	 (labais klikšķis: pogu novietojums)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Kopīgot frekvenci: starpliktuvē nokopē saiti uz šo WebSDR ar šo frekvenci un režīmu. Saite atver SDRLink tajā pašā vietā vai piedāvā klausīties pārlūkā vai lejupielādēt SDRLink
 Zoom in the WebSDR page	Palielināt WebSDR lapu
