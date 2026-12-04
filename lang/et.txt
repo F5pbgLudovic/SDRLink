@@ -263,6 +263,7 @@ Classic	Klassikaline
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Ühenda: käivitab ühenduse raadiojaamaga. „Ühendamine...“: jaam ei vasta veel (klõps: peata). „Katkesta“: jaam vastab; ühendust kontrollitakse iga minut (paremklõps: nupu värvid)
 Cannot open the log: 	Logi ei saa avada: 
 Resize keeping the proportions	Muuda suurust proportsioone säilitades
+Prevent the computer screen from going to sleep	Ära lase arvuti ekraanil puhkerežiimi minna
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Nuppude stiil: Klassikaline, Win3.11, TI neoon, Moodne, Klaas, Terminal või Metall (paremklõps: nupu värv)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Paigutab juhtpaneeli (reast Liides kuni Mute-reani) akna ülaossa või WebSDR-i lehe alla; olekuriba jääb alla (paremklõps: nupu värv)
 Check for updates	Kontrolli uuendusi
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Raadio
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Arvuti ekraan ei lähe puhkerežiimi, kuni SDRLink on avatud
+Screen sleep handed back to Windows, as before	Ekraani puhkerežiim antud tagasi Windowsile, nagu enne
 Colour when decoding is off	Värv, kui dekodeerimine on väljas
 Colour when decoding is on	Värv, kui dekodeerimine on sees
 Colour while a signal is being received	Värv signaali vastuvõtu ajal

@@ -263,6 +263,7 @@ Classic	Clasic
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Conectare: pornește legătura cu stația. „Conectare...”: stația nu răspunde încă (clic: oprire). „Deconectare”: stația răspunde; legătura este verificată în fiecare minut (clic dreapta: culorile butonului)
 Cannot open the log: 	Nu se poate deschide jurnalul: 
 Resize keeping the proportions	Redimensionare cu păstrarea proporțiilor
+Prevent the computer screen from going to sleep	Împiedică trecerea ecranului calculatorului în repaus
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Aspectul butoanelor: Clasic, Win3.11, Neon IA, Modern, Sticlă, Terminal sau Metal (clic dreapta: culoarea butonului)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Pune panoul de comandă (de la rândul Interfață la rândul Mute) în partea de sus a ferestrei sau sub pagina WebSDR; bara de stare rămâne jos (clic dreapta: culoarea butonului)
 Check for updates	Caută actualizări
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Stație
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Ecranul calculatorului nu va trece în repaus cât timp SDRLink este deschis
+Screen sleep handed back to Windows, as before	Repausul ecranului redat Windows, ca înainte
 Colour when decoding is off	Culoare cu decodarea oprită
 Colour when decoding is on	Culoare cu decodarea pornită
 Colour while a signal is being received	Culoare în timpul recepției unui semnal

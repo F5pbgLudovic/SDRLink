@@ -263,6 +263,7 @@ Classic	Klassiek
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Verbinden: start de verbinding met de transceiver. "Verbinden...": de transceiver antwoordt nog niet (klik: stoppen). "Verbreken": de transceiver antwoordt; de verbinding wordt elke minuut gecontroleerd (rechtsklik: kleuren van de knop)
 Cannot open the log: 	Kan het logboek niet openen: 
 Resize keeping the proportions	Formaat wijzigen met behoud van verhoudingen
+Prevent the computer screen from going to sleep	Voorkomen dat het computerscherm in slaapstand gaat
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Stijl van de knoppen: Klassiek, Win3.11, AI-neon, Modern, Glas, Terminal of Metaal (rechtsklik: kleur van de knop)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Zet het bedieningspaneel (van de regel Interface tot de Mute-regel) bovenaan het venster of onder de WebSDR-pagina; de statusbalk blijft onderaan (rechtsklik: kleur van de knop)
 Check for updates	Controleren op updates
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Het computerscherm gaat niet in slaapstand zolang SDRLink open is
+Screen sleep handed back to Windows, as before	Slaapstand van het scherm teruggegeven aan Windows, zoals voorheen
 Colour when decoding is off	Kleur bij uitgeschakeld decoderen
 Colour when decoding is on	Kleur bij ingeschakeld decoderen
 Colour while a signal is being received	Kleur tijdens ontvangst van een signaal

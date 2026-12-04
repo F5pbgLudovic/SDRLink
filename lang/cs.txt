@@ -263,6 +263,7 @@ Classic	Klasický
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Připojit: spustí spojení s transceiverem. „Připojování...“: transceiver zatím neodpovídá (klik: zastavit). „Odpojit“: transceiver odpovídá; spojení se kontroluje každou minutu (pravé tlačítko: barvy tlačítka)
 Cannot open the log: 	Nelze otevřít deník: 
 Resize keeping the proportions	Měnit velikost se zachováním proporcí
+Prevent the computer screen from going to sleep	Zabránit přechodu obrazovky počítače do režimu spánku
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Vzhled tlačítek: Klasický, Win3.11, Neon AI, Moderní, Sklo, Terminal nebo Kov (pravé tlačítko: barva tlačítka)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Umístí ovládací panel (od řádku Rozhraní po řádek Mute) nahoru do okna nebo pod stránku WebSDR; stavový řádek zůstává dole (pravé tlačítko: barva tlačítka)
 Check for updates	Kontrolovat aktualizace
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Obrazovka počítače nepřejde do režimu spánku, dokud je SDRLink otevřený
+Screen sleep handed back to Windows, as before	Uspávání obrazovky vráceno Windows, jako dříve
 Colour when decoding is off	Barva při vypnutém dekódování
 Colour when decoding is on	Barva při zapnutém dekódování
 Colour while a signal is being received	Barva při příjmu signálu

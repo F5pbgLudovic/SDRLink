@@ -174,7 +174,7 @@ namespace SDRLink
             };
             Shown += delegate
             {
-                ApplyView(); InitProportions(); UpdateMicRoute(); FirstRunSearch(); if (settings.CheckUpdates) CheckForUpdate(); UpdateFreeDv();
+                ApplyView(); InitProportions(); if (settings.KeepAwake) ApplyKeepAwake(true); UpdateMicRoute(); FirstRunSearch(); if (settings.CheckUpdates) CheckForUpdate(); UpdateFreeDv();
                 if (Program.JustUpdated)
                 {
                     Log.Write("Mise à jour automatique : V" + Program.Version + " démarrée");
@@ -196,6 +196,7 @@ namespace SDRLink
                 // 1.65 : plus aucune question à poser ; si la suite reste bloquée (pilote du poste), arrêt forcé au bout de 15 s.
                 closingApp = true;
                 StartExitWatchdog();
+                ApplyKeepAwake(false);   // 1.66 : veille de l'écran rendue à Windows comme avant
                 StopDiversity(null);   // sons rendus à chaque réception avant de fermer
                 Disconnect();
                 StopRigMonitor();
@@ -329,10 +330,15 @@ namespace SDRLink
             ToolStripMenuItem propItem = new ToolStripMenuItem();
             propItem.Click += delegate { SetKeepProportions(!settings.KeepProportions); };
             lookMenu.Items.Add(propItem);
+            ToolStripMenuItem awakeItem = new ToolStripMenuItem();
+            awakeItem.Click += delegate { SetKeepAwake(!settings.KeepAwake); };
+            lookMenu.Items.Add(awakeItem);
             lookMenu.Opening += delegate
             {
                 propItem.Text = Lang.T("Redimensionner en conservant les proportions", "Resize keeping the proportions");
                 propItem.Checked = settings.KeepProportions;
+                awakeItem.Text = Lang.T("Empêcher l'écran de l'ordinateur de passer en veille", "Prevent the computer screen from going to sleep");
+                awakeItem.Checked = settings.KeepAwake;
                 for (int i = 0; i < Looks.Count; i++)
                 {
                     ToolStripMenuItem it = (ToolStripMenuItem)lookMenu.Items[i];
@@ -1676,6 +1682,12 @@ namespace SDRLink
             numOffset.Value = settings.OffsetHz;
             FillFavListCombo();
             RefillUrlCombo();
+            // 1.66 : lancé sur une page vide « about:blank » : on passe directement sur le WebSDR de Wessex.
+            if (string.Equals((settings.LastUrl ?? "").Trim(), "about:blank", StringComparison.OrdinalIgnoreCase))
+            {
+                Log.Write("Dernière page « about:blank » : WebSDR de Wessex à la place");
+                settings.LastUrl = Settings.WessexUrl;
+            }
             cbUrl.Text = settings.LastUrl;
             ApplyUrlMask();
             UpdateDiv2Combo();

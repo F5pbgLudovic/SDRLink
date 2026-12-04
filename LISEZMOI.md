@@ -264,6 +264,7 @@ Bouton **Pseudo/Call** (1re ligne, après Import/Export) : nom ou indicatif donn
     - un WebSDR déjà présent dans sa liste n'est pas ajouté une seconde fois. Le message final donne le nombre importé par liste.
     - le volume est repris d'un export SDRLink (HTML ou CSV) ; Firefox ne le garde pas.
 - Les favoris de départ comprennent les annuaires websdr.org, KiwiSDR et OpenWebRX, ainsi que Twente, Wessex et French Alps.
+- Si SDRLink démarre sur une page vide (« about:blank »), il ouvre directement le WebSDR de **Wessex** (depuis la 1.66).
 
 ## Rechercher des WebSDR
 
@@ -432,6 +433,7 @@ La case **Mode sombre**, à droite de « Ouvrir le journal », passe toute l'int
   - **Métal** : alu brossé en léger relief.
   - Les couleurs qui ont un sens restent visibles dans tous les looks (PTT en émission, mode actif, Scan, REC, couleurs choisies au clic droit) ; le look suit le mode sombre ou clair et la palette. Le choix est retenu au prochain lancement et suit l'export des réglages.
   - **Redimensionner en conservant les proportions** (depuis la 1.58, en bas du menu, non coché au départ) : la fenêtre garde le **rapport largeur / hauteur de l'écran** quand on tire un bord ou un coin, et **tout son contenu suit sa taille** : texte, boutons, listes, espacements et page du WebSDR. On obtient l'affichage plein écran en plus petit, avec les lignes de boutons repliées aux mêmes endroits. En plein écran, tout revient à 100 %. La fenêtre ne descend pas sous 30 % de l'écran. L'option ne joue qu'en affichage normal (pas en réduit, mini ou ptt) ; « Taille du texte… » et le zoom choisi pour chaque WebSDR s'y ajoutent. Vers 50 % de l'écran ou moins, le texte devient très petit (les bords des boutons et les cases à cocher de Windows ne rétrécissent pas) et une ligne peut se replier plutôt que d'être coupée. Décochée : comportement d'avant.
+  - **Empêcher l'écran de l'ordinateur de passer en veille** (depuis la 1.66, sous la ligne précédente, non coché au départ) : tant que SDRLink est ouvert, Windows n'éteint plus l'écran, ne met plus l'ordinateur en veille et ne lance plus l'écran de veille (coupé pour la session seulement, aucun réglage de Windows n'est modifié). Décochée, ou SDRLink fermé : la veille revient exactement comme avant la coche. Le choix est retenu au prochain lancement.
 - **Panneau de commande** (depuis la 1.35), juste après Look : chaque clic fait passer le **panneau de commande** (de la ligne « Interface : » jusqu'à la ligne des Mute comprise) du **haut de la fenêtre** à **sous la page du WebSDR**, et inversement. Le bouton garde toujours le même nom. La **barre d'état reste tout en bas**. La page n'est pas rechargée (le son continue). Les affichages réduit et mini fonctionnent aussi avec le panneau en bas (réduit : la page en haut, puis Synchro, PTT et WebSDR/Mute). La position est retenue au prochain lancement et suit l'export des réglages.
 
 ## Couleurs des boutons (clic droit)
@@ -1088,6 +1090,9 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.66**
+  - **Look > Empêcher l'écran de l'ordinateur de passer en veille** (non coché au départ) ; décoché : veille rendue comme avant.
+  - Démarrage sur une page vide (« about:blank ») : WebSDR de Wessex à la place.
 - **1.65**
   - **Connexion auto au démarrage** sans réponse du poste : déconnecté pour la session, nouvel essai au prochain démarrage.
   - **Fenêtres jamais bloquantes** : SDRLink reste cliquable et se ferme toujours ; messages sur l'écran de SDRLink, fermés seuls au bout de 2 minutes.

@@ -263,6 +263,7 @@ Classic	Klassinen
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Yhdistä: käynnistää yhteyden radioon. ”Yhdistetään...”: radio ei vielä vastaa (napsautus: keskeytä). ”Katkaise”: radio vastaa; yhteys tarkistetaan minuutin välein (hiiren oikea painike: painikkeen värit)
 Cannot open the log: 	Lokia ei voi avata: 
 Resize keeping the proportions	Muuta kokoa mittasuhteet säilyttäen
+Prevent the computer screen from going to sleep	Estä tietokoneen näyttöä siirtymästä lepotilaan
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Painikkeiden tyyli: Klassinen, Win3.11, Tekoälyneon, Moderni, Lasi, Terminal tai Metalli (hiiren oikea painike: painikkeen väri)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Sijoittaa ohjauspaneelin (Liitäntä-riviltä Mute-riville) ikkunan yläosaan tai WebSDR-sivun alle; tilarivi pysyy alhaalla (hiiren oikea painike: painikkeen väri)
 Check for updates	Tarkista päivitykset
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Radio
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Tietokoneen näyttö ei siirry lepotilaan, kun SDRLink on auki
+Screen sleep handed back to Windows, as before	Näytön lepotila palautettu Windowsille, kuten ennen
 Colour when decoding is off	Väri dekoodauksen ollessa pois päältä
 Colour when decoding is on	Väri dekoodauksen ollessa päällä
 Colour while a signal is being received	Väri signaalin vastaanoton aikana

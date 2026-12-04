@@ -263,6 +263,7 @@ Classic	Klassisk
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Anslut: startar förbindelsen med radion. ”Ansluter...”: radion svarar inte än (klick: stoppa). ”Koppla från”: radion svarar; förbindelsen kontrolleras varje minut (högerklick: knappens färger)
 Cannot open the log: 	Kan inte öppna loggen: 
 Resize keeping the proportions	Ändra storlek med bibehållna proportioner
+Prevent the computer screen from going to sleep	Hindra datorns skärm från att gå i viloläge
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Knapparnas stil: Klassisk, Win3.11, AI-neon, Modern, Glas, Terminal eller Metall (högerklick: knappens färg)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Placerar kontrollpanelen (från raden Gränssnitt till Mute-raden) överst i fönstret eller under WebSDR-sidan; statusfältet stannar längst ned (högerklick: knappens färg)
 Check for updates	Sök efter uppdateringar
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Rigg
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Datorns skärm går inte i viloläge så länge SDRLink är öppet
+Screen sleep handed back to Windows, as before	Skärmens viloläge överlämnat till Windows igen, som tidigare
 Colour when decoding is off	Färg när avkodning är av
 Colour when decoding is on	Färg när avkodning är på
 Colour while a signal is being received	Färg under mottagning av en signal

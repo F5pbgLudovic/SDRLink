@@ -263,6 +263,7 @@ Classic	Clásico
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Conectar: inicia el enlace con el equipo. «Conectando...»: el equipo aún no responde (clic: detener). «Desconectar»: el equipo responde; el enlace se comprueba cada minuto (clic derecho: colores del botón)
 Cannot open the log: 	No se puede abrir el registro: 
 Resize keeping the proportions	Redimensionar conservando las proporciones
+Prevent the computer screen from going to sleep	Impedir que la pantalla del ordenador entre en reposo
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Estilo de los botones: Clásico, Win3.11, Neón IA, Moderno, Cristal, Terminal o Metal (clic derecho: color del botón)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Coloca el panel de control (de la línea Interfaz a la línea de los Mute) arriba de la ventana o debajo de la página del WebSDR; la barra de estado se queda abajo (clic derecho: color del botón)
 Check for updates	Buscar actualizaciones
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Equipo
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	La pantalla del ordenador no entrará en reposo mientras SDRLink esté abierto
+Screen sleep handed back to Windows, as before	Reposo de la pantalla devuelto a Windows, como antes
 Colour when decoding is off	Color con la decodificación desactivada
 Colour when decoding is on	Color con la decodificación activada
 Colour while a signal is being received	Color durante la recepción de una señal

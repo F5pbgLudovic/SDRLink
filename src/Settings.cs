@@ -90,6 +90,7 @@ namespace SDRLink
         public bool SyncMode = true;
         public long OffsetHz;
         public string LastUrl = "http://websdr.ewi.utwente.nl:8901/";
+        public const string WessexUrl = "https://wessex.zapto.org/v2/";   // aussi au lancement sur « about:blank » (1.66)
         public string Language = "fr";
         // Listes de favoris : noms modifiables et liste affichée dans la barre WebSDR.
         // Noms des listes de favoris (Favorite.MaxLists places ; seules les Favorite.ListCount premières sont utilisées).
@@ -99,6 +100,7 @@ namespace SDRLink
         public List<MemHistEntry> MemHist = new List<MemHistEntry>();   // liste « Mem » du clavier de fréquence (20 au plus, la plus récente en tête)
         public int MemHistMin;                             // enregistrement automatique dans « Mem » après ce nombre de minutes sur la même fréquence (0 = jamais)
         public bool KeepProportions;                       // Look > redimensionner en conservant les proportions (1.58)
+        public bool KeepAwake;                             // Look > empêcher l'écran de l'ordinateur de passer en veille (1.66)
         public bool HideUrl;                               // adresse du WebSDR masquée par des étoiles (1.43)
         public int PageBtnPos = MainForm.PageBtnDefault;   // ronds partage, +, − sur la page (MainForm.PlacePageButtons)
         public readonly Dictionary<string, double> PageZooms = new Dictionary<string, double>(StringComparer.Ordinal);   // zoom de la page choisi par WebSDR (hôte:port)
@@ -180,7 +182,7 @@ namespace SDRLink
             new Favorite("Liste des KiwiSDR", "http://rx.linkfanel.net/"),
             new Favorite("Liste des OpenWebRX (ReceiverBook)", "https://www.receiverbook.de/?type=openwebrx"),
             new Favorite("Twente (NL) - websdr.org", "http://websdr.ewi.utwente.nl:8901/"),
-            new Favorite("Wessex (UK) - UberSDR", "https://wessex.zapto.org/v2/"),
+            new Favorite("Wessex (UK) - UberSDR", WessexUrl),
             new Favorite("French Alps - PhantomSDR", "http://linkz.ddns.net:8088/"),
         };
 
@@ -335,6 +337,7 @@ namespace SDRLink
                     break;
                     case "HideUrl": s.HideUrl = v == "1"; break;
                     case "KeepProportions": s.KeepProportions = v == "1"; break;
+                    case "KeepAwake": s.KeepAwake = v == "1"; break;
                     case "PageBtnPos": { int p = Int(v, MainForm.PageBtnDefault); s.PageBtnPos = (p & 7) < MainForm.PageBtnPlaces && p >= 0 && p < 16 ? p : MainForm.PageBtnDefault; } break;
                     case "PageZoom":
                     {
@@ -556,6 +559,7 @@ namespace SDRLink
             Line(sb, "PowerLimit", Powers.Limit);
             Line(sb, "HideUrl", HideUrl ? 1 : 0);
             Line(sb, "KeepProportions", KeepProportions ? 1 : 0);
+            Line(sb, "KeepAwake", KeepAwake ? 1 : 0);
             Line(sb, "PageBtnPos", PageBtnPos);
             foreach (KeyValuePair<string, double> p in PageZooms) Line(sb, "PageZoom", p.Key + "|" + p.Value.ToString("0.###", CultureInfo.InvariantCulture));
             Line(sb, "CurrentList", CurrentList);

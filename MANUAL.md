@@ -265,6 +265,7 @@ The type is detected automatically (shown in brackets):
     - a WebSDR already in its list is not added a second time. The final message gives the number imported per list.
     - the volume is taken from an SDRLink export (HTML or CSV); Firefox does not keep it.
 - The default favorites include the websdr.org, KiwiSDR and OpenWebRX directories, as well as Twente, Wessex and French Alps.
+- If SDRLink starts on a blank page ("about:blank"), it opens the **Wessex** WebSDR straight away (since 1.66).
 
 ## Finding WebSDRs
 
@@ -432,6 +433,7 @@ The **Dark mode** box, to the right of "Open log", switches the whole interface 
   - **Terminal**: black background, phosphor-green text, inverted when pressed.
   - **Metal**: brushed aluminium with a slight bevel.
   - **Resize keeping the proportions** (since 1.58, at the bottom of the menu, unticked at first): the window keeps the **width / height ratio of the screen** when you drag an edge or a corner, and **all its content follows its size**: text, buttons, lists, spacing and the WebSDR page. You get the full-screen view, only smaller, with the rows of buttons wrapped at the same places. In full screen, everything is back to 100%. The window does not go below 30% of the screen. The option only works in the normal view (not reduced, mini or PTT); "Text size…" and the zoom chosen for each WebSDR add to it. At about 50% of the screen or less, the text becomes very small (Windows button borders and check boxes do not shrink) and a row may wrap rather than be cut. Unticked: same behaviour as before.
+  - **Prevent the computer screen from going to sleep** (since 1.66, below the previous line, unticked at first): while SDRLink is open, Windows no longer turns the screen off, no longer puts the computer to sleep and no longer starts the screen saver (turned off for the session only, no Windows setting is changed). Unticked, or SDRLink closed: sleep comes back exactly as before ticking. The choice is kept at the next start.
   - Meaningful colours stay visible in every look (PTT while transmitting, active mode, Scan, REC, colours chosen by right-click); the look follows dark or light mode and the palette. The choice is kept at the next start and is included in the settings export.
 - **Control panel** (since 1.35), right after Look: each click moves the **control panel** (from the "Interface:" row down to and including the Mute row) from the **top of the window** to **below the WebSDR page**, and back. The button always keeps the same name. The **status bar stays at the very bottom**. The page is not reloaded (the audio goes on). The reduced and mini views also work with the panel at the bottom (reduced: the page at the top, then Sync, PTT and WebSDR/Mute). The position is kept at the next start and is included in the settings export.
 
@@ -1089,6 +1091,9 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.66**
+  - **Look > Prevent the computer screen from going to sleep** (unticked at first); unticked: sleep back as before.
+  - Start on a blank page ("about:blank"): the Wessex WebSDR instead.
 - **1.65**
   - **Auto-connect at startup** without an answer from the rig: disconnected for the session, new attempt at the next start.
   - **Windows never block**: SDRLink stays clickable and always closes; messages on SDRLink's screen, closed by themselves after 2 minutes.

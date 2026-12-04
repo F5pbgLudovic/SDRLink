@@ -263,6 +263,7 @@ Classic	Classique
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Connecter : lance la liaison avec le poste. « Connexion... » : le poste ne répond pas encore (clic : arrêter). « Déconnecter » : le poste répond ; la liaison est contrôlée chaque minute (clic droit : couleurs du bouton)
 Cannot open the log: 	Impossible d'ouvrir le journal : 
 Resize keeping the proportions	Redimensionner en conservant les proportions
+Prevent the computer screen from going to sleep	Empêcher l'écran de l'ordinateur de passer en veille
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Allure des boutons : Classique, Win3.11, Néon IA, Moderne, Verre, Terminal ou Métal (clic droit : couleur du bouton)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Place le panneau de commande (de la ligne Interface à la ligne des Mute) en haut de la fenêtre ou sous la page du WebSDR ; la barre d'état reste en bas (clic droit : couleur du bouton)
 Check for updates	Vérifier les mises à jour
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Radio
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	L'écran de l'ordinateur ne passera plus en veille tant que SDRLink est ouvert
+Screen sleep handed back to Windows, as before	Mise en veille de l'écran rendue à Windows, comme avant
 Colour when decoding is off	Couleur décodage arrêté
 Colour when decoding is on	Couleur décodage en marche
 Colour while a signal is being received	Couleur pendant la réception d'un signal

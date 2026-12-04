@@ -263,6 +263,7 @@ Classic	Klasičan
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Spoji: pokreće vezu s uređajem. „Spajanje...”: uređaj još ne odgovara (klik: zaustavi). „Odspoji”: uređaj odgovara; veza se provjerava svake minute (desni klik: boje gumba)
 Cannot open the log: 	Nije moguće otvoriti dnevnik: 
 Resize keeping the proportions	Mijenjaj veličinu uz zadržavanje omjera
+Prevent the computer screen from going to sleep	Spriječi da zaslon računala prijeđe u stanje mirovanja
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Izgled gumba: Klasičan, Win3.11, Neon UI, Moderan, Staklo, Terminal ili Metal (desni klik: boja gumba)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	Stavlja upravljačku ploču (od retka Sučelje do retka Mute) na vrh prozora ili ispod stranice WebSDR-a; traka stanja ostaje dolje (desni klik: boja gumba)
 Check for updates	Provjeri ažuriranja
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	Zaslon računala neće prelaziti u stanje mirovanja dok je SDRLink otvoren
+Screen sleep handed back to Windows, as before	Mirovanje zaslona vraćeno Windowsima, kao prije
 Colour when decoding is off	Boja kad je dekodiranje isključeno
 Colour when decoding is on	Boja kad je dekodiranje uključeno
 Colour while a signal is being received	Boja tijekom prijema signala

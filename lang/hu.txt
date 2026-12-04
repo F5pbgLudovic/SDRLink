@@ -263,6 +263,7 @@ Classic	Klasszikus
 Connect: starts the link with the rig. “Connecting...”: the rig is not answering yet (click: stop). “Disconnect”: the rig answers; the link is checked every minute (right-click: button colours)	Csatlakozás: elindítja a kapcsolatot a rádióval. „Csatlakozás...”: a rádió még nem válaszol (kattintás: leállítás). „Bontás”: a rádió válaszol; a kapcsolat ellenőrzése percenként történik (jobb kattintás: a gomb színei)
 Cannot open the log: 	A napló nem nyitható meg: 
 Resize keeping the proportions	Átméretezés az arányok megtartásával
+Prevent the computer screen from going to sleep	A számítógép képernyője ne kapcsoljon alvó módba
 Button style: Classic, Win3.11, AI Neon, Modern, Glass, Terminal or Metal (right-click: button colour)	Gombok megjelenése: Klasszikus, Win3.11, MI neon, Modern, Üveg, Terminal vagy Fém (jobb kattintás: gomb színe)
 Puts the control panel (from the Interface row to the Mute row) at the top of the window or below the WebSDR page; the status bar stays at the bottom (right-click: button colour)	A vezérlőpultot (az Interfész sortól a Mute sorig) az ablak tetejére vagy a WebSDR oldal alá teszi; az állapotsor lent marad (jobb kattintás: gomb színe)
 Check for updates	Frissítések keresése
@@ -582,6 +583,8 @@ WebSDR → Rig	WebSDR → Rádió
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+The computer screen will not go to sleep while SDRLink is open	A számítógép képernyője nem kapcsol alvó módba, amíg az SDRLink nyitva van
+Screen sleep handed back to Windows, as before	A képernyő alvó módja visszaadva a Windowsnak, mint korábban
 Colour when decoding is off	Szín kikapcsolt dekódolásnál
 Colour when decoding is on	Szín bekapcsolt dekódolásnál
 Colour while a signal is being received	Szín jel vétele közben
