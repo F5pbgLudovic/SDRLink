@@ -16,6 +16,20 @@ Au premier lancement, SDRLink dépose `WebView2Loader.dll` dans `%LOCALAPPDATA%\
 
 Pour recompiler après une modification : `powershell -ExecutionPolicy Bypass -File build.ps1` (résultat dans `dist\`).
 
+### Sous Linux (Wine)
+
+SDRLink fonctionne aussi sous Linux avec [Wine](https://www.winehq.org/) (méthode proposée par Thibaut, testée avec SDRLink 1.66, Wine 11.23, WebView2 148, Arch Linux) :
+
+1. Installez Wine avec le gestionnaire de paquets de la distribution ; s'il propose **Wine Mono** (.NET), acceptez.
+2. Dans le dossier de SDRLink : `wine SDRLink.exe`, et acceptez l'installation de **WebView2** si elle est proposée.
+3. Fermez SDRLink, puis passez **WebView2 seul** en mode Windows 7 (une seule fois) :
+   `wine reg add 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /t REG_SZ /d win7 /f`
+4. Relancez SDRLink.
+
+Sans l'étape 3, la zone du WebSDR reste vide (WebView2 utilise DirectComposition, que Wine n'a pas encore). Le réglage ne change pas la version de Windows vue par SDRLink ; une future version de WebView2 pourrait ne plus l'accepter. Pour l'annuler : `wine reg delete 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /f`. Les lignes `fixme:` dans le terminal sont normales ; avec un préfixe Wine particulier, mettez `WINEPREFIX=/chemin/du/préfixe` devant chaque commande.
+
+**Non testé sous Linux** : la liaison avec le poste (toutes les interfaces), l'émission et le câble audio virtuel.
+
 ## La fenêtre, ligne par ligne
 
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
@@ -1093,6 +1107,7 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 - **1.66**
   - **Look > Empêcher l'écran de l'ordinateur de passer en veille** (non coché au départ) ; décoché : veille rendue comme avant.
   - Démarrage sur une page vide (« about:blank ») : WebSDR de Wessex à la place.
+  - Notice et README : utilisation sous Linux avec Wine (proposée par Thibaut).
 - **1.65**
   - **Connexion auto au démarrage** sans réponse du poste : déconnecté pour la session, nouvel essai au prochain démarrage.
   - **Fenêtres jamais bloquantes** : SDRLink reste cliquable et se ferme toujours ; messages sur l'écran de SDRLink, fermés seuls au bout de 2 minutes.

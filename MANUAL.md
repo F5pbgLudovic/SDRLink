@@ -17,6 +17,20 @@ On first launch, SDRLink places `WebView2Loader.dll` in `%LOCALAPPDATA%\SDRLink\
 
 To rebuild after a change: `powershell -ExecutionPolicy Bypass -File build.ps1` (output in `dist\`).
 
+### On Linux (Wine)
+
+SDRLink also runs on Linux with [Wine](https://www.winehq.org/) (method contributed by Thibaut, tested with SDRLink 1.66, Wine 11.23, WebView2 148, Arch Linux):
+
+1. Install Wine with your distribution's package manager; if it offers **Wine Mono** (.NET), accept.
+2. In the SDRLink folder: `wine SDRLink.exe`, and accept the **WebView2** installation if it is offered.
+3. Close SDRLink, then switch **WebView2 only** to Windows 7 mode (once):
+   `wine reg add 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /t REG_SZ /d win7 /f`
+4. Start SDRLink again.
+
+Without step 3, the WebSDR area stays empty (WebView2 uses DirectComposition, which Wine does not have yet). The setting does not change the Windows version seen by SDRLink; a future WebView2 version may no longer accept it. To undo it: `wine reg delete 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe' /v Version /f`. The `fixme:` lines in the terminal are normal; with a specific Wine prefix, put `WINEPREFIX=/path/to/prefix` before each command.
+
+**Not tested on Linux**: the link with the rig (all interfaces), transmitting and the virtual audio cable.
+
 ## The window, row by row
 
 Overview; each feature is detailed further down in its own section.
@@ -1094,6 +1108,7 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 - **1.66**
   - **Look > Prevent the computer screen from going to sleep** (unticked at first); unticked: sleep back as before.
   - Start on a blank page ("about:blank"): the Wessex WebSDR instead.
+  - Manual and README: running on Linux with Wine (contributed by Thibaut).
 - **1.65**
   - **Auto-connect at startup** without an answer from the rig: disconnected for the session, new attempt at the next start.
   - **Windows never block**: SDRLink stays clickable and always closes; messages on SDRLink's screen, closed by themselves after 2 minutes.
