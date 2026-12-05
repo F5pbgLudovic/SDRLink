@@ -223,10 +223,10 @@ Checking… {0} left	Preverjanje… preostalo: {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Preverjanje končano. Odstranjeni dvojniki: {1}, označene mrtve povezave: {0}. Kliknite »Odstrani…«, da jih izbrišete.
 {0} favorite(s) imported, {1} already present.	Uvožene priljubljene: {0}, že obstoječe: {1}.
 {0} favorite(s) exported.	Izvožene priljubljene: {0}.
-ExpertSDR sends no audio over TCI	ExpertSDR ne pošilja zvoka prek TCI
-TCI link closed by ExpertSDR	ExpertSDR je zaprl povezavo TCI
 program capture does not answer	zajemanje programa se ne odziva
 no TCI server on port {0}	ni strežnika TCI na vratih {0}
+{0} sends no audio over TCI	{0} ne pošilja zvoka prek TCI
+TCI link closed by {0}	{0} je zaprl povezavo TCI
 Frequency (kHz):	Frekvenca (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Zadnjih 20 shranjenih frekvenc (klik na vrstico: vrnitev nanjo)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Takoj shrani frekvenco, način dela in delujoči digitalni način na seznam Mem
@@ -242,6 +242,7 @@ stopped	ustavljeno
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Na {0}:{1} ni rigctld (zaženite rigctld ali označite »Zaženi rigctld«).
 Invalid HRD answer	Neveljaven odgovor HRD
 HRD connection closed	Povezava s HRD zaprta
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Na {0}:{1} ni ukaznega strežnika HamRadioLink (gumb »Serveur« v HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Na {0}:{1} ni strežnika HRD (omogočite strežnik IP v HRD Rig Control).
 Import settings	Uvozi nastavitve
 What should be imported from this file?	Kaj naj se uvozi iz te datoteke?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto izklopljen
 Translation	Prevod
 FreeDV: end of speech, back to normal audio	FreeDV: konec govora, vrnitev na običajni zvok
 sound card to choose	zvočno kartico je treba izbrati
+Mute the TRX while hearing the rig on the PC	Mute TX med poslušanjem oddajnika-sprejemnika na računalniku
+While the rig is heard on the PC, the rig's AF gain is set to 0	Med poslušanjem na računalniku je NF ojačanje oddajnika-sprejemnika 0
+The rig's AF gain is no longer cut while hearing it on the PC	NF ojačanje oddajnika-sprejemnika se med poslušanjem na računalniku ne izklaplja več
 Rig sound card…	Zvočna kartica postaje…
 Transceiver TCI port…	Vrata TCI postaje…
 Transceiver TCI port	Vrata TCI postaje
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: dekodiran govor ({1}, S
 {0}: {1}: audio not available ({2})	{0}: {1}: zvok ni na voljo ({2})
 Also hear the rig on the PC ({0})	Poslušaj postajo tudi na računalniku ({0})
 Transceiver controlled by TCI (port {0})	Postaja, vodena prek TCI (vrata {0})
+Transceiver TCI port ({0})	Vrata TCI postaje ({0})
 Mute TRX and TRX volume over TCI (port {0})	Utišaj TRX in Glasnost TRX prek TCI (vrata {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Postaja na računalniku: »{0}« se predvaja v zvočnikih, ko Utišaj TRX ni vklopljen
 Rig on the PC: sound card "{0}" not available ({1})	Postaja na računalniku: zvočna kartica »{0}« ni na voljo ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	Vrata COM (neposredni CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Gumbi MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Podatk
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Vredno poskusiti, če se strani WebSDR ne prikazujejo več (prazno okno, kot brez interneta).
 Reset	Ponastavi
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink se bo nato znova zagnal. Trenutne nastavitve se hranijo v {0} (Uvoz/izvoz jih lahko znova naloži). Posodobitve SDRLink nikoli ničesar ne ponastavijo.
+the transceiver	oddajnik-sprejemnik
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtualna vrata COM: samo z vmesnikom "Vrata COM (neposredni CAT)"
 Connected, waiting for the rig...	Povezano, čakanje na postajo...
 Rig online	Postaja povezana

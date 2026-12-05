@@ -223,10 +223,10 @@ Checking… {0} left	Verificare… mai rămân {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Verificare terminată: {1} duplicat(e) eliminat(e), {0} link(uri) inactiv(e) bifate. Faceți clic pe „Eliminare…” pentru a le șterge.
 {0} favorite(s) imported, {1} already present.	{0} favorit(e) importat(e), {1} deja existent(e).
 {0} favorite(s) exported.	{0} favorit(e) exportat(e).
-ExpertSDR sends no audio over TCI	ExpertSDR nu trimite sunet prin TCI
-TCI link closed by ExpertSDR	Legătura TCI a fost închisă de ExpertSDR
 program capture does not answer	captura programului nu răspunde
 no TCI server on port {0}	niciun server TCI pe portul {0}
+{0} sends no audio over TCI	{0} nu trimite sunet prin TCI
+TCI link closed by {0}	Legătura TCI a fost închisă de {0}
 Frequency (kHz):	Frecvență (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Ultimele 20 de frecvențe memorate (clic pe un rând: revenire la ea)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Memorează imediat frecvența, modul și modul digital pornit în lista Mem
@@ -242,6 +242,7 @@ stopped	oprit
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Niciun rigctld la {0}:{1} (porniți rigctld sau bifați „Pornire rigctld”).
 Invalid HRD answer	Răspuns HRD nevalid
 HRD connection closed	Conexiune HRD închisă
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Niciun server de comenzi HamRadioLink la {0}:{1} (butonul „Serveur” din HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Niciun server HRD la {0}:{1} (activați serverul IP în HRD Rig Control).
 Import settings	Importă setări
 What should be imported from this file?	Ce trebuie importat din acest fișier?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto oprit
 Translation	Traducere
 FreeDV: end of speech, back to normal audio	FreeDV: sfârșitul vocii, revenire la sunetul normal
 sound card to choose	placă de sunet de ales
+Mute the TRX while hearing the rig on the PC	Mute TX când transceiverul este ascultat pe PC
+While the rig is heard on the PC, the rig's AF gain is set to 0	Cât timp transceiverul este ascultat pe PC, amplificarea JF este 0
+The rig's AF gain is no longer cut while hearing it on the PC	Amplificarea JF a transceiverului nu mai este oprită la ascultarea pe PC
 Rig sound card…	Placa de sunet a stației…
 Transceiver TCI port…	Portul TCI al stației…
 Transceiver TCI port	Portul TCI al stației
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: voce decodată ({1}, SN
 {0}: {1}: audio not available ({2})	{0}: {1}: sunet indisponibil ({2})
 Also hear the rig on the PC ({0})	Ascultă stația și pe PC ({0})
 Transceiver controlled by TCI (port {0})	Stație comandată prin TCI (port {0})
+Transceiver TCI port ({0})	Portul TCI al stației ({0})
 Mute TRX and TRX volume over TCI (port {0})	Mut TRX și Volum TRX prin TCI (port {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Stația pe PC: „{0}” se aude în difuzoare când Mut TRX nu este activ
 Rig on the PC: sound card "{0}" not available ({1})	Stația pe PC: placa de sunet „{0}” nu este disponibilă ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	Port COM (CAT direct)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Butoane MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Datele
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Merită încercat dacă paginile WebSDR nu se mai afișează (fereastră goală, ca fără internet).
 Reset	Resetare
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink va reporni apoi. Setările actuale sunt păstrate în {0} (Import/Export le poate reîncărca). Actualizările SDRLink nu resetează niciodată nimic.
+the transceiver	transceiverul
 Virtual COM port: only with the "COM port (direct CAT)" interface	Port COM virtual: doar cu interfața "Port COM (CAT direct)"
 Connected, waiting for the rig...	Conectat, se așteaptă stația...
 Rig online	Stație online

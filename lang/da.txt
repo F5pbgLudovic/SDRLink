@@ -223,10 +223,10 @@ Checking… {0} left	Kontrollerer… {0} tilbage
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Kontrol færdig: {1} dublet(ter) fjernet, {0} død(e) link(s) afkrydset. Klik på ”Fjern…” for at slette dem.
 {0} favorite(s) imported, {1} already present.	{0} favorit(ter) importeret, {1} fandtes allerede.
 {0} favorite(s) exported.	{0} favorit(ter) eksporteret.
-ExpertSDR sends no audio over TCI	ExpertSDR sender ingen lyd via TCI
-TCI link closed by ExpertSDR	TCI-forbindelsen lukket af ExpertSDR
 program capture does not answer	optagelse af programmet svarer ikke
 no TCI server on port {0}	ingen TCI-server på port {0}
+{0} sends no audio over TCI	{0} sender ingen lyd via TCI
+TCI link closed by {0}	TCI-forbindelsen lukket af {0}
 Frequency (kHz):	Frekvens (kHz):
 The last 20 stored frequencies (click a line: go back to it)	De sidste 20 gemte frekvenser (klik på en linje: gå tilbage til den)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Gemmer straks frekvensen, modulationen og den kørende digitale modulation i Mem-listen
@@ -242,6 +242,7 @@ stopped	stoppet
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Ingen rigctld på {0}:{1} (start rigctld, eller sæt kryds i ”Start rigctld”).
 Invalid HRD answer	Ugyldigt HRD-svar
 HRD connection closed	HRD-forbindelse lukket
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Ingen HamRadioLink-kommandoserver på {0}:{1} (knappen “Serveur” i HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Ingen HRD-server på {0}:{1} (aktivér IP-serveren i HRD Rig Control).
 Import settings	Importér indstillinger
 What should be imported from this file?	Hvad skal importeres fra denne fil?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto slået fra
 Translation	Oversættelse
 FreeDV: end of speech, back to normal audio	FreeDV: slut på talen, tilbage til normal lyd
 sound card to choose	lydkort skal vælges
+Mute the TRX while hearing the rig on the PC	Mute TX, når transceiveren høres på pc'en
+While the rig is heard on the PC, the rig's AF gain is set to 0	Mens transceiveren høres på pc'en, sættes dens LF-forstærkning til 0
+The rig's AF gain is no longer cut while hearing it on the PC	Transceiverens LF-forstærkning slukkes ikke længere, når den høres på pc'en
 Rig sound card…	Radioens lydkort…
 Transceiver TCI port…	Radioens TCI-port…
 Transceiver TCI port	Radioens TCI-port
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: tale afkodet ({1}, SNR 
 {0}: {1}: audio not available ({2})	{0}: {1}: lyd ikke tilgængelig ({2})
 Also hear the rig on the PC ({0})	Hør også radioen på pc'en ({0})
 Transceiver controlled by TCI (port {0})	Radio styret via TCI (port {0})
+Transceiver TCI port ({0})	Radioens TCI-port ({0})
 Mute TRX and TRX volume over TCI (port {0})	Lydløs TRX og TRX-lydstyrke via TCI (port {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Radioen på pc'en: "{0}" afspilles i højttalerne, når Lydløs TRX er slået fra
 Rig on the PC: sound card "{0}" not available ({1})	Radioen på pc'en: lydkortet "{0}" er ikke tilgængeligt ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM-port (direkte CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-knapper
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Data i
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Værd at prøve, hvis WebSDR-siderne ikke længere vises (tomt vindue, som uden internet).
 Reset	Nulstil
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink genstarter derefter. De nuværende indstillinger gemmes i {0} (Import/Eksport kan indlæse dem igen). Opdateringer af SDRLink nulstiller aldrig noget.
+the transceiver	transceiveren
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtuel COM-port: kun med grænsefladen "COM-port (direkte CAT)"
 Connected, waiting for the rig...	Forbundet, venter på radioen...
 Rig online	Radio online

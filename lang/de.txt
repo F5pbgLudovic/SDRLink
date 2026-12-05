@@ -223,10 +223,10 @@ Checking… {0} left	Prüfung… noch {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Prüfung abgeschlossen: {1} Duplikat(e) entfernt, {0} tote(r) Link(s) markiert. Klicken Sie auf „Entfernen…“, um sie zu löschen.
 {0} favorite(s) imported, {1} already present.	{0} Favorit(en) importiert, {1} bereits vorhanden.
 {0} favorite(s) exported.	{0} Favorit(en) exportiert.
-ExpertSDR sends no audio over TCI	ExpertSDR sendet keinen Ton über TCI
-TCI link closed by ExpertSDR	TCI-Verbindung von ExpertSDR geschlossen
 program capture does not answer	Programmaufnahme antwortet nicht
 no TCI server on port {0}	kein TCI-Server auf Port {0}
+{0} sends no audio over TCI	{0} sendet keinen Ton über TCI
+TCI link closed by {0}	TCI-Verbindung von {0} geschlossen
 Frequency (kHz):	Frequenz (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Die letzten 20 gespeicherten Frequenzen (Klick auf eine Zeile: dorthin zurück)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Speichert sofort Frequenz, Betriebsart und laufende digitale Betriebsart in der Mem-Liste
@@ -242,6 +242,7 @@ stopped	gestoppt
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Kein rigctld unter {0}:{1} (starten Sie rigctld oder aktivieren Sie „rigctld starten“).
 Invalid HRD answer	Ungültige HRD-Antwort
 HRD connection closed	HRD-Verbindung geschlossen
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Kein HamRadioLink-Befehlsserver unter {0}:{1} (Schaltfläche „Serveur“ in HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Kein HRD-Server unter {0}:{1} (aktivieren Sie den IP-Server in HRD Rig Control).
 Import settings	Einstellungen importieren
 What should be imported from this file?	Was soll aus dieser Datei importiert werden?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto ausgeschaltet
 Translation	Übersetzung
 FreeDV: end of speech, back to normal audio	FreeDV: Ende der Sprache, zurück zum normalen Ton
 sound card to choose	Soundkarte auswählen
+Mute the TRX while hearing the rig on the PC	Mute TX, während der Transceiver am PC gehört wird
+While the rig is heard on the PC, the rig's AF gain is set to 0	Während der Transceiver am PC gehört wird, steht seine NF-Verstärkung auf 0
+The rig's AF gain is no longer cut while hearing it on the PC	Die NF-Verstärkung des Transceivers wird beim Hören am PC nicht mehr abgeschaltet
 Rig sound card…	Soundkarte des Funkgeräts…
 Transceiver TCI port…	TCI-Port des TRX…
 Transceiver TCI port	TCI-Port des TRX
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: Sprache dekodiert ({1},
 {0}: {1}: audio not available ({2})	{0}: {1}: Ton nicht verfügbar ({2})
 Also hear the rig on the PC ({0})	Funkgerät auch am PC hören ({0})
 Transceiver controlled by TCI (port {0})	Per TCI gesteuerter TRX (Port {0})
+Transceiver TCI port ({0})	TCI-Port des TRX ({0})
 Mute TRX and TRX volume over TCI (port {0})	TRX stumm und TRX-Lautstärke über TCI (Port {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Funkgerät am PC: „{0}“ wird über die Lautsprecher wiedergegeben, wenn TRX stumm aus ist
 Rig on the PC: sound card "{0}" not available ({1})	Funkgerät am PC: Soundkarte „{0}“ nicht verfügbar ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM-Port (direkt CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-Tasten
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Daten 
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Einen Versuch wert, wenn die WebSDR-Seiten nicht mehr angezeigt werden (leeres Fenster, wie ohne Internet).
 Reset	Zurücksetzen
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink startet danach neu. Die aktuellen Einstellungen werden in {0} aufbewahrt (Import/Export kann sie wieder laden). Updates von SDRLink setzen nie etwas zurück.
+the transceiver	der Transceiver
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtueller COM-Port: nur mit der Schnittstelle "COM-Port (direktes CAT)"
 Connected, waiting for the rig...	Verbunden, warte auf den TRX...
 Rig online	TRX online

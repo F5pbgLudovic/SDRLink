@@ -35,7 +35,7 @@ Without step 3, the WebSDR area stays empty (WebView2 uses DirectComposition, wh
 
 Overview; each feature is detailed further down in its own section.
 
-1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
+1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
 2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**, **Virtual COM port…** (rig sharing, since 1.49); or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
@@ -70,10 +70,11 @@ Overview; each feature is detailed further down in its own section.
 | Mute WebSDR while transmitting | receivers muted while transmitting: WebSDR, rig, ExpertSDR, HDSDR (check boxes, all ticked at the start) |
 | ⇄ | receivers that ⇄ keeps muted (check boxes, two at most), button colour (since 1.41) |
 | Mute WebSDR, Mute HDSDR | colour when muted / sound on |
-| Mute TRX | **also hear the rig on the PC**, rig sound card (since 1.23), **transceiver controlled by TCI** and its port (since 1.57), colour when muted / sound on |
+| Mute TRX | **also hear the rig on the PC**, **mute the TRX while hearing the rig on the PC** (since 1.68), rig sound card (since 1.23), **transceiver controlled by TCI** and its port (since 1.57), colour when muted / sound on |
 | Mute ExpertSDR | ExpertSDR TCI port, colour when muted / sound on |
 | "WebSDR volume" | ExpertSDR TCI port |
-| REC | rig sound card, REC button colour |
+| "TRX volume" | **transceiver controlled by TCI** and **transceiver TCI port** (since 1.68, as on Mute TRX) |
+| REC | rig sound card (a Windows input or, since 1.68, the **transceiver TCI port**), REC button colour |
 | Reset WebSDR | **Auto** (restart when the sound is lost) and its time, **full reset** of the current WebSDR, colours of both states (since 1.37) |
 | Diversity | reception put in the other ear (rig, ExpertSDR, HDSDR on Windows 11, or **On two WebSDRs** since 1.44), **WebSDR in the right ear**, measured delay (since 1.40), colour when off / measuring the delay / locked (since 1.41) |
 | EQ | **receive** equalizer (WebSDR and rig heard on the PC) or **transmit** equalizer (PC microphone), colour when off / on (since 1.54) |
@@ -104,6 +105,7 @@ Overview; each feature is detailed further down in its own section.
 | OmniRig | Rig 1 / Rig 2 | The rig is configured in OmniRig; lets you share the rig with other programs. **If OmniRig does not work, use OmniRig version 1, run as administrator** (see Troubleshooting) |
 | TCI | Host / port (40001 by default) | ExpertSDR (SunSDR), Thetis… enable the TCI server |
 | Ham Radio Deluxe | Host / port (7809 by default) | Enable the IP server in HRD Rig Control |
+| HamRadioLink (since 1.68) | Host / port (7809 by default) | **Serveur** button in HamRadioLink; same link as Ham Radio Deluxe, named separately so you know what to choose |
 | Hamlib (rigctld) | Host / port (4532 by default), "Start rigctld", Hamlib model no. | See below |
 | wfview | Host / port (4533 by default) | Enable rigctld in wfview; see below (since 1.61) |
 
@@ -399,7 +401,9 @@ To the right of the WebSDR volume:
   - **Transceiver controlled by TCI** (since 1.57, right-click Mute TRX, unticked at first): Mute TRX and TRX volume go through the transceiver's **TCI server** instead of the rig interface (CAT, OmniRig, HRD, Hamlib…). For a **Brick SDR** or a **Hermes-Lite** run by **Thetis** (TCI server enabled in Thetis, version 2.10.2.2 or later), for ExpertSDR, or for any transceiver with a TCI server. SDRLink uses the standard TCI commands, common to all these programs: `volume:` in dB, from −60 dB (muted, Mute TRX) to 0 dB (100 %), and `volume;` to read the volume. **Since 1.60**, SDRLink preferably sets the **receiver 1 volume** (`rx_volume:0,0,` in dB): in Thetis, `volume` is the Master AF, which does not change the sound sent to the **VAC**; the receiver 1 volume also acts on the VAC (Brick SDR heard through the Thetis VAC). If the server does not know `rx_volume`, SDRLink keeps `volume`. The log says which one is used. **Transceiver TCI port…** (same right-click): server port, 40001 at first. The server must run on the same PC. The log says "Volume du poste par TCI : liaison établie" (link up) or "pas de serveur TCI" (no TCI server).
   - Since 1.57, the **Mute TRX** button stays shown (greyed out) as soon as the rig is connected, even if its volume is not remotely controlled: its right-click stays available. A click on the greyed Mute TRX points to this option.
   - **Also hear the rig on the PC** (since 1.23, right-click Mute TRX, unticked at the start): the audio coming from the rig on the **rig sound card** (the same as REC's, for example "USB AUDIO CODEC") is also played in the **PC speakers** (Windows default output), with a delay of a few hundredths of a second, **as long as Mute TRX is off**. Mute TRX on (by hand, by ⇄ or while transmitting): the PC goes silent too, and the audio comes back as soon as Mute TRX is released. Only works with the rig connected, when Mute TRX is shown; the choice is kept.
+  - **Mute the TRX while hearing the rig on the PC** (since 1.68, just below, unticked at first): while listening on the PC is on, SDRLink sets the **rig's AF gain to 0** (its speaker goes silent) and the audio only comes from the PC. TRX volume keeps its value: the AF goes back to that level when listening stops, when the option is unticked or on disconnecting. Avoid it if the rig's audio output to the PC depends on its AF gain: the PC would go silent too.
   - No card chosen, or card missing: ticking the option opens the **Rig sound card** window (list of the Windows inputs) instead of an error message; Cancel changes nothing. **Rig sound card…** (same right-click menu) opens this window at any time. A card unplugged meanwhile is reported in the status bar; the audio starts again on its own when it comes back.
+  - **Transceiver TCI port** (since 1.68, at the top of the **Rig sound card** window and in the REC right-click menu): for a rig that works in **TCI** (Thetis, ExpertSDR, SunSDR…), the rig audio comes **through the TCI server** instead of a Windows input. It is used wherever the rig sound card is used: listening on the PC, REC, diversity and the decoders (FreeDV auto, digital modes). Server used: the interface's one if the interface is **TCI** (host and port on the 2nd row), otherwise the **transceiver TCI port** on this computer (set by right-clicking Mute TRX or TRX volume).
   - **TRX volume on PC** (since 1.45): slider placed between WebSDR volume and TRX volume, shown only when this option is ticked (and Mute TRX is shown). It sets the rig's level **in the PC speakers**, from 0 to 100 %; 100 % is the fixed level of earlier versions. It touches **neither the rig** (TRX volume sets the rig's AF gain) **nor what the other features capture**: REC, diversity and the decoders (FreeDV auto, digital modes) each take the audio of the rig sound card directly, before this volume. Even at 0 % they get the full audio. The value is kept after a restart and is part of settings export and import (Configuration part).
   - The USB output of many rigs does not follow their volume knob (nor TRX volume): TRX volume on PC (or the Windows volume) sets what you hear on the PC. Do not make a rig's transmit input the Windows default output: this audio would go back into it (like the WebSDR audio).
 - **Mute ExpertSDR**: only appears when the **ExpertSDR** software (2 or 3) is running and answers. It mutes and restores ExpertSDR's audio without going into ExpertSDR:
@@ -1105,6 +1109,11 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.68**
+  - **HamRadioLink** interface in the list, after Ham Radio Deluxe (same link, port 7809, Serveur button of HamRadioLink).
+  - **Transceiver TCI port** as the rig sound card: rig audio over TCI for listening on the PC, REC, diversity and the decoders.
+  - **Right-click TRX volume**: transceiver controlled by TCI and transceiver TCI port, as on Mute TRX.
+  - **Mute the TRX while hearing the rig on the PC** (right-click Mute TRX): rig AF gain at 0 while listening on the PC.
 - **1.67**
   - **Translation** button moved to the WebSDR row, just after **Mode?** (before: audio row, after EQ).
 - **1.66**

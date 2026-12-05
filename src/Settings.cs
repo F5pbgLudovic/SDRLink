@@ -101,6 +101,8 @@ namespace SDRLink
         public int MemHistMin;                             // enregistrement automatique dans « Mem » après ce nombre de minutes sur la même fréquence (0 = jamais)
         public bool KeepProportions;                       // Look > redimensionner en conservant les proportions (1.58)
         public bool KeepAwake;                             // Look > empêcher l'écran de l'ordinateur de passer en veille (1.66)
+        public bool RigMonitorMuteRig;                     // clic droit sur Mute TX (1.68) : BF du poste à 0 pendant l'écoute du poste sur le PC
+        public bool HamRadioLink;                          // Interface « HamRadioLink » choisie (Interface = 3, même protocole que HRD, 1.68)
         public bool HideUrl;                               // adresse du WebSDR masquée par des étoiles (1.43)
         public int PageBtnPos = MainForm.PageBtnDefault;   // ronds partage, +, − sur la page (MainForm.PlacePageButtons)
         public readonly Dictionary<string, double> PageZooms = new Dictionary<string, double>(StringComparer.Ordinal);   // zoom de la page choisi par WebSDR (hôte:port)
@@ -338,6 +340,8 @@ namespace SDRLink
                     case "HideUrl": s.HideUrl = v == "1"; break;
                     case "KeepProportions": s.KeepProportions = v == "1"; break;
                     case "KeepAwake": s.KeepAwake = v == "1"; break;
+                    case "RigMonitorMuteRig": s.RigMonitorMuteRig = v == "1"; break;
+                    case "HamRadioLink": s.HamRadioLink = v == "1"; break;
                     case "PageBtnPos": { int p = Int(v, MainForm.PageBtnDefault); s.PageBtnPos = (p & 7) < MainForm.PageBtnPlaces && p >= 0 && p < 16 ? p : MainForm.PageBtnDefault; } break;
                     case "PageZoom":
                     {
@@ -560,6 +564,8 @@ namespace SDRLink
             Line(sb, "HideUrl", HideUrl ? 1 : 0);
             Line(sb, "KeepProportions", KeepProportions ? 1 : 0);
             Line(sb, "KeepAwake", KeepAwake ? 1 : 0);
+            Line(sb, "RigMonitorMuteRig", RigMonitorMuteRig ? 1 : 0);
+            Line(sb, "HamRadioLink", HamRadioLink ? 1 : 0);
             Line(sb, "PageBtnPos", PageBtnPos);
             foreach (KeyValuePair<string, double> p in PageZooms) Line(sb, "PageZoom", p.Key + "|" + p.Value.ToString("0.###", CultureInfo.InvariantCulture));
             Line(sb, "CurrentList", CurrentList);

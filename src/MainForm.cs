@@ -279,8 +279,10 @@ namespace SDRLink
 
             // Ligne 1 : interface, marque, modèle, connexion
             FlowLayoutPanel row1 = rowConn = Row();
-            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)", "wfview" },
-                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "Hamlib (rigctld)", "wfview" });
+            // « HamRadioLink » (1.68) : même protocole que Ham Radio Deluxe (serveur de commande, port 7809) ; nommé à part
+            // pour que chacun sache quoi choisir. Dans la liste, il est 5e : IfaceSel ramène les places au numéro d'interface.
+            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview" },
+                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview" });
             cbInterface.SelectedIndexChanged += delegate { UpdateInterfacePanels(); };
             row1.Controls.Add(Lbl("Interface :", "Interface:"));
             row1.Controls.Add(cbInterface);
@@ -484,7 +486,7 @@ namespace SDRLink
             // Réglage lu à la connexion : on reconnecte pour l'appliquer tout de suite.
             cbHrdTx.SelectedIndexChanged += delegate
             {
-                if (loading || worker == null || cbInterface.SelectedIndex != 3) return;
+                if (loading || worker == null || IfaceSel != 3) return;
                 if (pttActive) SetPttButton(false);
                 Disconnect();
                 Connect();
@@ -1036,6 +1038,12 @@ namespace SDRLink
             rigMenu.Opening += delegate(object s, System.ComponentModel.CancelEventArgs e) { e.Cancel = false; FillRigMonitorMenu(rigMenu); };
             rigMenu.Items.Add("-");
             btnMuteRig.ContextMenuStrip = rigMenu;
+            // Clic droit sur Volume TX (1.68) : les choix TCI de l'émetteur-récepteur, comme sur Mute TX.
+            ContextMenuStrip rigVolMenu = new ContextMenuStrip();
+            rigVolMenu.Opening += delegate(object s, System.ComponentModel.CancelEventArgs e) { e.Cancel = false; rigVolMenu.Items.Clear(); AddRigTciItems(rigVolMenu); };
+            rigVolMenu.Items.Add("-");
+            lblRigVolumeCaption.ContextMenuStrip = trkRigVolume.ContextMenuStrip = lblRigVolume.ContextMenuStrip = rigVolMenu;
+            InitRigTci();
             AddColorMenu(btnMuteRig, Slot("MuteRigCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteRigOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
             AddColorMenu(btnMuteEsdr, Slot("MuteEsdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteEsdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
             AddColorMenu(btnMuteHdsdr, Slot("MuteHdsdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteHdsdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
@@ -1557,9 +1565,13 @@ namespace SDRLink
             else PaintKeyed(btnConnect, worker == null ? "ConnectOff" : rigOnline ? "ConnectOn" : "ConnectWait");
         }
 
+        // Numéro d'interface (settings.Interface : 0 COM, 1 OmniRig, 2 TCI, 3 HRD, 4 Hamlib, 5 wfview) de la ligne choisie ;
+        // la ligne « HamRadioLink » (place 4) compte comme HRD.
+        int IfaceSel { get { int i = cbInterface.SelectedIndex; return i <= 3 ? i : i == 4 ? 3 : i - 1; } }
+
         void UpdateInterfacePanels()
         {
-            int i = cbInterface.SelectedIndex;
+            int i = IfaceSel;
             // Hamlib avec rigctld lancé par SDRLink : il faut aussi le poste, le port COM et la vitesse.
             pnlModel.Visible = pnlCom.Visible = i == 0 || (i == 4 && chkHamlibLaunch.Checked);
             pnlOmni.Visible = i == 1;
@@ -1643,7 +1655,8 @@ namespace SDRLink
             loading = true;
             cbLang.SelectedIndex = Math.Max(0, Array.IndexOf(Lang.Codes, Lang.Code));
             chkHamlibLaunch.Checked = settings.HamlibLaunch;
-            cbInterface.SelectedIndex = Math.Max(0, Math.Min(5, settings.Interface));
+            int iface = Math.Max(0, Math.Min(5, settings.Interface));
+            cbInterface.SelectedIndex = iface < 3 ? iface : iface == 3 ? (settings.HamRadioLink ? 4 : 3) : iface + 1;
             cbBrand.SelectedItem = settings.Brand;
             if (cbBrand.SelectedIndex < 0) cbBrand.SelectedIndex = 0;
             FillModels();
@@ -1706,7 +1719,8 @@ namespace SDRLink
 
         void SaveUiToSettings()
         {
-            settings.Interface = cbInterface.SelectedIndex;
+            settings.Interface = IfaceSel;
+            settings.HamRadioLink = cbInterface.SelectedIndex == 4;
             settings.Brand = (string)cbBrand.SelectedItem;
             settings.Model = cbModel.SelectedItem != null ? cbModel.SelectedItem.ToString() : "";
             settings.Port = cbPort.Text.Trim();
@@ -1807,7 +1821,8 @@ namespace SDRLink
                 {
                     string h = settings.HrdHost; int p = settings.HrdPort;
                     HrdRig.TxDetect detect = (HrdRig.TxDetect)settings.HrdTxDetect;
-                    factory = delegate { return new HrdRig(h, p, detect); };
+                    bool hrl = settings.HamRadioLink;
+                    factory = delegate { return new HrdRig(h, p, detect) { HamRadioLink = hrl }; };
                     break;
                 }
             }
@@ -1912,7 +1927,8 @@ namespace SDRLink
             if (diversity != null && divSource == 1) StopDiversity(Lang.T("Diversité arrêtée : poste déconnecté", "Diversity off: rig disconnected"));
             RigWorker w = worker;
             // Son du poste coupé par SDRLink : on le rétablit avant de lâcher la liaison.
-            if (rigMuted) w.SetAfGain(trkRigVolume.Value);
+            if (rigMuted || monRigSilenced) w.SetAfGain(trkRigVolume.Value);
+            monRigSilenced = false;
             StopLinkCheck();
             worker = null;
             w.Stop();
@@ -2009,7 +2025,7 @@ namespace SDRLink
             MaximumSize = Size.Empty;
             bool top = want == 0;
             rowConn.Visible = rowParams.Visible = top;
-            rowHamlib.Visible = top && cbInterface.SelectedIndex == 4;
+            rowHamlib.Visible = top && IfaceSel == 4;
             web.Visible = web.Parent.Visible = want != 2;   // la page et la fenêtre SSTV posée dessus
             viewShown = want;
             Log.Write("Affichage : " + (want == 0 ? "normal" : want == 1 ? "réduit" : "mini"));
@@ -3553,7 +3569,7 @@ namespace SDRLink
                 return;
             }
             rigMuted = !rigMuted;
-            if (!divRigSilenced) worker.SetAfGain(rigMuted ? 0 : trkRigVolume.Value);
+            if (!RigSpeakerSilenced) worker.SetAfGain(rigMuted ? 0 : trkRigVolume.Value);
             Log.Write(rigMuted ? "Son du poste coupé (gain BF à 0)" : "Son du poste rétabli à " + trkRigVolume.Value + " %");
             UpdateMuteButtons();
             // Diversité sur le poste (1.46) : son haut-parleur est déjà coupé, son oreille continue ; Mute TX vaudra à l'arrêt.
@@ -3697,7 +3713,7 @@ namespace SDRLink
             if (translator != null) translator.Reset();
             DigiReset();
             UpdatePageTap();
-            if (src == 1) fdvTap = new AudioTap(settings.RecCardId, 0, settings.RecCardName, DecodeFeed);
+            if (src == 1) fdvTap = AudioTap.ForRigCard(settings.RecCardId, settings.RecCardName, DecodeFeed);
             // ExpertSDR : son de réception par TCI (la capture d'un programme ne rend que du silence sous Windows 10).
             else if (src == 2) fdvTap = new AudioTap(settings.EsdrTciPort, FreeDvSourceName(src), DecodeFeed);
             else if (src == 3)
@@ -3815,6 +3831,7 @@ namespace SDRLink
         bool RigCardPresent()
         {
             if (settings.RecCardId.Length == 0) return false;
+            if (RigTci.Is(settings.RecCardId)) return true;   // son du poste par TCI (1.68)
             try { return AudioEndpoints.All().Exists(e => e.Capture && e.Id == settings.RecCardId); }
             catch (Exception ex) { Log.Write("Écoute du poste : lecture des cartes son impossible : " + ex.Message); return false; }
         }
@@ -3822,33 +3839,78 @@ namespace SDRLink
         void FillRigMonitorMenu(ContextMenuStrip m)
         {
             m.Items.Clear();
-            string card = settings.RecCardId.Length > 0 ? settings.RecCardName : Lang.T("carte son à choisir", "sound card to choose");
+            string card = settings.RecCardId.Length > 0 ? RigCardName : Lang.T("carte son à choisir", "sound card to choose");
             ToolStripMenuItem on = new ToolStripMenuItem(Lang.F("Écouter aussi le poste sur le PC ({0})", "Also hear the rig on the PC ({0})", card));
             on.Checked = settings.RigMonitor;
             on.Click += delegate { SetRigMonitor(!settings.RigMonitor); };
             m.Items.Add(on);
+            // 1.68 : pendant l'écoute sur le PC, la BF du poste est mise à 0 (le son ne sort plus que du PC).
+            ToolStripMenuItem muteRig = new ToolStripMenuItem(Lang.T("Mute le TX lorsque écoute le poste sur PC", "Mute the TRX while hearing the rig on the PC"));
+            muteRig.Checked = settings.RigMonitorMuteRig;
+            muteRig.Click += delegate
+            {
+                settings.RigMonitorMuteRig = !settings.RigMonitorMuteRig;
+                settings.Save();
+                Log.Write("Mute TX pendant l'écoute du poste sur le PC : " + (settings.RigMonitorMuteRig ? "oui" : "non"));
+                ShowStatus(settings.RigMonitorMuteRig
+                    ? Lang.T("Pendant l'écoute du poste sur le PC, la BF du poste est mise à 0", "While the rig is heard on the PC, the rig's AF gain is set to 0")
+                    : Lang.T("La BF du poste n'est plus coupée pendant l'écoute sur le PC", "The rig's AF gain is no longer cut while hearing it on the PC"));
+                UpdateMonRigSilence();
+            };
+            m.Items.Add(muteRig);
             ToolStripMenuItem pick = new ToolStripMenuItem(Lang.T("Carte son du poste…", "Rig sound card…"));
             pick.Click += delegate { AskRigCard(); };
             m.Items.Add(pick);
             // Mute TX et Volume TX par une liaison TCI à part (1.56) : commandes TCI standard, pour tout émetteur commandé en TCI
             // (Thetis pour un Brick SDR ou un Hermes-Lite, ExpertSDR…), quelle que soit l'interface choisie pour le poste.
             m.Items.Add(new ToolStripSeparator());
+            AddRigTciItems(m);
+        }
+
+        // « Émetteur commandé par TCI » et « Port TCI de l'émetteur-récepteur… » : clic droit sur Mute TX, et sur Volume TX (1.68).
+        void AddRigTciItems(ContextMenuStrip m)
+        {
             ToolStripMenuItem tci = new ToolStripMenuItem(Lang.F("Émetteur commandé par TCI (port {0})", "Transceiver controlled by TCI (port {0})", settings.RigAfTciPort));
             tci.Checked = settings.RigAfTci;
             tci.Click += delegate { SetRigAfTci(!settings.RigAfTci); };
             m.Items.Add(tci);
-            ToolStripMenuItem tciPort = new ToolStripMenuItem(Lang.T("Port TCI de l'émetteur…", "Transceiver TCI port…"));
+            ToolStripMenuItem tciPort = new ToolStripMenuItem(Lang.T("Port TCI de l'émetteur-récepteur…", "Transceiver TCI port…"));
             tciPort.Click += delegate
             {
-                int p = AskTciPort(Lang.T("Port TCI de l'émetteur", "Transceiver TCI port"),
+                int p = AskTciPort(Lang.T("Port TCI de l'émetteur-récepteur", "Transceiver TCI port"),
                     Lang.T("Port du serveur TCI (Thetis, ExpertSDR…) :", "TCI server port (Thetis, ExpertSDR…):"), settings.RigAfTciPort);
                 if (p < 0 || p == settings.RigAfTciPort) return;
                 settings.RigAfTciPort = p;
                 settings.Save();
-                Log.Write("Volume du poste par TCI : port changé en " + p);
+                Log.Write("Port TCI de l'émetteur-récepteur : " + p);
                 ApplyRigAfTci();
+                RestartRigTciAudio();
             };
             m.Items.Add(tciPort);
+        }
+
+        // Son du poste par TCI (1.68) : hôte et port du serveur TCI. Interface TCI : les siens ; sinon le port TCI de
+        // l'émetteur-récepteur (clic droit sur Mute TX ou Volume TX), sur cet ordinateur.
+        void InitRigTci()
+        {
+            RigTci.Host = () => settings.Interface == 2 ? settings.TciHost : "127.0.0.1";
+            RigTci.Port = () => settings.Interface == 2 ? settings.TciPort : settings.RigAfTciPort;
+        }
+
+        string RigTciCardLabel
+        {
+            get { return Lang.F("Port TCI de l'émetteur-récepteur ({0})", "Transceiver TCI port ({0})", RigTci.Host() + ":" + RigTci.Port()); }
+        }
+
+        // Nom de la carte son du poste pour les menus et messages.
+        string RigCardName { get { return RigTci.Is(settings.RecCardId) ? RigTciCardLabel : settings.RecCardName; } }
+
+        // Port changé : l'écoute du poste par TCI repart sur le nouveau port (REC, diversité et décodeurs le prennent au prochain départ).
+        void RestartRigTciAudio()
+        {
+            if (!RigTci.Is(settings.RecCardId) || rigMonitor == null) return;
+            StopRigMonitor();
+            UpdateRigMonitor();
         }
 
         // Clic droit sur Mute TX > « Émetteur commandé par TCI » (1.56) : Mute TX et Volume TX par le serveur TCI (commandes
@@ -3940,8 +4002,11 @@ namespace SDRLink
                                   "Windows input that receives the rig's audio (for example \"USB AUDIO CODEC\"); it is also REC's rig sound card:") };
                 ListBox list = new ListBox { IntegralHeight = false };
                 list.SetBounds(12, 50, 456, 180);
+                // 1.68 : en tête, le son du poste par TCI (émetteur-récepteur commandé en TCI), puis les entrées de Windows.
+                list.Items.Add(RigTciCardLabel);
                 foreach (AudioEndpoints.Endpoint e in cards) list.Items.Add(e.FullName ?? e.Name ?? e.Id);
-                list.SelectedIndex = cards.FindIndex(e => e.Id == settings.RecCardId);
+                int ci = cards.FindIndex(e => e.Id == settings.RecCardId);
+                list.SelectedIndex = RigTci.Is(settings.RecCardId) ? 0 : ci >= 0 ? ci + 1 : -1;
                 if (cards.Count == 0) list.Items.Add(Lang.T("Aucune entrée son trouvée dans Windows", "No sound input found in Windows"));
                 Button ok = new Button { Text = "OK", DialogResult = DialogResult.OK };
                 Button cancel = new Button { Text = Lang.T("Annuler", "Cancel"), DialogResult = DialogResult.Cancel };
@@ -3949,14 +4014,15 @@ namespace SDRLink
                 cancel.SetBounds(388, 242, 80, 28);
                 d.AcceptButton = ok;
                 d.CancelButton = cancel;
-                Action check = delegate { ok.Enabled = cards.Count > 0 && list.SelectedIndex >= 0; };
+                Action check = delegate { ok.Enabled = list.SelectedIndex >= 0 && list.SelectedIndex <= cards.Count; };
                 list.SelectedIndexChanged += delegate { check(); };
                 list.DoubleClick += delegate { if (ok.Enabled) { d.DialogResult = DialogResult.OK; } };
                 check();
                 d.Controls.AddRange(new Control[] { l, list, ok, cancel });
                 Theme.Apply(d);
-                if (d.ShowDialog(this) != DialogResult.OK || list.SelectedIndex < 0 || list.SelectedIndex >= cards.Count) return false;
-                AudioEndpoints.Endpoint c = cards[list.SelectedIndex];
+                if (d.ShowDialog(this) != DialogResult.OK || list.SelectedIndex < 0 || list.SelectedIndex > cards.Count) return false;
+                if (list.SelectedIndex == 0) { SetRecCard(RigTci.Id, "TCI"); return true; }
+                AudioEndpoints.Endpoint c = cards[list.SelectedIndex - 1];
                 SetRecCard(c.Id, c.FullName ?? c.Name ?? c.Id);
                 return true;
             }
@@ -3974,7 +4040,23 @@ namespace SDRLink
                 rigMonitorTrouble = false;
             }
             if (rigMonitor != null) { rigMonitor.Muted = RigMonitorMuted; rigMonitor.Gain = settings.RigMonitorVolume / 100f; }
+            UpdateMonRigSilence();
             UpdateAudioRow();
+        }
+
+        // « Mute le TX lorsque écoute le poste sur PC » (1.68) : écoute sur le PC en marche et option cochée = BF du poste à 0,
+        // comme la diversité sur le poste (Volume TX garde sa valeur, rendue quand l'écoute s'arrête ou l'option est décochée).
+        bool monRigSilenced;
+        bool RigSpeakerSilenced { get { return divRigSilenced || monRigSilenced; } }
+
+        void UpdateMonRigSilence()
+        {
+            bool want = settings.RigMonitorMuteRig && rigMonitor != null && worker != null && rigAfSupported == 1;
+            if (want == monRigSilenced) return;
+            monRigSilenced = want;
+            Log.Write(want ? "Écoute du poste sur le PC : BF du poste à 0" : "Écoute du poste sur le PC : BF du poste rendue");
+            if (worker == null || rigAfSupported != 1 || divRigSilenced) return;
+            worker.SetAfGain(want || rigMuted ? 0 : trkRigVolume.Value);
         }
 
         // Carte débranchée ou sortie perdue : un message dans la barre d'état, la lecture reprend seule dès que possible.
@@ -4006,7 +4088,7 @@ namespace SDRLink
             if (rigVolumeLoading || worker == null || rigAfSupported != 1) return;
             // Bouger le curseur rétablit le son s'il était coupé.
             rigMuted = false;
-            if (!divRigSilenced) worker.SetAfGain(trkRigVolume.Value);
+            if (!RigSpeakerSilenced) worker.SetAfGain(trkRigVolume.Value);
             UpdateMuteButtons();
         }
 
@@ -4017,7 +4099,7 @@ namespace SDRLink
             rigAfSupported = pct < 0 ? 0 : 1;
             // Diversité : le 0 est celui que SDRLink a mis ; un autre volume vient du bouton du poste : il règle l'oreille du poste,
             // et le haut-parleur est refait taire.
-            if (divRigSilenced)
+            if (RigSpeakerSilenced)
             {
                 if (pct > 0)
                 {
@@ -4855,7 +4937,11 @@ namespace SDRLink
             none.Checked = settings.RecCardId.Length == 0;
             none.Click += delegate { SetRecCard("", ""); };
             m.Items.Add(none);
-            bool found = false;
+            ToolStripMenuItem viaTci = new ToolStripMenuItem(RigTciCardLabel);   // son du poste par TCI (1.68)
+            viaTci.Checked = RigTci.Is(settings.RecCardId);
+            viaTci.Click += delegate { SetRecCard(RigTci.Id, "TCI"); };
+            m.Items.Add(viaTci);
+            bool found = viaTci.Checked;
             try
             {
                 foreach (AudioEndpoints.Endpoint e in AudioEndpoints.All())
@@ -4995,9 +5081,9 @@ namespace SDRLink
             settings.RecCardId = id;
             settings.RecCardName = name;
             settings.Save();
-            Log.Write("REC : carte son du poste = " + (id.Length > 0 ? name : "aucune"));
+            Log.Write("REC : carte son du poste = " + (id.Length > 0 ? (RigTci.Is(id) ? "son TCI de l'émetteur-récepteur (" + RigTci.Host() + ":" + RigTci.Port() + ")" : name) : "aucune"));
             ShowStatus(id.Length > 0
-                ? Lang.F("REC : « {0} » sera enregistrée quand seul le poste est écouté", "REC: \"{0}\" will be recorded when only the rig is heard", name)
+                ? Lang.F("REC : « {0} » sera enregistrée quand seul le poste est écouté", "REC: \"{0}\" will be recorded when only the rig is heard", RigCardName)
                 : Lang.T("REC : enregistrement des haut-parleurs", "REC: recording the speakers"));
             UpdateRecButton();
             UpdateRigMonitor();

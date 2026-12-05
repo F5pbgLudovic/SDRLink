@@ -223,10 +223,10 @@ Checking… {0} left	Ellenőrzés… még {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Ellenőrzés kész: {1} ismétlődés eltávolítva, {0} halott link bejelölve. Az „Eltávolítás…” gombbal törölheti őket.
 {0} favorite(s) imported, {1} already present.	{0} kedvenc importálva, {1} már megvolt.
 {0} favorite(s) exported.	{0} kedvenc exportálva.
-ExpertSDR sends no audio over TCI	Az ExpertSDR nem küld hangot TCI-n át
-TCI link closed by ExpertSDR	Az ExpertSDR lezárta a TCI-kapcsolatot
 program capture does not answer	a program hangjának rögzítése nem válaszol
 no TCI server on port {0}	nincs TCI-kiszolgáló a(z) {0} porton
+{0} sends no audio over TCI	{0} nem küld hangot TCI-n át
+TCI link closed by {0}	{0} lezárta a TCI-kapcsolatot
 Frequency (kHz):	Frekvencia (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Az utolsó 20 tárolt frekvencia (kattintás egy sorra: visszatérés oda)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Azonnal tárolja a frekvenciát, az üzemmódot és a futó digitális üzemmódot a Mem listában
@@ -242,6 +242,7 @@ stopped	leállítva
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Nincs rigctld itt: {0}:{1} (indítsa el a rigctld-t, vagy jelölje be a „rigctld indítása” opciót).
 Invalid HRD answer	Érvénytelen HRD-válasz
 HRD connection closed	A HRD-kapcsolat bezárult
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Nincs HamRadioLink parancskiszolgáló itt: {0}:{1} (a HamRadioLink „Serveur” gombja).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Nincs HRD-szerver itt: {0}:{1} (engedélyezze az IP-szervert a HRD Rig Control programban).
 Import settings	Beállítások importálása
 What should be imported from this file?	Mit kell importálni ebből a fájlból?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto kikapcsolva
 Translation	Fordítás
 FreeDV: end of speech, back to normal audio	FreeDV: a beszéd vége, vissza a normál hanghoz
 sound card to choose	hangkártyát kell választani
+Mute the TRX while hearing the rig on the PC	Mute TX, amíg az adó-vevő a PC-n szól
+While the rig is heard on the PC, the rig's AF gain is set to 0	Amíg az adó-vevő a PC-n szól, az NF-erősítése 0
+The rig's AF gain is no longer cut while hearing it on the PC	Az adó-vevő NF-erősítése már nem kapcsol ki a PC-n hallgatáskor
 Rig sound card…	A rádió hangkártyája…
 Transceiver TCI port…	A rádió TCI-portja…
 Transceiver TCI port	A rádió TCI-portja
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: dekódolt beszéd ({1},
 {0}: {1}: audio not available ({2})	{0}: {1}: a hang nem érhető el ({2})
 Also hear the rig on the PC ({0})	A rádió hallgatása a gépen is ({0})
 Transceiver controlled by TCI (port {0})	TCI-n vezérelt rádió ({0}. port)
+Transceiver TCI port ({0})	A rádió TCI-portja ({0})
 Mute TRX and TRX volume over TCI (port {0})	TRX némítás és TRX hangerő TCI-n át ({0}. port)
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Rádió a gépen: a(z) „{0}” a hangszórókon szól, ha a TRX némítás nincs bekapcsolva
 Rig on the PC: sound card "{0}" not available ({1})	Rádió a gépen: a(z) „{0}” hangkártya nem érhető el ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM port (közvetlen CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT gombok
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	A beé
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Érdemes kipróbálni, ha a WebSDR-oldalak már nem jelennek meg (üres ablak, mintha nem lenne internet).
 Reset	Alaphelyzet
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	Az SDRLink ezután újraindul. A jelenlegi beállítások a(z) {0} fájlban maradnak meg (az Import/Export vissza tudja tölteni őket). Az SDRLink frissítései soha semmit nem állítanak alaphelyzetbe.
+the transceiver	az adó-vevő
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtuális COM port: csak a „COM port (közvetlen CAT)” felülettel
 Connected, waiting for the rig...	Csatlakozva, várakozás a rádióra...
 Rig online	Rádió online

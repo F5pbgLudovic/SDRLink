@@ -81,7 +81,7 @@ namespace SDRLink
         {
             while (!stopping)
             {
-                if (inClient == null)
+                if (!opened)
                 {
                     try { Open(); Report(null); }
                     catch (Exception ex) { Report(ex.Message); Close(); Sleep(1000); continue; }
@@ -146,13 +146,28 @@ namespace SDRLink
             finally { Marshal.Release(p); }
         }
 
+        // Son du poste par TCI (1.68) : pas d'entrée de Windows, le son arrive par la file TCI (mono flottant).
+        TciAudioQueue tci;
+        float[] tciBuf = new float[0];
+        bool opened;
+
         void Open()
         {
             string name;
-            inClient = Activate(CaptureId, out name);
-            CardName = name ?? "?";
-            inFmt = Init(inClient);
-            capture = Service<AudioRecorder.IAudioCaptureClient>(inClient);
+            if (RigTci.Is(CaptureId))
+            {
+                tci = new TciAudioQueue(RigTci.Name);
+                tci.Problem += Report;
+                CardName = "TCI " + RigTci.Host() + ":" + RigTci.Port();
+                inFmt = new Fmt { Rate = tci.Rate, Channels = 1, Bits = 32, Float = true };
+            }
+            else
+            {
+                inClient = Activate(CaptureId, out name);
+                CardName = name ?? "?";
+                inFmt = Init(inClient);
+                capture = Service<AudioRecorder.IAudioCaptureClient>(inClient);
+            }
             outClient = Activate(OutputId, out name);
             OutputName = name ?? "?";
             outFmt = Init(outClient);
@@ -164,13 +179,16 @@ namespace SDRLink
             step = (double)inFmt.Rate / outFmt.Rate;
             t = 0;
             haveLast = false;
-            Marshal.ThrowExceptionForHR(inClient.Start());
+            if (inClient != null) Marshal.ThrowExceptionForHR(inClient.Start());
             Marshal.ThrowExceptionForHR(outClient.Start());
+            opened = true;
             Log.Write(label + " : « " + CardName + " » (" + inFmt.Rate + " Hz) rejouée sur « " + OutputName + " » (" + outFmt.Rate + " Hz, " + outFmt.Channels + " voies)");
         }
 
         void Close()
         {
+            opened = false;
+            if (tci != null) { tci.Stop(); tci = null; }
             if (inClient != null) { try { inClient.Stop(); } catch { } }
             if (outClient != null) { try { outClient.Stop(); } catch { } }
             if (capture != null) { Marshal.ReleaseComObject(capture); capture = null; }
@@ -182,7 +200,20 @@ namespace SDRLink
         void Pump()
         {
             // Entrée : tout ce que la carte a donné, rééchantillonné à la fréquence de la sortie.
-            while (true)
+            if (tci != null)
+            {
+                if (tciBuf.Length == 0) tciBuf = new float[9600];
+                int n;
+                while ((n = tci.Read(tciBuf)) > 0)
+                {
+                    if (Muted) continue;
+                    if (tci.Rate != inFmt.Rate) { inFmt.Rate = tci.Rate; step = (double)inFmt.Rate / outFmt.Rate; }
+                    if (inBytes.Length < n * 4) inBytes = new byte[n * 4];
+                    Buffer.BlockCopy(tciBuf, 0, inBytes, 0, n * 4);
+                    TakeBytes(n, false);
+                }
+            }
+            else while (true)
             {
                 int n;
                 Marshal.ThrowExceptionForHR(capture.GetNextPacketSize(out n));
@@ -262,6 +293,13 @@ namespace SDRLink
                 if (inBytes.Length < size) inBytes = new byte[size];
                 Marshal.Copy(data, inBytes, 0, size);
             }
+            TakeBytes(frames, silent);
+        }
+
+        // Le son est dans inBytes, au format inFmt.
+        void TakeBytes(int frames, bool silent)
+        {
+            int bytes = inFmt.Bits / 8, align = inFmt.Align;
             // Notch (1.50) et DNR : le son du poste (mono, moyenne des voies) passe par le notch puis le réducteur de bruit, puis va
             // dans les deux voies.
             bool notchOn = !raw && RigNotch.Active, dnr = !raw && NoiseReducer.Active || notchOn;

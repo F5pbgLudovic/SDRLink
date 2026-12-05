@@ -223,10 +223,10 @@ Checking… {0} left	Έλεγχος… απομένουν {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Ο έλεγχος ολοκληρώθηκε: αφαιρέθηκαν {1} διπλότυπα, σημειώθηκαν {0} νεκροί σύνδεσμοι. Κάντε κλικ στο «Αφαίρεση…» για να διαγραφούν.
 {0} favorite(s) imported, {1} already present.	Εισήχθησαν {0} αγαπημένα, {1} υπήρχαν ήδη.
 {0} favorite(s) exported.	Εξήχθησαν {0} αγαπημένα.
-ExpertSDR sends no audio over TCI	Το ExpertSDR δεν στέλνει ήχο μέσω TCI
-TCI link closed by ExpertSDR	Η σύνδεση TCI έκλεισε από το ExpertSDR
 program capture does not answer	η καταγραφή του προγράμματος δεν αποκρίνεται
 no TCI server on port {0}	δεν υπάρχει διακομιστής TCI στη θύρα {0}
+{0} sends no audio over TCI	{0} δεν στέλνει ήχο μέσω TCI
+TCI link closed by {0}	Η σύνδεση TCI έκλεισε ({0})
 Frequency (kHz):	Συχνότητα (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Οι τελευταίες 20 αποθηκευμένες συχνότητες (κλικ σε μια γραμμή: επιστροφή σε αυτή)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Αποθηκεύει αμέσως τη συχνότητα, τον τρόπο λειτουργίας και τον ενεργό ψηφιακό τρόπο στη λίστα Mem
@@ -242,6 +242,7 @@ stopped	διακόπηκε
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Δεν υπάρχει rigctld στο {0}:{1} (εκκινήστε το rigctld ή επιλέξτε «Εκκίνηση rigctld»).
 Invalid HRD answer	Μη έγκυρη απάντηση HRD
 HRD connection closed	Η σύνδεση HRD έκλεισε
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Δεν υπάρχει διακομιστής εντολών HamRadioLink στο {0}:{1} (κουμπί «Serveur» στο HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Δεν υπάρχει διακομιστής HRD στο {0}:{1} (ενεργοποιήστε τον διακομιστή IP στο HRD Rig Control).
 Import settings	Εισαγωγή ρυθμίσεων
 What should be imported from this file?	Τι πρέπει να εισαχθεί από αυτό το αρχείο;
@@ -374,6 +375,9 @@ FreeDV auto off	Το FreeDV auto απενεργοποιήθηκε
 Translation	Μετάφραση
 FreeDV: end of speech, back to normal audio	FreeDV: τέλος ομιλίας, επιστροφή στον κανονικό ήχο
 sound card to choose	επιλέξτε κάρτα ήχου
+Mute the TRX while hearing the rig on the PC	Mute TX όταν ο πομποδέκτης ακούγεται στον υπολογιστή
+While the rig is heard on the PC, the rig's AF gain is set to 0	Όσο ο πομποδέκτης ακούγεται στον υπολογιστή, η ενίσχυση χαμηλών συχνοτήτων του είναι 0
+The rig's AF gain is no longer cut while hearing it on the PC	Η ενίσχυση χαμηλών συχνοτήτων του πομποδέκτη δεν κόβεται πια κατά την ακρόαση στον υπολογιστή
 Rig sound card…	Κάρτα ήχου του πομποδέκτη…
 Transceiver TCI port…	Θύρα TCI του πομποδέκτη…
 Transceiver TCI port	Θύρα TCI του πομποδέκτη
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: αποκωδικοπο�
 {0}: {1}: audio not available ({2})	{0}: {1}: ο ήχος δεν είναι διαθέσιμος ({2})
 Also hear the rig on the PC ({0})	Ακρόαση του πομποδέκτη και στον υπολογιστή ({0})
 Transceiver controlled by TCI (port {0})	Πομποδέκτης ελεγχόμενος μέσω TCI (θύρα {0})
+Transceiver TCI port ({0})	Θύρα TCI του πομποδέκτη ({0})
 Mute TRX and TRX volume over TCI (port {0})	Σίγαση TRX και Ένταση TRX μέσω TCI (θύρα {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Πομποδέκτης στον υπολογιστή: το «{0}» παίζει στα ηχεία όταν η Σίγαση TRX δεν είναι ενεργή
 Rig on the PC: sound card "{0}" not available ({1})	Πομποδέκτης στον υπολογιστή: η κάρτα ήχου «{0}» δεν είναι διαθέσιμη ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	Θύρα COM (άμεσο CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Κουμπιά MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Δεδ
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Αξίζει να το δοκιμάσετε αν οι σελίδες των WebSDR δεν εμφανίζονται πια (κενό παράθυρο, σαν χωρίς Internet).
 Reset	Επαναφορά
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	Στη συνέχεια το SDRLink θα επανεκκινηθεί. Οι τρέχουσες ρυθμίσεις φυλάσσονται στο {0} (η Εισαγωγή/Εξαγωγή μπορεί να τις φορτώσει ξανά). Οι ενημερώσεις του SDRLink δεν επαναφέρουν ποτέ τίποτα.
+the transceiver	ο πομποδέκτης
 Virtual COM port: only with the "COM port (direct CAT)" interface	Εικονική θύρα COM: μόνο με τη διεπαφή "θύρα COM (άμεσο CAT)"
 Connected, waiting for the rig...	Συνδέθηκε, αναμονή για τον πομποδέκτη...
 Rig online	Πομποδέκτης σε σύνδεση

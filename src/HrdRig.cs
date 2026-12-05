@@ -30,6 +30,8 @@ namespace SDRLink
         string voxBaseline;            // valeur du bouton VOX en réception, relevée à la connexion
         string lastUnknownMode;
 
+        public bool HamRadioLink;     // interface « HamRadioLink » choisie (1.68) : même protocole, message d'erreur à son nom
+
         public HrdRig(string host, int port, TxDetect txDetect)
         {
             this.host = host;
@@ -43,7 +45,9 @@ namespace SDRLink
             client.NoDelay = true;
             IAsyncResult ar = client.BeginConnect(host, port, null, null);
             if (!ar.AsyncWaitHandle.WaitOne(5000) || !client.Connected)
-                throw new Exception(Lang.F("Pas de serveur HRD sur {0}:{1} (activez le serveur IP dans HRD Rig Control).", "No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).", host, port));
+                throw new Exception(HamRadioLink
+                    ? Lang.F("Pas de serveur de commande HamRadioLink sur {0}:{1} (bouton « Serveur » de HamRadioLink).", "No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).", host, port)
+                    : Lang.F("Pas de serveur HRD sur {0}:{1} (activez le serveur IP dans HRD Rig Control).", "No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).", host, port));
             client.EndConnect(ar);
             client.ReceiveTimeout = 3000;
             stream = client.GetStream();

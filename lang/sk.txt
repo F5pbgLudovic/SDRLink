@@ -223,10 +223,10 @@ Checking… {0} left	Kontrola… zostáva: {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Kontrola dokončená. Odstránené duplikáty: {1}, začiarknuté nefunkčné odkazy: {0}. Vymažete ich tlačidlom „Odstrániť…“.
 {0} favorite(s) imported, {1} already present.	Importované obľúbené: {0}, už existujúce: {1}.
 {0} favorite(s) exported.	Exportované obľúbené: {0}.
-ExpertSDR sends no audio over TCI	ExpertSDR neposiela zvuk cez TCI
-TCI link closed by ExpertSDR	Spojenie TCI zatvorené programom ExpertSDR
 program capture does not answer	zachytávanie programu neodpovedá
 no TCI server on port {0}	žiadny server TCI na porte {0}
+{0} sends no audio over TCI	{0} neposiela zvuk cez TCI
+TCI link closed by {0}	Spojenie TCI zatvorené ({0})
 Frequency (kHz):	Kmitočet (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Posledných 20 uložených frekvencií (kliknutie na riadok: návrat naň)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Okamžite uloží frekvenciu, druh prevádzky a bežiaci digitálny druh prevádzky do zoznamu Mem
@@ -242,6 +242,7 @@ stopped	zastavené
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Na {0}:{1} nebeží rigctld (spustite rigctld alebo začiarknite „Spustiť rigctld“).
 Invalid HRD answer	Neplatná odpoveď HRD
 HRD connection closed	Spojenie s HRD ukončené
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Na {0}:{1} nie je príkazový server HamRadioLink (tlačidlo „Serveur“ v HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Na {0}:{1} nie je server HRD (povoľte IP server v HRD Rig Control).
 Import settings	Importovať nastavenia
 What should be imported from this file?	Čo sa má z tohto súboru importovať?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto vypnuté
 Translation	Preklad
 FreeDV: end of speech, back to normal audio	FreeDV: koniec reči, návrat k normálnemu zvuku
 sound card to choose	zvukovú kartu treba vybrať
+Mute the TRX while hearing the rig on the PC	Mute TX pri počúvaní transceivera na PC
+While the rig is heard on the PC, the rig's AF gain is set to 0	Počas počúvania transceivera na PC je zosilnenie NF transceivera 0
+The rig's AF gain is no longer cut while hearing it on the PC	Zosilnenie NF transceivera sa už pri počúvaní na PC nevypína
 Rig sound card…	Zvuková karta stanice…
 Transceiver TCI port…	Port TCI transceivera…
 Transceiver TCI port	Port TCI transceivera
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: dekódovaná reč ({1},
 {0}: {1}: audio not available ({2})	{0}: {1}: zvuk nie je dostupný ({2})
 Also hear the rig on the PC ({0})	Počúvať stanicu aj na PC ({0})
 Transceiver controlled by TCI (port {0})	Transceiver riadený cez TCI (port {0})
+Transceiver TCI port ({0})	Port TCI transceivera ({0})
 Mute TRX and TRX volume over TCI (port {0})	Stlmiť TRX a Hlasitosť TRX cez TCI (port {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Stanica na PC: „{0}“ hrá v reproduktoroch, keď nie je zapnuté Stlmiť TRX
 Rig on the PC: sound card "{0}" not available ({1})	Stanica na PC: zvuková karta „{0}“ nie je dostupná ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM port (priamy CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Tlačidlá MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Údaje
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Skúste, ak sa stránky WebSDR už nezobrazujú (prázdne okno, ako bez internetu).
 Reset	Obnoviť predvolené
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink sa potom reštartuje. Súčasné nastavenia sa uložia do {0} (Import/Export ich môže znova načítať). Aktualizácie SDRLink nikdy nič neobnovujú.
+the transceiver	transceiver
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtuálny port COM: iba s rozhraním "Port COM (priame CAT)"
 Connected, waiting for the rig...	Pripojené, čaká sa na transceiver...
 Rig online	Transceiver online

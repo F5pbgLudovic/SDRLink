@@ -105,13 +105,13 @@ namespace SDRLink
             started.Set();
             while (!stopping)
             {
-                if (client == null)
+                if (client == null && tci == null)
                 {
                     // Sortie perdue (périphérique débranché ou changé) : on reprend la nouvelle sortie par défaut (ou la carte rebranchée).
                     try { Open(); Retune(); }
                     catch (Exception ex) { Note(ex.Message); Close(); }
                 }
-                if (client != null)
+                if (client != null || tci != null)
                 {
                     try { if (Drain()) lastPacket = clock.ElapsedMilliseconds; }
                     catch (Exception ex) { Note(ex.Message); Close(); }
@@ -123,9 +123,9 @@ namespace SDRLink
                     if (behind > 0) { for (long i = 0; i < behind; i++) Emit(0, 0); haveLast = false; }
                 }
                 Flush();
-                Thread.Sleep(client == null ? 500 : 10);
+                Thread.Sleep(client == null && tci == null ? 500 : 10);
             }
-            try { if (client != null) Drain(); } catch { }
+            try { if (client != null || tci != null) Drain(); } catch { }
             Flush();
             Close();
         }
@@ -137,9 +137,22 @@ namespace SDRLink
             Log.Write("Enregistrement : " + message);
         }
 
+        // Son du poste par TCI (1.68) : la file TCI remplace l'entrée de Windows.
+        TciAudioQueue tci;
+        float[] tciBuf = new float[0];
+
         void Open()
         {
             string name;
+            if (RigTci.Is(captureId))
+            {
+                tci = new TciAudioQueue(RigTci.Name);
+                tci.Problem += msg => { if (msg != null) Note(msg); };
+                DeviceName = "TCI " + RigTci.Host() + ":" + RigTci.Port();
+                inRate = tci.Rate; inChannels = 1; inBits = 32; inFloat = true;
+                Log.Write("Enregistrement : son du poste par TCI (" + DeviceName + ")");
+                return;
+            }
             IntPtr p = captureId == null ? AudioEndpoints.ActivateDefaultOutput(typeof(IAudioClient).GUID, out name)
                 : AudioEndpoints.ActivateDevice(captureId, typeof(IAudioClient).GUID, out name);
             try { client = (IAudioClient)Marshal.GetObjectForIUnknown(p); }
@@ -183,6 +196,7 @@ namespace SDRLink
 
         void Close()
         {
+            if (tci != null) { tci.Stop(); tci = null; }
             if (client != null) { try { client.Stop(); } catch { } }
             if (capture != null) { Marshal.ReleaseComObject(capture); capture = null; }
             if (client != null) { Marshal.ReleaseComObject(client); client = null; }
@@ -192,6 +206,20 @@ namespace SDRLink
         bool Drain()
         {
             bool any = false;
+            if (tci != null)
+            {
+                if (tciBuf.Length == 0) tciBuf = new float[9600];
+                int n;
+                while ((n = tci.Read(tciBuf)) > 0)
+                {
+                    if (tci.Rate != inRate) { inRate = tci.Rate; step = (double)inRate / SampleRate; }
+                    if (scratch.Length < n * 4) scratch = new byte[n * 4];
+                    Buffer.BlockCopy(tciBuf, 0, scratch, 0, n * 4);
+                    ConvertScratch(n, false);
+                    any = true;
+                }
+                return any;
+            }
             while (true)
             {
                 int n;
@@ -215,6 +243,13 @@ namespace SDRLink
                 if (scratch.Length < size) scratch = new byte[size];
                 Marshal.Copy(data, scratch, 0, size);
             }
+            ConvertScratch(count, silent);
+        }
+
+        // Le son est dans scratch, au format d'entrée.
+        void ConvertScratch(int count, bool silent)
+        {
+            int bytesPer = inBits / 8, align = bytesPer * inChannels;
             for (int i = 0; i < count; i++)
             {
                 double l = 0, r = 0;

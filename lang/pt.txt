@@ -223,10 +223,10 @@ Checking… {0} left	A verificar… faltam {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Verificação concluída: {1} duplicado(s) removido(s), {0} ligação(ões) inativa(s) marcadas. Clique em «Remover…» para as eliminar.
 {0} favorite(s) imported, {1} already present.	{0} favorito(s) importado(s), {1} já existente(s).
 {0} favorite(s) exported.	{0} favorito(s) exportado(s).
-ExpertSDR sends no audio over TCI	O ExpertSDR não envia som por TCI
-TCI link closed by ExpertSDR	Ligação TCI fechada pelo ExpertSDR
 program capture does not answer	a captura do programa não responde
 no TCI server on port {0}	sem servidor TCI na porta {0}
+{0} sends no audio over TCI	{0} não envia som por TCI
+TCI link closed by {0}	Ligação TCI fechada ({0})
 Frequency (kHz):	Frequência (kHz):
 The last 20 stored frequencies (click a line: go back to it)	As últimas 20 frequências guardadas (clique numa linha: voltar a ela)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Guarda de imediato a frequência, o modo e o modo digital em funcionamento na lista Mem
@@ -242,6 +242,7 @@ stopped	parado
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Nenhum rigctld em {0}:{1} (inicie o rigctld ou marque «Iniciar rigctld»).
 Invalid HRD answer	Resposta HRD inválida
 HRD connection closed	Ligação HRD fechada
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Nenhum servidor de comandos do HamRadioLink em {0}:{1} (botão «Serveur» do HamRadioLink).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Nenhum servidor HRD em {0}:{1} (ative o servidor IP no HRD Rig Control).
 Import settings	Importar definições
 What should be imported from this file?	O que importar deste ficheiro?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto desligado
 Translation	Tradução
 FreeDV: end of speech, back to normal audio	FreeDV: fim da voz, regresso ao som normal
 sound card to choose	placa de som por escolher
+Mute the TRX while hearing the rig on the PC	Mute TX ao ouvir o transcetor no PC
+While the rig is heard on the PC, the rig's AF gain is set to 0	Enquanto o transcetor é ouvido no PC, o seu ganho de BF fica a 0
+The rig's AF gain is no longer cut while hearing it on the PC	O ganho de BF do transcetor deixa de ser cortado ao ouvi-lo no PC
 Rig sound card…	Placa de som do rádio…
 Transceiver TCI port…	Porta TCI do rádio…
 Transceiver TCI port	Porta TCI do rádio
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: voz descodificada ({1},
 {0}: {1}: audio not available ({2})	{0}: {1}: som indisponível ({2})
 Also hear the rig on the PC ({0})	Ouvir também o rádio no PC ({0})
 Transceiver controlled by TCI (port {0})	Rádio comandado por TCI (porta {0})
+Transceiver TCI port ({0})	Porta TCI do rádio ({0})
 Mute TRX and TRX volume over TCI (port {0})	Silenciar TRX e Volume TRX por TCI (porta {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Rádio no PC: «{0}» toca nos altifalantes quando Silenciar TRX não está ativo
 Rig on the PC: sound card "{0}" not available ({1})	Rádio no PC: placa de som «{0}» indisponível ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	Porta COM (CAT direto)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Botões MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Dados 
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Vale a pena tentar se as páginas dos WebSDR já não aparecem (janela vazia, como sem Internet).
 Reset	Repor
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	O SDRLink vai depois reiniciar. As definições atuais ficam guardadas em {0} (Importar/Exportar pode voltar a carregá-las). As atualizações do SDRLink nunca repõem nada.
+the transceiver	o transcetor
 Virtual COM port: only with the "COM port (direct CAT)" interface	Porta COM virtual: apenas com a interface "Porta COM (CAT direto)"
 Connected, waiting for the rig...	Ligado, a aguardar o rádio...
 Rig online	Rádio ligado

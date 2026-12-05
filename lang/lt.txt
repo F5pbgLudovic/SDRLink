@@ -223,10 +223,10 @@ Checking… {0} left	Tikrinama… liko {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Tikrinimas baigtas: pašalinta dublikatų – {1}, pažymėta neveikiančių nuorodų – {0}. Spustelėkite „Šalinti…“, kad jas ištrintumėte.
 {0} favorite(s) imported, {1} already present.	Importuota parankinių: {0}, jau buvo: {1}.
 {0} favorite(s) exported.	Eksportuota parankinių: {0}.
-ExpertSDR sends no audio over TCI	ExpertSDR nesiunčia garso per TCI
-TCI link closed by ExpertSDR	ExpertSDR uždarė TCI ryšį
 program capture does not answer	programos garso įrašymas neatsako
 no TCI server on port {0}	nėra TCI serverio prievade {0}
+{0} sends no audio over TCI	{0} nesiunčia garso per TCI
+TCI link closed by {0}	{0} uždarė TCI ryšį
 Frequency (kHz):	Dažnis (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Paskutiniai 20 įrašytų dažnių (spustelėjus eilutę: grįžti į jį)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Iš karto įrašo dažnį, moduliaciją ir veikiančią skaitmeninę moduliaciją į sąrašą Mem
@@ -242,6 +242,7 @@ stopped	sustabdyta
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Nėra rigctld adresu {0}:{1} (paleiskite rigctld arba pažymėkite „Paleisti rigctld“).
 Invalid HRD answer	Netinkamas HRD atsakymas
 HRD connection closed	HRD ryšys uždarytas
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Adresu {0}:{1} nėra HamRadioLink komandų serverio (HamRadioLink mygtukas „Serveur“).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Nėra HRD serverio adresu {0}:{1} (įjunkite IP serverį programoje HRD Rig Control).
 Import settings	Importuoti nustatymus
 What should be imported from this file?	Ką importuoti iš šio failo?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto išjungtas
 Translation	Vertimas
 FreeDV: end of speech, back to normal audio	FreeDV: kalbos pabaiga, grįžtama prie įprasto garso
 sound card to choose	reikia pasirinkti garso plokštę
+Mute the TRX while hearing the rig on the PC	Mute TX, kai siųstuvas-imtuvas klausomas kompiuteryje
+While the rig is heard on the PC, the rig's AF gain is set to 0	Kol siųstuvas-imtuvas klausomas kompiuteryje, jo ŽD stiprinimas yra 0
+The rig's AF gain is no longer cut while hearing it on the PC	Siųstuvo-imtuvo ŽD stiprinimas klausantis kompiuteryje nebeišjungiamas
 Rig sound card…	Stoties garso plokštė…
 Transceiver TCI port…	Stoties TCI prievadas…
 Transceiver TCI port	Stoties TCI prievadas
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: kalba dekoduota ({1}, S
 {0}: {1}: audio not available ({2})	{0}: {1}: garsas nepasiekiamas ({2})
 Also hear the rig on the PC ({0})	Klausytis stoties ir kompiuteryje ({0})
 Transceiver controlled by TCI (port {0})	Per TCI valdoma stotis (prievadas {0})
+Transceiver TCI port ({0})	Stoties TCI prievadas ({0})
 Mute TRX and TRX volume over TCI (port {0})	Nutildyti TRX ir TRX garsumas per TCI (prievadas {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Stotis kompiuteryje: „{0}“ groja garsiakalbiuose, kai Nutildyti TRX neįjungta
 Rig on the PC: sound card "{0}" not available ({1})	Stotis kompiuteryje: garso plokštė „{0}“ nepasiekiama ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM prievadas (tiesioginis CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	Mygtukai MOX/TX/PTT
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Įtais
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Verta pabandyti, jei WebSDR puslapiai nebesirodo (tuščias langas, lyg nebūtų interneto).
 Reset	Atkurti
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	Po to SDRLink bus paleista iš naujo. Dabartiniai nustatymai išsaugomi faile {0} (Importas/eksportas gali juos vėl įkelti). SDRLink atnaujinimai niekada nieko neatstato.
+the transceiver	siųstuvas-imtuvas
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtualus COM prievadas: tik su sąsaja „COM prievadas (tiesioginis CAT)“
 Connected, waiting for the rig...	Prisijungta, laukiama stoties...
 Rig online	Stotis prisijungusi

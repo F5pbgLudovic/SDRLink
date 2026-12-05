@@ -223,10 +223,10 @@ Checking… {0} left	Kontrollimine… jäänud {0}
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Kontroll valmis: eemaldati {1} duplikaat(i), märgiti {0} surnud link(i). Nende kustutamiseks klõpsake „Eemalda…“.
 {0} favorite(s) imported, {1} already present.	Imporditi {0} lemmik(ut), {1} oli juba olemas.
 {0} favorite(s) exported.	Eksporditi {0} lemmik(ut).
-ExpertSDR sends no audio over TCI	ExpertSDR ei saada heli TCI kaudu
-TCI link closed by ExpertSDR	ExpertSDR sulges TCI-ühenduse
 program capture does not answer	programmi heli püüdmine ei vasta
 no TCI server on port {0}	TCI-serverit pordil {0} pole
+{0} sends no audio over TCI	{0} ei saada heli TCI kaudu
+TCI link closed by {0}	{0} sulges TCI-ühenduse
 Frequency (kHz):	Sagedus (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Viimased 20 salvestatud sagedust (klõps real: naase selle juurde)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Salvestab kohe sageduse, režiimi ja töötava digirežiimi Mem-loendisse
@@ -242,6 +242,7 @@ stopped	peatatud
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	Aadressil {0}:{1} pole rigctld-d (käivitage rigctld või märkige „Käivita rigctld“).
 Invalid HRD answer	Vigane HRD vastus
 HRD connection closed	HRD ühendus suleti
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Aadressil {0}:{1} pole HamRadioLinki käsuserverit (HamRadioLinki nupp „Serveur“).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	Aadressil {0}:{1} pole HRD serverit (lubage IP-server programmis HRD Rig Control).
 Import settings	Impordi seaded
 What should be imported from this file?	Mida sellest failist importida?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto välja lülitatud
 Translation	Tõlge
 FreeDV: end of speech, back to normal audio	FreeDV: kõne lõpp, tagasi tavalise heli juurde
 sound card to choose	helikaart tuleb valida
+Mute the TRX while hearing the rig on the PC	Mute TX, kui transiiverit kuulatakse arvutis
+While the rig is heard on the PC, the rig's AF gain is set to 0	Kuni transiiverit kuulatakse arvutis, on selle MS-võimendus 0
+The rig's AF gain is no longer cut while hearing it on the PC	Transiiveri MS-võimendust arvutis kuulamise ajal enam ei katkestata
 Rig sound card…	Raadiojaama helikaart…
 Transceiver TCI port…	Raadio TCI-port…
 Transceiver TCI port	Raadio TCI-port
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: kõne dekodeeritud ({1}
 {0}: {1}: audio not available ({2})	{0}: {1}: heli pole saadaval ({2})
 Also hear the rig on the PC ({0})	Kuula raadiojaama ka arvutis ({0})
 Transceiver controlled by TCI (port {0})	TCI kaudu juhitav raadio (port {0})
+Transceiver TCI port ({0})	Raadio TCI-port ({0})
 Mute TRX and TRX volume over TCI (port {0})	Vaigista TRX ja TRX helitugevus TCI kaudu (port {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Raadiojaam arvutis: „{0}“ mängib kõlarites, kui Vaigista TRX pole sees
 Rig on the PC: sound card "{0}" not available ({1})	Raadiojaam arvutis: helikaart „{0}“ pole saadaval ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM-port (otse CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT nupud
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Sissee
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Proovige, kui WebSDR-i lehti enam ei kuvata (tühi aken, nagu interneti puudumisel).
 Reset	Lähtesta
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	Seejärel SDRLink taaskäivitub. Praegused seaded säilitatakse failis {0} (Import/eksport saab need uuesti laadida). SDRLinki uuendused ei lähtesta kunagi midagi.
+the transceiver	transiiver
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtuaalne COM-port: ainult liidesega "COM-port (otsene CAT)"
 Connected, waiting for the rig...	Ühendatud, raadio ootamine...
 Rig online	Raadio võrgus

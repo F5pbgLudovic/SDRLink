@@ -223,10 +223,10 @@ Checking… {0} left	Tarkistetaan… {0} jäljellä
 Check done: {1} duplicate(s) removed, {0} dead link(s) checked. Click "Remove…" to delete them.	Tarkistus valmis: {1} kaksoiskappale(tta) poistettu, {0} kuollut(ta) linkki(ä) merkitty. Poista ne valitsemalla ”Poista…”.
 {0} favorite(s) imported, {1} already present.	{0} suosikki(a) tuotu, {1} oli jo olemassa.
 {0} favorite(s) exported.	{0} suosikki(a) viety.
-ExpertSDR sends no audio over TCI	ExpertSDR ei lähetä ääntä TCI:n kautta
-TCI link closed by ExpertSDR	ExpertSDR sulki TCI-yhteyden
 program capture does not answer	ohjelman äänen kaappaus ei vastaa
 no TCI server on port {0}	ei TCI-palvelinta portissa {0}
+{0} sends no audio over TCI	{0} ei lähetä ääntä TCI:n kautta
+TCI link closed by {0}	{0} sulki TCI-yhteyden
 Frequency (kHz):	Taajuus (kHz):
 The last 20 stored frequencies (click a line: go back to it)	Viimeiset 20 tallennettua taajuutta (napsautus riviin: palaa siihen)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Tallentaa heti taajuuden, lähetyslajin ja käynnissä olevan digitaalisen lähetyslajin Mem-luetteloon
@@ -242,6 +242,7 @@ stopped	pysäytetty
 No rigctld at {0}:{1} (start rigctld, or tick "Start rigctld").	rigctld ei vastaa osoitteessa {0}:{1} (käynnistä rigctld tai valitse ”Käynnistä rigctld”).
 Invalid HRD answer	Virheellinen HRD-vastaus
 HRD connection closed	HRD-yhteys suljettu
+No HamRadioLink command server at {0}:{1} (“Serveur” button in HamRadioLink).	Osoitteessa {0}:{1} ei ole HamRadioLinkin komentopalvelinta (HamRadioLinkin painike ”Serveur”).
 No HRD server at {0}:{1} (enable the IP server in HRD Rig Control).	HRD-palvelinta ei löydy osoitteesta {0}:{1} (ota IP-palvelin käyttöön HRD Rig Control -ohjelmassa).
 Import settings	Tuo asetukset
 What should be imported from this file?	Mitä tästä tiedostosta tuodaan?
@@ -374,6 +375,9 @@ FreeDV auto off	FreeDV auto pois päältä
 Translation	Käännös
 FreeDV: end of speech, back to normal audio	FreeDV: puhe päättyi, paluu tavalliseen ääneen
 sound card to choose	äänikortti valittava
+Mute the TRX while hearing the rig on the PC	Mute TX, kun radiota kuunnellaan tietokoneella
+While the rig is heard on the PC, the rig's AF gain is set to 0	Kun radiota kuunnellaan tietokoneella, sen pientaajuusvahvistus on 0
+The rig's AF gain is no longer cut while hearing it on the PC	Radion pientaajuusvahvistusta ei enää katkaista tietokoneella kuunneltaessa
 Rig sound card…	Radion äänikortti…
 Transceiver TCI port…	Radion TCI-portti…
 Transceiver TCI port	Radion TCI-portti
@@ -476,6 +480,7 @@ FreeDV {0}: speech decoded ({1}, SNR {2} dB)	FreeDV {0}: puhe purettu ({1}, SNR 
 {0}: {1}: audio not available ({2})	{0}: {1}: ääni ei ole käytettävissä ({2})
 Also hear the rig on the PC ({0})	Kuuntele radiota myös tietokoneella ({0})
 Transceiver controlled by TCI (port {0})	TCI:llä ohjattu radio (portti {0})
+Transceiver TCI port ({0})	Radion TCI-portti ({0})
 Mute TRX and TRX volume over TCI (port {0})	Mykistä TRX ja TRX-voimakkuus TCI:n kautta (portti {0})
 Rig on the PC: "{0}" is played in the speakers when Mute TRX is off	Radio tietokoneella: ”{0}” soi kaiuttimissa, kun Mykistä TRX ei ole päällä
 Rig on the PC: sound card "{0}" not available ({1})	Radio tietokoneella: äänikortti ”{0}” ei ole käytettävissä ({1})
@@ -566,6 +571,7 @@ COM port (direct CAT)	COM-portti (suora CAT)
 OmniRig	OmniRig
 TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
+HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
 wfview	wfview
 MOX/TX/PTT buttons	MOX/TX/PTT-painikkeet
@@ -948,6 +954,7 @@ Built-in browser data (cache, cookies, settings kept by the WebSDR sites)	Sisä�
 Worth trying if the WebSDR pages no longer show (empty window, as if there were no Internet).	Kokeile, jos WebSDR-sivut eivät enää näy (tyhjä ikkuna, kuin ilman internetiä).
 Reset	Palauta
 SDRLink will then restart. The current settings are kept in {0} (Import/Export can load them back). SDRLink updates never reset anything.	SDRLink käynnistyy sen jälkeen uudelleen. Nykyiset asetukset säilytetään tiedostossa {0} (Tuonti/vienti voi ladata ne takaisin). SDRLinkin päivitykset eivät koskaan palauta mitään.
+the transceiver	lähetin-vastaanotin
 Virtual COM port: only with the "COM port (direct CAT)" interface	Virtuaalinen COM-portti: vain ”COM-portti (suora CAT)” -liitännällä
 Connected, waiting for the rig...	Yhdistetty, odotetaan radiota...
 Rig online	Radio yhteydessä

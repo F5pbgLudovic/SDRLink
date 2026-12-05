@@ -431,7 +431,14 @@ namespace SDRLink
         float[] mono = new float[0];
         AutoResetEvent ready;
 
-        public readonly int TciPort;         // flux audio TCI d'ExpertSDR (0 sinon)
+        public readonly int TciPort;         // flux audio TCI d'ExpertSDR ou du poste (0 sinon)
+        public readonly string TciHost = "127.0.0.1";
+
+        // Carte son du poste : une entrée de Windows, ou le son TCI de l'émetteur-récepteur (RigTci.Id, 1.68).
+        public static AudioTap ForRigCard(string captureId, string name, Action<int, float[], int> sink)
+        {
+            return RigTci.Is(captureId) ? new AudioTap(RigTci.Port(), RigTci.Host(), RigTci.Name, sink) : new AudioTap(captureId, 0, name, sink);
+        }
 
         public AudioTap(string captureId, int processId, string name, Action<int, float[], int> sink)
         {
@@ -446,8 +453,12 @@ namespace SDRLink
         }
 
         // Son de réception d'ExpertSDR par TCI (port local) : indépendant du mélangeur de Windows (ExpertSDR coupé compris).
-        public AudioTap(int tciPort, string name, Action<int, float[], int> sink)
+        public AudioTap(int tciPort, string name, Action<int, float[], int> sink) : this(tciPort, "127.0.0.1", name, sink) { }
+
+        // 1.68 : serveur TCI de l'émetteur-récepteur (son du poste par TCI), sur l'hôte de l'interface TCI s'il y a lieu.
+        public AudioTap(int tciPort, string tciHost, string name, Action<int, float[], int> sink)
         {
+            TciHost = string.IsNullOrEmpty(tciHost) ? "127.0.0.1" : tciHost;
             TciPort = tciPort;
             Name = name;
             this.sink = sink;
@@ -506,7 +517,7 @@ namespace SDRLink
             var w = new System.Net.WebSockets.ClientWebSocket();
             w.Options.Proxy = null;
             tci = w;
-            Uri uri = new Uri("ws://127.0.0.1:" + TciPort + "/");
+            Uri uri = new Uri("ws://" + TciHost + ":" + TciPort + "/");
             if (!System.Threading.Tasks.Task.Run(delegate { return w.ConnectAsync(uri, CancellationToken.None); }).Wait(2000) || w.State != System.Net.WebSockets.WebSocketState.Open)
                 throw new IOException(Lang.F("pas de serveur TCI sur le port {0}", "no TCI server on port {0}", TciPort));
             byte[] buf = new byte[1 << 16];
@@ -560,7 +571,7 @@ namespace SDRLink
                         // Diagnostic dans le journal (ce qu'ExpertSDR a envoyé), puis une seconde demande du son.
                         Log.Write("Son TCI : aucun son depuis 4 s (" + Name + ", trames binaires " + binary + ", dernière refusée : " + rejected + ", messages texte " + texts + ")");
                         TciNoAudio = true;
-                        Report(Lang.T("ExpertSDR n'envoie pas de son par TCI", "ExpertSDR sends no audio over TCI"));
+                        Report(Lang.F("{0} n'envoie pas de son par TCI", "{0} sends no audio over TCI", Name));
                         reported = true;
                         if (!restarted) { restarted = true; TciSend(w, "audio_start:0;"); }
                     }
@@ -589,7 +600,7 @@ namespace SDRLink
                 else texts++;
                 len = 0;
             }
-            if (!stopping) throw new IOException(Lang.T("liaison TCI fermée par ExpertSDR", "TCI link closed by ExpertSDR"));
+            if (!stopping) throw new IOException(Lang.F("liaison TCI fermée par {0}", "TCI link closed by {0}", Name));
         }
 
         // TCI : liaison ouverte mais aucun son reçu depuis 4 s (la diversité essaie alors une autre façon de faire taire ExpertSDR).
