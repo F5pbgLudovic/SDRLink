@@ -523,6 +523,13 @@ namespace SDRLink
                 else if (Dir == Direction.SdrToRig) PushToRig(true, true);
             };
             chkMode = Check("Synchroniser le mode", "Sync mode");
+            chkMode.CheckedChanged += delegate
+            {
+                if (loading) return;
+                Log.Write("Synchro du mode : " + (chkMode.Checked ? "oui" : "non"));
+                shownModeFamily = null;
+                UpdateDisplays();
+            };
             numOffset = new NumericUpDown();
             numOffset.Minimum = -2000000000;
             numOffset.Maximum = 2000000000;
@@ -2542,10 +2549,11 @@ namespace SDRLink
             UpdateDisplays();
         }
 
-        // Change le mode du poste ET du WebSDR (boutons USB/LSB/AM/FM). Synchro désactivée : le WebSDR seul.
+        // Change le mode du poste ET du WebSDR (boutons USB/LSB/AM/FM). Synchro désactivée
+        // ou « Synchroniser le mode » décoché : le WebSDR seul, le mode du poste n'est pas touché.
         void SetModeBoth(string mode)
         {
-            if (worker != null && rigOnline && !SdrAlone)
+            if (worker != null && rigOnline && !SdrAlone && chkMode.Checked)
             {
                 ignoreRigUntil = DateTime.UtcNow.AddMilliseconds(EchoIgnoreMs);
                 worker.SetMode(mode);
@@ -2885,7 +2893,8 @@ namespace SDRLink
 
         string ActiveModeKey(string sdrFamily)
         {
-            if (worker != null && rigOnline && rigM != null && !SdrAlone)
+            // « Synchroniser le mode » décoché : les boutons montrent le mode du WebSDR, qu'ils sont seuls à régler.
+            if (worker != null && rigOnline && rigM != null && !SdrAlone && chkMode.Checked)
             {
                 // Le poste dit lui-même de quel côté il est (CW/CW-R, DATA-U/DATA-L), une fois la commande arrivée.
                 bool settled = DateTime.UtcNow > modeClickUntil;

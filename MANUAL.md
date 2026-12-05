@@ -568,6 +568,7 @@ Changing the choice automatically reconnects to HRD.
 ## Mode buttons
 
 The **USB, LSB, AM, FM, DIGI, CW** buttons, to the right of the WEBSDR frequency, change the mode of the rig **and** the WebSDR at the same time. The button of the current mode is green.
+- **"Sync mode" unticked** (since 1.69): the mode buttons, the mode of a memory or a scan and a mode change in the WebSDR page only set **the WebSDR**; the rig's mode is not touched, and the rig's mode is not passed to the WebSDR either. The buttons then light up from the WebSDR's mode.
 - **DIGI**: the rig's data mode (PKT, DATA, USB-D… depending on the brand), USB or LSB on the WebSDR side. Clicking DIGI again while it is lit toggles between **DIGI U** (DATA-USB) and **DIGI L** (DATA-LSB).
 - **CW**: clicking CW again while it is lit toggles between **CW U** (normal CW) and **CW L** (CW-R). WebSDRs have only one CW mode. Over TCI, there is only one CW mode.
 - Icom in direct CAT: DATA mode cannot be controlled through this interface; DIGI puts the rig in USB or LSB.
@@ -1109,6 +1110,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.69**
+  - **"Sync mode" unticked**: the mode buttons (and the mode of memories and the scan) no longer change the rig's mode, only the WebSDR's; the buttons show the WebSDR's mode.
 - **1.68**
   - **HamRadioLink** interface in the list, after Ham Radio Deluxe (same link, port 7809, Serveur button of HamRadioLink).
   - **Transceiver TCI port** as the rig sound card: rig audio over TCI for listening on the PC, REC, diversity and the decoders.
