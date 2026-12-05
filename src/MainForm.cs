@@ -950,7 +950,11 @@ namespace SDRLink
             CreateDiversityButton();
             CreateDiv2Combo();   // second WebSDR de la diversité (1.44), juste après le bouton
             CreateEqButton();    // égaliseur 10 bandes (1.54), après la diversité
-            CreateTranslateButton();   // traduction de la parole reçue (1.62), après EQ
+            CreateTranslateButton();   // traduction de la parole reçue (1.62) ; depuis la 1.67 sur la ligne du WebSDR, après « Mode ? »
+            rowUrl.Controls.Add(btnTr);
+            rowUrl.Controls.SetChildIndex(btnTr, rowUrl.Controls.GetChildIndex(audio));   // avant la ligne du son
+            rowUrl.SetFlowBreak(btnFindMode, false);
+            rowUrl.SetFlowBreak(btnTr, true);
             // Ordre : ⇄, les quatre Mute, puis chaque volume (libellé, réglette, valeur), et REC.
             // Les volumes masqués ne prennent pas de place : REC suit toujours le dernier volume affiché.
             audioOrder = new Control[]
@@ -961,7 +965,7 @@ namespace SDRLink
                 lblRigVolumeCaption, trkRigVolume, lblRigVolume,
                 lblEsdrVolumeCaption, trkEsdrVolume, lblEsdrVolume,
                 lblHdsdrVolumeCaption, trkHdsdrVolume, lblHdsdrVolume,
-                btnRec, btnReinit, chkDiversity, cbUrl2, btnEq, btnTr,
+                btnRec, btnReinit, chkDiversity, cbUrl2, btnEq,
             };
             audio.Controls.AddRange(audioOrder);
 

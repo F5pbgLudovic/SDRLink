@@ -5,7 +5,7 @@ using System.Windows.Forms;
 namespace SDRLink
 {
     // ---------------------------------------------------------------- Traduction de la parole reçue (1.62)
-    // Bouton Traduction après EQ : clic = marche / arrêt ; clic droit = paramètres (clé Google Gemini gratuite, langue, voix).
+    // Bouton Traduction (ligne du WebSDR, après « Mode ? », depuis la 1.67 ; avant : ligne du son, après EQ) : clic = marche / arrêt ; clic droit = paramètres (clé Google Gemini gratuite, langue, voix).
     // La traduction écoute la même réception que les décodeurs (DecodeFeed : poste, WebSDR, ExpertSDR ou HDSDR).
     public partial class MainForm
     {
