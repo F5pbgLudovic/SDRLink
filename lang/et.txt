@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	SDRLinki juhitav seadme VFO:
 VFO B (rigs with two VFOs)	VFO B (kahe VFO-ga seadmed)
 RIG	raadio
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Jagab seadet teise programmiga (WSJT-X, logiprogramm…) virtuaalse COM-pordi (com0com paar) kaudu: SDRLink hoiab seadme päris porti ja edastab teise programmi käske. com0com paigaldus ja paari loomine aknast
+Create a COM port pair	Loo COM-pordipaar
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Kaks omavahel ühendatud COM-porti: SDRLink avab esimese, teie teine programm teise. Pakutakse ainult vabu numbreid; OmniRig ühendub ainult kuni COM20-ni. Windows küsib administraatori luba.
+Port for SDRLink:	Port SDRLinkile:
+Port for the other program:	Port teisele programmile:
+Create	Loo
+Choose two different ports.	Valige kaks erinevat porti.
 Virtual COM port…	Virtuaalne COM-port…
 Virtual COM port (rig sharing)	Virtuaalne COM-port (seadme jagamine)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink hoiab seadme COM-porti ja avab ühe com0com paari kahest pordist; teie teine programm (WSJT-X, logiprogramm…) avab teise pordi sama seadmemudeliga, nagu oleks see seadmega ühendatud. Selle käsud edastatakse seadmele SDRLinki enda käskude vahel. Ainult liidesega "COM-port (otsene CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Jaga seadet pordipaaril:
 Remove the chosen pair…	Eemalda valitud paar…
 com0com: installed	com0com: paigaldatud
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com ei ole sellesse arvutisse paigaldatud (virtuaalse COM-pordi draiver, tasuta, GPL-litsents).
+Create a pair…	Loo paar…
 No COM port pair: create one.	COM-pordipaari pole: looge see.
 com0com could not be installed: 	com0com paigaldamine ebaõnnestus: 
 Install com0com first.	Paigaldage kõigepealt com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: saate-helikaart pole saadaval 
 Tune finished ({0} s)	Tune lõpetatud ({0} s)
 VFO {0} controlled	VFO {0} juhitud
 Virtual COM port: {0}	Virtuaalne COM-port: {0}
-Create a new pair COM{0} ↔ COM{1}…	Loo uus paar COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Teie teises programmis: port {0}, sama seadmemudel mis SDRLinkis (baudikiirus ei oma virtuaalpordil tähtsust). Rakendub seadme järgmisel ühendamisel.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Kas eemaldada pordipaar {0} ↔ {1}?\n\nPrograms, mis kasutab porti {1}, ei saa seda enam avada. Windows küsib administraatori luba.
 Rig sharing on {0}: at the next rig connection	Seadme jagamine pordil {0}: seadme järgmisel ühendamisel

@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO del equipo controlado por SDRLink:
 VFO B (rigs with two VFOs)	VFO B (equipos con dos VFO)
 RIG	equipo
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Comparte el equipo con otro programa (WSJT-X, programa de registro…) mediante un puerto COM virtual (par com0com): SDRLink conserva el puerto real del equipo y reenvía los comandos del otro programa. Instalación de com0com y creación del par desde la ventana
+Create a COM port pair	Crear un par de puertos COM
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Dos puertos COM enlazados entre sí: SDRLink abre el primero y su otro programa el segundo. Solo se ofrecen números libres; OmniRig solo se conecta hasta COM20. Windows pide permiso de administrador.
+Port for SDRLink:	Puerto para SDRLink:
+Port for the other program:	Puerto para el otro programa:
+Create	Crear
+Choose two different ports.	Elija dos puertos diferentes.
 Virtual COM port…	Puerto COM virtual…
 Virtual COM port (rig sharing)	Puerto COM virtual (compartir el equipo)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink conserva el puerto COM del equipo y abre uno de los dos puertos de un par com0com; su otro programa (WSJT-X, programa de registro…) abre el otro puerto, con el mismo modelo de equipo, como si estuviera conectado al equipo. Sus comandos se transmiten al equipo entre los propios de SDRLink. Solo con la interfaz "puerto COM (CAT directo)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Compartir el equipo en el par de puertos:
 Remove the chosen pair…	Quitar el par elegido…
 com0com: installed	com0com: instalado
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com no está instalado en este PC (controlador de puerto COM virtual, gratuito, licencia GPL).
+Create a pair…	Crear un par…
 No COM port pair: create one.	Ningún par de puertos COM: cree uno.
 com0com could not be installed: 	No se pudo instalar com0com: 
 Install com0com first.	Instale primero com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: tarjeta de sonido de transmisi
 Tune finished ({0} s)	Tune finalizado ({0} s)
 VFO {0} controlled	VFO {0} controlado
 Virtual COM port: {0}	Puerto COM virtual: {0}
-Create a new pair COM{0} ↔ COM{1}…	Crear un nuevo par COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	En su otro programa: puerto {0}, mismo modelo de equipo que en SDRLink (la velocidad en baudios no importa en un puerto virtual). Se aplica en la próxima conexión con el equipo.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	¿Quitar el par de puertos {0} ↔ {1}?\n\nUn programa que use {1} ya no podrá abrirlo. Windows pide permiso de administrador.
 Rig sharing on {0}: at the next rig connection	Uso compartido del equipo en {0}: en la próxima conexión con el equipo

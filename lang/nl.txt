@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	Door SDRLink aangestuurde VFO van de rig:
 VFO B (rigs with two VFOs)	VFO B (rigs met twee VFO's)
 RIG	transceiver
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Deelt de rig met een ander programma (WSJT-X, logboekprogramma…) via een virtuele COM-poort (com0com-paar): SDRLink behoudt de echte poort van de rig en geeft de opdrachten van het andere programma door. Installatie van com0com en aanmaken van het paar vanuit het venster
+Create a COM port pair	Een COM-poortpaar maken
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Twee met elkaar verbonden COM-poorten: SDRLink opent de eerste, uw andere programma de tweede. Alleen vrije nummers worden aangeboden; OmniRig maakt alleen verbinding tot COM20. Windows vraagt om beheerdersrechten.
+Port for SDRLink:	Poort voor SDRLink:
+Port for the other program:	Poort voor het andere programma:
+Create	Maken
+Choose two different ports.	Kies twee verschillende poorten.
 Virtual COM port…	Virtuele COM-poort…
 Virtual COM port (rig sharing)	Virtuele COM-poort (rig delen)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink behoudt de COM-poort van de rig en opent een van de twee poorten van een com0com-paar; uw andere programma (WSJT-X, logboekprogramma…) opent de andere poort, met hetzelfde rigmodel, alsof het met de rig verbonden is. De opdrachten ervan worden tussen die van SDRLink zelf door naar de rig gestuurd. Alleen met de interface "COM-poort (directe CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Deel de rig op het poortpaar:
 Remove the chosen pair…	Gekozen paar verwijderen…
 com0com: installed	com0com: geïnstalleerd
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com is niet geïnstalleerd op deze pc (driver voor virtuele COM-poort, gratis, GPL-licentie).
+Create a pair…	Een paar maken…
 No COM port pair: create one.	Geen COM-poortpaar: maak er een aan.
 com0com could not be installed: 	com0com kon niet worden geïnstalleerd: 
 Install com0com first.	Installeer eerst com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: zendgeluidskaart niet beschikb
 Tune finished ({0} s)	Tune beëindigd ({0} s)
 VFO {0} controlled	VFO {0} bestuurd
 Virtual COM port: {0}	Virtuele COM-poort: {0}
-Create a new pair COM{0} ↔ COM{1}…	Nieuw paar COM{0} ↔ COM{1} aanmaken…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	In uw andere programma: poort {0}, hetzelfde rigmodel als in SDRLink (de baudrate doet er op een virtuele poort niet toe). Toegepast bij de volgende rigverbinding.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Poortpaar {0} ↔ {1} verwijderen?\n\nEen programma dat {1} gebruikt, kan deze niet meer openen. Windows vraagt om beheerdersrechten.
 Rig sharing on {0}: at the next rig connection	Rig delen op {0}: bij de volgende rigverbinding

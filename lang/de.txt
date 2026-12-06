@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	Rig-VFO, gesteuert von SDRLink:
 VFO B (rigs with two VFOs)	VFO B (Rigs mit zwei VFOs)
 RIG	Funkgerät
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Teilt den Transceiver mit einem anderen Programm (WSJT-X, Logprogramm…) über einen virtuellen COM-Port (com0com-Paar): SDRLink behält den echten Port des Transceivers und leitet die Befehle des anderen Programms weiter. Installation von com0com und Erstellung des Paars im Fenster
+Create a COM port pair	COM-Port-Paar erstellen
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Zwei miteinander verbundene COM-Ports: SDRLink öffnet den ersten, Ihr anderes Programm den zweiten. Nur freie Nummern werden angeboten; OmniRig verbindet sich nur bis COM20. Windows fragt nach Administratorrechten.
+Port for SDRLink:	Port für SDRLink:
+Port for the other program:	Port für das andere Programm:
+Create	Erstellen
+Choose two different ports.	Wählen Sie zwei verschiedene Ports.
 Virtual COM port…	Virtueller COM-Port…
 Virtual COM port (rig sharing)	Virtueller COM-Port (Transceiver teilen)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink behält den COM-Port des Transceivers und öffnet einen der beiden Ports eines com0com-Paars; Ihr anderes Programm (WSJT-X, Logprogramm…) öffnet den anderen Port mit demselben Transceivermodell, als wäre es mit dem Transceiver verbunden. Seine Befehle werden zwischen den eigenen Befehlen von SDRLink an den Transceiver weitergegeben. Nur mit der Schnittstelle "COM-Port (direktes CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Transceiver auf dem Portpaar teilen:
 Remove the chosen pair…	Ausgewähltes Paar entfernen…
 com0com: installed	com0com: installiert
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com ist auf diesem PC nicht installiert (Treiber für virtuelle COM-Ports, kostenlos, GPL-Lizenz).
+Create a pair…	Paar erstellen…
 No COM port pair: create one.	Kein COM-Portpaar: Erstellen Sie eines.
 com0com could not be installed: 	com0com konnte nicht installiert werden: 
 Install com0com first.	Installieren Sie zuerst com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: Sende-Soundkarte nicht verfüg
 Tune finished ({0} s)	Tune beendet ({0} s)
 VFO {0} controlled	VFO {0} gesteuert
 Virtual COM port: {0}	Virtueller COM-Port: {0}
-Create a new pair COM{0} ↔ COM{1}…	Neues Paar COM{0} ↔ COM{1} erstellen…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	In Ihrem anderen Programm: Port {0}, dasselbe Transceivermodell wie in SDRLink (die Baudrate spielt auf einem virtuellen Port keine Rolle). Wird bei der nächsten Transceiververbindung angewendet.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Portpaar {0} ↔ {1} entfernen?\n\nEin Programm, das {1} verwendet, kann ihn nicht mehr öffnen. Windows fragt nach Administratorrechten.
 Rig sharing on {0}: at the next rig connection	Transceiver-Freigabe auf {0}: bei der nächsten Transceiververbindung

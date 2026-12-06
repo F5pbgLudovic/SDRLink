@@ -109,13 +109,30 @@ namespace SDRLink
             catch { return false; }
         }
 
-        // Deux numéros de port consécutifs libres (ni dans Windows, ni dans une paire com0com), à partir de COM30.
-        public static int[] FreeNumbers()
+        // Numéros COM déjà pris : présents dans Windows ou dans une paire com0com.
+        static HashSet<int> UsedNumbers()
         {
             HashSet<int> used = new HashSet<int>();
             foreach (string s in PortsNow()) { Match m = Regex.Match(s, @"^COM(\d+)$", RegexOptions.IgnoreCase); if (m.Success) used.Add(int.Parse(m.Groups[1].Value)); }
-            foreach (Pair p in Pairs()) foreach (string s in new string[] { p.A, p.B }) { Match m = Regex.Match(s, @"(\d+)$"); if (m.Success) used.Add(int.Parse(m.Groups[1].Value)); }
-            for (int n = 30; n < 250; n++) if (!used.Contains(n) && !used.Contains(n + 1)) return new int[] { n, n + 1 };
+            foreach (Pair p in Pairs()) foreach (string s in new string[] { p.A, p.B }) { Match m = Regex.Match(s ?? "", @"(\d+)$"); if (m.Success) used.Add(int.Parse(m.Groups[1].Value)); }
+            return used;
+        }
+
+        // Numéros COM libres de 1 à 60 (OmniRig ne se connecte que jusqu'à COM20).
+        public static List<int> FreeList()
+        {
+            HashSet<int> used = UsedNumbers();
+            List<int> l = new List<int>();
+            for (int n = 1; n <= 60; n++) if (!used.Contains(n)) l.Add(n);
+            return l;
+        }
+
+        // Deux numéros consécutifs libres, de préférence jusqu'à COM20 (en partant de COM19), sinon au-delà.
+        public static int[] FreeNumbers()
+        {
+            HashSet<int> used = UsedNumbers();
+            for (int n = 19; n >= 1; n--) if (!used.Contains(n) && !used.Contains(n + 1)) return new int[] { n, n + 1 };
+            for (int n = 21; n < 250; n++) if (!used.Contains(n) && !used.Contains(n + 1)) return new int[] { n, n + 1 };
             return new int[] { 100, 101 };
         }
 
@@ -161,11 +178,18 @@ namespace SDRLink
             if (sc == null) { err = Lang.T("com0com n'est pas installé", "com0com is not installed"); return false; }
             if (!IsComName(a) || !IsComName(b) || a.Equals(b, StringComparison.OrdinalIgnoreCase)) { err = Lang.T("noms de ports invalides", "invalid port names"); return false; }
             Log.Write("com0com : création demandée de la paire " + a + " <-> " + b);
-            if (!RunAdmin(sc, "--silent install PortName=" + a + ",EmuBR=yes PortName=" + b + ",EmuBR=yes", Path.GetDirectoryName(sc), 60000, out err))
+            // setupc cherche com0com.inf dans le dossier courant, qu'un lancement en administrateur peut ramener à System32 :
+            // on passe par cmd avec « cd » vers son dossier, et sa réponse est gardée pour le message d'erreur.
+            string log = Path.Combine(Path.GetTempPath(), "SDRLink-com0com-sortie.txt");
+            try { File.Delete(log); } catch { }
+            if (!RunSetupC(sc, "--silent install PortName=" + a + ",EmuBR=yes PortName=" + b + ",EmuBR=yes", log, out err))
             {
                 Log.Write("com0com : création refusée : " + err);
                 return false;
             }
+            string outp = "";
+            try { if (File.Exists(log)) outp = File.ReadAllText(log).Trim(); } catch { }
+            if (outp.Length > 0) Log.Write("com0com : sortie de setupc : " + outp.Replace("\r", " ").Replace("\n", " | "));
             for (int i = 0; i < 50; i++)
             {
                 foreach (Pair p in Pairs())
@@ -181,6 +205,7 @@ namespace SDRLink
                 System.Threading.Thread.Sleep(500);
             }
             err = Lang.T("la paire n'est pas apparue (autorisation refusée ou pilote non confirmé ?)", "the pair did not appear (permission refused or driver not confirmed?)");
+            if (outp.Length > 0) err += " — com0com : " + (outp.Length > 300 ? outp.Substring(0, 300) : outp);
             return false;
         }
 
@@ -191,7 +216,7 @@ namespace SDRLink
             string sc = SetupC();
             if (sc == null) { err = Lang.T("com0com n'est pas installé", "com0com is not installed"); return false; }
             Log.Write("com0com : suppression demandée de la paire " + p.A + " <-> " + p.B + " (n° " + p.N + ")");
-            if (!RunAdmin(sc, "--silent remove " + p.N, Path.GetDirectoryName(sc), 60000, out err))
+            if (!RunSetupC(sc, "--silent remove " + p.N, null, out err))
             {
                 Log.Write("com0com : suppression refusée : " + err);
                 return false;
@@ -205,6 +230,14 @@ namespace SDRLink
             }
             err = Lang.T("la paire est toujours là (autorisation refusée, ou port encore ouvert par un logiciel ?)", "the pair is still there (permission refused, or port still open in a program?)");
             return false;
+        }
+
+        // setupc lancé en administrateur depuis son propre dossier (sortie écrite dans log si donné).
+        static bool RunSetupC(string sc, string args, string log, out string err)
+        {
+            string dir = Path.GetDirectoryName(sc);
+            string cmd = "/c \"cd /d \"" + dir + "\" && \"" + sc + "\" " + args + (log != null ? " > \"" + log + "\" 2>&1" : "") + "\"";
+            return RunAdmin(Path.Combine(Environment.SystemDirectory, "cmd.exe"), cmd, dir, 60000, out err);
         }
 
         static bool RunAdmin(string exe, string args, string workDir, int timeoutMs, out string err)

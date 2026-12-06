@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -466,6 +467,86 @@ namespace SDRLink
             p.Controls.Add(btnVcom);
         }
 
+        // Choix des deux numéros d'une nouvelle paire : menus des numéros COM libres (1 à 60) ; proposés d'office : deux
+        // numéros consécutifs jusqu'à COM20 (OmniRig ne se connecte que jusqu'à COM20).
+        bool ChoosePairPorts(Form owner, out string a, out string b)
+        {
+            a = b = null;
+            List<int> free = Com0Com.FreeList();
+            int[] n = Com0Com.FreeNumbers();
+            using (Form d = new Form())
+            {
+                d.Text = Lang.T("Créer une paire de ports COM", "Create a COM port pair");
+                d.FormBorderStyle = FormBorderStyle.FixedDialog;
+                d.MaximizeBox = d.MinimizeBox = false;
+                d.StartPosition = FormStartPosition.CenterParent;
+                d.AutoSize = true;
+                d.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                d.Font = Font;
+                d.TopMost = owner.TopMost;
+                d.ShowInTaskbar = false;
+                TableLayoutPanel t = new TableLayoutPanel();
+                t.AutoSize = true;
+                t.ColumnCount = 2;
+                t.Padding = new Padding(10);
+                d.Controls.Add(t);
+                Label help = new Label();
+                help.AutoSize = true;
+                help.MaximumSize = new Size(460, 0);
+                help.Margin = new Padding(3, 3, 3, 10);
+                help.Text = Lang.T("Deux ports COM reliés entre eux : SDRLink ouvre le premier, votre autre logiciel le second. Seuls les numéros libres sont proposés ; OmniRig ne se connecte que jusqu'à COM20. Windows demande l'autorisation d'administrateur.",
+                    "Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.");
+                t.Controls.Add(help, 0, 0);
+                t.SetColumnSpan(help, 2);
+                Func<string, int, ComboBox> box = delegate(string label, int sel)
+                {
+                    Label l = new Label();
+                    l.AutoSize = true;
+                    l.Anchor = AnchorStyles.Left;
+                    l.Text = label;
+                    t.Controls.Add(l);
+                    ComboBox c = new ComboBox();
+                    c.DropDownStyle = ComboBoxStyle.DropDownList;
+                    c.Width = 90;
+                    foreach (int x in free) c.Items.Add("COM" + x);
+                    int i = c.Items.IndexOf("COM" + sel);
+                    if (i < 0 && c.Items.Count > 0) i = 0;
+                    c.SelectedIndex = i;
+                    t.Controls.Add(c);
+                    return c;
+                };
+                ComboBox ca = box(Lang.T("Port pour SDRLink :", "Port for SDRLink:"), n[0]);
+                ComboBox cb = box(Lang.T("Port pour l'autre logiciel :", "Port for the other program:"), n[1]);
+                FlowLayoutPanel btns = new FlowLayoutPanel();
+                btns.AutoSize = true;
+                btns.Margin = new Padding(0, 10, 0, 0);
+                Button ok = new Button(), cancel = new Button();
+                ok.Text = Lang.T("Créer", "Create");
+                cancel.Text = Lang.T("Annuler", "Cancel");
+                cancel.DialogResult = DialogResult.Cancel;
+                btns.Controls.Add(ok);
+                btns.Controls.Add(cancel);
+                t.Controls.Add(btns);
+                t.SetColumnSpan(btns, 2);
+                d.AcceptButton = ok;
+                d.CancelButton = cancel;
+                ok.Click += delegate
+                {
+                    if (ca.SelectedItem == null || cb.SelectedItem == null || ca.Text == cb.Text)
+                    {
+                        MessageBox.Show(d, Lang.T("Choisissez deux ports différents.", "Choose two different ports."), "SDRLink");
+                        return;
+                    }
+                    d.DialogResult = DialogResult.OK;
+                };
+                Theme.Apply(d);
+                if (d.ShowDialog(owner) != DialogResult.OK) return false;
+                a = ca.Text;
+                b = cb.Text;
+                return true;
+            }
+        }
+
         void UpdateShareButton()
         {
             if (btnVcom == null) return;
@@ -573,9 +654,7 @@ namespace SDRLink
                     if (p.A.Equals(keep, StringComparison.OrdinalIgnoreCase)) pairs.SelectedItem = p;
                 }
                 if (pairs.SelectedIndex < 0 && pairs.Items.Count > 0) pairs.SelectedIndex = 0;
-                int[] n = Com0Com.FreeNumbers();
-                create.Text = Lang.F("Créer une nouvelle paire COM{0} ↔ COM{1}…", "Create a new pair COM{0} ↔ COM{1}…", n[0], n[1]);
-                create.Tag = n;
+                create.Text = Lang.T("Créer une paire…", "Create a pair…");
                 create.Enabled = install.Enabled = !busy;
                 pairs.Enabled = !busy;
                 Com0Com.Pair sel = pairs.SelectedItem as Com0Com.Pair;
@@ -631,8 +710,8 @@ namespace SDRLink
                     MessageBox.Show(f, Lang.T("Installez d'abord com0com.", "Install com0com first."), "SDRLink");
                     return;
                 }
-                int[] n = (int[])create.Tag;
-                string a = "COM" + n[0], b = "COM" + n[1];
+                string a, b;
+                if (!ChoosePairPorts(f, out a, out b)) return;
                 work(delegate
                 {
                     string err;

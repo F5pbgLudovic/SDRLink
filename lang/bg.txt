@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO на трансивъра, управлява
 VFO B (rigs with two VFOs)	VFO B (трансивъри с две VFO)
 RIG	трансивър
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Споделя трансивъра с друга програма (WSJT-X, дневник…) чрез виртуален COM порт (двойка com0com): SDRLink държи реалния порт на трансивъра и препраща командите на другата програма. Инсталиране на com0com и създаване на двойка от прозореца
+Create a COM port pair	Създаване на двойка COM портове
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Два свързани помежду си COM порта: SDRLink отваря първия, другата ви програма – втория. Предлагат се само свободните номера; OmniRig се свързва само до COM20. Windows иска администраторско разрешение.
+Port for SDRLink:	Порт за SDRLink:
+Port for the other program:	Порт за другата програма:
+Create	Създай
+Choose two different ports.	Изберете два различни порта.
 Virtual COM port…	Виртуален COM порт…
 Virtual COM port (rig sharing)	Виртуален COM порт (споделяне на трансивъра)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink държи COM порта на трансивъра и отваря един от двата порта на двойка com0com; другата ви програма (WSJT-X, дневник…) отваря другия порт, със същия модел трансивър, сякаш е свързана към трансивъра. Командите ѝ се препращат към трансивъра между собствените на SDRLink. Само с интерфейс "COM порт (директен CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Споделяне на трансивъра н�
 Remove the chosen pair…	Премахване на избраната двойка…
 com0com: installed	com0com: инсталиран
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com не е инсталиран на този PC (драйвер за виртуален COM порт, безплатен, лиценз GPL).
+Create a pair…	Създаване на двойка…
 No COM port pair: create one.	Няма двойка COM портове: създайте една.
 com0com could not be installed: 	com0com не можа да бъде инсталиран: 
 Install com0com first.	Първо инсталирайте com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: звуковата карта 
 Tune finished ({0} s)	Tune приключи ({0} s)
 VFO {0} controlled	VFO {0} се управлява
 Virtual COM port: {0}	Виртуален COM порт: {0}
-Create a new pair COM{0} ↔ COM{1}…	Създаване на нова двойка COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	В другата ви програма: порт {0}, същият модел трансивър като в SDRLink (скоростта не е от значение на виртуален порт). Прилага се при следващото свързване с трансивъра.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Да се премахне ли двойката портове {0} ↔ {1}?\n\nПрограма, която използва {1}, вече няма да може да го отвори. Windows иска администраторско разрешение.
 Rig sharing on {0}: at the next rig connection	Споделяне на трансивъра на {0}: при следващото свързване с трансивъра

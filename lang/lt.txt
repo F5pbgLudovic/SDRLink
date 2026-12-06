@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	SDRLink valdomas radijo stoties VFO:
 VFO B (rigs with two VFOs)	VFO B (radijo stotys su dviem VFO)
 RIG	stotis
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Dalijasi radijo stotimi su kita programa (WSJT-X, žurnalo programa…) per virtualų COM prievadą (com0com pora): SDRLink pasilieka tikrąjį radijo stoties prievadą ir perduoda kitos programos komandas. com0com diegimas ir poros sukūrimas iš lango
+Create a COM port pair	Sukurti COM prievadų porą
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Du tarpusavyje sujungti COM prievadai: SDRLink atidaro pirmąjį, kita jūsų programa – antrąjį. Siūlomi tik laisvi numeriai; OmniRig jungiasi tik iki COM20. Windows paprašys administratoriaus leidimo.
+Port for SDRLink:	Prievadas SDRLink:
+Port for the other program:	Prievadas kitai programai:
+Create	Sukurti
+Choose two different ports.	Pasirinkite du skirtingus prievadus.
 Virtual COM port…	Virtualus COM prievadas…
 Virtual COM port (rig sharing)	Virtualus COM prievadas (radijo stoties dalijimasis)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink pasilieka radijo stoties COM prievadą ir atidaro vieną iš dviejų com0com poros prievadų; jūsų kita programa (WSJT-X, žurnalo programa…) atidaro kitą prievadą su tuo pačiu radijo stoties modeliu, tarsi būtų prijungta prie radijo stoties. Jos komandos perduodamos radijo stočiai tarp paties SDRLink komandų. Tik su sąsaja „COM prievadas (tiesioginis CAT)“.
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Dalytis radijo stotimi prievadų poroje:
 Remove the chosen pair…	Pašalinti pasirinktą porą…
 com0com: installed	com0com: įdiegta
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com neįdiegta šiame kompiuteryje (virtualaus COM prievado tvarkyklė, nemokama, GPL licencija).
+Create a pair…	Sukurti porą…
 No COM port pair: create one.	Nėra COM prievadų poros: sukurkite ją.
 com0com could not be installed: 	Nepavyko įdiegti com0com: 
 Install com0com first.	Pirmiausia įdiekite com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: perdavimo garso plokštė nepa
 Tune finished ({0} s)	Tune baigtas ({0} s)
 VFO {0} controlled	VFO {0} valdomas
 Virtual COM port: {0}	Virtualus COM prievadas: {0}
-Create a new pair COM{0} ↔ COM{1}…	Sukurti naują porą COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Jūsų kitoje programoje: prievadas {0}, tas pats radijo stoties modelis kaip SDRLink (virtualiame prievade sparta nesvarbi). Taikoma kito radijo stoties prijungimo metu.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Pašalinti prievadų porą {0} ↔ {1}?\n\nProgama, naudojanti {1}, nebegalės jo atidaryti. Windows prašo administratoriaus leidimo.
 Rig sharing on {0}: at the next rig connection	Dalijimasis radijo stotimi per {0}: kito radijo stoties prijungimo metu

@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	SDRLink által vezérelt rádió VFO:
 VFO B (rigs with two VFOs)	VFO B (két VFO-s rádiók)
 RIG	rádió
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Megosztja a rádiót egy másik programmal (WSJT-X, naplózó program…) virtuális COM porton (com0com pár) keresztül: az SDRLink megtartja a rádió valódi portját, és továbbítja a másik program parancsait. A com0com telepítése és a pár létrehozása az ablakból
+Create a COM port pair	COM-portpár létrehozása
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Két egymással összekötött COM-port: az SDRLink az elsőt nyitja meg, a másik program a másodikat. Csak szabad számok jelennek meg; az OmniRig csak COM20-ig csatlakozik. A Windows rendszergazdai engedélyt kér.
+Port for SDRLink:	Port az SDRLink számára:
+Port for the other program:	Port a másik program számára:
+Create	Létrehozás
+Choose two different ports.	Válasszon két különböző portot.
 Virtual COM port…	Virtuális COM port…
 Virtual COM port (rig sharing)	Virtuális COM port (rádiómegosztás)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	Az SDRLink megtartja a rádió COM portját, és megnyitja a com0com pár két portjának egyikét; a másik programja (WSJT-X, naplózó program…) a másik portot nyitja meg, ugyanazzal a rádiótípussal, mintha a rádióhoz lenne csatlakoztatva. Parancsait az SDRLink saját parancsai között továbbítja a rádiónak. Csak a „COM port (közvetlen CAT)” felülettel.
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Rádió megosztása a portpáron:
 Remove the chosen pair…	A kiválasztott pár eltávolítása…
 com0com: installed	com0com: telepítve
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	A com0com nincs telepítve ezen a számítógépen (virtuális COM port illesztőprogram, ingyenes, GPL licenc).
+Create a pair…	Pár létrehozása…
 No COM port pair: create one.	Nincs COM portpár: hozzon létre egyet.
 com0com could not be installed: 	A com0com telepítése nem sikerült: 
 Install com0com first.	Előbb telepítse a com0com-ot.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: az adási hangkártya nem érh
 Tune finished ({0} s)	Tune befejeződött ({0} s)
 VFO {0} controlled	VFO {0} vezérelve
 Virtual COM port: {0}	Virtuális COM port: {0}
-Create a new pair COM{0} ↔ COM{1}…	Új pár létrehozása: COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	A másik programban: {0} port, ugyanaz a rádiótípus, mint az SDRLinkben (az átviteli sebesség mindegy virtuális porton). A rádió következő csatlakozásakor lép érvénybe.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eltávolítja a {0} ↔ {1} portpárt?\n\nA {1} portot használó program többé nem tudja megnyitni. A Windows rendszergazdai engedélyt kér.
 Rig sharing on {0}: at the next rig connection	Rádiómegosztás itt: {0}: a rádió következő csatlakozásakor

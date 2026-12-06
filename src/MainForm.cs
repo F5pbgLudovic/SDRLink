@@ -307,6 +307,7 @@ namespace SDRLink
             row1.Controls.Add(btnConnect);
             chkAuto = Check("Connexion auto au démarrage", "Auto-connect at startup");
             row1.Controls.Add(chkAuto);
+            BuildShareButton(row1);   // port COM virtuel (1.49 ; 1re ligne depuis la 1.70)
             row1.Controls.Add(Colorable("Log", Btn("Ouvrir le journal", "Open log", delegate
             {
                 try { System.Diagnostics.Process.Start("notepad.exe", "\"" + Log.FilePath + "\""); }
@@ -434,7 +435,6 @@ namespace SDRLink
             pnlCom.Controls.Add(txtCiv);
             pnlCom.Controls.Add(chkRts);
             pnlCom.Controls.Add(chkDtr);
-            BuildShareButton(pnlCom);   // port COM virtuel (1.49)
             row2.Controls.Add(pnlCom);
 
             pnlOmni = SubRow();

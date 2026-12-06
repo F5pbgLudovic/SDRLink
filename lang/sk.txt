@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO transceivera riadené programom SDRLink:
 VFO B (rigs with two VFOs)	VFO B (transceivery s dvoma VFO)
 RIG	transceiver
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Zdieľa rádio s iným programom (WSJT-X, denník…) cez virtuálny port COM (dvojica com0com): SDRLink si ponecháva skutočný port rádia a odovzdáva príkazy druhého programu. Inštalácia com0com a vytvorenie dvojice z okna
+Create a COM port pair	Vytvoriť pár portov COM
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Dva navzájom prepojené porty COM: SDRLink otvorí prvý, váš ďalší program druhý. Ponúkajú sa len voľné čísla; OmniRig sa pripojí len do COM20. Windows požiada o povolenie správcu.
+Port for SDRLink:	Port pre SDRLink:
+Port for the other program:	Port pre druhý program:
+Create	Vytvoriť
+Choose two different ports.	Vyberte dva rôzne porty.
 Virtual COM port…	Virtuálny port COM…
 Virtual COM port (rig sharing)	Virtuálny port COM (zdieľanie rádia)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink si ponecháva port COM rádia a otvára jeden z dvoch portov dvojice com0com; váš druhý program (WSJT-X, denník…) otvára druhý port, s rovnakým modelom rádia, akoby bol pripojený k rádiu. Jeho príkazy sa odovzdávajú rádiu medzi príkazmi samotného SDRLink. Iba s rozhraním "Port COM (priame CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Zdieľať rádio na dvojici portov:
 Remove the chosen pair…	Odstrániť vybranú dvojicu…
 com0com: installed	com0com: nainštalovaný
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com nie je nainštalovaný v tomto PC (ovládač virtuálneho portu COM, zadarmo, licencia GPL).
+Create a pair…	Vytvoriť pár…
 No COM port pair: create one.	Žiadna dvojica portov COM: vytvorte ju.
 com0com could not be installed: 	com0com sa nepodarilo nainštalovať: 
 Install com0com first.	Najprv nainštalujte com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: zvuková karta vysielania nie 
 Tune finished ({0} s)	Tune ukončený ({0} s)
 VFO {0} controlled	VFO {0} ovládané
 Virtual COM port: {0}	Virtuálny port COM: {0}
-Create a new pair COM{0} ↔ COM{1}…	Vytvoriť novú dvojicu COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Vo vašom druhom programe: port {0}, rovnaký model rádia ako v SDRLink (prenosová rýchlosť na virtuálnom porte nehrá rolu). Použije sa pri ďalšom pripojení rádia.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstrániť dvojicu portov {0} ↔ {1}?\n\nProgram používajúci {1} ho už nebude môcť otvoriť. Windows požiada o povolenie správcu.
 Rig sharing on {0}: at the next rig connection	Zdieľanie rádia na {0}: pri ďalšom pripojení rádia

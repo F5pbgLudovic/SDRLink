@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO al stației controlat de SDRLink:
 VFO B (rigs with two VFOs)	VFO B (stații cu două VFO)
 RIG	stație
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Partajează stația cu alt program (WSJT-X, program de jurnal…) printr-un port COM virtual (pereche com0com): SDRLink păstrează portul real al stației și transmite comenzile celuilalt program. Instalarea com0com și crearea perechii din fereastră
+Create a COM port pair	Creează o pereche de porturi COM
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Două porturi COM legate între ele: SDRLink îl deschide pe primul, celălalt program pe al doilea. Sunt propuse doar numerele libere; OmniRig se conectează doar până la COM20. Windows cere permisiunea de administrator.
+Port for SDRLink:	Port pentru SDRLink:
+Port for the other program:	Port pentru celălalt program:
+Create	Creează
+Choose two different ports.	Alegeți două porturi diferite.
 Virtual COM port…	Port COM virtual…
 Virtual COM port (rig sharing)	Port COM virtual (partajarea stației)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink păstrează portul COM al stației și deschide unul dintre cele două porturi ale unei perechi com0com; celălalt program al dvs. (WSJT-X, program de jurnal…) deschide celălalt port, cu același model de stație, ca și cum ar fi conectat la stație. Comenzile lui sunt transmise stației între cele ale SDRLink. Doar cu interfața "Port COM (CAT direct)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Partajează stația pe perechea de porturi:
 Remove the chosen pair…	Elimină perechea aleasă…
 com0com: installed	com0com: instalat
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com nu este instalat pe acest PC (driver de port COM virtual, gratuit, licență GPL).
+Create a pair…	Creează o pereche…
 No COM port pair: create one.	Nicio pereche de porturi COM: creați una.
 com0com could not be installed: 	com0com nu a putut fi instalat: 
 Install com0com first.	Instalați mai întâi com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: placa de sunet de emisie indis
 Tune finished ({0} s)	Tune terminat ({0} s)
 VFO {0} controlled	VFO {0} controlat
 Virtual COM port: {0}	Port COM virtual: {0}
-Create a new pair COM{0} ↔ COM{1}…	Creează o pereche nouă COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	În celălalt program al dvs.: portul {0}, același model de stație ca în SDRLink (viteza nu contează pe un port virtual). Aplicat la următoarea conectare a stației.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eliminați perechea de porturi {0} ↔ {1}?\n\nUn program care folosește {1} nu îl va mai putea deschide. Windows cere permisiunea administratorului.
 Rig sharing on {0}: at the next rig connection	Partajarea stației pe {0}: la următoarea conectare a stației

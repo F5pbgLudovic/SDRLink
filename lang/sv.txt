@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	Riggens VFO styrd av SDRLink:
 VFO B (rigs with two VFOs)	VFO B (riggar med två VFO:er)
 RIG	rigg
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Delar radion med ett annat program (WSJT-X, loggprogram…) via en virtuell COM-port (com0com-par): SDRLink behåller radions riktiga port och vidarebefordrar det andra programmets kommandon. Installation av com0com och skapande av paret från fönstret
+Create a COM port pair	Skapa ett COM-portpar
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Två COM-portar kopplade till varandra: SDRLink öppnar den första, ditt andra program den andra. Endast lediga nummer erbjuds; OmniRig ansluter bara upp till COM20. Windows ber om administratörsbehörighet.
+Port for SDRLink:	Port för SDRLink:
+Port for the other program:	Port för det andra programmet:
+Create	Skapa
+Choose two different ports.	Välj två olika portar.
 Virtual COM port…	Virtuell COM-port…
 Virtual COM port (rig sharing)	Virtuell COM-port (dela radion)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink behåller radions COM-port och öppnar en av de två portarna i ett com0com-par; ditt andra program (WSJT-X, loggprogram…) öppnar den andra porten, med samma radiomodell, som om det vore anslutet till radion. Dess kommandon skickas till radion mellan SDRLinks egna. Endast med gränssnittet "COM-port (direkt CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Dela radion på portparet:
 Remove the chosen pair…	Ta bort det valda paret…
 com0com: installed	com0com: installerat
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com är inte installerat på den här datorn (drivrutin för virtuell COM-port, gratis, GPL-licens).
+Create a pair…	Skapa ett par…
 No COM port pair: create one.	Inget COM-portpar: skapa ett.
 com0com could not be installed: 	com0com kunde inte installeras: 
 Install com0com first.	Installera com0com först.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: sändningsljudkortet är inte 
 Tune finished ({0} s)	Tune avslutad ({0} s)
 VFO {0} controlled	VFO {0} styrd
 Virtual COM port: {0}	Virtuell COM-port: {0}
-Create a new pair COM{0} ↔ COM{1}…	Skapa ett nytt par COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	I ditt andra program: port {0}, samma radiomodell som i SDRLink (överföringshastigheten spelar ingen roll på en virtuell port). Tillämpas vid nästa radioanslutning.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Ta bort portparet {0} ↔ {1}?\n\nEtt program som använder {1} kan inte längre öppna den. Windows ber om administratörsbehörighet.
 Rig sharing on {0}: at the next rig connection	Radiodelning på {0}: vid nästa radioanslutning

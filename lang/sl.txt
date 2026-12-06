@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO postaje, ki ga nadzoruje SDRLink:
 VFO B (rigs with two VFOs)	VFO B (postaje z dvema VFO)
 RIG	postaja
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Radio deli z drugim programom (WSJT-X, dnevniški program…) prek virtualnih vrat COM (par com0com): SDRLink obdrži prava vrata radia in posreduje ukaze drugega programa. Namestitev com0com in ustvarjanje para iz okna
+Create a COM port pair	Ustvari par vrat COM
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Dvoje med seboj povezanih vrat COM: SDRLink odpre prva, vaš drugi program druga. Ponujene so samo proste številke; OmniRig se poveže le do COM20. Windows zahteva skrbniško dovoljenje.
+Port for SDRLink:	Vrata za SDRLink:
+Port for the other program:	Vrata za drugi program:
+Create	Ustvari
+Choose two different ports.	Izberite dvoje različnih vrat.
 Virtual COM port…	Virtualna vrata COM…
 Virtual COM port (rig sharing)	Virtualna vrata COM (deljenje radia)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink obdrži vrata COM radia in odpre ena od dveh vrat para com0com; vaš drugi program (WSJT-X, dnevniški program…) odpre druga vrata, z istim modelom radia, kot da bi bil povezan z radiem. Njegovi ukazi se posredujejo radiu med ukazi samega SDRLink. Samo z vmesnikom "Vrata COM (neposredni CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Deli radio na paru vrat:
 Remove the chosen pair…	Odstrani izbrani par…
 com0com: installed	com0com: nameščen
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com ni nameščen v tem računalniku (gonilnik virtualnih vrat COM, brezplačen, licenca GPL).
+Create a pair…	Ustvari par…
 No COM port pair: create one.	Ni para vrat COM: ustvarite ga.
 com0com could not be installed: 	com0com ni bilo mogoče namestiti: 
 Install com0com first.	Najprej namestite com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: zvočna kartica za oddajanje n
 Tune finished ({0} s)	Tune končan ({0} s)
 VFO {0} controlled	VFO {0} upravljan
 Virtual COM port: {0}	Virtualna vrata COM: {0}
-Create a new pair COM{0} ↔ COM{1}…	Ustvari nov par COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	V vašem drugem programu: vrata {0}, isti model radia kot v SDRLink (hitrost prenosa na virtualnih vratih ni pomembna). Uporabljeno ob naslednji povezavi z radiem.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstranim par vrat {0} ↔ {1}?\n\nProgram, ki uporablja {1}, je ne bo več mogel odpreti. Windows zahteva skrbniško dovoljenje.
 Rig sharing on {0}: at the next rig connection	Deljenje radia na {0}: ob naslednji povezavi z radiem

@@ -16,6 +16,26 @@ Au premier lancement, SDRLink dépose `WebView2Loader.dll` dans `%LOCALAPPDATA%\
 
 Pour recompiler après une modification : `powershell -ExecutionPolicy Bypass -File build.ps1` (résultat dans `dist\`).
 
+### Sous Windows 7 SP1 et 8.1 (non testé)
+
+SDRLink n'a été essayé que sous Windows 10 et 11. Sous Windows 7 SP1 et 8.1, il devrait fonctionner, avec des limites :
+- **WebView2 reste en version 109** : Microsoft l'a arrêtée en janvier 2023 pour ces systèmes, sans mises à jour de sécurité. Certains WebSDR récents peuvent mal s'afficher.
+- **FreeDV auto ne capture pas le son d'un seul programme** : il faut Windows 10 version 2004 ou plus récent. Passez par une carte son ou un câble virtuel.
+- **Windows 8.0 ne convient pas**, parce que .NET 4.6.2 ne s'y installe pas : passez d'abord en 8.1, qui est gratuit.
+
+Windows Update ne fournit plus rien pour Windows 7. Téléchargez donc chaque correctif sur le [catalogue Microsoft Update](https://www.catalog.update.microsoft.com) : tapez le numéro KB dans la recherche, puis prenez la version **x64** ou **x86** selon le « Type du système » indiqué dans Ordinateur > Propriétés. Installez-les dans cet ordre, en redémarrant après chacun :
+
+1. **KB976932**, le Service Pack 1 : seulement si Propriétés n'affiche pas déjà « Service Pack 1 ».
+2. **KB4490628**, la mise à jour de la pile de maintenance.
+3. **KB4474419**, les signatures SHA-2 : sans lui, .NET 4.8 et WebView2 refusent de s'installer.
+4. **KB2999226**, le runtime C universel, dont ont besoin les décodeurs intégrés.
+5. **KB3140245**, qui fait de TLS 1.2 le protocole par défaut de Windows.
+6. **.NET Framework 4.8** : prenez l'installeur **hors ligne**, sur la page Microsoft « Download .NET Framework 4.8 ».
+7. **WebView2 Runtime** : l'installeur « Evergreen Standalone » de Microsoft installe la version 109.
+8. Lancez **SDRLink.exe** : au démarrage, il vérifie lui-même .NET et WebView2.
+
+Si un site HTTPS refuse quand même la connexion (mise à jour, liste des WebSDR), les certificats racine sont peut-être trop vieux. Ouvrez une fois https://github.com dans Internet Explorer 11, ce qui fait souvent télécharger ceux qui manquent.
+
 ### Sous Linux (Wine)
 
 SDRLink fonctionne aussi sous Linux avec [Wine](https://www.winehq.org/) (méthode proposée par Thibaut, testée avec SDRLink 1.66, Wine 11.23, WebView2 148, Arch Linux) :
@@ -34,8 +54,8 @@ Sans l'étape 3, la zone du WebSDR reste vide (WebView2 utilise DirectCompositio
 
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
 
-1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
-2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR**, **Port COM virtuel…** (partage du poste, depuis la 1.49) ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
+1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
+2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR** ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
 5. **5e ligne (WebSDR)** : adresse **WebSDR** (liste des favoris, propositions pendant la frappe), **liste** de favoris affichée, **Aller**, **◀ Retour**, **Recharger**, **★ Ajouter aux favoris**, **Retirer des favoris**, **Gérer les favoris…**, **Rechercher des WebSDR…**, **FreeDV auto V1 / V2** (depuis la 1.24), bouton des **modes numériques** (SSTV, FT8, CW, WEFAX…, depuis la 1.25), **Mode ?** (recherche du mode écouté, depuis la 1.38), bouton **Traduction** (depuis la 1.62 ; sur cette ligne depuis la 1.67).
@@ -133,10 +153,10 @@ Le **clic droit sur la fréquence RADIO** choisit le VFO du poste piloté par SD
 
 ### Port COM virtuel : partager le poste avec un autre logiciel (depuis la 1.49)
 
-En CAT direct, SDRLink tient le port COM du poste : un autre logiciel (WSJT-X, logiciel de journal…) ne peut plus l'ouvrir. Le bouton **Port COM virtuel…** (2e ligne) règle un partage par une **paire de ports COM virtuels com0com** :
+En CAT direct, SDRLink tient le port COM du poste : un autre logiciel (WSJT-X, logiciel de journal…) ne peut plus l'ouvrir. Le bouton **Port COM virtuel…** (1re ligne, après « Connexion auto au démarrage ») règle un partage par une **paire de ports COM virtuels com0com** :
 - SDRLink ouvre l'un des deux ports de la paire ; l'autre logiciel ouvre l'**autre port**, avec le **même modèle de poste** (la vitesse n'a pas d'importance sur un port virtuel), comme s'il était branché sur le poste.
 - Ses commandes sont passées au poste telles quelles, entre celles de SDRLink, et il reçoit les réponses du poste (texte Yaesu / Kenwood / Elecraft, CI-V Icom / Xiegu, anciens Yaesu binaires).
-- **com0com** (pilote gratuit, licence GPL) : s'il n'est pas sur le PC, la fenêtre l'installe (bouton **Installer com0com…**, installateur signé fourni avec SDRLink ; Windows demande l'autorisation d'administrateur). **Créer une nouvelle paire COMx ↔ COMy…** en ajoute une (numéros libres à partir de COM30). Les paires déjà présentes sont proposées. **Supprimer la paire choisie…** en enlève une, après confirmation (Windows demande l'autorisation ; jamais celle que SDRLink utilise en ce moment).
+- **com0com** (pilote gratuit, licence GPL) : s'il n'est pas sur le PC, la fenêtre l'installe (bouton **Installer com0com…**, installateur signé fourni avec SDRLink ; Windows demande l'autorisation d'administrateur). **Créer une paire…** en ajoute une : deux menus déroulants proposent les numéros COM libres (de COM1 à COM60, ni déjà dans Windows ni pris par une paire), le premier pour SDRLink, le second pour l'autre logiciel. SDRLink propose d'office deux numéros qui se suivent jusqu'à COM20, parce qu'**OmniRig ne se connecte que jusqu'à COM20**. Si la création échoue, le message reprend la réponse de com0com. Les paires déjà présentes sont proposées. **Supprimer la paire choisie…** en enlève une, après confirmation (Windows demande l'autorisation ; jamais celle que SDRLink utilise en ce moment).
 - Le partage démarre à la connexion du poste (choisi pendant la connexion : la liaison est refaite tout de suite). Le bouton passe au **vert** quand le port COM virtuel est en service (couleurs au clic droit) ; la barre d'état indique le port à choisir dans l'autre logiciel. Avec OmniRig, TCI, HRD ou Hamlib, inutile : ils se partagent déjà.
 
 ## Hamlib
@@ -1109,6 +1129,11 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.70**
+  - Bouton **Port COM virtuel…** déplacé sur la 1re ligne, après « Connexion auto au démarrage ».
+  - **Créer une paire…** : choix des deux ports dans des menus de numéros COM libres, jusqu'à COM20 d'office (OmniRig).
+  - Création et suppression de paire corrigées : com0com ne trouvait pas son fichier com0com.inf (erreur 2) quand Windows le lançait depuis System32.
+  - Aide : installation sous Windows 7 SP1 et 8.1 (non testé).
 - **1.69**
   - **« Synchroniser le mode » décoché** : les boutons de mode (et le mode des mémoires et du scan) ne changent plus le mode de la radio, seulement celui du WebSDR ; les boutons montrent le mode du WebSDR.
 - **1.68**

@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	Radiostacijas VFO, ko vada SDRLink:
 VFO B (rigs with two VFOs)	VFO B (radiostacijas ar diviem VFO)
 RIG	raiduztvērējs
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Koplieto radiostaciju ar citu programmu (WSJT-X, žurnāla programma…) caur virtuālo COM portu (com0com pāris): SDRLink patur radiostacijas īsto portu un pārsūta otras programmas komandas. com0com instalēšana un pāra izveide no loga
+Create a COM port pair	Izveidot COM portu pāri
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Divi savstarpēji savienoti COM porti: SDRLink atver pirmo, jūsu otra programma – otro. Tiek piedāvāti tikai brīvie numuri; OmniRig savienojas tikai līdz COM20. Windows prasa administratora atļauju.
+Port for SDRLink:	Ports SDRLink:
+Port for the other program:	Ports otrai programmai:
+Create	Izveidot
+Choose two different ports.	Izvēlieties divus dažādus portus.
 Virtual COM port…	Virtuālais COM ports…
 Virtual COM port (rig sharing)	Virtuālais COM ports (radiostacijas koplietošana)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink patur radiostacijas COM portu un atver vienu no diviem com0com pāra portiem; jūsu otra programma (WSJT-X, žurnāla programma…) atver otru portu ar to pašu radiostacijas modeli, it kā tā būtu pievienota radiostacijai. Tās komandas tiek pārsūtītas radiostacijai starp paša SDRLink komandām. Tikai ar saskarni „COM ports (tiešais CAT)“.
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Koplietot radiostaciju uz portu pāra:
 Remove the chosen pair…	Noņemt izvēlēto pāri…
 com0com: installed	com0com: instalēts
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com nav instalēts šajā datorā (virtuālā COM porta draiveris, bezmaksas, GPL licence).
+Create a pair…	Izveidot pāri…
 No COM port pair: create one.	Nav COM portu pāra: izveidojiet to.
 com0com could not be installed: 	Nevarēja instalēt com0com: 
 Install com0com first.	Vispirms instalējiet com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: raidīšanas skaņas karte nav
 Tune finished ({0} s)	Tune pabeigts ({0} s)
 VFO {0} controlled	VFO {0} vadīts
 Virtual COM port: {0}	Virtuālais COM ports: {0}
-Create a new pair COM{0} ↔ COM{1}…	Izveidot jaunu pāri COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Jūsu otrā programmā: ports {0}, tas pats radiostacijas modelis kā SDRLink (virtuālajam portam pārraides ātrums nav svarīgs). Stājas spēkā nākamajā radiostacijas savienojumā.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Vai noņemt portu pāri {0} ↔ {1}?\n\nProgramma, kas izmanto {1}, to vairs nevarēs atvērt. Windows pieprasa administratora atļauju.
 Rig sharing on {0}: at the next rig connection	Radiostacijas koplietošana uz {0}: nākamajā radiostacijas savienojumā

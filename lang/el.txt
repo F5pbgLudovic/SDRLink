@@ -856,6 +856,12 @@ Rig VFO controlled by SDRLink:	VFO του πομποδέκτη που ελέγχ
 VFO B (rigs with two VFOs)	VFO B (πομποδέκτες με δύο VFO)
 RIG	πομποδέκτης
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Μοιράζεται τον πομποδέκτη με άλλο πρόγραμμα (WSJT-X, πρόγραμμα ημερολογίου…) μέσω εικονικής θύρας COM (ζεύγος com0com): το SDRLink κρατά την πραγματική θύρα του πομποδέκτη και προωθεί τις εντολές του άλλου προγράμματος. Εγκατάσταση com0com και δημιουργία ζεύγους από το παράθυρο
+Create a COM port pair	Δημιουργία ζεύγους θυρών COM
+Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Δύο θύρες COM συνδεδεμένες μεταξύ τους: το SDRLink ανοίγει την πρώτη, το άλλο πρόγραμμά σας τη δεύτερη. Προτείνονται μόνο ελεύθεροι αριθμοί· το OmniRig συνδέεται μόνο έως COM20. Τα Windows ζητούν άδεια διαχειριστή.
+Port for SDRLink:	Θύρα για το SDRLink:
+Port for the other program:	Θύρα για το άλλο πρόγραμμα:
+Create	Δημιουργία
+Choose two different ports.	Επιλέξτε δύο διαφορετικές θύρες.
 Virtual COM port…	Εικονική θύρα COM…
 Virtual COM port (rig sharing)	Εικονική θύρα COM (κοινή χρήση πομποδέκτη)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	Το SDRLink κρατά τη θύρα COM του πομποδέκτη και ανοίγει μία από τις δύο θύρες ενός ζεύγους com0com· το άλλο σας πρόγραμμα (WSJT-X, πρόγραμμα ημερολογίου…) ανοίγει την άλλη θύρα, με το ίδιο μοντέλο πομποδέκτη, σαν να ήταν συνδεδεμένο στον πομποδέκτη. Οι εντολές του προωθούνται στον πομποδέκτη ανάμεσα στις δικές του εντολές του SDRLink. Μόνο με τη διεπαφή "θύρα COM (άμεσο CAT)".
@@ -864,6 +870,7 @@ Share the rig on the port pair:	Κοινή χρήση του πομποδέκτ�
 Remove the chosen pair…	Κατάργηση του επιλεγμένου ζεύγους…
 com0com: installed	com0com: εγκατεστημένο
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	Το com0com δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή (πρόγραμμα οδήγησης εικονικής θύρας COM, δωρεάν, άδεια GPL).
+Create a pair…	Δημιουργία ζεύγους…
 No COM port pair: create one.	Κανένα ζεύγος θυρών COM: δημιουργήστε ένα.
 com0com could not be installed: 	Το com0com δεν μπόρεσε να εγκατασταθεί: 
 Install com0com first.	Εγκαταστήστε πρώτα το com0com.
@@ -878,7 +885,6 @@ Tune: transmit sound card unavailable ({0})	Tune: η κάρτα ήχου εκπ�
 Tune finished ({0} s)	Το Tune ολοκληρώθηκε ({0} s)
 VFO {0} controlled	VFO {0} υπό έλεγχο
 Virtual COM port: {0}	Εικονική θύρα COM: {0}
-Create a new pair COM{0} ↔ COM{1}…	Δημιουργία νέου ζεύγους COM{0} ↔ COM{1}…
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Στο άλλο σας πρόγραμμα: θύρα {0}, ίδιο μοντέλο πομποδέκτη όπως στο SDRLink (ο ρυθμός baud δεν έχει σημασία σε εικονική θύρα). Εφαρμόζεται στην επόμενη σύνδεση του πομποδέκτη.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Κατάργηση του ζεύγους θυρών {0} ↔ {1};\n\nΈνα πρόγραμμα που χρησιμοποιεί τη {1} δεν θα μπορεί πλέον να την ανοίξει. Τα Windows ζητούν άδεια διαχειριστή.
 Rig sharing on {0}: at the next rig connection	Κοινή χρήση πομποδέκτη στο {0}: στην επόμενη σύνδεση του πομποδέκτη
