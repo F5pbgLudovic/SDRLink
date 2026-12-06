@@ -67,6 +67,12 @@ namespace SDRLink
             Send("mute:" + (on ? "true" : "false") + ";");
         }
 
+        // Bande passante (1.72) : bords du filtre du récepteur 1 en Hz (négatifs en LSB).
+        public void SetFilter(int lo, int hi)
+        {
+            Send("rx_filter_band:0," + lo.ToString(CultureInfo.InvariantCulture) + "," + hi.ToString(CultureInfo.InvariantCulture) + ";");
+        }
+
         public void SetVolumePercent(int percent)
         {
             int db = (int)Math.Round(Math.Max(0, Math.Min(100, percent)) * 60 / 100.0) - 60;
@@ -128,7 +134,7 @@ namespace SDRLink
     }
 
     // Protocole TCI (Expert Electronics SunSDR, Thetis, ...) : WebSocket texte, commandes "nom:args;".
-    public class TciRig : IRig
+    public class TciRig : IRig, IRigBandwidth
     {
         readonly string url;
         ClientWebSocket ws;
@@ -240,6 +246,13 @@ namespace SDRLink
         {
             string t = ToTci(m);
             if (t != null) Send("modulation:0," + t + ";");
+        }
+
+        public void SetBandwidth(int hz, string mode)
+        {
+            int lo, hi;
+            RigBandwidth.TciEdges(mode, hz, out lo, out hi);
+            Send("rx_filter_band:" + Ch + "," + lo.ToString(CultureInfo.InvariantCulture) + "," + hi.ToString(CultureInfo.InvariantCulture) + ";");
         }
 
         void Send(string text)

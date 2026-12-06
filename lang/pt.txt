@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Rádio
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	O ecrã do computador não entrará em suspensão enquanto o SDRLink estiver aberto
 Screen sleep handed back to Windows, as before	Suspensão do ecrã devolvida ao Windows, como antes
+Also set the rig's bandwidth	Ajustar também a largura de banda do rádio
+Also set ExpertSDR's bandwidth (TCI)	Ajustar também a largura de banda do ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Ajustar também a largura de banda do ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: sem comando externo de largura de banda
 Colour when decoding is off	Cor com a descodificação desativada
 Colour when decoding is on	Cor com a descodificação ativada
 Colour while a signal is being received	Cor durante a receção de um sinal
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR desligado
 DNR AI	DNR IA
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Largura de banda de receção do WebSDR, guardada para cada modo (CW, USB/LSB, AM, FM, DIGI), em cada WebSDR e após um reinício. «Filtro predefinido»: o do próprio WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Largura de banda de receção do WebSDR, guardada para cada modo (CW, USB/LSB, AM, FM, DIGI), em cada WebSDR e após um reinício, e enviada o mais próximo possível ao rádio, ao ExpertSDR e ao ColibrinanoLink (clique direito para escolher). «Filtro predefinido»: o do próprio WebSDR, nada é enviado.
 Default filter	Filtro predefinido
 Other…	Outra…
 Bandwidth	Largura de banda

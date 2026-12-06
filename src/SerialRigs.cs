@@ -24,6 +24,9 @@ namespace SDRLink
 
         protected SerialRig(SerialSettings s) { settings = s; }
 
+        // Nom du modèle choisi (1.72 : tables de bande passante).
+        public string ModelName = "";
+
         public virtual void Open()
         {
             port = new SerialPort(settings.Port, settings.Baud, Parity.None, 8,
@@ -163,7 +166,7 @@ namespace SDRLink
         }
     }
 
-    public class YaesuRig : AsciiCatRig
+    public class YaesuRig : AsciiCatRig, IRigBandwidth
     {
         readonly int digits;
 
@@ -222,6 +225,15 @@ namespace SDRLink
             if (c != '\0') Send(Md + c + ";");
         }
 
+        // Bande passante (1.72) : NA (étroit) puis SH (largeur) selon le modèle ; VFO principal seulement.
+        public void SetBandwidth(int hz, string mode)
+        {
+            string[] cmds = RigBandwidth.Yaesu(ModelName, mode, hz);
+            if (cmds == null) { Log.Write("Bande passante : pas de commande connue pour " + ModelName + " en " + mode); return; }
+            foreach (string c in cmds) { Send(c); System.Threading.Thread.Sleep(30); }
+            Log.Write("Bande passante " + ModelName + " : " + string.Join(" ", cmds));
+        }
+
         static string CodeToMode(char c)
         {
             switch (char.ToUpperInvariant(c))
@@ -261,13 +273,22 @@ namespace SDRLink
     }
 
     // Kenwood et Elecraft partagent le même jeu de commandes de base (FA / MD).
-    public class KenwoodRig : AsciiCatRig
+    public class KenwoodRig : AsciiCatRig, IRigBandwidth
     {
         readonly bool elecraft;
         public bool NoTx;          // état TX/RX non lisible (TS-140S, TS-680S, TS-711, TS-811)
         bool mdUnsupported;        // anciens postes (TS-440S, TS-940S...) : pas de lecture "MD;", le mode est lu dans IF
 
         public KenwoodRig(SerialSettings s, bool isElecraft) : base(s) { elecraft = isElecraft; }
+
+        // Bande passante (1.72) : BW (Elecraft, pas de 10 Hz) ou FW / SH selon le modèle Kenwood.
+        public void SetBandwidth(int hz, string mode)
+        {
+            string c = RigBandwidth.Kenwood(ModelName, elecraft, OnB, mode, hz);
+            if (c == null) { Log.Write("Bande passante : pas de commande connue pour " + ModelName + " en " + mode); return; }
+            Send(c);
+            Log.Write("Bande passante " + ModelName + " : " + c);
+        }
 
         public override bool Read(out long freqHz, out string mode)
         {
@@ -663,7 +684,7 @@ namespace SDRLink
     }
 
     // Icom CI-V : trames FE FE <dest> <src> <cmd> [données] FD.
-    public class IcomRig : SerialRig
+    public class IcomRig : SerialRig, IRigBandwidth
     {
         const byte Controller = 0xE0;
         readonly byte address;
@@ -680,6 +701,18 @@ namespace SDRLink
         }
 
         public override ShareFraming Framing { get { return ShareFraming.Civ; } }
+
+        // Bande passante (1.72) : 1A 03 = largeur du filtre FI en cours ; refusée une fois = plus essayée (poste sans DSP).
+        bool bwRefused;
+        public void SetBandwidth(int hz, string mode)
+        {
+            if (bwRefused) return;
+            byte[] p = RigBandwidth.Icom(ModelName, mode, hz);
+            if (p == null) { Log.Write("Bande passante : pas de commande connue pour " + ModelName + " en " + mode); return; }
+            byte[] r = Transact(p, 0xFB);
+            if (r == null) { bwRefused = true; Log.Write("Bande passante : " + ModelName + " ne répond pas à 1A " + p[1].ToString("X2") + " (plus essayé jusqu'à la reconnexion)"); }
+            else Log.Write("Bande passante " + ModelName + " : 1A " + p[1].ToString("X2") + " " + p[2].ToString("X2"));
+        }
         // VFO B (1.49) : le poste est mis sur le VFO B (CI-V 07 01) à la connexion, puis piloté normalement ;
         // retour au VFO A (07 00) seulement s'il avait été mis sur B par SDRLink (Vfo = 2).
         public override bool CanVfoB { get { return true; } }

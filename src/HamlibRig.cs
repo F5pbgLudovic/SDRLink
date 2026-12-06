@@ -10,7 +10,7 @@ namespace SDRLink
 {
     // Hamlib : dialogue avec rigctld (serveur réseau de Hamlib, port 4532 par défaut), protocole texte d'une ligne
     // par commande : f / F (fréquence), m / M (mode), t / T (PTT), l AF / L AF (volume, de 0 à 1).
-    public class HamlibRig : IRig
+    public class HamlibRig : IRig, IRigBandwidth
     {
         readonly string host;
         readonly int port;
@@ -206,6 +206,13 @@ namespace SDRLink
                 Command("M " + m + " 0", 0);
             }
             else if (!passbandNoChange) Command("M " + m + " 0", 0);
+        }
+
+        // Bande passante (1.72) : même mode, largeur en Hz (Hamlib prend la largeur possible du poste).
+        public void SetBandwidth(int hz, string mode)
+        {
+            string c = RigBandwidth.HamlibCommand(ToHamlib(mode), hz);
+            if (c != null && Command(c, 0) == null) Log.Write("Hamlib : largeur " + hz + " Hz refusée par le poste");
         }
 
         // Envoie une commande ; renvoie les `lines` lignes de réponse, ou null si rigctld répond par une erreur (RPRT -n).

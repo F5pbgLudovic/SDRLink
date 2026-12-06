@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Stație
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Ecranul calculatorului nu va trece în repaus cât timp SDRLink este deschis
 Screen sleep handed back to Windows, as before	Repausul ecranului redat Windows, ca înainte
+Also set the rig's bandwidth	Reglează și lățimea de bandă a stației
+Also set ExpertSDR's bandwidth (TCI)	Reglează și lățimea de bandă a ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Reglează și lățimea de bandă a ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: nicio comandă externă pentru lățimea de bandă
 Colour when decoding is off	Culoare cu decodarea oprită
 Colour when decoding is on	Culoare cu decodarea pornită
 Colour while a signal is being received	Culoare în timpul recepției unui semnal
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR oprit
 DNR AI	DNR IA
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Lățimea de bandă de recepție a WebSDR-ului, păstrată pentru fiecare mod (CW, USB/LSB, AM, FM, DIGI), pe fiecare WebSDR și după o repornire. „Filtru implicit”: filtrul propriu al WebSDR-ului.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Lățimea de bandă de recepție a WebSDR-ului, păstrată pentru fiecare mod (CW, USB/LSB, AM, FM, DIGI), pe fiecare WebSDR și după o repornire, și trimisă cât mai exact stației, ExpertSDR și ColibrinanoLink (clic dreapta pentru alegere). „Filtru implicit”: filtrul propriu al WebSDR-ului, nu se trimite nimic.
 Default filter	Filtru implicit
 Other…	Altă…
 Bandwidth	Lățime de bandă

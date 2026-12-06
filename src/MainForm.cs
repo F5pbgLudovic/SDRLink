@@ -156,7 +156,7 @@ namespace SDRLink
             };
             // Surveillance de la synchro (toutes les secondes) et délai de sécurité du PTT.
             syncTimer.Interval = 1000;
-            syncTimer.Tick += delegate { CheckSync(); CheckPttTimeout(); UpdateDisplays(); if (++esdrPoll % 3 == 0) { FindSoundPrograms(); CheckExpertSdr(); CheckHdsdr(); } else RefreshExpertSdr(); };
+            syncTimer.Tick += delegate { CheckSync(); CheckPttTimeout(); UpdateDisplays(); if (++esdrPoll % 3 == 0) { FindSoundPrograms(); CheckExpertSdr(); CheckHdsdr(); BwLinkTick(); } else RefreshExpertSdr(); };
             syncTimer.Start();
             scanTimer.Tick += delegate { ScanNext(); };
             LoadSettingsIntoUi();
@@ -1792,16 +1792,16 @@ namespace SDRLink
                     {
                         switch (model.Protocol)
                         {
-                            case RigProtocol.Yaesu: return new YaesuRig(ss, model.FreqDigits) { PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
+                            case RigProtocol.Yaesu: return new YaesuRig(ss, model.FreqDigits) { ModelName = model.Name, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
                             case RigProtocol.Yaesu817: return new Ft817Rig(ss, model.Name);
                             case RigProtocol.YaesuOld: return new YaesuOldRig(ss, model.Name);
                             case RigProtocol.YaesuLegacy: return new YaesuLegacyRig(ss, model.Name);
                             case RigProtocol.Yaesu767: return new Ft767Rig(ss);
                             case RigProtocol.YaesuWriteOnly: return new YaesuWriteOnlyRig(ss, model.Name);
-                            case RigProtocol.Icom: return new IcomRig(ss, civ, model.ShortFreq ? 4 : 5) { PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
+                            case RigProtocol.Icom: return new IcomRig(ss, civ, model.ShortFreq ? 4 : 5) { ModelName = model.Name, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
                             // Gain BF Elecraft : 000-250, sauf K4 : 000-060 (Hamlib).
-                            case RigProtocol.Elecraft: return new KenwoodRig(ss, true) { AfMax = model.Name == "K4" ? 60 : 250, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
-                            default: return new KenwoodRig(ss, false) { NoTx = model.NoTx, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
+                            case RigProtocol.Elecraft: return new KenwoodRig(ss, true) { ModelName = model.Name, AfMax = model.Name == "K4" ? 60 : 250, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
+                            default: return new KenwoodRig(ss, false) { ModelName = model.Name, NoTx = model.NoTx, PreampChoices = Preamps.ForModel(model), PowerChoices = Powers.ForModel(model) };
                         }
                     };
                     break;

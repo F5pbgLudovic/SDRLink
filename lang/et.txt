@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Raadio
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Arvuti ekraan ei lähe puhkerežiimi, kuni SDRLink on avatud
 Screen sleep handed back to Windows, as before	Ekraani puhkerežiim antud tagasi Windowsile, nagu enne
+Also set the rig's bandwidth	Sea ka raadiojaama ribalaius
+Also set ExpertSDR's bandwidth (TCI)	Sea ka ExpertSDR-i ribalaius (TCI)
+Also set ColibrinanoLink's bandwidth	Sea ka ColibrinanoLinki ribalaius
+HDSDR: no external bandwidth command	HDSDR: ribalaiuse välist käsku pole
 Colour when decoding is off	Värv, kui dekodeerimine on väljas
 Colour when decoding is on	Värv, kui dekodeerimine on sees
 Colour while a signal is being received	Värv signaali vastuvõtu ajal
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR väljas
 DNR AI	DNR TI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	WebSDR-i vastuvõtu ribalaius, salvestatud iga režiimi jaoks (CW, USB/LSB, AM, FM, DIGI), igal WebSDR-il ja pärast taaskäivitust. „Vaikefilter“: WebSDR-i enda filter.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	WebSDR-i vastuvõtu ribalaius, salvestatud iga režiimi jaoks (CW, USB/LSB, AM, FM, DIGI), igal WebSDR-il ja pärast taaskäivitust, ning saadetud võimalikult täpselt raadiojaamale, ExpertSDR-ile ja ColibrinanoLinkile (valimiseks paremklõps). „Vaikefilter“: WebSDR-i enda filter, midagi ei saadeta.
 Default filter	Vaikefilter
 Other…	Muu…
 Bandwidth	Ribalaius

@@ -377,6 +377,7 @@ namespace SDRLink
         ComboBox cbBw;
         readonly List<int> bwItems = new List<int>();   // valeur de chaque ligne de la liste (Hz ; 0 = filtre d'origine ; -1 = autre valeur)
         System.Windows.Forms.Timer bwTimer;
+        bool bwOthersPending;
 
         static string StepKey(string activeKey) { return activeKey == "usb" || activeKey == "lsb" ? "ssb" : activeKey; }
         static int DefaultStep(string k) { return k == "cw" ? 10 : k == "am" || k == "fm" ? 1000 : 500; }
@@ -416,11 +417,12 @@ namespace SDRLink
             Tr(delegate
             {
                 FillBwCombo();
-                tips.SetToolTip(cbBw, Lang.T("Bande passante de réception du WebSDR, retenue pour chaque mode (CW, USB/LSB, AM, FM, DIGI), sur tous les WebSDR et après un redémarrage. « Filtre d'origine » : celui du WebSDR.",
-                    "WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. \"Default filter\": the WebSDR's own."));
+                tips.SetToolTip(cbBw, Lang.T("Bande passante de réception du WebSDR, retenue pour chaque mode (CW, USB/LSB, AM, FM, DIGI), sur tous les WebSDR et après un redémarrage, et envoyée au plus proche au poste, à ExpertSDR et à ColibrinanoLink (clic droit pour choisir). « Filtre d'origine » : celui du WebSDR, rien n'est envoyé.",
+                    "WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). \"Default filter\": the WebSDR's own, nothing is sent."));
             });
             row.Controls.Add(Lbl("BP :", "BW:"));
             row.Controls.Add(cbBw);
+            BuildBwMenu();
         }
 
         void FillBwCombo()
@@ -504,6 +506,7 @@ namespace SDRLink
             else
             {
                 PushBw();
+                PushBwOthers(true);
                 ShowStatus(Lang.F("Bande passante {0} : {1}", "{0} bandwidth: {1}", ModeKeyName(k), BwText(hz)));
             }
         }
@@ -524,7 +527,7 @@ namespace SDRLink
             if (bwTimer == null)
             {
                 bwTimer = new System.Windows.Forms.Timer();
-                bwTimer.Tick += delegate { bwTimer.Stop(); PushBw(); };
+                bwTimer.Tick += delegate { bwTimer.Stop(); PushBw(); if (bwOthersPending) { bwOthersPending = false; PushBwOthers(true); } };
             }
             bwTimer.Stop();
             bwTimer.Interval = Math.Max(50, ms);
@@ -542,6 +545,7 @@ namespace SDRLink
             FillBwCombo();
             if (web != null && web.CoreWebView2 != null)
                 web.CoreWebView2.ExecuteScriptAsync("window.__sdrlink && (window.__sdrlink.bw = " + BwFor(k) + ");");
+            bwOthersPending = true;   // 1.72 : poste, ExpertSDR, ColibrinanoLink réglés pour le nouveau mode
             PushBwLater(700);
             RefreshNotch();
         }

@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Radio
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	L'écran de l'ordinateur ne passera plus en veille tant que SDRLink est ouvert
 Screen sleep handed back to Windows, as before	Mise en veille de l'écran rendue à Windows, comme avant
+Also set the rig's bandwidth	Régler aussi la bande passante du poste
+Also set ExpertSDR's bandwidth (TCI)	Régler aussi la bande passante d'ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Régler aussi la bande passante de ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR : pas de commande extérieure de bande passante
 Colour when decoding is off	Couleur décodage arrêté
 Colour when decoding is on	Couleur décodage en marche
 Colour while a signal is being received	Couleur pendant la réception d'un signal
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR arrêté
 DNR AI	DNR IA
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Bande passante de réception du WebSDR, retenue pour chaque mode (CW, USB/LSB, AM, FM, DIGI), sur tous les WebSDR et après un redémarrage. « Filtre d'origine » : celui du WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Bande passante de réception du WebSDR, retenue pour chaque mode (CW, USB/LSB, AM, FM, DIGI), sur tous les WebSDR et après un redémarrage, et envoyée au plus proche au poste, à ExpertSDR et à ColibrinanoLink (clic droit pour choisir). « Filtre d'origine » : celui du WebSDR, rien n'est envoyé.
 Default filter	Filtre d'origine
 Other…	Autre…
 Bandwidth	Bande passante

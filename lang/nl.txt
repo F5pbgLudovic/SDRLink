@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Het computerscherm gaat niet in slaapstand zolang SDRLink open is
 Screen sleep handed back to Windows, as before	Slaapstand van het scherm teruggegeven aan Windows, zoals voorheen
+Also set the rig's bandwidth	Ook de bandbreedte van de transceiver instellen
+Also set ExpertSDR's bandwidth (TCI)	Ook de bandbreedte van ExpertSDR instellen (TCI)
+Also set ColibrinanoLink's bandwidth	Ook de bandbreedte van ColibrinanoLink instellen
+HDSDR: no external bandwidth command	HDSDR: geen externe opdracht voor de bandbreedte
 Colour when decoding is off	Kleur bij uitgeschakeld decoderen
 Colour when decoding is on	Kleur bij ingeschakeld decoderen
 Colour while a signal is being received	Kleur tijdens ontvangst van een signaal
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR uit
 DNR AI	DNR AI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Ontvangstbandbreedte van de WebSDR, bewaard per mode (CW, USB/LSB, AM, FM, DIGI), op elke WebSDR en na een herstart. "Standaardfilter": dat van de WebSDR zelf.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Ontvangstbandbreedte van de WebSDR, bewaard per mode (CW, USB/LSB, AM, FM, DIGI), op elke WebSDR en na een herstart, en zo nauwkeurig mogelijk naar de transceiver, ExpertSDR en ColibrinanoLink gestuurd (rechtsklik om te kiezen). "Standaardfilter": dat van de WebSDR zelf, er wordt niets gestuurd.
 Default filter	Standaardfilter
 Other…	Andere…
 Bandwidth	Bandbreedte

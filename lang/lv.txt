@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Datora ekrāns nepāries miega režīmā, kamēr SDRLink ir atvērts
 Screen sleep handed back to Windows, as before	Ekrāna miega režīms atdots atpakaļ Windows, kā iepriekš
+Also set the rig's bandwidth	Iestatīt arī raidītāja joslas platumu
+Also set ExpertSDR's bandwidth (TCI)	Iestatīt arī ExpertSDR joslas platumu (TCI)
+Also set ColibrinanoLink's bandwidth	Iestatīt arī ColibrinanoLink joslas platumu
+HDSDR: no external bandwidth command	HDSDR: nav ārējas joslas platuma komandas
 Colour when decoding is off	Krāsa, kad dekodēšana izslēgta
 Colour when decoding is on	Krāsa, kad dekodēšana ieslēgta
 Colour while a signal is being received	Krāsa signāla uztveršanas laikā
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR izslēgts
 DNR AI	DNR MI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	WebSDR uztveršanas joslas platums, saglabāts katram darba veidam (CW, USB/LSB, AM, FM, DIGI), katrā WebSDR un pēc restartēšanas. „Noklusējuma filtrs”: paša WebSDR filtrs.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	WebSDR uztveršanas joslas platums, saglabāts katram darba veidam (CW, USB/LSB, AM, FM, DIGI), katrā WebSDR un pēc restartēšanas, un nosūtīts pēc iespējas precīzāk raidītājam, ExpertSDR un ColibrinanoLink (izvēlei labais klikšķis). „Noklusējuma filtrs”: paša WebSDR filtrs, nekas netiek nosūtīts.
 Default filter	Noklusējuma filtrs
 Other…	Cits…
 Bandwidth	Joslas platums

@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Obrazovka počítače nepřejde do režimu spánku, dokud je SDRLink otevřený
 Screen sleep handed back to Windows, as before	Uspávání obrazovky vráceno Windows, jako dříve
+Also set the rig's bandwidth	Nastavit také šířku pásma transceiveru
+Also set ExpertSDR's bandwidth (TCI)	Nastavit také šířku pásma ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Nastavit také šířku pásma ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: žádný vnější příkaz pro šířku pásma
 Colour when decoding is off	Barva při vypnutém dekódování
 Colour when decoding is on	Barva při zapnutém dekódování
 Colour while a signal is being received	Barva při příjmu signálu
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR vypnutý
 DNR AI	DNR AI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Šířka pásma příjmu WebSDR, uložená pro každý druh provozu (CW, USB/LSB, AM, FM, DIGI), na každém WebSDR i po restartu. „Výchozí filtr“: vlastní filtr WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Šířka pásma příjmu WebSDR, uložená pro každý druh provozu (CW, USB/LSB, AM, FM, DIGI), na každém WebSDR i po restartu, a odeslaná co nejpřesněji do transceiveru, ExpertSDR a ColibrinanoLink (pravým tlačítkem volba). „Výchozí filtr“: vlastní filtr WebSDR, nic se neodesílá.
 Default filter	Výchozí filtr
 Other…	Jiná…
 Bandwidth	Šířka pásma

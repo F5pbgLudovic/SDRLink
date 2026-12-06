@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Zaslon računalnika ne bo prešel v stanje pripravljenosti, dokler je SDRLink odprt
 Screen sleep handed back to Windows, as before	Stanje pripravljenosti zaslona vrnjeno sistemu Windows, kot prej
+Also set the rig's bandwidth	Nastavi tudi pasovno širino postaje
+Also set ExpertSDR's bandwidth (TCI)	Nastavi tudi pasovno širino ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Nastavi tudi pasovno širino ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: ni zunanjega ukaza za pasovno širino
 Colour when decoding is off	Barva ob izklopljenem dekodiranju
 Colour when decoding is on	Barva ob vklopljenem dekodiranju
 Colour while a signal is being received	Barva med sprejemom signala
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR izklopljen
 DNR AI	DNR UI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Pasovna širina sprejema WebSDR, shranjena za vsak način (CW, USB/LSB, AM, FM, DIGI), na vsakem WebSDR in po ponovnem zagonu. »Privzeti filter«: lastni filter WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Pasovna širina sprejema WebSDR, shranjena za vsak način (CW, USB/LSB, AM, FM, DIGI), na vsakem WebSDR in po ponovnem zagonu, ter poslana čim bolj natančno postaji, ExpertSDR in ColibrinanoLink (izbira z desnim klikom). »Privzeti filter«: lastni filter WebSDR, nič se ne pošlje.
 Default filter	Privzeti filter
 Other…	Drugo…
 Bandwidth	Pasovna širina

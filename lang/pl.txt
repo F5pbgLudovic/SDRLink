@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Ekran komputera nie przejdzie w stan uśpienia, dopóki SDRLink jest otwarty
 Screen sleep handed back to Windows, as before	Usypianie ekranu oddane z powrotem systemowi Windows, jak wcześniej
+Also set the rig's bandwidth	Ustawiaj też szerokość pasma radiostacji
+Also set ExpertSDR's bandwidth (TCI)	Ustawiaj też szerokość pasma ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Ustawiaj też szerokość pasma ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: brak zewnętrznego polecenia szerokości pasma
 Colour when decoding is off	Kolor przy wyłączonym dekodowaniu
 Colour when decoding is on	Kolor przy włączonym dekodowaniu
 Colour while a signal is being received	Kolor podczas odbioru sygnału
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR wyłączony
 DNR AI	DNR SI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Szerokość pasma odbioru WebSDR, zapamiętana dla każdej emisji (CW, USB/LSB, AM, FM, DIGI), na każdym WebSDR i po ponownym uruchomieniu. „Filtr domyślny”: własny filtr WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Szerokość pasma odbioru WebSDR, zapamiętana dla każdej emisji (CW, USB/LSB, AM, FM, DIGI), na każdym WebSDR i po ponownym uruchomieniu, i wysyłana jak najdokładniej do radiostacji, ExpertSDR i ColibrinanoLink (wybór prawym przyciskiem). „Filtr domyślny”: własny filtr WebSDR, nic nie jest wysyłane.
 Default filter	Filtr domyślny
 Other…	Inna…
 Bandwidth	Szerokość pasma

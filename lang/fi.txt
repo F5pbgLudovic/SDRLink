@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Radio
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Tietokoneen näyttö ei siirry lepotilaan, kun SDRLink on auki
 Screen sleep handed back to Windows, as before	Näytön lepotila palautettu Windowsille, kuten ennen
+Also set the rig's bandwidth	Säädä myös radion kaistanleveys
+Also set ExpertSDR's bandwidth (TCI)	Säädä myös ExpertSDR:n kaistanleveys (TCI)
+Also set ColibrinanoLink's bandwidth	Säädä myös ColibrinanoLinkin kaistanleveys
+HDSDR: no external bandwidth command	HDSDR: ei ulkoista kaistanleveyskomentoa
 Colour when decoding is off	Väri dekoodauksen ollessa pois päältä
 Colour when decoding is on	Väri dekoodauksen ollessa päällä
 Colour while a signal is being received	Väri signaalin vastaanoton aikana
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR pois
 DNR AI	DNR TA
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	WebSDR:n vastaanoton kaistanleveys, tallennetaan jokaiselle lähetelajille (CW, USB/LSB, AM, FM, DIGI), jokaisessa WebSDR:ssä ja uudelleenkäynnistyksen jälkeen. ”Oletussuodin”: WebSDR:n oma suodin.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	WebSDR:n vastaanoton kaistanleveys, tallennetaan jokaiselle lähetelajille (CW, USB/LSB, AM, FM, DIGI), jokaisessa WebSDR:ssä ja uudelleenkäynnistyksen jälkeen, ja lähetetään mahdollisimman tarkasti radiolle, ExpertSDR:lle ja ColibrinanoLinkille (valinta hiiren oikealla). ”Oletussuodin”: WebSDR:n oma suodin, mitään ei lähetetä.
 Default filter	Oletussuodin
 Other…	Muu…
 Bandwidth	Kaistanleveys

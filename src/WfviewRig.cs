@@ -8,7 +8,7 @@ namespace SDRLink
     // Fréquence, mode, PTT, préampli, puissance et VFO : par le serveur rigctld intégré à wfview (port 4533 par défaut),
     // avec les mêmes commandes que Hamlib. Mute et Volume du poste : par le mélangeur de volume de Windows sur wfview.exe,
     // car le gain AF du poste (« l AF ») ne change pas le son USB ou réseau que wfview envoie sur la carte son du PC.
-    public class WfviewRig : IRig
+    public class WfviewRig : IRig, IRigBandwidth
     {
         readonly HamlibRig rig;
         readonly string host;
@@ -42,6 +42,7 @@ namespace SDRLink
         public void SetPtt(bool tx) { rig.SetPtt(tx); }
         public void SetFreq(long freqHz) { rig.SetFreq(freqHz); }
         public void SetMode(string mode) { rig.SetMode(mode); }
+        public void SetBandwidth(int hz, string mode) { rig.SetBandwidth(hz, mode); }
         public PreampSet Preamps { get { return rig.Preamps; } }
         public void SetPreamp(int code) { rig.SetPreamp(code); }
         public PowerRange Power { get { return rig.Power; } }

@@ -104,6 +104,10 @@ namespace SDRLink
             if (t != null) t.SetVolumePercent(pct);
         }
         public void SetPreamp(int code) { lock (pendingLock) pendingPreamp = code; }
+        // Bande passante (1.72) : largeur en Hz pour le mode du poste donné (ignorée si le poste ne sait pas la régler).
+        public void SetBandwidth(int hz, string mode) { lock (pendingLock) { pendingBw = hz; pendingBwMode = mode; } }
+        int pendingBw;
+        string pendingBwMode;
         // Puissance en watts (1.42), déjà ramenée sous le plafond général ; envoyée seulement en réception.
         public void SetPower(int watts) { lock (pendingLock) pendingPower = watts; }
 
@@ -221,12 +225,13 @@ namespace SDRLink
                         powerAnnounced = false;
                     }
 
-                    long f; string m; int ptt, af, pre, pwr;
+                    long f; string m; int ptt, af, pre, pwr, bw; string bwMode;
                     lock (pendingLock)
                     {
                         f = pendingFreq; m = pendingMode; ptt = pendingPtt; af = pendingAf; pre = pendingPreamp;
                         pwr = pendingPower;
                         pendingFreq = 0; pendingMode = null; pendingPtt = -1; pendingAf = -1; pendingPreamp = -1; pendingPower = -1;
+                        bw = pendingBw; bwMode = pendingBwMode; pendingBw = 0; pendingBwMode = null;
                     }
                     if (afReread) { afReread = false; afCountdown = 0; afQuietUntil = DateTime.MinValue; lastAf = -2; }
                     if (af >= 0)
@@ -245,6 +250,13 @@ namespace SDRLink
                     // Mode avant fréquence : certains postes décalent la fréquence au changement de mode.
                     if (m != null) { rig.SetMode(m); Thread.Sleep(40); }
                     if (f > 0) { rig.SetFreq(f); Thread.Sleep(40); }
+                    // Bande passante après le mode (le poste la retient par mode) ; mode changé entre-temps : pas envoyée.
+                    if (bw > 0 && (m == null || m == bwMode))
+                    {
+                        IRigBandwidth rb = rig as IRigBandwidth;
+                        if (rb != null) { rb.SetBandwidth(bw, bwMode); Thread.Sleep(40); }
+                        else Log.Write("Bande passante : non réglable par cette interface");
+                    }
                     // Préampli après la fréquence : la plupart des postes le retiennent par bande (changement de bande = autre réglage).
                     if (pre >= 0)
                     {

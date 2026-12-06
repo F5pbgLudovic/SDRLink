@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → Rádió
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	A számítógép képernyője nem kapcsol alvó módba, amíg az SDRLink nyitva van
 Screen sleep handed back to Windows, as before	A képernyő alvó módja visszaadva a Windowsnak, mint korábban
+Also set the rig's bandwidth	A rádió sávszélességének beállítása is
+Also set ExpertSDR's bandwidth (TCI)	Az ExpertSDR sávszélességének beállítása is (TCI)
+Also set ColibrinanoLink's bandwidth	A ColibrinanoLink sávszélességének beállítása is
+HDSDR: no external bandwidth command	HDSDR: nincs külső sávszélesség-parancs
 Colour when decoding is off	Szín kikapcsolt dekódolásnál
 Colour when decoding is on	Szín bekapcsolt dekódolásnál
 Colour while a signal is being received	Szín jel vétele közben
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR kikapcsolva
 DNR AI	DNR MI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	A WebSDR vételi sávszélessége, üzemmódonként megjegyezve (CW, USB/LSB, AM, FM, DIGI), minden WebSDR-en és újraindítás után is. „Alapértelmezett szűrő”: a WebSDR saját szűrője.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	A WebSDR vételi sávszélessége, üzemmódonként megjegyezve (CW, USB/LSB, AM, FM, DIGI), minden WebSDR-en és újraindítás után is, és a lehető legpontosabban elküldve a rádiónak, az ExpertSDR-nek és a ColibrinanoLinknek (jobb kattintás a választáshoz). „Alapértelmezett szűrő”: a WebSDR saját szűrője, semmi sem kerül elküldésre.
 Default filter	Alapértelmezett szűrő
 Other…	Egyéb…
 Bandwidth	Sávszélesség

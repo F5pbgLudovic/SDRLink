@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Kompiuterio ekranas neužmigs, kol SDRLink atidarytas
 Screen sleep handed back to Windows, as before	Ekrano užmigimas grąžintas Windows, kaip anksčiau
+Also set the rig's bandwidth	Nustatyti ir radijo stoties juostos plotį
+Also set ExpertSDR's bandwidth (TCI)	Nustatyti ir ExpertSDR juostos plotį (TCI)
+Also set ColibrinanoLink's bandwidth	Nustatyti ir ColibrinanoLink juostos plotį
+HDSDR: no external bandwidth command	HDSDR: nėra išorinės juostos pločio komandos
 Colour when decoding is off	Spalva išjungus dekodavimą
 Colour when decoding is on	Spalva įjungus dekodavimą
 Colour while a signal is being received	Spalva priimant signalą
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR išjungtas
 DNR AI	DNR DI
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	WebSDR priėmimo juostos plotis, įsimenamas kiekvienai darbo rūšiai (CW, USB/LSB, AM, FM, DIGI), kiekviename WebSDR ir po paleidimo iš naujo. „Numatytasis filtras“: paties WebSDR filtras.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	WebSDR priėmimo juostos plotis, įsimenamas kiekvienai darbo rūšiai (CW, USB/LSB, AM, FM, DIGI), kiekviename WebSDR ir po paleidimo iš naujo, ir siunčiamas kuo tiksliau radijo stočiai, ExpertSDR ir ColibrinanoLink (pasirinkti – dešinysis spustelėjimas). „Numatytasis filtras“: paties WebSDR filtras, nieko nesiunčiama.
 Default filter	Numatytasis filtras
 Other…	Kita…
 Bandwidth	Juostos plotis

@@ -143,6 +143,8 @@ namespace SDRLink
         // 1.71 : serveur TCI embarqué (désactivé par défaut), port, réseau local, et ce que les clients ont le droit de faire.
         public bool TciSrv;
         public int TciSrvPort = 41001;
+        // 1.72 : la bande passante choisie (liste BP) est aussi envoyée au poste, à ExpertSDR (TCI) et à ColibrinanoLink.
+        public bool BwToRig = true, BwToEsdr = true, BwToColibri = true;
         public bool TciSrvLan, TciSrvTuning = true, TciSrvPtt = true, TciSrvPower, TciSrvVolume, TciSrvRxAudio = true, TciSrvTxAudio;
         // 1.49 : bouton Tune : carte son d'émission du poste (sortie Windows), niveau (%) et durée (s) de la tonalité de 1500 Hz.
         public string TuneCardId = "", TuneCardName = "";
@@ -385,6 +387,9 @@ namespace SDRLink
                     case "TciSrv": s.TciSrv = v == "1"; break;
                     case "TciSrvPort": s.TciSrvPort = Math.Max(1024, Math.Min(65535, Int(v, 41001))); break;
                     case "TciSrvLan": s.TciSrvLan = v == "1"; break;
+                    case "BwToRig": s.BwToRig = v == "1"; break;
+                    case "BwToEsdr": s.BwToEsdr = v == "1"; break;
+                    case "BwToColibri": s.BwToColibri = v == "1"; break;
                     case "TciSrvTuning": s.TciSrvTuning = v == "1"; break;
                     case "TciSrvPtt": s.TciSrvPtt = v == "1"; break;
                     case "TciSrvPower": s.TciSrvPower = v == "1"; break;
@@ -607,6 +612,9 @@ namespace SDRLink
             Line(sb, "TciSrv", TciSrv ? 1 : 0);
             Line(sb, "TciSrvPort", TciSrvPort);
             Line(sb, "TciSrvLan", TciSrvLan ? 1 : 0);
+            Line(sb, "BwToRig", BwToRig ? 1 : 0);
+            Line(sb, "BwToEsdr", BwToEsdr ? 1 : 0);
+            Line(sb, "BwToColibri", BwToColibri ? 1 : 0);
             Line(sb, "TciSrvTuning", TciSrvTuning ? 1 : 0);
             Line(sb, "TciSrvPtt", TciSrvPtt ? 1 : 0);
             Line(sb, "TciSrvPower", TciSrvPower ? 1 : 0);

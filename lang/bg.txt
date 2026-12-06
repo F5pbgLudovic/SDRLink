@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Екранът на компютъра няма да заспива, докато SDRLink е отворен
 Screen sleep handed back to Windows, as before	Заспиването на екрана е върнато на Windows, както преди
+Also set the rig's bandwidth	Настройване и на честотната лента на радиостанцията
+Also set ExpertSDR's bandwidth (TCI)	Настройване и на честотната лента на ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Настройване и на честотната лента на ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: няма външна команда за честотна лента
 Colour when decoding is off	Цвят при изключено декодиране
 Colour when decoding is on	Цвят при включено декодиране
 Colour while a signal is being received	Цвят при приемане на сигнал
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR изключен
 DNR AI	DNR ИИ
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Честотна лента на приемане на WebSDR, запазена за всеки режим (CW, USB/LSB, AM, FM, DIGI), на всеки WebSDR и след рестарт. „Филтър по подразбиране“: собственият филтър на WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Честотна лента на приемане на WebSDR, запазена за всеки режим (CW, USB/LSB, AM, FM, DIGI), на всеки WebSDR и след рестарт, и изпратена възможно най-точно до радиостанцията, ExpertSDR и ColibrinanoLink (десен клик за избор). „Филтър по подразбиране“: собственият филтър на WebSDR, нищо не се изпраща.
 Default filter	Филтър по подразбиране
 Other…	Друга…
 Bandwidth	Честотна лента

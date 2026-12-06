@@ -593,6 +593,10 @@ WebSDR → Rig	WebSDR → TRX
 10 kHz	10 kHz
 The computer screen will not go to sleep while SDRLink is open	Η οθόνη του υπολογιστή δεν θα περνά σε αναστολή όσο το SDRLink είναι ανοιχτό
 Screen sleep handed back to Windows, as before	Η αναστολή της οθόνης επιστράφηκε στα Windows, όπως πριν
+Also set the rig's bandwidth	Ρύθμιση και του εύρους ζώνης του πομποδέκτη
+Also set ExpertSDR's bandwidth (TCI)	Ρύθμιση και του εύρους ζώνης του ExpertSDR (TCI)
+Also set ColibrinanoLink's bandwidth	Ρύθμιση και του εύρους ζώνης του ColibrinanoLink
+HDSDR: no external bandwidth command	HDSDR: καμία εξωτερική εντολή εύρους ζώνης
 Colour when decoding is off	Χρώμα όταν η αποκωδικοποίηση είναι ανενεργή
 Colour when decoding is on	Χρώμα όταν η αποκωδικοποίηση είναι ενεργή
 Colour while a signal is being received	Χρώμα κατά τη λήψη σήματος
@@ -731,7 +735,7 @@ DNR also on the rig audio played by SDRLink (listening on the PC, diversity)	DNR
 DNR off	DNR ανενεργό
 DNR AI	DNR ΤΝ
 .	,
-WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart. "Default filter": the WebSDR's own.	Εύρος ζώνης λήψης του WebSDR, αποθηκευμένο για κάθε τρόπο (CW, USB/LSB, AM, FM, DIGI), σε κάθε WebSDR και μετά από επανεκκίνηση. «Προεπιλεγμένο φίλτρο»: το φίλτρο του ίδιου του WebSDR.
+WebSDR receive bandwidth, kept for each mode (CW, USB/LSB, AM, FM, DIGI), on every WebSDR and after a restart, and sent as closely as possible to the rig, ExpertSDR and ColibrinanoLink (right-click to choose). "Default filter": the WebSDR's own, nothing is sent.	Εύρος ζώνης λήψης του WebSDR, αποθηκευμένο για κάθε τρόπο (CW, USB/LSB, AM, FM, DIGI), σε κάθε WebSDR και μετά από επανεκκίνηση, και αποστέλλεται όσο πιο κοντά γίνεται στον πομποδέκτη, στο ExpertSDR και στο ColibrinanoLink (δεξί κλικ για επιλογή). «Προεπιλεγμένο φίλτρο»: το φίλτρο του ίδιου του WebSDR, δεν αποστέλλεται τίποτα.
 Default filter	Προεπιλεγμένο φίλτρο
 Other…	Άλλο…
 Bandwidth	Εύρος ζώνης
