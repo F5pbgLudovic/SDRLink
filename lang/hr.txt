@@ -300,6 +300,8 @@ Colour when receiving	Boja pri prijemu
 Colour when transmitting (PTT on)	Boja pri predaji (PTT uključen)
 Colour when sharing is off	Boja kada je dijeljenje isključeno
 Colour when the virtual COM port is active (green at first)	Boja kada je virtualni COM priključak aktivan (isprva zelena)
+Colour when the TCI server is off	Boja kad je TCI poslužitelj isključen
+Colour when the TCI server is running (green at first)	Boja kad TCI poslužitelj radi (isprva zelena)
 Colour when idle	Boja u mirovanju
 Colour during Tune (transmitting)	Boja tijekom Tune (odašiljanje)
 Background colour	Boja pozadine
@@ -831,6 +833,28 @@ FM squelch off	Squelch FM isključen
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelch utišava zvučnik dok WebSDR daje samo šum, i ponovno se otvara čim se javi stanica. Djeluje samo kad je WebSDR u FM-u. 0 = uvijek otvoren; što je razina viša, stanica mora biti jača da ga otvori. Podešavanje: krenuti nisko i povećavati dok šum ne nestane. Kabel SDRLINK, dekoderi i prijevod uvijek dobivaju zvuk.
 level {0}	razina {0}
 FM squelch: level {0}	Squelch FM: razina {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI poslužitelj: drugi programi (dnevnik, JTDX, MSHV…) upravljaju uređajem preko SDRLinka kao s ExpertSDR-om ili Thetisom: frekvencija, način rada, PTT, zvuk. Zadano isključeno (desni klik: boje gumba)
+TCI server…	TCI poslužitelj…
+TCI server: command received, but the rig is not connected	TCI poslužitelj: naredba primljena, ali uređaj nije spojen
+TCI server: power cannot be set on this rig / interface	TCI poslužitelj: snaga se ne može podesiti na ovom uređaju / sučelju
+TCI server	TCI poslužitelj
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink drži vezu s uređajem (preko bilo kojeg sučelja) i nudi je drugim programima kao TCI poslužitelj ExpertSDR-a ili Thetisa. U drugom programu: TCI, adresa 127.0.0.1 (ili adresa ovog računala) i priključak ispod.
+Turn on the TCI server	Uključi TCI poslužitelj
+Accept other computers on the local network (otherwise: this PC only)	Prihvati druga računala u lokalnoj mreži (inače: samo ovo računalo)
+Connected programs may:	Spojeni programi smiju:
+change the frequency and mode	mijenjati frekvenciju i način rada
+transmit (PTT, Tune)	odašiljati (PTT, Tune)
+set the power (below SDRLink's ceiling)	podešavati snagu (ispod granice SDRLinka)
+set the rig's volume	podešavati glasnoću uređaja
+receive the rig's audio (REC sound card)	primati zvuk uređaja (zvučna kartica REC)
+send their transmit audio to the rig (Tune sound card)	slati svoj odašiljački zvuk uređaju (zvučna kartica Tune)
+State: stopped	Stanje: zaustavljeno
+TCI server stopped	TCI poslužitelj zaustavljen
+TCI server: {0} ({1})	TCI poslužitelj: {0} ({1})
+TCI server: {0}	TCI poslužitelj: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI poslužitelj: priključak {0} je već zauzet ili nije dopušten ({1})
+State: running on port {0}, {1} program(s) connected	Stanje: radi na priključku {0}, spojenih programa: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI poslužitelj radi: adresa 127.0.0.1, priključak {0}
 Translation on	Prijevod uključen
 Settings (free Google key, language, voice)…	Postavke (besplatni Google ključ, jezik, glas)…
 Read the translation aloud	Čitaj prijevod naglas
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — emitiranje se nastavlja nakon donjeg ruba slike: slika se pomiče prema gore
 No TCI server at 	Nema TCI poslužitelja na 
 TCI connection lost	TCI veza izgubljena
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI poslužitelj: zatražen zvuk, ali nije odabrana zvučna kartica uređaja (desni klik na REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI poslužitelj: primljen odašiljački zvuk, ali nije odabrana odašiljačka zvučna kartica (desni klik na Tune)
+TCI server: rig sound card unavailable ({0})	TCI poslužitelj: zvučna kartica uređaja nije dostupna ({0})
+TCI server: transmit sound card unavailable ({0})	TCI poslužitelj: odašiljačka zvučna kartica nije dostupna ({0})
 Translation — SDRLink	Prijevod — SDRLink
 Read aloud	Čitaj naglas
 Clear	Obriši

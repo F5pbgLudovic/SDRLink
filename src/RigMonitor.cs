@@ -50,7 +50,13 @@ namespace SDRLink
         // DNR du poste (1.48) : même type et même niveau que celui du WebSDR, si la case du menu DNR le demande.
         readonly NoiseReducer nr = new NoiseReducer();
         readonly RigNotch nf = new RigNotch();   // notch du poste (1.50), avant le DNR comme sur la page
-        readonly FxChain fx;   // 1.54 : micro vers le poste = noise gate, égaliseur, compresseur, limiteur (réglages émission) ; écoute du poste = égaliseur de réception, comme le WebSDR
+        readonly FxChain fx;
+        // Serveur TCI (1.71) : sink = son capturé rendu au serveur (stéréo flottant à sinkRate, pas de sortie Windows) ;
+        // feed = son venu d'un client TCI (mono flottant à feedRate) au lieu d'une entrée Windows. Ni notch, ni DNR, ni effets.
+        readonly Action<float[], int> sink;
+        readonly int sinkRate;
+        readonly Func<float[], int> feed;
+        readonly int feedRate;   // 1.54 : micro vers le poste = noise gate, égaliseur, compresseur, limiteur (réglages émission) ; écoute du poste = égaliseur de réception, comme le WebSDR
         float[] mono = new float[0];
 
         struct Fmt { public int Rate, Channels, Bits; public bool Float; public int Align { get { return Bits / 8 * Channels; } } }
@@ -62,19 +68,37 @@ namespace SDRLink
             CaptureId = captureId;
             OutputId = outputId;
             this.raw = raw;
-            fx = new FxChain(raw);   // micro : chaîne d'émission ; écoute du poste : égaliseur de réception (1.54)
+            fx = label == null ? null : new FxChain(raw);   // micro : chaîne d'émission ; écoute du poste : égaliseur de réception (1.54)
             this.label = label;
             Muted = muted;
             thread = new Thread(Run);
             thread.IsBackground = true;
-            thread.Name = label;
-            thread.Start();
+            thread.Name = label ?? "TCI audio";
+            this.label = label ?? "Serveur TCI";
+            if (label != null) thread.Start();
         }
+
+        // Constructeurs du serveur TCI : le fil démarre une fois sink / feed en place.
+        public void Begin() { thread.Start(); }
 
         public void Stop()
         {
             stopping = true;
             thread.Join(3000);
+        }
+
+        // Capture seule (serveur TCI) : le son de la carte captureId, rééchantillonné à rate, est donné à sink (trames stéréo).
+        public RigMonitor(string captureId, int rate, Action<float[], int> sink) : this(captureId, null, false, true, null)
+        {
+            this.sink = sink;
+            sinkRate = rate;
+        }
+
+        // Son d'un client TCI joué sur outputId : feed remplit le tableau (mono) et rend le nombre de valeurs (0 = rien).
+        public RigMonitor(Func<float[], int> feed, int rate, string outputId) : this(null, outputId, false, true, null)
+        {
+            this.feed = feed;
+            feedRate = rate;
         }
 
         void Run()
@@ -154,7 +178,12 @@ namespace SDRLink
         void Open()
         {
             string name;
-            if (RigTci.Is(CaptureId))
+            if (feed != null)
+            {
+                CardName = "TCI";
+                inFmt = new Fmt { Rate = feedRate, Channels = 1, Bits = 32, Float = true };
+            }
+            else if (RigTci.Is(CaptureId))
             {
                 tci = new TciAudioQueue(RigTci.Name);
                 tci.Problem += Report;
@@ -168,11 +197,19 @@ namespace SDRLink
                 inFmt = Init(inClient);
                 capture = Service<AudioRecorder.IAudioCaptureClient>(inClient);
             }
-            outClient = Activate(OutputId, out name);
-            OutputName = name ?? "?";
-            outFmt = Init(outClient);
-            render = Service<IAudioRenderClient>(outClient);
-            Marshal.ThrowExceptionForHR(outClient.GetBufferSize(out outBuffer));
+            if (sink != null)
+            {
+                OutputName = "TCI";
+                outFmt = new Fmt { Rate = sinkRate, Channels = 2, Bits = 32, Float = true };
+            }
+            else
+            {
+                outClient = Activate(OutputId, out name);
+                OutputName = name ?? "?";
+                outFmt = Init(outClient);
+                render = Service<IAudioRenderClient>(outClient);
+                Marshal.ThrowExceptionForHR(outClient.GetBufferSize(out outBuffer));
+            }
             ring = new float[outFmt.Rate * 2];   // 1 s au plus
             head = count = 0;
             waiting = true;
@@ -180,7 +217,7 @@ namespace SDRLink
             t = 0;
             haveLast = false;
             if (inClient != null) Marshal.ThrowExceptionForHR(inClient.Start());
-            Marshal.ThrowExceptionForHR(outClient.Start());
+            if (outClient != null) Marshal.ThrowExceptionForHR(outClient.Start());
             opened = true;
             Log.Write(label + " : « " + CardName + " » (" + inFmt.Rate + " Hz) rejouée sur « " + OutputName + " » (" + outFmt.Rate + " Hz, " + outFmt.Channels + " voies)");
         }
@@ -200,7 +237,18 @@ namespace SDRLink
         void Pump()
         {
             // Entrée : tout ce que la carte a donné, rééchantillonné à la fréquence de la sortie.
-            if (tci != null)
+            if (feed != null)
+            {
+                if (tciBuf.Length == 0) tciBuf = new float[9600];
+                int n;
+                while ((n = feed(tciBuf)) > 0)
+                {
+                    if (inBytes.Length < n * 4) inBytes = new byte[n * 4];
+                    Buffer.BlockCopy(tciBuf, 0, inBytes, 0, n * 4);
+                    TakeBytes(n, false);
+                }
+            }
+            else if (tci != null)
             {
                 if (tciBuf.Length == 0) tciBuf = new float[9600];
                 int n;
@@ -226,6 +274,7 @@ namespace SDRLink
                 finally { capture.ReleaseBuffer(frames); }
             }
             if (Muted) { count = 0; waiting = true; return; }
+            if (sink != null) { Drain(); return; }
             Play();
         }
 
@@ -267,6 +316,23 @@ namespace SDRLink
             Marshal.Copy(outBytes, 0, buf, size);
             Marshal.ThrowExceptionForHR(render.ReleaseBuffer(todo, 0));
             Drop(todo);
+        }
+
+        // Capture seule : tout le son en attente part au serveur TCI.
+        void Drain()
+        {
+            if (count == 0) return;
+            float[] o = new float[count * 2];
+            int cap = ring.Length / 2;
+            for (int i = 0; i < count; i++)
+            {
+                int k = (head + i) % cap * 2;
+                o[i * 2] = ring[k];
+                o[i * 2 + 1] = ring[k + 1];
+            }
+            int n = count;
+            Drop(n);
+            sink(o, n);
         }
 
         void Drop(int frames)

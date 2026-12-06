@@ -300,6 +300,8 @@ Colour when receiving	Barva při příjmu
 Colour when transmitting (PTT on)	Barva při vysílání (PTT zapnuto)
 Colour when sharing is off	Barva při vypnutém sdílení
 Colour when the virtual COM port is active (green at first)	Barva při aktivním virtuálním portu COM (nejprve zelená)
+Colour when the TCI server is off	Barva při vypnutém serveru TCI
+Colour when the TCI server is running (green at first)	Barva při spuštěném serveru TCI (zpočátku zelená)
 Colour when idle	Barva v klidu
 Colour during Tune (transmitting)	Barva během Tune (vysílání)
 Background colour	Barva pozadí
@@ -831,6 +833,28 @@ FM squelch off	Squelch FM vypnutý
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Squelch ztlumí reproduktor, dokud WebSDR dává jen šum, a znovu se otevře, jakmile se objeví stanice. Působí jen tehdy, když je WebSDR v FM. 0 = vždy otevřený; čím vyšší úroveň, tím silnější musí stanice být, aby ho otevřela. Nastavení: začít nízko a zvyšovat, dokud šum nezmizí. Kabel SDRLINK, dekodéry a překlad dostávají zvuk vždy.
 level {0}	úroveň {0}
 FM squelch: level {0}	Squelch FM: úroveň {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Server TCI: jiné programy (deník, JTDX, MSHV…) ovládají transceiver přes SDRLink jako s ExpertSDR nebo Thetis: kmitočet, druh provozu, PTT, zvuk. Ve výchozím stavu vypnuto (pravé tlačítko: barvy tlačítka)
+TCI server…	Server TCI…
+TCI server: command received, but the rig is not connected	Server TCI: příkaz přijat, ale transceiver není připojen
+TCI server: power cannot be set on this rig / interface	Server TCI: výkon nelze nastavit u tohoto transceiveru / rozhraní
+TCI server	Server TCI
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink drží spojení s transceiverem (přes jakékoli rozhraní) a nabízí ho jiným programům jako server TCI ExpertSDR nebo Thetis. V druhém programu: TCI, adresa 127.0.0.1 (nebo adresa tohoto PC) a port níže.
+Turn on the TCI server	Zapnout server TCI
+Accept other computers on the local network (otherwise: this PC only)	Přijímat další počítače v místní síti (jinak: jen tento PC)
+Connected programs may:	Připojené programy smějí:
+change the frequency and mode	měnit kmitočet a druh provozu
+transmit (PTT, Tune)	vysílat (PTT, Tune)
+set the power (below SDRLink's ceiling)	nastavovat výkon (pod limitem SDRLink)
+set the rig's volume	nastavovat hlasitost transceiveru
+receive the rig's audio (REC sound card)	přijímat zvuk transceiveru (zvuková karta REC)
+send their transmit audio to the rig (Tune sound card)	posílat svůj vysílací zvuk do transceiveru (zvuková karta Tune)
+State: stopped	Stav: zastaveno
+TCI server stopped	Server TCI zastaven
+TCI server: {0} ({1})	Server TCI: {0} ({1})
+TCI server: {0}	Server TCI: {0}
+TCI server: port {0} is already in use or not allowed ({1})	Server TCI: port {0} je již obsazen nebo není povolen ({1})
+State: running on port {0}, {1} program(s) connected	Stav: běží na portu {0}, připojené programy: {1}
+TCI server running: address 127.0.0.1, port {0}	Server TCI běží: adresa 127.0.0.1, port {0}
 Translation on	Překlad zapnut
 Settings (free Google key, language, voice)…	Nastavení (bezplatný klíč Google, jazyk, hlas)…
 Read the translation aloud	Číst překlad nahlas
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — vysílání pokračuje za spodním okrajem obrázku: obrázek se posouvá nahoru
 No TCI server at 	Žádný server TCI na 
 TCI connection lost	Spojení TCI ztraceno
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	Server TCI: požadován zvuk, ale není vybrána zvuková karta transceiveru (pravé tlačítko na REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	Server TCI: přijat vysílací zvuk, ale není vybrána vysílací zvuková karta (pravé tlačítko na Tune)
+TCI server: rig sound card unavailable ({0})	Server TCI: zvuková karta transceiveru není dostupná ({0})
+TCI server: transmit sound card unavailable ({0})	Server TCI: vysílací zvuková karta není dostupná ({0})
 Translation — SDRLink	Překlad — SDRLink
 Read aloud	Číst nahlas
 Clear	Vymazat

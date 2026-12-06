@@ -300,6 +300,8 @@ Colour when receiving	Χρώμα στη λήψη
 Colour when transmitting (PTT on)	Χρώμα στην εκπομπή (PTT ενεργό)
 Colour when sharing is off	Χρώμα όταν η κοινή χρήση είναι ανενεργή
 Colour when the virtual COM port is active (green at first)	Χρώμα όταν η εικονική θύρα COM είναι ενεργή (αρχικά πράσινο)
+Colour when the TCI server is off	Χρώμα όταν ο διακομιστής TCI είναι απενεργοποιημένος
+Colour when the TCI server is running (green at first)	Χρώμα όταν ο διακομιστής TCI λειτουργεί (αρχικά πράσινο)
 Colour when idle	Χρώμα σε αδράνεια
 Colour during Tune (transmitting)	Χρώμα κατά το Tune (εκπομπή)
 Background colour	Χρώμα φόντου
@@ -831,6 +833,28 @@ FM squelch off	Squelch FM κλειστό
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Το squelch σιγάζει το ηχείο όσο το WebSDR δίνει μόνο θόρυβο και ανοίγει ξανά μόλις μπει ένας σταθμός. Λειτουργεί μόνο όταν το WebSDR είναι σε FM. 0 = πάντα ανοιχτό· όσο υψηλότερη η στάθμη, τόσο ισχυρότερος πρέπει να είναι ο σταθμός για να το ανοίξει. Ρύθμιση: ξεκινήστε χαμηλά και ανεβείτε μέχρι να κοπεί ο θόρυβος. Το καλώδιο SDRLINK, οι αποκωδικοποιητές και η μετάφραση λαμβάνουν πάντα τον ήχο.
 level {0}	στάθμη {0}
 FM squelch: level {0}	Squelch FM: στάθμη {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Διακομιστής TCI: άλλα προγράμματα (ημερολόγιο, JTDX, MSHV…) ελέγχουν τον πομποδέκτη μέσω του SDRLink όπως με το ExpertSDR ή το Thetis: συχνότητα, τρόπος λειτουργίας, PTT, ήχος. Απενεργοποιημένος από προεπιλογή (δεξί κλικ: χρώματα του κουμπιού)
+TCI server…	Διακομιστής TCI…
+TCI server: command received, but the rig is not connected	Διακομιστής TCI: ελήφθη εντολή, αλλά ο πομποδέκτης δεν είναι συνδεδεμένος
+TCI server: power cannot be set on this rig / interface	Διακομιστής TCI: η ισχύς δεν ρυθμίζεται σε αυτόν τον πομποδέκτη / αυτή τη διασύνδεση
+TCI server	Διακομιστής TCI
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	Το SDRLink κρατά τη σύνδεση με τον πομποδέκτη (όποια κι αν είναι η διασύνδεση) και την προσφέρει σε άλλα προγράμματα ως διακομιστής TCI του ExpertSDR ή του Thetis. Στο άλλο πρόγραμμα: TCI, διεύθυνση 127.0.0.1 (ή η διεύθυνση αυτού του υπολογιστή) και η θύρα παρακάτω.
+Turn on the TCI server	Ενεργοποίηση του διακομιστή TCI
+Accept other computers on the local network (otherwise: this PC only)	Αποδοχή άλλων υπολογιστών του τοπικού δικτύου (αλλιώς: μόνο αυτός ο υπολογιστής)
+Connected programs may:	Τα συνδεδεμένα προγράμματα μπορούν:
+change the frequency and mode	να αλλάζουν τη συχνότητα και τον τρόπο λειτουργίας
+transmit (PTT, Tune)	να εκπέμπουν (PTT, Tune)
+set the power (below SDRLink's ceiling)	να ρυθμίζουν την ισχύ (κάτω από το όριο του SDRLink)
+set the rig's volume	να ρυθμίζουν την ένταση του πομποδέκτη
+receive the rig's audio (REC sound card)	να λαμβάνουν τον ήχο του πομποδέκτη (κάρτα ήχου του REC)
+send their transmit audio to the rig (Tune sound card)	να στέλνουν τον ήχο εκπομπής τους στον πομποδέκτη (κάρτα ήχου του Tune)
+State: stopped	Κατάσταση: σταματημένος
+TCI server stopped	Ο διακομιστής TCI σταμάτησε
+TCI server: {0} ({1})	Διακομιστής TCI: {0} ({1})
+TCI server: {0}	Διακομιστής TCI: {0}
+TCI server: port {0} is already in use or not allowed ({1})	Διακομιστής TCI: η θύρα {0} χρησιμοποιείται ήδη ή δεν επιτρέπεται ({1})
+State: running on port {0}, {1} program(s) connected	Κατάσταση: λειτουργεί στη θύρα {0}, συνδεδεμένα προγράμματα: {1}
+TCI server running: address 127.0.0.1, port {0}	Ο διακομιστής TCI λειτουργεί: διεύθυνση 127.0.0.1, θύρα {0}
 Translation on	Μετάφραση ενεργή
 Settings (free Google key, language, voice)…	Ρυθμίσεις (δωρεάν κλειδί Google, γλώσσα, φωνή)…
 Read the translation aloud	Ανάγνωση της μετάφρασης φωναχτά
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — η εκπομπή συνεχίζεται μετά το κάτω άκρο της εικόνας: η εικόνα κυλά προς τα πάνω
 No TCI server at 	Δεν υπάρχει διακομιστής TCI στο 
 TCI connection lost	Η σύνδεση TCI χάθηκε
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	Διακομιστής TCI: ζητήθηκε ήχος, αλλά δεν έχει επιλεγεί κάρτα ήχου του πομποδέκτη (δεξί κλικ στο REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	Διακομιστής TCI: ελήφθη ήχος εκπομπής, αλλά δεν έχει επιλεγεί κάρτα ήχου εκπομπής (δεξί κλικ στο Tune)
+TCI server: rig sound card unavailable ({0})	Διακομιστής TCI: η κάρτα ήχου του πομποδέκτη δεν είναι διαθέσιμη ({0})
+TCI server: transmit sound card unavailable ({0})	Διακομιστής TCI: η κάρτα ήχου εκπομπής δεν είναι διαθέσιμη ({0})
 Translation — SDRLink	Μετάφραση — SDRLink
 Read aloud	Ανάγνωση φωναχτά
 Clear	Καθαρισμός

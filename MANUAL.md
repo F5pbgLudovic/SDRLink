@@ -55,7 +55,7 @@ Without step 3, the WebSDR area stays empty (WebView2 uses DirectComposition, wh
 
 Overview; each feature is detailed further down in its own section.
 
-1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Virtual COM port…** (rig sharing, since 1.49; on the 1st row since 1.70), **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
+1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Virtual COM port…** (rig sharing, since 1.49; on the 1st row since 1.70), **TCI server…** (since 1.71), **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
 2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**; or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
@@ -73,6 +73,7 @@ Overview; each feature is detailed further down in its own section.
 | Digital modes (button and window over the page) | the 14 modes (left-click: choose and start; right-click: choose and open the settings), **<mode> settings…**, **Clear the received text**, **Open the image folder**, **Reset the <mode> window**, **Reset the windows** (since 1.25), **Separate window**, **Full screen**, **Choosing a mode: go to its nearest frequency** (since 1.38), colour when off / on / receiving a signal (since 1.41) |
 | Import/Export | **Reset the program…** (since 1.22), button colour |
 | SDRLINK cable (also on left-click) | output receiving the WebSDR audio, SDRLINK name, VB-CABLE download, colour when on / off |
+| TCI server… | colour when off / running (settings on left-click) |
 | Scan | **Scan of the band** you are in and its profiles, **Resume the scan**, current setting, other profiles, **Scan setup…**, **Media keys**, **Scan voice command** (since 1.52; the left click resumes the scan), colour when stopped / while scanning |
 | PTT | TX safety timeout, **PC microphone to the rig** (box, microphone, rig transmit sound card; since 1.51), **microphone 10-band equalizer, noise gate, compressor / limiter** (since 1.54), colour when receiving / transmitting |
 | TUNE | **rig transmit sound card**, **tone level** (1 to 100 %, slider and box, steps of 1), **duration** (5 s to 1 min), **keying: PTT on or rig VOX**, colour when idle / during Tune, **Close** as the last line (since 1.49) |
@@ -159,6 +160,23 @@ In direct CAT, SDRLink holds the rig's COM port: another program (WSJT-X, loggin
 - Its commands are passed to the rig unchanged, between SDRLink's own, and it receives the rig's answers (Yaesu / Kenwood / Elecraft text, Icom / Xiegu CI-V, old binary Yaesus).
 - **com0com** (free driver, GPL licence): if it is not on the PC, the window installs it (**Install com0com…** button, signed installer shipped with SDRLink; Windows asks for administrator permission). **Create a pair…** adds one: two drop-down lists offer the free COM numbers (COM1 to COM60, neither already in Windows nor taken by a pair), the first for SDRLink, the second for the other program. SDRLink suggests two consecutive numbers up to COM20, because **OmniRig only connects up to COM20**. If creation fails, the message includes com0com's answer. Existing pairs are offered. **Remove the chosen pair…** deletes one, after confirmation (Windows asks for permission; never the one SDRLink is using right now).
 - Sharing starts when the rig connects (chosen while connected: the link is restarted at once). The button turns **green** while the virtual COM port is active (colours by right-click); the status bar shows the port to choose in the other program. With OmniRig, TCI, HRD or Hamlib it is not needed: they already share the rig.
+
+### TCI server: controlling the rig through SDRLink from other programs (since 1.71)
+
+The **TCI server…** button (1st row, after "Virtual COM port…") turns SDRLink into a **TCI server**, like ExpertSDR or Thetis: a logging program, JTDX, MSHV… connects to SDRLink by TCI, and SDRLink keeps the link with the rig. Useful for example with a rig in direct CAT (FT-891…): SDRLink keeps its controls (volume, Mute TX, power…) and the other program follows and sets the rig by TCI.
+- **Off by default.** In the window: **Turn on the TCI server** box, **port** (41001 at first), **Accept other computers on the local network** box (unticked: only this PC can connect, no firewall question).
+- In the other program: TCI, address **127.0.0.1** (or this PC's address on the local network) and the same port.
+- **Works with every interface** (direct CAT, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), at the same time as the virtual COM port.
+- **What connected programs may do** (one box each):
+  - **change the frequency and mode** (ticked at first): the WebSDR follows as if the rig's VFO had been turned;
+  - **transmit (PTT, Tune)** (ticked at first): same as SDRLink's PTT button (WebSDR audio muted, transmit time limit); a program that disconnects while transmitting puts the rig back on receive;
+  - **set the power** (unticked at first): in % of the rig's power, never above SDRLink's ceiling;
+  - **set the rig's volume** (unticked at first);
+  - **receive the rig's audio** (ticked at first): the input of the rig sound card chosen by right-clicking **REC**, sent as a TCI stream (8, 12, 24 or 48 kHz, 1 or 2 channels, float32 / int16 / int24 / int32, as the program asks);
+  - **send their transmit audio to the rig** (unticked at first): the audio the program sends by TCI is played on the transmit sound card chosen by right-clicking **Tune**.
+- Other TCI commands (filters, AGC, NB, NR, split, RIT/XIT, spots, CW…) are accepted and echoed back to the program, but change nothing on the rig. No IQ stream (there is no SDR receiver behind SDRLink). The S-meter is not sent.
+- The button turns **green** while the server is running and shows the port and the number of connected programs (colours on right-click). Stopped, it costs nothing; running, the load is negligible (a little more with audio, per program receiving it).
+- Not tried with a real rig at the time of 1.71 (tests on an isolated copy: commands, several programs, receive audio).
 
 ## Hamlib
 
@@ -1130,6 +1148,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.71**
+  - Built-in **TCI server** (**TCI server…** button after "Virtual COM port…", off by default): other programs control the rig through SDRLink by TCI (frequency, mode, PTT, Tune, power, volume, receive and transmit audio), each permission can be turned off.
 - **1.70**
   - **Virtual COM port…** button moved to the 1st row, after "Auto-connect at startup".
   - **Create a pair…**: the two ports are chosen from lists of free COM numbers, up to COM20 by default (OmniRig).

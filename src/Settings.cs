@@ -140,6 +140,10 @@ namespace SDRLink
         public bool RigVfoOnB;
         // 1.49 : partage du poste (CAT direct) sur un port COM virtuel (bout d'une paire com0com tenu par SDRLink) ; vide = pas de partage.
         public string ShareCom = "";
+        // 1.71 : serveur TCI embarqué (désactivé par défaut), port, réseau local, et ce que les clients ont le droit de faire.
+        public bool TciSrv;
+        public int TciSrvPort = 41001;
+        public bool TciSrvLan, TciSrvTuning = true, TciSrvPtt = true, TciSrvPower, TciSrvVolume, TciSrvRxAudio = true, TciSrvTxAudio;
         // 1.49 : bouton Tune : carte son d'émission du poste (sortie Windows), niveau (%) et durée (s) de la tonalité de 1500 Hz.
         public string TuneCardId = "", TuneCardName = "";
         public int TuneLevel = 5, TuneSeconds = 10;
@@ -378,6 +382,15 @@ namespace SDRLink
                     case "RigVfo": s.RigVfo = Int(v, 0) == 1 ? 1 : 0; break;
                     case "RigVfoOnB": s.RigVfoOnB = v == "1"; break;
                     case "ShareCom": s.ShareCom = v; break;
+                    case "TciSrv": s.TciSrv = v == "1"; break;
+                    case "TciSrvPort": s.TciSrvPort = Math.Max(1024, Math.Min(65535, Int(v, 41001))); break;
+                    case "TciSrvLan": s.TciSrvLan = v == "1"; break;
+                    case "TciSrvTuning": s.TciSrvTuning = v == "1"; break;
+                    case "TciSrvPtt": s.TciSrvPtt = v == "1"; break;
+                    case "TciSrvPower": s.TciSrvPower = v == "1"; break;
+                    case "TciSrvVolume": s.TciSrvVolume = v == "1"; break;
+                    case "TciSrvRxAudio": s.TciSrvRxAudio = v == "1"; break;
+                    case "TciSrvTxAudio": s.TciSrvTxAudio = v == "1"; break;
                     case "TuneCardId": s.TuneCardId = v; break;
                     case "TuneCardName": s.TuneCardName = v; break;
                     case "TuneLevel": s.TuneLevel = Math.Max(1, Math.Min(100, Int(v, 5))); break;
@@ -591,6 +604,15 @@ namespace SDRLink
             Line(sb, "RigVfo", RigVfo);
             Line(sb, "RigVfoOnB", RigVfoOnB ? 1 : 0);
             Line(sb, "ShareCom", ShareCom);
+            Line(sb, "TciSrv", TciSrv ? 1 : 0);
+            Line(sb, "TciSrvPort", TciSrvPort);
+            Line(sb, "TciSrvLan", TciSrvLan ? 1 : 0);
+            Line(sb, "TciSrvTuning", TciSrvTuning ? 1 : 0);
+            Line(sb, "TciSrvPtt", TciSrvPtt ? 1 : 0);
+            Line(sb, "TciSrvPower", TciSrvPower ? 1 : 0);
+            Line(sb, "TciSrvVolume", TciSrvVolume ? 1 : 0);
+            Line(sb, "TciSrvRxAudio", TciSrvRxAudio ? 1 : 0);
+            Line(sb, "TciSrvTxAudio", TciSrvTxAudio ? 1 : 0);
             Line(sb, "TuneCardId", TuneCardId);
             Line(sb, "TuneCardName", TuneCardName);
             Line(sb, "TuneLevel", TuneLevel);

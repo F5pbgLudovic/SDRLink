@@ -337,6 +337,7 @@ namespace SDRLink
             tuneStart = DateTime.UtcNow;
             tuneUntil = tuneStart.AddSeconds(settings.TuneSeconds);
             tuneTimer.Start();
+            TciTxState();
             Log.Write("Tune : émission " + settings.TuneSeconds + " s, niveau " + settings.TuneLevel + " %, " + (settings.TuneVox ? "VOX du poste" : "PTT par CAT"));
             UpdateTuneButton();
         }
@@ -354,6 +355,7 @@ namespace SDRLink
             tunePttOwned = false;
             if (why != null) { ShowStatus(why); Log.Write("Tune : " + why); }
             UpdateTuneButton();
+            TciTxState();
         }
 
         void TuneTick()

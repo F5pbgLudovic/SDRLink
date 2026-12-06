@@ -300,6 +300,8 @@ Colour when receiving	Färg vid mottagning
 Colour when transmitting (PTT on)	Färg vid sändning (PTT på)
 Colour when sharing is off	Färg när delning är avstängd
 Colour when the virtual COM port is active (green at first)	Färg när den virtuella COM-porten är aktiv (först grön)
+Colour when the TCI server is off	Färg när TCI-servern är avstängd
+Colour when the TCI server is running (green at first)	Färg när TCI-servern körs (grön till att börja med)
 Colour when idle	Färg i viloläge
 Colour during Tune (transmitting)	Färg under Tune (sändning)
 Background colour	Bakgrundsfärg
@@ -831,6 +833,28 @@ FM squelch off	FM-brusspärr av
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Brusspärren tystar högtalaren så länge WebSDR bara ger brus och öppnar igen så snart en station kommer in. Den verkar bara när WebSDR är i FM. 0 = alltid öppen; ju högre nivå, desto starkare måste en station vara för att öppna den. Inställning: börja lågt och höj tills bruset försvinner. SDRLINK-kabeln, avkodarna och översättningen får alltid ljudet.
 level {0}	nivå {0}
 FM squelch: level {0}	FM-brusspärr: nivå {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: andra program (loggbok, JTDX, MSHV…) styr radion via SDRLink som med ExpertSDR eller Thetis: frekvens, trafiksätt, PTT, ljud. Avstängd som standard (högerklick: knappens färger)
+TCI server…	TCI-server…
+TCI server: command received, but the rig is not connected	TCI-server: kommando mottaget, men radion är inte ansluten
+TCI server: power cannot be set on this rig / interface	TCI-server: effekten kan inte ställas in på denna radio / detta gränssnitt
+TCI server	TCI-server
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink behåller förbindelsen med radion (oavsett gränssnitt) och erbjuder den till andra program som en TCI-server från ExpertSDR eller Thetis. I det andra programmet: TCI, adress 127.0.0.1 (eller den här datorns adress) och porten nedan.
+Turn on the TCI server	Slå på TCI-servern
+Accept other computers on the local network (otherwise: this PC only)	Tillåt andra datorer i det lokala nätverket (annars: bara den här datorn)
+Connected programs may:	Anslutna program får:
+change the frequency and mode	ändra frekvens och trafiksätt
+transmit (PTT, Tune)	sända (PTT, Tune)
+set the power (below SDRLink's ceiling)	ställa in effekten (under SDRLinks tak)
+set the rig's volume	ställa in radions volym
+receive the rig's audio (REC sound card)	ta emot radions ljud (ljudkort för REC)
+send their transmit audio to the rig (Tune sound card)	skicka sitt sändningsljud till radion (ljudkort för Tune)
+State: stopped	Status: stoppad
+TCI server stopped	TCI-server stoppad
+TCI server: {0} ({1})	TCI-server: {0} ({1})
+TCI server: {0}	TCI-server: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI-server: port {0} används redan eller är inte tillåten ({1})
+State: running on port {0}, {1} program(s) connected	Status: körs på port {0}, {1} program anslutna
+TCI server running: address 127.0.0.1, port {0}	TCI-server körs: adress 127.0.0.1, port {0}
 Translation on	Översättning på
 Settings (free Google key, language, voice)…	Inställningar (gratis Google-nyckel, språk, röst)…
 Read the translation aloud	Läs upp översättningen
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — sändningen fortsätter efter bildens nederkant: bilden rullar uppåt
 No TCI server at 	Ingen TCI-server på 
 TCI connection lost	TCI-anslutningen förlorad
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI-server: ljud begärt, men inget ljudkort för radion är valt (högerklick på REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI-server: sändningsljud mottaget, men inget sändningsljudkort är valt (högerklick på Tune)
+TCI server: rig sound card unavailable ({0})	TCI-server: radions ljudkort är inte tillgängligt ({0})
+TCI server: transmit sound card unavailable ({0})	TCI-server: sändningsljudkortet är inte tillgängligt ({0})
 Translation — SDRLink	Översättning — SDRLink
 Read aloud	Läs upp
 Clear	Rensa

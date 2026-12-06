@@ -300,6 +300,8 @@ Colour when receiving	Colore in ricezione
 Colour when transmitting (PTT on)	Colore in trasmissione (PTT attivo)
 Colour when sharing is off	Colore quando la condivisione è disattivata
 Colour when the virtual COM port is active (green at first)	Colore quando la porta COM virtuale è attiva (prima verde)
+Colour when the TCI server is off	Colore quando il server TCI è spento
+Colour when the TCI server is running (green at first)	Colore quando il server TCI è in funzione (verde all'inizio)
 Colour when idle	Colore a riposo
 Colour during Tune (transmitting)	Colore durante Tune (trasmissione)
 Background colour	Colore di sfondo
@@ -831,6 +833,28 @@ FM squelch off	Squelch FM spento
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Lo squelch silenzia l'altoparlante finché il WebSDR dà solo fruscio, e si riapre appena entra una stazione. Agisce solo quando il WebSDR è in FM. 0 = sempre aperto; più alto è il livello, più forte deve essere una stazione per aprirlo. Regolazione: partire basso e salire finché il fruscio sparisce. Il cavo SDRLINK, i decodificatori e la traduzione ricevono sempre il suono.
 level {0}	livello {0}
 FM squelch: level {0}	Squelch FM: livello {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Server TCI: altri programmi (log, JTDX, MSHV…) comandano l'apparato tramite SDRLink come con ExpertSDR o Thetis: frequenza, modo, PTT, audio. Disattivato per impostazione predefinita (clic destro: colori del pulsante)
+TCI server…	Server TCI…
+TCI server: command received, but the rig is not connected	Server TCI: comando ricevuto, ma l'apparato non è collegato
+TCI server: power cannot be set on this rig / interface	Server TCI: potenza non regolabile su questo apparato / questa interfaccia
+TCI server	Server TCI
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink mantiene il collegamento con l'apparato (qualunque sia l'interfaccia) e lo offre ad altri programmi come un server TCI di ExpertSDR o Thetis. Nell'altro programma: TCI, indirizzo 127.0.0.1 (o l'indirizzo di questo PC) e la porta qui sotto.
+Turn on the TCI server	Attiva il server TCI
+Accept other computers on the local network (otherwise: this PC only)	Accetta altri computer della rete locale (altrimenti: solo questo PC)
+Connected programs may:	I programmi collegati possono:
+change the frequency and mode	cambiare frequenza e modo
+transmit (PTT, Tune)	trasmettere (PTT, Tune)
+set the power (below SDRLink's ceiling)	regolare la potenza (sotto il limite di SDRLink)
+set the rig's volume	regolare il volume dell'apparato
+receive the rig's audio (REC sound card)	ricevere l'audio dell'apparato (scheda audio di REC)
+send their transmit audio to the rig (Tune sound card)	inviare il loro audio di trasmissione all'apparato (scheda audio di Tune)
+State: stopped	Stato: fermo
+TCI server stopped	Server TCI fermato
+TCI server: {0} ({1})	Server TCI: {0} ({1})
+TCI server: {0}	Server TCI: {0}
+TCI server: port {0} is already in use or not allowed ({1})	Server TCI: la porta {0} è già in uso o non consentita ({1})
+State: running on port {0}, {1} program(s) connected	Stato: in funzione sulla porta {0}, {1} programma/i collegato/i
+TCI server running: address 127.0.0.1, port {0}	Server TCI in funzione: indirizzo 127.0.0.1, porta {0}
 Translation on	Traduzione attiva
 Settings (free Google key, language, voice)…	Impostazioni (chiave Google gratuita, lingua, voce)…
 Read the translation aloud	Leggere la traduzione ad alta voce
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — la trasmissione continua oltre il fondo dell'immagine: l'immagine scorre verso l'alto
 No TCI server at 	Nessun server TCI su 
 TCI connection lost	Connessione TCI persa
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	Server TCI: audio richiesto, ma nessuna scheda audio dell'apparato è scelta (clic destro su REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	Server TCI: audio di trasmissione ricevuto, ma nessuna scheda audio di trasmissione è scelta (clic destro su Tune)
+TCI server: rig sound card unavailable ({0})	Server TCI: scheda audio dell'apparato non disponibile ({0})
+TCI server: transmit sound card unavailable ({0})	Server TCI: scheda audio di trasmissione non disponibile ({0})
 Translation — SDRLink	Traduzione — SDRLink
 Read aloud	Leggi ad alta voce
 Clear	Cancella

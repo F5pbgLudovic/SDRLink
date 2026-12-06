@@ -300,6 +300,8 @@ Colour when receiving	Väri vastaanotossa
 Colour when transmitting (PTT on)	Väri lähetyksessä (PTT päällä)
 Colour when sharing is off	Väri, kun jako on pois päältä
 Colour when the virtual COM port is active (green at first)	Väri, kun virtuaalinen COM-portti on aktiivinen (aluksi vihreä)
+Colour when the TCI server is off	Väri, kun TCI-palvelin on pois päältä
+Colour when the TCI server is running (green at first)	Väri, kun TCI-palvelin on käynnissä (aluksi vihreä)
 Colour when idle	Väri lepotilassa
 Colour during Tune (transmitting)	Väri Tune-toiminnon aikana (lähetys)
 Background colour	Taustaväri
@@ -831,6 +833,28 @@ FM squelch off	FM-kohinasalpa pois
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Kohinasalpa mykistää kaiuttimen niin kauan kuin WebSDR antaa vain kohinaa, ja avautuu heti kun asema tulee kuuluviin. Se toimii vain, kun WebSDR on FM:ssä. 0 = aina auki; mitä korkeampi taso, sitä vahvemman aseman pitää olla avatakseen sen. Säätö: aloita matalalta ja nosta, kunnes kohina katoaa. SDRLINK-kaapeli, dekooderit ja käännös saavat äänen aina.
 level {0}	taso {0}
 FM squelch: level {0}	FM-kohinasalpa: taso {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-palvelin: muut ohjelmat (lokikirja, JTDX, MSHV…) ohjaavat radiota SDRLinkin kautta kuten ExpertSDR:llä tai Thetisillä: taajuus, lähetelaji, PTT, ääni. Oletuksena pois päältä (hiiren oikea: painikkeen värit)
+TCI server…	TCI-palvelin…
+TCI server: command received, but the rig is not connected	TCI-palvelin: komento vastaanotettu, mutta radiota ei ole yhdistetty
+TCI server: power cannot be set on this rig / interface	TCI-palvelin: tehoa ei voi säätää tässä radiossa / tässä liitännässä
+TCI server	TCI-palvelin
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink pitää yhteyden radioon (liitännästä riippumatta) ja tarjoaa sen muille ohjelmille ExpertSDR:n tai Thetisin TCI-palvelimena. Toisessa ohjelmassa: TCI, osoite 127.0.0.1 (tai tämän PC:n osoite) ja alla oleva portti.
+Turn on the TCI server	Ota TCI-palvelin käyttöön
+Accept other computers on the local network (otherwise: this PC only)	Salli muut lähiverkon tietokoneet (muuten: vain tämä PC)
+Connected programs may:	Yhdistetyt ohjelmat saavat:
+change the frequency and mode	muuttaa taajuutta ja lähetelajia
+transmit (PTT, Tune)	lähettää (PTT, Tune)
+set the power (below SDRLink's ceiling)	säätää tehoa (SDRLinkin ylärajan alapuolella)
+set the rig's volume	säätää radion äänenvoimakkuutta
+receive the rig's audio (REC sound card)	vastaanottaa radion äänen (REC:n äänikortti)
+send their transmit audio to the rig (Tune sound card)	lähettää lähetysäänensä radioon (Tunen äänikortti)
+State: stopped	Tila: pysäytetty
+TCI server stopped	TCI-palvelin pysäytetty
+TCI server: {0} ({1})	TCI-palvelin: {0} ({1})
+TCI server: {0}	TCI-palvelin: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI-palvelin: portti {0} on jo käytössä tai ei sallittu ({1})
+State: running on port {0}, {1} program(s) connected	Tila: käynnissä portissa {0}, yhdistettyjä ohjelmia: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI-palvelin käynnissä: osoite 127.0.0.1, portti {0}
 Translation on	Käännös päällä
 Settings (free Google key, language, voice)…	Asetukset (ilmainen Google-avain, kieli, ääni)…
 Read the translation aloud	Lue käännös ääneen
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — lähetys jatkuu kuvan alareunan jälkeen: kuva vierii ylöspäin
 No TCI server at 	TCI-palvelinta ei löydy osoitteesta 
 TCI connection lost	TCI-yhteys katkesi
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI-palvelin: ääntä pyydetty, mutta radion äänikorttia ei ole valittu (hiiren oikea REC:ssä)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI-palvelin: lähetysääntä vastaanotettu, mutta lähetyksen äänikorttia ei ole valittu (hiiren oikea Tunessa)
+TCI server: rig sound card unavailable ({0})	TCI-palvelin: radion äänikortti ei ole käytettävissä ({0})
+TCI server: transmit sound card unavailable ({0})	TCI-palvelin: lähetyksen äänikortti ei ole käytettävissä ({0})
 Translation — SDRLink	Käännös — SDRLink
 Read aloud	Lue ääneen
 Clear	Tyhjennä

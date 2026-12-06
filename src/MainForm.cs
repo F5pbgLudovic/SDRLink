@@ -201,6 +201,7 @@ namespace SDRLink
                 Disconnect();
                 StopRigMonitor();
                 StopMicRoute();
+                StopTciServer();
                 CloseScan();
                 if (probe != null) StopProbe(null, null);
                 StopDecoders();
@@ -308,6 +309,7 @@ namespace SDRLink
             chkAuto = Check("Connexion auto au démarrage", "Auto-connect at startup");
             row1.Controls.Add(chkAuto);
             BuildShareButton(row1);   // port COM virtuel (1.49 ; 1re ligne depuis la 1.70)
+            BuildTciButton(row1);     // serveur TCI embarqué (1.71)
             row1.Controls.Add(Colorable("Log", Btn("Ouvrir le journal", "Open log", delegate
             {
                 try { System.Diagnostics.Process.Start("notepad.exe", "\"" + Log.FilePath + "\""); }
@@ -1030,6 +1032,8 @@ namespace SDRLink
                 Slot("PttTx", () => Lang.T("Couleur en émission (PTT activé)", "Colour when transmitting (PTT on)")));
             AddColorMenu(btnVcom, Slot("VcomOff", () => Lang.T("Couleur partage arrêté", "Colour when sharing is off")),
                 Slot("VcomOn", () => Lang.T("Couleur port COM virtuel en service (vert au départ)", "Colour when the virtual COM port is active (green at first)")));
+            AddColorMenu(btnTci, Slot("TciOff", () => Lang.T("Couleur serveur TCI arrêté", "Colour when the TCI server is off")),
+                Slot("TciOn", () => Lang.T("Couleur serveur TCI en service (vert au départ)", "Colour when the TCI server is running (green at first)")));
             AddColorMenu(btnTune, Slot("TuneOff", () => Lang.T("Couleur au repos", "Colour when idle")),
                 Slot("TuneOn", () => Lang.T("Couleur pendant Tune (émission)", "Colour during Tune (transmitting)")));
             AddTuneCloseItem();   // ligne « Fermer » à la fin du menu de Tune, après les couleurs
@@ -2272,6 +2276,7 @@ namespace SDRLink
             UpdatePttButton();
             UpdateDisplays();
             ApplyMute();
+            TciTxState();
         }
 
         void UpdatePttButton()
@@ -2314,6 +2319,7 @@ namespace SDRLink
             rigTx = tx == 1;
             UpdateDisplays();
             ApplyMute();
+            TciTxState();
             UpdatePttButton();   // émission par VOX / FreeDV / micro visible sur le bouton PTT (1.56)
         }
 
@@ -2663,6 +2669,7 @@ namespace SDRLink
             rigF = f;
             if (m != null) rigM = m;
             UpdateDisplays();
+            TciRigState();
 
             string fam = Modes.ToSdr(rigM);
             bool changed = Math.Abs(f - lastRigF) > Tolerance || fam != lastRigFam;

@@ -54,7 +54,7 @@ Sans l'étape 3, la zone du WebSDR reste vide (WebView2 utilise DirectCompositio
 
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
 
-1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
+1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Serveur TCI…** (depuis la 1.71), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
 2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR** ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
@@ -72,6 +72,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Modes numériques (bouton et fenêtre posée sur la page) | les 14 modes (clic gauche : choisir et lancer ; clic droit : choisir et ouvrir les réglages), **Réglages <mode>…**, **Effacer le texte reçu**, **Ouvrir le dossier des images**, **Réinitialiser la fenêtre <mode>**, **Réinitialiser les fenêtres** (depuis la 1.25), **Fenêtre séparée**, **Plein écran**, **Choix d'un mode : aller sur sa fréquence la plus proche** (depuis la 1.38), couleur arrêté / en marche / signal reçu (depuis la 1.41) |
 | Import/Export | **Réinitialiser le programme…** (depuis la 1.22), couleur du bouton |
 | Câble SDRLINK (aussi au clic gauche) | sortie qui reçoit le son du WebSDR, nom SDRLINK, téléchargement de VB-CABLE, couleur activé / désactivé |
+| Serveur TCI… | couleur arrêté / en service (réglages au clic gauche) |
 | Scan | **Scan de la bande** où l'on se trouve et ses profils, **Reprendre le scan**, réglage actuel, autres profils, **Conf scan…**, **Touches multimédia**, **Commande vocale du scan** (depuis la 1.52 ; le clic gauche reprend le scan), couleur scan arrêté / en marche |
 | PTT | délai de sécurité TX, **micro du PC vers le poste** (case, micro, carte son d'émission du poste ; depuis la 1.51), **égaliseur 10 bandes, noise gate, compresseur / limiteur du micro** (depuis la 1.54), couleur en réception / en émission |
 | TUNE | **carte son d'émission du poste**, **niveau de la tonalité** (1 à 100 %, curseur et case, pas de 1), **durée** (5 s à 1 min), **passage en émission : PTT actif ou VOX du poste**, couleur au repos / pendant Tune, **Fermer** en dernière ligne (depuis la 1.49) |
@@ -158,6 +159,23 @@ En CAT direct, SDRLink tient le port COM du poste : un autre logiciel (WSJT-X, l
 - Ses commandes sont passées au poste telles quelles, entre celles de SDRLink, et il reçoit les réponses du poste (texte Yaesu / Kenwood / Elecraft, CI-V Icom / Xiegu, anciens Yaesu binaires).
 - **com0com** (pilote gratuit, licence GPL) : s'il n'est pas sur le PC, la fenêtre l'installe (bouton **Installer com0com…**, installateur signé fourni avec SDRLink ; Windows demande l'autorisation d'administrateur). **Créer une paire…** en ajoute une : deux menus déroulants proposent les numéros COM libres (de COM1 à COM60, ni déjà dans Windows ni pris par une paire), le premier pour SDRLink, le second pour l'autre logiciel. SDRLink propose d'office deux numéros qui se suivent jusqu'à COM20, parce qu'**OmniRig ne se connecte que jusqu'à COM20**. Si la création échoue, le message reprend la réponse de com0com. Les paires déjà présentes sont proposées. **Supprimer la paire choisie…** en enlève une, après confirmation (Windows demande l'autorisation ; jamais celle que SDRLink utilise en ce moment).
 - Le partage démarre à la connexion du poste (choisi pendant la connexion : la liaison est refaite tout de suite). Le bouton passe au **vert** quand le port COM virtuel est en service (couleurs au clic droit) ; la barre d'état indique le port à choisir dans l'autre logiciel. Avec OmniRig, TCI, HRD ou Hamlib, inutile : ils se partagent déjà.
+
+### Serveur TCI : piloter le poste par SDRLink depuis d'autres logiciels (depuis la 1.71)
+
+Le bouton **Serveur TCI…** (1re ligne, après « Port COM virtuel… ») transforme SDRLink en **serveur TCI**, comme ExpertSDR ou Thetis : un logiciel de journal, JTDX, MSHV… se connecte en TCI à SDRLink, qui garde la liaison avec le poste. Utile par exemple avec un poste en CAT direct (FT-891…) : SDRLink garde ses réglages (volume, Mute TX, puissance…) et l'autre logiciel suit et règle le poste par TCI.
+- **Désactivé par défaut.** Dans la fenêtre : case **Activer le serveur TCI**, **port** (41001 au départ), case **Accepter les autres ordinateurs du réseau local** (décochée : seul ce PC peut se connecter, aucune question du pare-feu).
+- Dans l'autre logiciel : TCI, adresse **127.0.0.1** (ou l'adresse de ce PC sur le réseau local) et le même port.
+- **Fonctionne avec toutes les interfaces** (CAT direct, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), en même temps que le port COM virtuel.
+- **Ce que les logiciels connectés peuvent faire** (une case pour chaque) :
+  - **changer la fréquence et le mode** (coché au départ) : le WebSDR suit comme si le VFO du poste avait été tourné ;
+  - **passer en émission (PTT, Tune)** (coché au départ) : même chose que le bouton PTT de SDRLink (coupure du son du WebSDR, délai maximal d'émission) ; un logiciel qui se déconnecte pendant l'émission remet le poste en réception ;
+  - **régler la puissance** (décoché au départ) : en % de la puissance du poste, jamais au-dessus du plafond de SDRLink ;
+  - **régler le volume du poste** (décoché au départ) ;
+  - **recevoir le son du poste** (coché au départ) : l'entrée de la carte son du poste choisie au clic droit sur **REC**, envoyée en flux TCI (8, 12, 24 ou 48 kHz, 1 ou 2 voies, float32 / int16 / int24 / int32, au choix du logiciel) ;
+  - **envoyer leur son d'émission au poste** (décoché au départ) : le son envoyé par le logiciel en TCI est joué sur la carte son d'émission choisie au clic droit sur **Tune**.
+- Les autres commandes TCI (filtres, AGC, NB, NR, split, RIT/XIT, spots, CW…) sont acceptées et renvoyées au logiciel, mais ne changent rien sur le poste. Pas de flux IQ (il n'y a pas de récepteur SDR derrière SDRLink). Le S-mètre n'est pas transmis.
+- Le bouton passe au **vert** quand le serveur est en service et indique le port et le nombre de logiciels connectés (couleurs au clic droit). Arrêté, il ne coûte rien ; en service, la charge est négligeable (un peu plus avec le son, par logiciel qui le reçoit).
+- Non essayé avec un vrai poste au moment de la 1.71 (essais sur une copie isolée : commandes, plusieurs logiciels, son de réception).
 
 ## Hamlib
 
@@ -1129,6 +1147,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.71**
+  - **Serveur TCI** embarqué (bouton **Serveur TCI…** après « Port COM virtuel… », désactivé par défaut) : d'autres logiciels pilotent le poste par SDRLink en TCI (fréquence, mode, PTT, Tune, puissance, volume, son de réception et d'émission), chaque possibilité désactivable.
 - **1.70**
   - Bouton **Port COM virtuel…** déplacé sur la 1re ligne, après « Connexion auto au démarrage ».
   - **Créer une paire…** : choix des deux ports dans des menus de numéros COM libres, jusqu'à COM20 d'office (OmniRig).

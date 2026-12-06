@@ -300,6 +300,8 @@ Colour when receiving	Цвят при приемане
 Colour when transmitting (PTT on)	Цвят при предаване (PTT включен)
 Colour when sharing is off	Цвят при изключено споделяне
 Colour when the virtual COM port is active (green at first)	Цвят при активен виртуален COM порт (първоначално зелен)
+Colour when the TCI server is off	Цвят при изключен TCI сървър
+Colour when the TCI server is running (green at first)	Цвят при работещ TCI сървър (първоначално зелен)
 Colour when idle	Цвят в покой
 Colour during Tune (transmitting)	Цвят по време на Tune (предаване)
 Background colour	Цвят на фона
@@ -831,6 +833,28 @@ FM squelch off	Шумоподтискането FM е изключено
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Шумоподтискането заглушава високоговорителя, докато WebSDR дава само шум, и се отваря отново щом се появи станция. Действа само когато WebSDR е на FM. 0 = винаги отворено; колкото по-високо е нивото, толкова по-силна трябва да е станцията, за да го отвори. Настройка: започнете ниско и увеличавайте, докато шумът изчезне. Кабелът SDRLINK, декодерите и преводът винаги получават звука.
 level {0}	ниво {0}
 FM squelch: level {0}	Шумоподтискане FM: ниво {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI сървър: други програми (дневник, JTDX, MSHV…) управляват радиостанцията чрез SDRLink както с ExpertSDR или Thetis: честота, вид работа, PTT, звук. Изключен по подразбиране (десен бутон: цветове на бутона)
+TCI server…	TCI сървър…
+TCI server: command received, but the rig is not connected	TCI сървър: получена команда, но радиостанцията не е свързана
+TCI server: power cannot be set on this rig / interface	TCI сървър: мощността не може да се настрои за тази радиостанция / този интерфейс
+TCI server	TCI сървър
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink поддържа връзката с радиостанцията (през какъвто и да е интерфейс) и я предлага на други програми като TCI сървър на ExpertSDR или Thetis. В другата програма: TCI, адрес 127.0.0.1 (или адресът на този компютър) и порта по-долу.
+Turn on the TCI server	Включи TCI сървъра
+Accept other computers on the local network (otherwise: this PC only)	Приемай други компютри от локалната мрежа (иначе: само този компютър)
+Connected programs may:	Свързаните програми могат:
+change the frequency and mode	да променят честотата и вида работа
+transmit (PTT, Tune)	да предават (PTT, Tune)
+set the power (below SDRLink's ceiling)	да настройват мощността (под горната граница на SDRLink)
+set the rig's volume	да настройват силата на звука на радиостанцията
+receive the rig's audio (REC sound card)	да получават звука на радиостанцията (звукова карта на REC)
+send their transmit audio to the rig (Tune sound card)	да изпращат своя предавателен звук към радиостанцията (звукова карта на Tune)
+State: stopped	Състояние: спрян
+TCI server stopped	TCI сървърът е спрян
+TCI server: {0} ({1})	TCI сървър: {0} ({1})
+TCI server: {0}	TCI сървър: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI сървър: порт {0} вече е зает или не е разрешен ({1})
+State: running on port {0}, {1} program(s) connected	Състояние: работи на порт {0}, свързани програми: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI сървърът работи: адрес 127.0.0.1, порт {0}
 Translation on	Преводът е включен
 Settings (free Google key, language, voice)…	Настройки (безплатен ключ на Google, език, глас)…
 Read the translation aloud	Четене на превода на глас
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — предаването продължава след долния край на изображението: изображението се превърта нагоре
 No TCI server at 	Няма TCI сървър на 
 TCI connection lost	Връзката с TCI е изгубена
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI сървър: поискан е звук, но не е избрана звукова карта на радиостанцията (десен бутон върху REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI сървър: получен е предавателен звук, но не е избрана предавателна звукова карта (десен бутон върху Tune)
+TCI server: rig sound card unavailable ({0})	TCI сървър: звуковата карта на радиостанцията е недостъпна ({0})
+TCI server: transmit sound card unavailable ({0})	TCI сървър: предавателната звукова карта е недостъпна ({0})
 Translation — SDRLink	Превод — SDRLink
 Read aloud	Четене на глас
 Clear	Изчистване

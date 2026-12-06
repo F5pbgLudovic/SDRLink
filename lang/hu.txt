@@ -300,6 +300,8 @@ Colour when receiving	Szín vételkor
 Colour when transmitting (PTT on)	Szín adáskor (PTT be)
 Colour when sharing is off	Szín kikapcsolt megosztásnál
 Colour when the virtual COM port is active (green at first)	Szín aktív virtuális COM-portnál (először zöld)
+Colour when the TCI server is off	Szín, ha a TCI-kiszolgáló ki van kapcsolva
+Colour when the TCI server is running (green at first)	Szín, ha a TCI-kiszolgáló fut (eleinte zöld)
 Colour when idle	Szín üresjáratban
 Colour during Tune (transmitting)	Szín Tune közben (adás)
 Background colour	Háttérszín
@@ -831,6 +833,28 @@ FM squelch off	FM zajzár ki
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	A zajzár elnémítja a hangszórót, amíg a WebSDR csak zajt ad, és újra kinyit, amint megjelenik egy állomás. Csak akkor működik, ha a WebSDR FM-ben van. 0 = mindig nyitva; minél magasabb a szint, annál erősebb állomás kell a nyitáshoz. Beállítás: alacsonyról indulni, és emelni, amíg a zaj el nem tűnik. Az SDRLINK kábel, a dekóderek és a fordítás mindig megkapják a hangot.
 level {0}	{0}. szint
 FM squelch: level {0}	FM zajzár: {0}. szint
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-kiszolgáló: más programok (napló, JTDX, MSHV…) az SDRLinken keresztül vezérlik a rádiót, mint ExpertSDR vagy Thetis esetén: frekvencia, üzemmód, PTT, hang. Alapból kikapcsolva (jobb klikk: a gomb színei)
+TCI server…	TCI-kiszolgáló…
+TCI server: command received, but the rig is not connected	TCI-kiszolgáló: parancs érkezett, de a rádió nincs csatlakoztatva
+TCI server: power cannot be set on this rig / interface	TCI-kiszolgáló: a teljesítmény nem állítható ezen a rádión / interfészen
+TCI server	TCI-kiszolgáló
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	Az SDRLink megtartja a kapcsolatot a rádióval (bármilyen interfészen) és ExpertSDR vagy Thetis TCI-kiszolgálóként kínálja más programoknak. A másik programban: TCI, cím 127.0.0.1 (vagy e PC címe) és az alábbi port.
+Turn on the TCI server	TCI-kiszolgáló bekapcsolása
+Accept other computers on the local network (otherwise: this PC only)	A helyi hálózat más számítógépeinek engedélyezése (különben: csak ez a PC)
+Connected programs may:	A csatlakozott programok:
+change the frequency and mode	módosíthatják a frekvenciát és az üzemmódot
+transmit (PTT, Tune)	adhatnak (PTT, Tune)
+set the power (below SDRLink's ceiling)	beállíthatják a teljesítményt (az SDRLink felső határa alatt)
+set the rig's volume	beállíthatják a rádió hangerejét
+receive the rig's audio (REC sound card)	fogadhatják a rádió hangját (REC hangkártya)
+send their transmit audio to the rig (Tune sound card)	küldhetik adási hangjukat a rádióra (Tune hangkártya)
+State: stopped	Állapot: leállítva
+TCI server stopped	TCI-kiszolgáló leállítva
+TCI server: {0} ({1})	TCI-kiszolgáló: {0} ({1})
+TCI server: {0}	TCI-kiszolgáló: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI-kiszolgáló: a(z) {0} port már foglalt vagy nem engedélyezett ({1})
+State: running on port {0}, {1} program(s) connected	Állapot: fut a(z) {0} porton, csatlakozott programok: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI-kiszolgáló fut: cím 127.0.0.1, port {0}
 Translation on	Fordítás be
 Settings (free Google key, language, voice)…	Beállítások (ingyenes Google-kulcs, nyelv, hang)…
 Read the translation aloud	Fordítás felolvasása
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — az adás a kép alsó szélén túl is folytatódik: a kép felfelé gördül
 No TCI server at 	Nincs TCI-szerver itt: 
 TCI connection lost	A TCI-kapcsolat megszakadt
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI-kiszolgáló: hangot kértek, de nincs kiválasztva a rádió hangkártyája (jobb klikk a REC-en)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI-kiszolgáló: adási hang érkezett, de nincs kiválasztva adási hangkártya (jobb klikk a Tune-on)
+TCI server: rig sound card unavailable ({0})	TCI-kiszolgáló: a rádió hangkártyája nem érhető el ({0})
+TCI server: transmit sound card unavailable ({0})	TCI-kiszolgáló: az adási hangkártya nem érhető el ({0})
 Translation — SDRLink	Fordítás — SDRLink
 Read aloud	Felolvasás
 Clear	Törlés

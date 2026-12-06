@@ -300,6 +300,8 @@ Colour when receiving	Värv vastuvõtul
 Colour when transmitting (PTT on)	Värv saatmisel (PTT sees)
 Colour when sharing is off	Värv, kui jagamine on välja lülitatud
 Colour when the virtual COM port is active (green at first)	Värv, kui virtuaalne COM-port on aktiivne (algul roheline)
+Colour when the TCI server is off	Värv, kui TCI-server on välja lülitatud
+Colour when the TCI server is running (green at first)	Värv, kui TCI-server töötab (alguses roheline)
 Colour when idle	Värv ooterežiimis
 Colour during Tune (transmitting)	Värv Tune ajal (saatmine)
 Background colour	Taustavärv
@@ -831,6 +833,28 @@ FM squelch off	FM-mürasulg väljas
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Mürasulg vaigistab kõlari seni, kuni WebSDR annab ainult müra, ja avaneb uuesti kohe, kui jaam tuleb eetrisse. See toimib ainult siis, kui WebSDR on FM-is. 0 = alati avatud; mida kõrgem tase, seda tugevam peab jaam olema, et seda avada. Seadistus: alustage madalalt ja tõstke, kuni müra kaob. SDRLINK-kaabel, dekoodrid ja tõlge saavad heli alati.
 level {0}	tase {0}
 FM squelch: level {0}	FM-mürasulg: tase {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: teised programmid (logiraamat, JTDX, MSHV…) juhivad raadiojaama SDRLinki kaudu nagu ExpertSDR-i või Thetisega: sagedus, töörežiim, PTT, heli. Vaikimisi välja lülitatud (paremklõps: nupu värvid)
+TCI server…	TCI-server…
+TCI server: command received, but the rig is not connected	TCI-server: käsk vastu võetud, kuid raadiojaam pole ühendatud
+TCI server: power cannot be set on this rig / interface	TCI-server: võimsust ei saa selles raadiojaamas / liideses seada
+TCI server	TCI-server
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink hoiab ühendust raadiojaamaga (mis tahes liidese kaudu) ja pakub seda teistele programmidele ExpertSDR-i või Thetise TCI-serverina. Teises programmis: TCI, aadress 127.0.0.1 (või selle arvuti aadress) ja allolev port.
+Turn on the TCI server	Lülita TCI-server sisse
+Accept other computers on the local network (otherwise: this PC only)	Luba teised kohtvõrgu arvutid (muidu: ainult see arvuti)
+Connected programs may:	Ühendatud programmid võivad:
+change the frequency and mode	muuta sagedust ja töörežiimi
+transmit (PTT, Tune)	saata (PTT, Tune)
+set the power (below SDRLink's ceiling)	seada võimsust (SDRLinki ülempiiri all)
+set the rig's volume	seada raadiojaama helitugevust
+receive the rig's audio (REC sound card)	vastu võtta raadiojaama heli (REC-i helikaart)
+send their transmit audio to the rig (Tune sound card)	saata oma saateheli raadiojaamale (Tune'i helikaart)
+State: stopped	Olek: peatatud
+TCI server stopped	TCI-server peatatud
+TCI server: {0} ({1})	TCI-server: {0} ({1})
+TCI server: {0}	TCI-server: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI-server: port {0} on juba kasutusel või pole lubatud ({1})
+State: running on port {0}, {1} program(s) connected	Olek: töötab pordil {0}, ühendatud programme: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI-server töötab: aadress 127.0.0.1, port {0}
 Translation on	Tõlge sees
 Settings (free Google key, language, voice)…	Seaded (tasuta Google'i võti, keel, hääl)…
 Read the translation aloud	Loe tõlge ette
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — saade jätkub pärast pildi alumist serva: pilt kerib üles
 No TCI server at 	TCI serverit pole aadressil 
 TCI connection lost	TCI ühendus katkes
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI-server: heli küsiti, kuid raadiojaama helikaarti pole valitud (paremklõps REC-il)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI-server: saateheli saabus, kuid saate helikaarti pole valitud (paremklõps Tune'il)
+TCI server: rig sound card unavailable ({0})	TCI-server: raadiojaama helikaart pole saadaval ({0})
+TCI server: transmit sound card unavailable ({0})	TCI-server: saate helikaart pole saadaval ({0})
 Translation — SDRLink	Tõlge — SDRLink
 Read aloud	Loe ette
 Clear	Tühjenda

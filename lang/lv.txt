@@ -300,6 +300,8 @@ Colour when receiving	Krāsa uztveršanā
 Colour when transmitting (PTT on)	Krāsa raidīšanā (PTT ieslēgts)
 Colour when sharing is off	Krāsa, kad kopīgošana ir izslēgta
 Colour when the virtual COM port is active (green at first)	Krāsa, kad virtuālais COM ports ir aktīvs (sākumā zaļa)
+Colour when the TCI server is off	Krāsa, kad TCI serveris ir izslēgts
+Colour when the TCI server is running (green at first)	Krāsa, kad TCI serveris darbojas (sākumā zaļa)
 Colour when idle	Krāsa gaidīšanas režīmā
 Colour during Tune (transmitting)	Krāsa Tune laikā (raidīšana)
 Background colour	Fona krāsa
@@ -831,6 +833,28 @@ FM squelch off	FM trokšņu slāpētājs izslēgts
 The squelch mutes the speaker while the WebSDR only gives noise, and opens again as soon as a station comes in. It only works when the WebSDR is in FM. 0 = always open; the higher the level, the stronger a station must be to open it. Setting: start low and go up until the noise is cut. The SDRLINK cable, the decoders and the translation always receive the sound.	Trokšņu slāpētājs apklusina skaļruni, kamēr WebSDR dod tikai troksni, un atveras no jauna, tiklīdz parādās stacija. Tas darbojas tikai tad, kad WebSDR ir FM režīmā. 0 = vienmēr atvērts; jo augstāks līmenis, jo spēcīgākai stacijai jābūt, lai to atvērtu. Iestatīšana: sāciet zemu un palieliniet, līdz troksnis pazūd. SDRLINK kabelis, dekoderi un tulkojums vienmēr saņem skaņu.
 level {0}	līmenis {0}
 FM squelch: level {0}	FM trokšņu slāpētājs: līmenis {0}
+TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI serveris: citas programmas (žurnāls, JTDX, MSHV…) vada raidītāju caur SDRLink kā ar ExpertSDR vai Thetis: frekvence, darba veids, PTT, skaņa. Pēc noklusējuma izslēgts (labais klikšķis: pogas krāsas)
+TCI server…	TCI serveris…
+TCI server: command received, but the rig is not connected	TCI serveris: komanda saņemta, bet raidītājs nav pievienots
+TCI server: power cannot be set on this rig / interface	TCI serveris: jaudu nevar iestatīt šim raidītājam / saskarnei
+TCI server	TCI serveris
+SDRLink keeps the link with the rig (whatever the interface) and offers it to other programs as an ExpertSDR or Thetis TCI server. In your other program: TCI, address 127.0.0.1 (or this PC's address) and the port below.	SDRLink uztur savienojumu ar raidītāju (neatkarīgi no saskarnes) un piedāvā to citām programmām kā ExpertSDR vai Thetis TCI serveri. Otrā programmā: TCI, adrese 127.0.0.1 (vai šī datora adrese) un tālāk norādītais ports.
+Turn on the TCI server	Ieslēgt TCI serveri
+Accept other computers on the local network (otherwise: this PC only)	Pieņemt citus lokālā tīkla datorus (citādi: tikai šis dators)
+Connected programs may:	Pievienotās programmas drīkst:
+change the frequency and mode	mainīt frekvenci un darba veidu
+transmit (PTT, Tune)	raidīt (PTT, Tune)
+set the power (below SDRLink's ceiling)	iestatīt jaudu (zem SDRLink robežas)
+set the rig's volume	iestatīt raidītāja skaļumu
+receive the rig's audio (REC sound card)	saņemt raidītāja skaņu (REC skaņas karte)
+send their transmit audio to the rig (Tune sound card)	sūtīt savu raidīšanas skaņu raidītājam (Tune skaņas karte)
+State: stopped	Stāvoklis: apturēts
+TCI server stopped	TCI serveris apturēts
+TCI server: {0} ({1})	TCI serveris: {0} ({1})
+TCI server: {0}	TCI serveris: {0}
+TCI server: port {0} is already in use or not allowed ({1})	TCI serveris: ports {0} jau ir aizņemts vai nav atļauts ({1})
+State: running on port {0}, {1} program(s) connected	Stāvoklis: darbojas portā {0}, pievienotās programmas: {1}
+TCI server running: address 127.0.0.1, port {0}	TCI serveris darbojas: adrese 127.0.0.1, ports {0}
 Translation on	Tulkojums ieslēgts
 Settings (free Google key, language, voice)…	Iestatījumi (bezmaksas Google atslēga, valoda, balss)…
 Read the translation aloud	Lasīt tulkojumu skaļi
@@ -1010,6 +1034,10 @@ SSTV: {0} ({1}×{2})	SSTV: {0} ({1}×{2})
 SSTV: {0} — the transmission goes on past the bottom of the image: the image scrolls up	SSTV: {0} — raidījums turpinās aiz attēla apakšējās malas: attēls ritinās uz augšu
 No TCI server at 	Nav TCI servera adresē 
 TCI connection lost	TCI savienojums zaudēts
+TCI server: audio requested, but no rig sound card is chosen (right-click REC)	TCI serveris: pieprasīta skaņa, bet nav izvēlēta raidītāja skaņas karte (labais klikšķis uz REC)
+TCI server: transmit audio received, but no transmit sound card is chosen (right-click Tune)	TCI serveris: saņemta raidīšanas skaņa, bet nav izvēlēta raidīšanas skaņas karte (labais klikšķis uz Tune)
+TCI server: rig sound card unavailable ({0})	TCI serveris: raidītāja skaņas karte nav pieejama ({0})
+TCI server: transmit sound card unavailable ({0})	TCI serveris: raidīšanas skaņas karte nav pieejama ({0})
 Translation — SDRLink	Tulkojums — SDRLink
 Read aloud	Lasīt skaļi
 Clear	Notīrīt
