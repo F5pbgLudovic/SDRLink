@@ -166,7 +166,7 @@ namespace SDRLink
         }
     }
 
-    public class YaesuRig : AsciiCatRig, IRigBandwidth
+    public class YaesuRig : AsciiCatRig, IRigBandwidth, IRigMoni
     {
         readonly int digits;
 
@@ -186,6 +186,17 @@ namespace SDRLink
             if (!string.IsNullOrEmpty(md)) mode = CodeToMode(md[0]);
             return true;
         }
+
+        // MONI (1.74) : « ML0; » → ML0001 allumé / ML0000 éteint (FT-2000, FTdx5000, FTdx3000, FTdx101, FTdx10, FT-991, FT-891…) ;
+        // pas de réponse = non pris en charge. Jamais essayé sur un vrai poste en CAT direct.
+        public int ReadMoni()
+        {
+            string r = Query("ML0;", "ML0");
+            if (string.IsNullOrEmpty(r) || r.Trim().Length != 3) return -1;
+            return ParseDigits(r) > 0 ? 1 : 0;
+        }
+
+        public void SetMoni(bool on) { Send(on ? "ML0001;" : "ML0000;"); }
 
         // TX0 = réception, TX1 = émission par le PTT/micro, TX2 = émission par CAT.
         public override int ReadTx()

@@ -48,6 +48,11 @@ namespace SDRLink
         public string ScanMode = "";   // mode du scan de fréquences ("" = mode en cours)
         public bool ScanMediaKeys;     // touches multimédia (casque, clavier) : arrêt / reprise du scan, retour d'un pas
         public bool ScanVoice;         // commande vocale du scan (« stop », « start », « plus un », « moins un »)
+        // Détection sur la voix du scan (1.74) : arrêt seulement sur une voix dans la langue ScanLang ; son coupé pendant le scan.
+        public bool ScanLangOn;
+        public string ScanLang = "";           // code ISO 639-1 ; "" = langue de SDRLink
+        public string ScanLangUse = "111";     // moteurs cochés : Gemini, Groq, Whisper hors ligne
+        public string ScanGroqKey = "";        // clé Groq chiffrée (DPAPI, comme la clé de la Traduction)
         public List<long[]> ScanSkips = new List<long[]>();              // zones non scannées du scan de fréquences (10 au plus)
         public List<ScanProfile> ScanProfiles = new List<ScanProfile>(); // profils de scan nommés (10 au plus)
         public string RecFolder = "";      // dossier des enregistrements (bouton REC), vide = Musique\SDRLink
@@ -101,6 +106,8 @@ namespace SDRLink
         public int MemHistMin;                             // enregistrement automatique dans « Mem » après ce nombre de minutes sur la même fréquence (0 = jamais)
         public bool KeepProportions;                       // Look > redimensionner en conservant les proportions (1.58)
         public bool KeepAwake;                             // Look > empêcher l'écran de l'ordinateur de passer en veille (1.66)
+        public bool RigMonitorMoniOff;                     // clic droit sur Mute TX (1.74) : MONI éteint pendant l'écoute du poste sur le PC
+        public bool MoniRestore;                           // 1.74 : MONI éteint par SDRLink, à rallumer
         public bool RigMonitorMuteRig;                     // clic droit sur Mute TX (1.68) : BF du poste à 0 pendant l'écoute du poste sur le PC
         public bool HamRadioLink;                          // Interface « HamRadioLink » choisie (Interface = 3, même protocole que HRD, 1.68)
         public bool HideUrl;                               // adresse du WebSDR masquée par des étoiles (1.43)
@@ -297,6 +304,10 @@ namespace SDRLink
                     case "ScanMode": s.ScanMode = Array.IndexOf(ScanDialog.ModeList, v.Trim()) >= 0 ? v.Trim() : ""; break;
                     case "ScanMediaKeys": s.ScanMediaKeys = v == "1"; break;
                     case "ScanVoice": s.ScanVoice = v == "1"; break;
+                    case "ScanLangOn": s.ScanLangOn = v == "1"; break;
+                    case "ScanLang": s.ScanLang = v; break;
+                    case "ScanLangUse": s.ScanLangUse = v; break;
+                    case "ScanGroqKey": s.ScanGroqKey = v; break;
                     case "ScanSkip": { long[] z = ScanProfile.ParseSkip(v); if (z != null && s.ScanSkips.Count < ScanProfile.MaxSkips) s.ScanSkips.Add(z); } break;
                     case "ScanProfile": { ScanProfile p = ScanProfile.FromSetting(v); if (p != null && s.ScanProfiles.Count < ScanProfile.MaxProfiles) s.ScanProfiles.Add(p); } break;
                     case "RecFolder": s.RecFolder = v; break;
@@ -347,6 +358,8 @@ namespace SDRLink
                     case "KeepProportions": s.KeepProportions = v == "1"; break;
                     case "KeepAwake": s.KeepAwake = v == "1"; break;
                     case "RigMonitorMuteRig": s.RigMonitorMuteRig = v == "1"; break;
+                    case "RigMonitorMoniOff": s.RigMonitorMoniOff = v == "1"; break;
+                    case "MoniRestore": s.MoniRestore = v == "1"; break;
                     case "HamRadioLink": s.HamRadioLink = v == "1"; break;
                     case "PageBtnPos": { int p = Int(v, MainForm.PageBtnDefault); s.PageBtnPos = (p & 7) < MainForm.PageBtnPlaces && p >= 0 && p < 16 ? p : MainForm.PageBtnDefault; } break;
                     case "PageZoom":
@@ -548,6 +561,10 @@ namespace SDRLink
             Line(sb, "ScanMode", ScanMode);
             Line(sb, "ScanMediaKeys", ScanMediaKeys ? 1 : 0);
             Line(sb, "ScanVoice", ScanVoice ? 1 : 0);
+            Line(sb, "ScanLangOn", ScanLangOn ? 1 : 0);
+            Line(sb, "ScanLang", ScanLang);
+            Line(sb, "ScanLangUse", ScanLangUse);
+            Line(sb, "ScanGroqKey", ScanGroqKey);
             foreach (long[] z in ScanSkips) Line(sb, "ScanSkip", ScanProfile.SkipText(z));
             foreach (ScanProfile p in ScanProfiles) Line(sb, "ScanProfile", p.ToSetting());
             Line(sb, "RecFolder", RecFolder);
@@ -583,6 +600,8 @@ namespace SDRLink
             Line(sb, "KeepProportions", KeepProportions ? 1 : 0);
             Line(sb, "KeepAwake", KeepAwake ? 1 : 0);
             Line(sb, "RigMonitorMuteRig", RigMonitorMuteRig ? 1 : 0);
+            Line(sb, "RigMonitorMoniOff", RigMonitorMoniOff ? 1 : 0);
+            Line(sb, "MoniRestore", MoniRestore ? 1 : 0);
             Line(sb, "HamRadioLink", HamRadioLink ? 1 : 0);
             Line(sb, "PageBtnPos", PageBtnPos);
             foreach (KeyValuePair<string, double> p in PageZooms) Line(sb, "PageZoom", p.Key + "|" + p.Value.ToString("0.###", CultureInfo.InvariantCulture));

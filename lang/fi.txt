@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	TRX-mykistys
 rig	radio
 FreeDV auto off	FreeDV auto pois päältä
  (FreeDV 3, under development)	 (FreeDV 3, kehitteillä)
+Voice detection	Puheentunnistus
 Translation	Käännös
 FreeDV: end of speech, back to normal audio	FreeDV: puhe päättyi, paluu tavalliseen ääneen
 sound card to choose	äänikortti valittava
 Mute the TRX while hearing the rig on the PC	Mute TX, kun radiota kuunnellaan tietokoneella
 While the rig is heard on the PC, the rig's AF gain is set to 0	Kun radiota kuunnellaan tietokoneella, sen pientaajuusvahvistus on 0
 The rig's AF gain is no longer cut while hearing it on the PC	Radion pientaajuusvahvistusta ei enää katkaista tietokoneella kuunneltaessa
+Turn the rig's Monitor off while hearing the rig on the PC	Kytke monitori (MONI) pois, kun radiota kuunnellaan tietokoneella
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Kun radiota kuunnellaan tietokoneella, sen MONI on pois (sitten kuten ennen)
+The rig's MONI is no longer touched while hearing it on the PC	Radion MONI-painiketta ei enää muuteta tietokoneella kuunneltaessa
 Rig sound card…	Radion äänikortti…
 Transceiver TCI port…	Radion TCI-portti…
 Transceiver TCI port	Radion TCI-portti
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skannaus tauolla taajuudella {
 Back one step: {0}	Yksi askel taaksepäin: {0}
 Voice command unavailable: {0}	Puheohjaus ei käytettävissä: {0}
 Voice command: "{0}"	Äänikomento: ”{0}”
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Puheentunnistus: SDRLink voi kuunnella ColibrinanoLinkin ääntä vain Windows 11:ssä; tunnistus kuuntelee toista vastaanottoa
+off	pois
+The scan, muted, only stops on a voice in the chosen language.	Haku pysähtyy äänettömänä vain valitun kielen puheeseen.
+Engines, tried in order (quota reached: the next one takes over):	Tunnistimet, kokeillaan järjestyksessä (kiintiö täynnä: seuraava jatkaa):
+Translation key	Käännös-toiminnon avain
+no key: Translation > Settings	ei avainta: Käännös > Asetukset
+free key saved	ilmainen avain tallennettu
+no key	ei avainta
+no limit, no Internet	ei rajoitusta, ei Internetiä
+downloading	ladataan
+142 MB model to download	142 Mt:n malli ladattavana
+Google Gemini key (the Translation one)…	Google Gemini -avain (Käännös-toiminnon avain)…
+Free Groq key…	Ilmainen Groq-avain…
+Offline Whisper model: downloaded	Offline-Whisper-malli: ladattu
+Offline Whisper model: downloading…	Offline-Whisper-malli: ladataan…
+Download the offline Whisper model (142 MB)…	Lataa offline-Whisper-malli (142 Mt)…
+Voice detection off	Puheentunnistus pois
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Ladataanko offline-Whisper-malli nyt (142 Mt, vain kerran)? Se toimii ilman Internetiä ja ilman rajoitusta.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Puheentunnistus: mikään tunnistin ei ole valmis (Gemini-avain, Groq-avain tai offline-Whisper-malli: napsauta hiiren oikealla Pyyhkäisy > Puheentunnistus)
+Free Groq key	Ilmainen Groq-avain
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper tunnistaa kielen, kun Googlen ilmainen kiintiö on täynnä. Ilmainen avain (Groq-tili): console.groq.com/keys. Se tallennetaan salattuna Windows-tilillesi.
+Groq key saved	Groq-avain tallennettu
+Groq key cleared	Groq-avain poistettu
+Offline Whisper model downloaded and checked: voice detection works without Internet	Offline-Whisper-malli ladattu ja tarkistettu: puheentunnistus toimii ilman Internetiä
+On: stop only on a voice in {0}, muted while scanning	Päällä: pysähdys vain puheeseen kielellä {0}, äänet pois haun aikana
+Language: {0}	Kieli: {0}
+Voice detection: language {0}	Puheentunnistus: kieli {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Puheentunnistus: haku pysähtyy vain puheeseen kielellä {0}, äänet pois haun aikana
+Scan: listening to {0} ({1}?)	Pyyhkäisy: kuunnellaan {0} ({1}?)
+Scan: which language on {0}?	Pyyhkäisy: mikä kieli taajuudella {0}?
+Voice detection: no engine available ({0})	Puheentunnistus: yhtään tunnistinta ei ole käytettävissä ({0})
+{0} voice on {1} ({2})	puhetta kielellä {0} taajuudella {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Ladataanko Whisper-malli ”base” (142 Mt, vain kerran) osoitteesta huggingface.co?\n\nSe tallennetaan kansioon:\n{0}
+Whisper model: {0} / 142 MB	Whisper-malli: {0} / 142 Mt
+Whisper model not downloaded: {0}	Whisper-mallia ei ladattu: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Oikea napsautus: WebSDR:n kohinasalpa FM:ssä (leikkaa kohinan lähetysten välillä)
 0: open (squelch off)	0: auki (kohinasalpa pois)
 10: the most demanding	10: tiukin
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Korvataanko profiili "{0}" n�
 The profile "{0}" already exists.	Profiili "{0}" on jo olemassa.
 Delete the profile "{0}"?	Poistetaanko profiili "{0}"?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Ohitettava alue nro {0}: anna kaksi taajuutta kHz:inä (esim. 7097 ja 7103).
+Offline Whisper	Offline-Whisper
+unexpected SHA-256: file refused	odottamaton SHA-256: tiedosto hylätty
+cancelled	peruttu
+detector missing from this build	tunnistin puuttuu tästä versiosta
+Whisper model not downloaded	Whisper-mallia ei ladattu
+unreadable Whisper model	lukukelvoton Whisper-malli
+model not downloaded	mallia ei ladattu
+daily quota reached	päiväkiintiö täynnä
+free quota reached	ilmainen kiintiö täynnä
+key refused	avain hylätty
+no answer (Internet?)	ei vastausta (Internet?)
+no engine checked	yhtään tunnistinta ei ole valittu
+incomplete file ({0} bytes)	keskeneräinen tiedosto ({0} tavua)
 SSTV: unsupported mode (VIS {0})	SSTV: tilaa ei tueta (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signaali löytyi uudelleen, rivi {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — alku puuttuu, vastaanotto aloitettu kesken kuvan

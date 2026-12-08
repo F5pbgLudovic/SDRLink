@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	TRX vaigistu
 rig	raadio
 FreeDV auto off	FreeDV auto välja lülitatud
  (FreeDV 3, under development)	 (FreeDV 3, arendamisel)
+Voice detection	Häältuvastus
 Translation	Tõlge
 FreeDV: end of speech, back to normal audio	FreeDV: kõne lõpp, tagasi tavalise heli juurde
 sound card to choose	helikaart tuleb valida
 Mute the TRX while hearing the rig on the PC	Mute TX, kui transiiverit kuulatakse arvutis
 While the rig is heard on the PC, the rig's AF gain is set to 0	Kuni transiiverit kuulatakse arvutis, on selle MS-võimendus 0
 The rig's AF gain is no longer cut while hearing it on the PC	Transiiveri MS-võimendust arvutis kuulamise ajal enam ei katkestata
+Turn the rig's Monitor off while hearing the rig on the PC	Lülita monitor (MONI) välja, kui jaama kuulatakse arvutis
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Kui jaama kuulatakse arvutis, on selle MONI väljas (siis nagu enne)
+The rig's MONI is no longer touched while hearing it on the PC	Jaama MONI-nuppu arvutis kuulamisel enam ei muudeta
 Rig sound card…	Raadiojaama helikaart…
 Transceiver TCI port…	Raadio TCI-port…
 Transceiver TCI port	Raadio TCI-port
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skannimine peatatud sagedusel 
 Back one step: {0}	Üks samm tagasi: {0}
 Voice command unavailable: {0}	Häälkäsklus pole saadaval: {0}
 Voice command: "{0}"	Häälkäsk: „{0}“
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Häältuvastus: SDRLink saab ColibrinanoLinki heli kuulata ainult Windows 11-s; tuvastus kuulab teist vastuvõttu
+off	väljas
+The scan, muted, only stops on a voice in the chosen language.	Skannimine peatub hääletult ainult valitud keeles hääle korral.
+Engines, tried in order (quota reached: the next one takes over):	Tuvastajad, proovitakse järjest (kvoot täis: järgmine võtab üle):
+Translation key	Tõlge võti
+no key: Translation > Settings	võti puudub: Tõlge > Seaded
+free key saved	tasuta võti salvestatud
+no key	võti puudub
+no limit, no Internet	piiranguta, Internetita
+downloading	allalaadimine
+142 MB model to download	142 MB mudel alla laadida
+Google Gemini key (the Translation one)…	Google Gemini võti (Tõlge oma)…
+Free Groq key…	Tasuta Groq-võti…
+Offline Whisper model: downloaded	Võrguta Whisperi mudel: alla laaditud
+Offline Whisper model: downloading…	Võrguta Whisperi mudel: allalaadimine…
+Download the offline Whisper model (142 MB)…	Laadi alla võrguta Whisperi mudel (142 MB)…
+Voice detection off	Häältuvastus väljas
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Kas laadida võrguta Whisperi mudel kohe alla (142 MB, ainult üks kord)? See töötab Internetita ja piiranguta.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Häältuvastus: ükski tuvastaja pole valmis (Gemini võti, Groq-võti või võrguta Whisperi mudel: paremklõps Skaneeri > Häältuvastus)
+Free Groq key	Tasuta Groq-võti
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper tuvastab keele, kui Google'i tasuta kvoot on täis. Tasuta võti (Groqi konto): console.groq.com/keys. See salvestatakse krüpteeritult teie Windowsi konto jaoks.
+Groq key saved	Groq-võti salvestatud
+Groq key cleared	Groq-võti kustutatud
+Offline Whisper model downloaded and checked: voice detection works without Internet	Võrguta Whisperi mudel alla laaditud ja kontrollitud: häältuvastus töötab Internetita
+On: stop only on a voice in {0}, muted while scanning	Sees: peatumine ainult häälel keeles {0}, heli väljas skannimise ajal
+Language: {0}	Keel: {0}
+Voice detection: language {0}	Häältuvastus: keel {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Häältuvastus: skannimine peatub ainult häälel keeles {0}, heli väljas skannimise ajal
+Scan: listening to {0} ({1}?)	Skaneeri: kuulamine {0} ({1}?)
+Scan: which language on {0}?	Skaneeri: mis keel sagedusel {0}?
+Voice detection: no engine available ({0})	Häältuvastus: ükski tuvastaja pole saadaval ({0})
+{0} voice on {1} ({2})	hääl keeles {0} sagedusel {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Kas laadida Whisperi mudel „base“ (142 MB, ainult üks kord) saidilt huggingface.co?\n\nSee salvestatakse kausta:\n{0}
+Whisper model: {0} / 142 MB	Whisperi mudel: {0} / 142 MB
+Whisper model not downloaded: {0}	Whisperi mudelit ei laaditud alla: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Paremklõps: WebSDR-i mürasulg FM-is (lõikab saadete vahelise müra)
 0: open (squelch off)	0: avatud (mürasulg väljas)
 10: the most demanding	10: kõige rangem
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Kas asendada profiil „{0}�
 The profile "{0}" already exists.	Profiil „{0}“ on juba olemas.
 Delete the profile "{0}"?	Kas kustutada profiil „{0}“?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Vahelejäetav vahemik nr {0}: sisestage kaks sagedust kHz-des (nt 7097 ja 7103).
+Offline Whisper	Võrguta Whisper
+unexpected SHA-256: file refused	ootamatu SHA-256: fail tagasi lükatud
+cancelled	tühistatud
+detector missing from this build	tuvastaja puudub selles versioonis
+Whisper model not downloaded	Whisperi mudelit ei laaditud alla
+unreadable Whisper model	loetamatu Whisperi mudel
+model not downloaded	mudelit ei laaditud alla
+daily quota reached	päevane kvoot täis
+free quota reached	tasuta kvoot täis
+key refused	võti tagasi lükatud
+no answer (Internet?)	vastust pole (Internet?)
+no engine checked	ükski tuvastaja pole märgitud
+incomplete file ({0} bytes)	mittetäielik fail ({0} baiti)
 SSTV: unsupported mode (VIS {0})	SSTV: režiimi ei toetata (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signaal leiti uuesti, rida {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — algus puudub, vastuvõtt alustatud poole pealt

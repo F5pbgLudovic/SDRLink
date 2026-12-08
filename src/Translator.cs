@@ -289,6 +289,12 @@ namespace SDRLink
 
         string Post(string model, Dictionary<string, object> body, int timeout, out int status)
         {
+            return PostWith(key, model, body, timeout, out status);
+        }
+
+        // Aussi pour la détection de langue du scan (ScanLang, 1.74), avec la même clé.
+        internal static string PostWith(string key, string model, Dictionary<string, object> body, int timeout, out int status)
+        {
             status = 0;
             try
             {
@@ -325,7 +331,7 @@ namespace SDRLink
         }
 
         // Texte de la réponse (sans les « pensées » du modèle).
-        static string TextOf(string resp)
+        internal static string TextOf(string resp)
         {
             Dictionary<string, object> d = ParseObject(resp);
             object[] cands = d != null && d.ContainsKey("candidates") ? d["candidates"] as object[] : null;
@@ -344,7 +350,7 @@ namespace SDRLink
             return sb.ToString().Trim();
         }
 
-        static Dictionary<string, object> ParseObject(string s)
+        internal static Dictionary<string, object> ParseObject(string s)
         {
             if (string.IsNullOrEmpty(s)) return null;
             int a = s.IndexOf('{'), b = s.LastIndexOf('}');
@@ -353,19 +359,19 @@ namespace SDRLink
             catch { return null; }
         }
 
-        static string Str(Dictionary<string, object> d, string k)
+        internal static string Str(Dictionary<string, object> d, string k)
         {
             object v;
             return d.TryGetValue(k, out v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture).Trim() : "";
         }
 
-        static string Short(string s)
+        internal static string Short(string s)
         {
             s = (s ?? "").Replace("\r", " ").Replace("\n", " ");
             return s.Length > 200 ? s.Substring(0, 200) : s;
         }
 
-        static byte[] Wav(float[] x)
+        internal static byte[] Wav(float[] x)
         {
             MemoryStream ms = new MemoryStream(44 + x.Length * 2);
             BinaryWriter w = new BinaryWriter(ms);

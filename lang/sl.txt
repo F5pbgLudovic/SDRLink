@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Utišanje TR
 rig	postaja
 FreeDV auto off	FreeDV auto izklopljen
  (FreeDV 3, under development)	 (FreeDV 3, v razvoju)
+Voice detection	Zaznavanje glasu
 Translation	Prevod
 FreeDV: end of speech, back to normal audio	FreeDV: konec govora, vrnitev na običajni zvok
 sound card to choose	zvočno kartico je treba izbrati
 Mute the TRX while hearing the rig on the PC	Mute TX med poslušanjem oddajnika-sprejemnika na računalniku
 While the rig is heard on the PC, the rig's AF gain is set to 0	Med poslušanjem na računalniku je NF ojačanje oddajnika-sprejemnika 0
 The rig's AF gain is no longer cut while hearing it on the PC	NF ojačanje oddajnika-sprejemnika se med poslušanjem na računalniku ne izklaplja več
+Turn the rig's Monitor off while hearing the rig on the PC	Izklopi monitor (MONI) med poslušanjem postaje na PC
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Med poslušanjem postaje na PC je njen MONI izklopljen (nato vrnjen kot prej)
+The rig's MONI is no longer touched while hearing it on the PC	Tipka MONI postaje se med poslušanjem na PC ne spreminja več
 Rig sound card…	Zvočna kartica postaje…
 Transceiver TCI port…	Vrata TCI postaje…
 Transceiver TCI port	Vrata TCI postaje
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Iskanje v premoru na {0}: sign
 Back one step: {0}	Korak nazaj: {0}
 Voice command unavailable: {0}	Glasovni ukaz ni na voljo: {0}
 Voice command: "{0}"	Glasovni ukaz: „{0}“
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Zaznavanje glasu: SDRLink lahko posluša zvok ColibrinanoLink le v sistemu Windows 11; zaznavanje posluša drug sprejem
+off	izklopljeno
+The scan, muted, only stops on a voice in the chosen language.	Iskanje se brez zvoka ustavi le na glasu v izbranem jeziku.
+Engines, tried in order (quota reached: the next one takes over):	Prepoznavalniki, preizkušeni po vrsti (omejitev dosežena: prevzame naslednji):
+Translation key	Ključ iz Prevod
+no key: Translation > Settings	ni ključa: Prevod > Nastavitve
+free key saved	brezplačni ključ shranjen
+no key	ni ključa
+no limit, no Internet	brez omejitev, brez interneta
+downloading	prenašanje
+142 MB model to download	model 142 MB za prenos
+Google Gemini key (the Translation one)…	Ključ Google Gemini (tisti iz Prevod)…
+Free Groq key…	Brezplačni ključ Groq…
+Offline Whisper model: downloaded	Model Whisper brez povezave: prenesen
+Offline Whisper model: downloading…	Model Whisper brez povezave: prenašanje…
+Download the offline Whisper model (142 MB)…	Prenesi model Whisper brez povezave (142 MB)…
+Voice detection off	Zaznavanje glasu izklopljeno
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Prenesem model Whisper brez povezave zdaj (142 MB, samo enkrat)? Deluje brez interneta in brez omejitev.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Zaznavanje glasu: noben prepoznavalnik ni pripravljen (ključ Gemini, ključ Groq ali model Whisper brez povezave: desni klik na Iskanje > Zaznavanje glasu)
+Free Groq key	Brezplačni ključ Groq
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper prepozna jezik, ko je dosežena brezplačna omejitev Google. Brezplačni ključ (račun Groq): console.groq.com/keys. Shrani se šifrirano za vaš račun Windows.
+Groq key saved	Ključ Groq shranjen
+Groq key cleared	Ključ Groq izbrisan
+Offline Whisper model downloaded and checked: voice detection works without Internet	Model Whisper brez povezave prenesen in preverjen: zaznavanje glasu deluje brez interneta
+On: stop only on a voice in {0}, muted while scanning	Vklopljeno: ustavitev le na glasu v jeziku {0}, brez zvoka med iskanjem
+Language: {0}	Jezik: {0}
+Voice detection: language {0}	Zaznavanje glasu: jezik {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Zaznavanje glasu: iskanje se bo ustavilo le na glasu v jeziku {0}, brez zvoka med iskanjem
+Scan: listening to {0} ({1}?)	Iskanje: poslušanje {0} ({1}?)
+Scan: which language on {0}?	Iskanje: kateri jezik na {0}?
+Voice detection: no engine available ({0})	Zaznavanje glasu: noben prepoznavalnik ni na voljo ({0})
+{0} voice on {1} ({2})	glas v jeziku {0} na {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Prenesem model Whisper »base« (142 MB, samo enkrat) s huggingface.co?\n\nShranjen bo v:\n{0}
+Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
+Whisper model not downloaded: {0}	Model Whisper ni prenesen: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Desni klik: squelch WebSDR v FM (odreže šum med oddajami)
 0: open (squelch off)	0: odprt (squelch izklopljen)
 10: the most demanding	10: najstrožji
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Zamenjam profil »{0}« s pri
 The profile "{0}" already exists.	Profil »{0}« že obstaja.
 Delete the profile "{0}"?	Izbrišem profil »{0}«?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Izpuščeno območje št. {0}: vnesite dve frekvenci v kHz (npr. 7097 in 7103).
+Offline Whisper	Whisper brez povezave
+unexpected SHA-256: file refused	nepričakovan SHA-256: datoteka zavrnjena
+cancelled	preklicano
+detector missing from this build	prepoznavalnika v tej različici ni
+Whisper model not downloaded	Model Whisper ni prenesen
+unreadable Whisper model	neberljiv model Whisper
+model not downloaded	model ni prenesen
+daily quota reached	dnevna omejitev dosežena
+free quota reached	brezplačna omejitev dosežena
+key refused	ključ zavrnjen
+no answer (Internet?)	ni odgovora (internet?)
+no engine checked	noben prepoznavalnik ni označen
+incomplete file ({0} bytes)	nepopolna datoteka ({0} bajtov)
 SSTV: unsupported mode (VIS {0})	SSTV: način ni podprt (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signal znova najden, vrstica {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — manjka začetek, sprejem ujet med potekom

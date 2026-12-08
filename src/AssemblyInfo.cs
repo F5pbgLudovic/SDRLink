@@ -5,5 +5,5 @@
 [assembly: AssemblyProduct("SDRLink")]
 [assembly: AssemblyCompany("F5PBG")]
 [assembly: AssemblyCopyright("© F5PBG 2026")]
-[assembly: AssemblyVersion("1.73.0.0")]
-[assembly: AssemblyFileVersion("1.73.0.0")]
+[assembly: AssemblyVersion("1.74.0.0")]
+[assembly: AssemblyFileVersion("1.74.0.0")]

@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Η σίγα�
 rig	πομποδέκτης
 FreeDV auto off	Το FreeDV auto απενεργοποιήθηκε
  (FreeDV 3, under development)	 (FreeDV 3, υπό ανάπτυξη)
+Voice detection	Ανίχνευση φωνής
 Translation	Μετάφραση
 FreeDV: end of speech, back to normal audio	FreeDV: τέλος ομιλίας, επιστροφή στον κανονικό ήχο
 sound card to choose	επιλέξτε κάρτα ήχου
 Mute the TRX while hearing the rig on the PC	Mute TX όταν ο πομποδέκτης ακούγεται στον υπολογιστή
 While the rig is heard on the PC, the rig's AF gain is set to 0	Όσο ο πομποδέκτης ακούγεται στον υπολογιστή, η ενίσχυση χαμηλών συχνοτήτων του είναι 0
 The rig's AF gain is no longer cut while hearing it on the PC	Η ενίσχυση χαμηλών συχνοτήτων του πομποδέκτη δεν κόβεται πια κατά την ακρόαση στον υπολογιστή
+Turn the rig's Monitor off while hearing the rig on the PC	Απενεργοποίηση του Monitor (MONI) όταν ο πομποδέκτης ακούγεται στον Η/Υ
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Όσο ο πομποδέκτης ακούγεται στον Η/Υ, το MONI του είναι κλειστό (μετά επανέρχεται όπως ήταν)
+The rig's MONI is no longer touched while hearing it on the PC	Το πλήκτρο MONI του πομποδέκτη δεν αλλάζει πλέον κατά την ακρόαση στον Η/Υ
 Rig sound card…	Κάρτα ήχου του πομποδέκτη…
 Transceiver TCI port…	Θύρα TCI του πομποδέκτη…
 Transceiver TCI port	Θύρα TCI του πομποδέκτη
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Η σάρωση σε παύσ�
 Back one step: {0}	Πίσω κατά ένα βήμα: {0}
 Voice command unavailable: {0}	Η φωνητική εντολή δεν είναι διαθέσιμη: {0}
 Voice command: "{0}"	Φωνητική εντολή: «{0}»
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Ανίχνευση φωνής: το SDRLink μπορεί να ακούσει τον ήχο του ColibrinanoLink μόνο σε Windows 11· η ανίχνευση ακούει άλλη λήψη
+off	ανενεργή
+The scan, muted, only stops on a voice in the chosen language.	Η σάρωση, σε σίγαση, σταματά μόνο σε φωνή στη γλώσσα που επιλέξατε.
+Engines, tried in order (quota reached: the next one takes over):	Μηχανές, δοκιμάζονται με τη σειρά (όριο εξαντλήθηκε: αναλαμβάνει η επόμενη):
+Translation key	Κλειδί της Μετάφραση
+no key: Translation > Settings	χωρίς κλειδί: Μετάφραση > Ρυθμίσεις
+free key saved	το δωρεάν κλειδί αποθηκεύτηκε
+no key	χωρίς κλειδί
+no limit, no Internet	χωρίς όριο, χωρίς Internet
+downloading	λήψη σε εξέλιξη
+142 MB model to download	μοντέλο 142 MB προς λήψη
+Google Gemini key (the Translation one)…	Κλειδί Google Gemini (αυτό της Μετάφραση)…
+Free Groq key…	Δωρεάν κλειδί Groq…
+Offline Whisper model: downloaded	Μοντέλο Whisper εκτός σύνδεσης: ελήφθη
+Offline Whisper model: downloading…	Μοντέλο Whisper εκτός σύνδεσης: λήψη…
+Download the offline Whisper model (142 MB)…	Λήψη του μοντέλου Whisper εκτός σύνδεσης (142 MB)…
+Voice detection off	Η ανίχνευση φωνής είναι απενεργοποιημένη
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Λήψη τώρα του μοντέλου Whisper εκτός σύνδεσης (142 MB, μόνο μία φορά); Λειτουργεί χωρίς Internet και χωρίς όριο.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Ανίχνευση φωνής: καμία μηχανή έτοιμη (κλειδί Gemini, κλειδί Groq ή μοντέλο Whisper εκτός σύνδεσης: δεξί κλικ στο Σάρωση > Ανίχνευση φωνής)
+Free Groq key	Δωρεάν κλειδί Groq
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Το Groq Whisper αναγνωρίζει τη γλώσσα όταν εξαντληθεί το δωρεάν όριο της Google. Δωρεάν κλειδί (λογαριασμός Groq): console.groq.com/keys. Αποθηκεύεται κρυπτογραφημένο για τον λογαριασμό σας στα Windows.
+Groq key saved	Το κλειδί Groq αποθηκεύτηκε
+Groq key cleared	Το κλειδί Groq διαγράφηκε
+Offline Whisper model downloaded and checked: voice detection works without Internet	Το μοντέλο Whisper εκτός σύνδεσης ελήφθη και ελέγχθηκε: η ανίχνευση φωνής λειτουργεί χωρίς Internet
+On: stop only on a voice in {0}, muted while scanning	Ενεργή: στάση μόνο σε φωνή στη γλώσσα {0}, σίγαση κατά τη σάρωση
+Language: {0}	Γλώσσα: {0}
+Voice detection: language {0}	Ανίχνευση φωνής: γλώσσα {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Ανίχνευση φωνής: η σάρωση θα σταματά μόνο σε φωνή στη γλώσσα {0}, σίγαση κατά τη σάρωση
+Scan: listening to {0} ({1}?)	Σάρωση: ακρόαση {0} ({1};)
+Scan: which language on {0}?	Σάρωση: ποια γλώσσα στα {0};
+Voice detection: no engine available ({0})	Ανίχνευση φωνής: καμία διαθέσιμη μηχανή ({0})
+{0} voice on {1} ({2})	φωνή στη γλώσσα {0} στα {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Λήψη του μοντέλου Whisper «base» (142 MB, μόνο μία φορά) από το huggingface.co;\n\nΘα αποθηκευτεί στο:\n{0}
+Whisper model: {0} / 142 MB	Μοντέλο Whisper: {0} / 142 MB
+Whisper model not downloaded: {0}	Το μοντέλο Whisper δεν ελήφθη: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Δεξί κλικ: squelch του WebSDR σε FM (κόβει τον θόρυβο ανάμεσα στις εκπομπές)
 0: open (squelch off)	0: ανοιχτό (squelch κλειστό)
 10: the most demanding	10: το πιο αυστηρό
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Αντικατάσταση τ
 The profile "{0}" already exists.	Το προφίλ «{0}» υπάρχει ήδη.
 Delete the profile "{0}"?	Διαγραφή του προφίλ «{0}»;
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Περιοχή που παραλείπεται αρ. {0}: δώστε δύο συχνότητες σε kHz (π.χ. 7097 και 7103).
+Offline Whisper	Whisper εκτός σύνδεσης
+unexpected SHA-256: file refused	μη αναμενόμενο SHA-256: το αρχείο απορρίφθηκε
+cancelled	ακυρώθηκε
+detector missing from this build	ο ανιχνευτής λείπει από αυτή την έκδοση
+Whisper model not downloaded	Το μοντέλο Whisper δεν ελήφθη
+unreadable Whisper model	μη αναγνώσιμο μοντέλο Whisper
+model not downloaded	το μοντέλο δεν ελήφθη
+daily quota reached	εξαντλήθηκε το ημερήσιο όριο
+free quota reached	εξαντλήθηκε το δωρεάν όριο
+key refused	το κλειδί απορρίφθηκε
+no answer (Internet?)	καμία απάντηση (Internet;)
+no engine checked	δεν έχει επιλεγεί μηχανή
+incomplete file ({0} bytes)	ημιτελές αρχείο ({0} byte)
 SSTV: unsupported mode (VIS {0})	SSTV: μη υποστηριζόμενη λειτουργία (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — το σήμα βρέθηκε ξανά, γραμμή {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — λείπει η αρχή, η λήψη πιάστηκε στη μέση

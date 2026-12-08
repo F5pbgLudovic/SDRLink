@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	TRX némít�
 rig	rádió
 FreeDV auto off	FreeDV auto kikapcsolva
  (FreeDV 3, under development)	 (FreeDV 3, fejlesztés alatt)
+Voice detection	Hangfelismerés
 Translation	Fordítás
 FreeDV: end of speech, back to normal audio	FreeDV: a beszéd vége, vissza a normál hanghoz
 sound card to choose	hangkártyát kell választani
 Mute the TRX while hearing the rig on the PC	Mute TX, amíg az adó-vevő a PC-n szól
 While the rig is heard on the PC, the rig's AF gain is set to 0	Amíg az adó-vevő a PC-n szól, az NF-erősítése 0
 The rig's AF gain is no longer cut while hearing it on the PC	Az adó-vevő NF-erősítése már nem kapcsol ki a PC-n hallgatáskor
+Turn the rig's Monitor off while hearing the rig on the PC	Monitor (MONI) kikapcsolása, amíg a rádiót a PC-n hallgatja
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Amíg a rádiót a PC-n hallgatja, a MONI ki van kapcsolva (utána visszaáll, ahogy volt)
+The rig's MONI is no longer touched while hearing it on the PC	A rádió MONI gombja már nem változik a PC-s hallgatás alatt
 Rig sound card…	A rádió hangkártyája…
 Transceiver TCI port…	A rádió TCI-portja…
 Transceiver TCI port	A rádió TCI-portja
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Pásztázás szünetel itt: {0
 Back one step: {0}	Egy lépés vissza: {0}
 Voice command unavailable: {0}	A hangvezérlés nem érhető el: {0}
 Voice command: "{0}"	Hangparancs: „{0}”
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Hangfelismerés: az SDRLink csak Windows 11 alatt tudja hallgatni a ColibrinanoLink hangját; a felismerés egy másik vételt hallgat
+off	kikapcsolva
+The scan, muted, only stops on a voice in the chosen language.	A pásztázás némán csak a választott nyelvű hangnál áll meg.
+Engines, tried in order (quota reached: the next one takes over):	Felismerők, sorban kipróbálva (elfogyott keret: a következő veszi át):
+Translation key	Fordítás kulcsa
+no key: Translation > Settings	nincs kulcs: Fordítás > Beállítások
+free key saved	ingyenes kulcs mentve
+no key	nincs kulcs
+no limit, no Internet	korlátlan, internet nélkül
+downloading	letöltés folyamatban
+142 MB model to download	letöltendő 142 MB-os modell
+Google Gemini key (the Translation one)…	Google Gemini kulcs (a Fordítás kulcsa)…
+Free Groq key…	Ingyenes Groq kulcs…
+Offline Whisper model: downloaded	Offline Whisper modell: letöltve
+Offline Whisper model: downloading…	Offline Whisper modell: letöltés folyamatban…
+Download the offline Whisper model (142 MB)…	Az offline Whisper modell letöltése (142 MB)…
+Voice detection off	Hangfelismerés kikapcsolva
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Letölti most az offline Whisper modellt (142 MB, csak egyszer)? Internet nélkül és korlátlanul működik.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Hangfelismerés: nincs kész felismerő (Gemini kulcs, Groq kulcs vagy offline Whisper modell: jobb kattintás: Pásztázás > Hangfelismerés)
+Free Groq key	Ingyenes Groq kulcs
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	A Groq Whisper felismeri a nyelvet, ha a Google ingyenes kerete elfogyott. Ingyenes kulcs (Groq fiók): console.groq.com/keys. Titkosítva tárolódik a Windows-fiókjához.
+Groq key saved	Groq kulcs mentve
+Groq key cleared	Groq kulcs törölve
+Offline Whisper model downloaded and checked: voice detection works without Internet	Offline Whisper modell letöltve és ellenőrizve: a hangfelismerés internet nélkül működik
+On: stop only on a voice in {0}, muted while scanning	Be: megállás csak ezen a nyelven szóló hangnál: {0}, némítás pásztázás közben
+Language: {0}	Nyelv: {0}
+Voice detection: language {0}	Hangfelismerés: nyelv {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Hangfelismerés: a pásztázás csak ezen a nyelven szóló hangnál áll meg: {0}, némítás pásztázás közben
+Scan: listening to {0} ({1}?)	Pásztázás: {0} figyelése ({1}?)
+Scan: which language on {0}?	Pásztázás: milyen nyelv ezen: {0}?
+Voice detection: no engine available ({0})	Hangfelismerés: nincs elérhető felismerő ({0})
+{0} voice on {1} ({2})	hang ({0}) ezen: {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Letölti a „base” Whisper modellt (142 MB, csak egyszer) a huggingface.co oldalról?\n\nIde kerül:\n{0}
+Whisper model: {0} / 142 MB	Whisper modell: {0} / 142 MB
+Whisper model not downloaded: {0}	A Whisper modell nincs letöltve: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Jobb klikk: a WebSDR zajzára FM-ben (levágja a zajt az adások között)
 0: open (squelch off)	0: nyitva (zajzár ki)
 10: the most demanding	10: a legszigorúbb
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Lecseréli a(z) „{0}” pro
 The profile "{0}" already exists.	A(z) „{0}” profil már létezik.
 Delete the profile "{0}"?	Törli a(z) „{0}” profilt?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	{0}. kihagyott tartomány: adjon meg két frekvenciát kHz-ben (pl. 7097 és 7103).
+Offline Whisper	Offline Whisper
+unexpected SHA-256: file refused	váratlan SHA-256: fájl elutasítva
+cancelled	megszakítva
+detector missing from this build	a felismerő hiányzik ebből a verzióból
+Whisper model not downloaded	A Whisper modell nincs letöltve
+unreadable Whisper model	olvashatatlan Whisper modell
+model not downloaded	a modell nincs letöltve
+daily quota reached	napi keret elfogyott
+free quota reached	ingyenes keret elfogyott
+key refused	kulcs elutasítva
+no answer (Internet?)	nincs válasz (internet?)
+no engine checked	nincs bejelölt felismerő
+incomplete file ({0} bytes)	hiányos fájl ({0} bájt)
 SSTV: unsupported mode (VIS {0})	SSTV: nem támogatott üzemmód (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — a jel újra megvan, {1}. sor
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — hiányzik az eleje, a vétel menet közben indult

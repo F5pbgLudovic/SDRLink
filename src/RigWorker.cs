@@ -60,6 +60,46 @@ namespace SDRLink
         public void SetPtt(bool tx) { lock (pendingLock) pendingPtt = tx ? 1 : 0; }
         public void SetAfGain(int pct) { lock (pendingLock) pendingAf = pct; }
 
+        // MONI (1.74, « Désactiver le Monitoring lorsque écoute le poste sur PC ») : off = éteindre MONI s'il est allumé (état
+        // d'avant retenu), sinon rallumer MONI si c'est SDRLink qui l'avait éteint. Jamais pendant l'émission (attend la réception).
+        // MoniSaved : MONI éteint par SDRLink, à rallumer (gardé dans les réglages : rallumé même après un arrêt brutal).
+        public void SetMoniOff(bool off) { lock (pendingLock) pendingMoni = lastMoniReq = off ? 1 : 0; }
+        int lastMoniReq = -1;   // redemandé à chaque reconnexion au poste (HamRadioLink relancé…)
+        public volatile bool MoniSaved;
+        public event Action<bool> MoniSavedChanged;
+        int pendingMoni = -1;
+        bool moniUnsupportedLogged;
+
+        void SaveMoni(bool v)
+        {
+            MoniSaved = v;
+            Action<bool> h = MoniSavedChanged;
+            if (h != null) h(v);
+        }
+
+        void ApplyMoni(IRig rig, bool off)
+        {
+            IRigMoni rm = rig as IRigMoni;
+            int s = rm == null ? -1 : rm.ReadMoni();
+            if (s < 0)
+            {
+                if (!moniUnsupportedLogged) Log.Write("MONI : non pilotable sur ce poste / cette interface");
+                moniUnsupportedLogged = true;
+                return;
+            }
+            if (off)
+            {
+                if (s == 1) { rm.SetMoni(false); SaveMoni(true); Log.Write("MONI : éteint pendant l'écoute du poste sur le PC"); }
+                else if (!MoniSaved) Log.Write("MONI : déjà éteint");
+            }
+            else if (MoniSaved)
+            {
+                if (s != 1) rm.SetMoni(true);
+                SaveMoni(false);
+                Log.Write("MONI : rallumé (fin de l'écoute du poste sur le PC)");
+            }
+        }
+
         // Mute TX et Volume TX par une liaison TCI à part (1.56, clic droit sur Mute TX > « Émetteur commandé par TCI ») :
         // port du serveur TCI (Thetis pour un Brick SDR ou un Hermes-Lite, ExpertSDR…), 0 = par l'interface du poste.
         // Commandes TCI standard « volume:dB; » (-60 à 0, en dB entiers : Thetis lit le nombre avec la langue de Windows) et
@@ -210,6 +250,8 @@ namespace SDRLink
                         Status(Lang.T("Connexion...", "Connecting..."), false);
                         rig = factory();
                         rig.Open();
+                        lock (pendingLock) if (lastMoniReq >= 0) pendingMoni = lastMoniReq;
+                        moniUnsupportedLogged = false;
                         misses = 0;
                         lastF = -1;
                         lastAf = -2;
@@ -240,6 +282,13 @@ namespace SDRLink
                         lastAf = af;
                         // Pas de relecture juste après un réglage : le poste n'a peut-être pas encore pris la valeur.
                         afQuietUntil = DateTime.UtcNow.AddMilliseconds(1500);
+                    }
+                    int moniReq;
+                    lock (pendingLock) moniReq = pendingMoni;
+                    if (moniReq >= 0 && ptt != 1 && !pttCommandedOn && rig.ReadTx() != 1)
+                    {
+                        lock (pendingLock) if (pendingMoni == moniReq) pendingMoni = -1;
+                        ApplyMoni(rig, moniReq == 1);
                     }
                     if (ptt >= 0)
                     {
@@ -375,6 +424,10 @@ namespace SDRLink
                 if (pttCommandedOn)
                 {
                     try { rig.SetPtt(false); Log.Write("Bouton PTT : retour en réception avant déconnexion"); Thread.Sleep(100); } catch { }
+                }
+                if (MoniSaved)   // MONI éteint par SDRLink : rallumé avant de lâcher le poste (1.74)
+                {
+                    try { Thread.Sleep(100); ApplyMoni(rig, false); Thread.Sleep(100); } catch { }
                 }
                 try { rig.Close(); } catch { }
             }

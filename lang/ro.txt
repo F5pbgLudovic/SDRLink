@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Mut TRX anul
 rig	stație
 FreeDV auto off	FreeDV auto oprit
  (FreeDV 3, under development)	 (FreeDV 3, în dezvoltare)
+Voice detection	Detecție după voce
 Translation	Traducere
 FreeDV: end of speech, back to normal audio	FreeDV: sfârșitul vocii, revenire la sunetul normal
 sound card to choose	placă de sunet de ales
 Mute the TRX while hearing the rig on the PC	Mute TX când transceiverul este ascultat pe PC
 While the rig is heard on the PC, the rig's AF gain is set to 0	Cât timp transceiverul este ascultat pe PC, amplificarea JF este 0
 The rig's AF gain is no longer cut while hearing it on the PC	Amplificarea JF a transceiverului nu mai este oprită la ascultarea pe PC
+Turn the rig's Monitor off while hearing the rig on the PC	Dezactivează Monitorul (MONI) când stația este ascultată pe PC
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Cât timp stația este ascultată pe PC, MONI este oprit (apoi revine ca înainte)
+The rig's MONI is no longer touched while hearing it on the PC	Tasta MONI a stației nu mai este atinsă la ascultarea pe PC
 Rig sound card…	Placa de sunet a stației…
 Transceiver TCI port…	Portul TCI al stației…
 Transceiver TCI port	Portul TCI al stației
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scanare în pauză pe {0}: sem
 Back one step: {0}	Înapoi cu un pas: {0}
 Voice command unavailable: {0}	Comanda vocală nu este disponibilă: {0}
 Voice command: "{0}"	Comandă vocală: „{0}”
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Detecție după voce: SDRLink poate asculta sunetul ColibrinanoLink doar pe Windows 11; detecția ascultă o altă recepție
+off	oprită
+The scan, muted, only stops on a voice in the chosen language.	Scanarea, fără sunet, se oprește doar pe o voce în limba aleasă.
+Engines, tried in order (quota reached: the next one takes over):	Motoare, încercate în ordine (cotă atinsă: următorul preia):
+Translation key	Cheia de la Traducere
+no key: Translation > Settings	fără cheie: Traducere > Setări
+free key saved	cheie gratuită salvată
+no key	fără cheie
+no limit, no Internet	fără limită, fără Internet
+downloading	se descarcă
+142 MB model to download	model de 142 MB de descărcat
+Google Gemini key (the Translation one)…	Cheie Google Gemini (cea de la Traducere)…
+Free Groq key…	Cheie Groq gratuită…
+Offline Whisper model: downloaded	Model Whisper offline: descărcat
+Offline Whisper model: downloading…	Model Whisper offline: se descarcă…
+Download the offline Whisper model (142 MB)…	Descarcă modelul Whisper offline (142 MB)…
+Voice detection off	Detecție după voce oprită
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Descărcați acum modelul Whisper offline (142 MB, o singură dată)? Funcționează fără Internet și fără limită.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Detecție după voce: niciun motor pregătit (cheie Gemini, cheie Groq sau model Whisper offline: clic dreapta pe Scanare > Detecție după voce)
+Free Groq key	Cheie Groq gratuită
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper recunoaște limba când cota gratuită Google este atinsă. Cheie gratuită (cont Groq): console.groq.com/keys. Este salvată criptat pentru contul dvs. Windows.
+Groq key saved	Cheie Groq salvată
+Groq key cleared	Cheie Groq ștearsă
+Offline Whisper model downloaded and checked: voice detection works without Internet	Model Whisper offline descărcat și verificat: detecția după voce funcționează fără Internet
+On: stop only on a voice in {0}, muted while scanning	Pornit: oprire doar pe o voce în {0}, fără sunet în timpul scanării
+Language: {0}	Limbă: {0}
+Voice detection: language {0}	Detecție după voce: limba {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Detecție după voce: scanarea se va opri doar pe o voce în {0}, fără sunet în timpul scanării
+Scan: listening to {0} ({1}?)	Scanare: ascultare {0} ({1}?)
+Scan: which language on {0}?	Scanare: ce limbă pe {0}?
+Voice detection: no engine available ({0})	Detecție după voce: niciun motor disponibil ({0})
+{0} voice on {1} ({2})	voce în {0} pe {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Descărcați modelul Whisper „base” (142 MB, o singură dată) de pe huggingface.co?\n\nVa fi salvat în:\n{0}
+Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
+Whisper model not downloaded: {0}	Model Whisper nedescărcat: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clic dreapta: squelch-ul WebSDR în FM (taie zgomotul dintre emisiuni)
 0: open (squelch off)	0: deschis (squelch oprit)
 10: the most demanding	10: cel mai exigent
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Înlocuiți profilul „{0}�
 The profile "{0}" already exists.	Profilul „{0}” există deja.
 Delete the profile "{0}"?	Ștergeți profilul „{0}”?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Intervalul omis nr. {0}: indicați două frecvențe în kHz (de ex. 7097 și 7103).
+Offline Whisper	Whisper offline
+unexpected SHA-256: file refused	SHA-256 neașteptat: fișier refuzat
+cancelled	anulat
+detector missing from this build	detector absent din această versiune
+Whisper model not downloaded	Model Whisper nedescărcat
+unreadable Whisper model	model Whisper ilizibil
+model not downloaded	model nedescărcat
+daily quota reached	cotă zilnică atinsă
+free quota reached	cotă gratuită atinsă
+key refused	cheie refuzată
+no answer (Internet?)	niciun răspuns (Internet?)
+no engine checked	niciun motor bifat
+incomplete file ({0} bytes)	fișier incomplet ({0} octeți)
 SSTV: unsupported mode (VIS {0})	SSTV: mod neacceptat (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — semnal regăsit, linia {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — lipsește începutul, recepție prinsă din mers

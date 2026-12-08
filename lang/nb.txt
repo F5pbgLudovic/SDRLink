@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Demp rigg op
 rig	rigg
 FreeDV auto off	FreeDV auto slått av
  (FreeDV 3, under development)	 (FreeDV 3, under utvikling)
+Voice detection	Stemmegjenkjenning
 Translation	Oversettelse
 FreeDV: end of speech, back to normal audio	FreeDV: slutt på talen, tilbake til vanlig lyd
 sound card to choose	lydkort må velges
 Mute the TRX while hearing the rig on the PC	Mute TX når transceiveren høres på PC-en
 While the rig is heard on the PC, the rig's AF gain is set to 0	Mens transceiveren høres på PC-en, settes LF-forsterkningen til 0
 The rig's AF gain is no longer cut while hearing it on the PC	Transceiverens LF-forsterkning slås ikke lenger av når den høres på PC-en
+Turn the rig's Monitor off while hearing the rig on the PC	Slå av monitoren (MONI) når radioen lyttes til på PC-en
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Mens radioen lyttes til på PC-en, er MONI av (deretter som før)
+The rig's MONI is no longer touched while hearing it on the PC	Radioens MONI-knapp endres ikke lenger ved lytting på PC-en
 Rig sound card…	Riggens lydkort…
 Transceiver TCI port…	Riggens TCI-port…
 Transceiver TCI port	Riggens TCI-port
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skanning satt på pause på {0
 Back one step: {0}	Ett steg tilbake: {0}
 Voice command unavailable: {0}	Talestyring ikke tilgjengelig: {0}
 Voice command: "{0}"	Stemmekommando: «{0}»
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Stemmegjenkjenning: SDRLink kan bare lytte til lyden fra ColibrinanoLink i Windows 11; gjenkjenningen lytter til et annet mottak
+off	av
+The scan, muted, only stops on a voice in the chosen language.	Skanningen stopper, uten lyd, bare på en stemme på det valgte språket.
+Engines, tried in order (quota reached: the next one takes over):	Motorer, prøvd i rekkefølge (kvote brukt opp: den neste tar over):
+Translation key	Nøkkel fra Oversettelse
+no key: Translation > Settings	ingen nøkkel: Oversettelse > Innstillinger
+free key saved	gratis nøkkel lagret
+no key	ingen nøkkel
+no limit, no Internet	uten grense, uten Internett
+downloading	laster ned
+142 MB model to download	modell på 142 MB å laste ned
+Google Gemini key (the Translation one)…	Google Gemini-nøkkel (den fra Oversettelse)…
+Free Groq key…	Gratis Groq-nøkkel…
+Offline Whisper model: downloaded	Frakoblet Whisper-modell: lastet ned
+Offline Whisper model: downloading…	Frakoblet Whisper-modell: laster ned…
+Download the offline Whisper model (142 MB)…	Last ned den frakoblede Whisper-modellen (142 MB)…
+Voice detection off	Stemmegjenkjenning av
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Laste ned den frakoblede Whisper-modellen nå (142 MB, bare én gang)? Den virker uten Internett og uten grense.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Stemmegjenkjenning: ingen motor klar (Gemini-nøkkel, Groq-nøkkel eller frakoblet Whisper-modell: høyreklikk på Skann > Stemmegjenkjenning)
+Free Groq key	Gratis Groq-nøkkel
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper gjenkjenner språket når Googles gratiskvote er brukt opp. Gratis nøkkel (Groq-konto): console.groq.com/keys. Den lagres kryptert for Windows-kontoen din.
+Groq key saved	Groq-nøkkel lagret
+Groq key cleared	Groq-nøkkel slettet
+Offline Whisper model downloaded and checked: voice detection works without Internet	Frakoblet Whisper-modell lastet ned og kontrollert: stemmegjenkjenningen virker uten Internett
+On: stop only on a voice in {0}, muted while scanning	På: stopp bare på en stemme på {0}, lyden av under skanningen
+Language: {0}	Språk: {0}
+Voice detection: language {0}	Stemmegjenkjenning: språk {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Stemmegjenkjenning: skanningen stopper bare på en stemme på {0}, lyden av under skanningen
+Scan: listening to {0} ({1}?)	Skann: lytter på {0} ({1}?)
+Scan: which language on {0}?	Skann: hvilket språk på {0}?
+Voice detection: no engine available ({0})	Stemmegjenkjenning: ingen motor tilgjengelig ({0})
+{0} voice on {1} ({2})	stemme på {0} på {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Laste ned Whisper-modellen «base» (142 MB, bare én gang) fra huggingface.co?\n\nDen lagres i:\n{0}
+Whisper model: {0} / 142 MB	Whisper-modell: {0} / 142 MB
+Whisper model not downloaded: {0}	Whisper-modell ikke lastet ned: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Høyreklikk: WebSDR-ens squelch i FM (fjerner støyen mellom sendingene)
 0: open (squelch off)	0: åpen (squelch av)
 10: the most demanding	10: den strengeste
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Erstatte profilen «{0}» med
 The profile "{0}" already exists.	Profilen «{0}» finnes allerede.
 Delete the profile "{0}"?	Slette profilen «{0}»?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Område nr. {0} som hoppes over: angi to frekvenser i kHz (f.eks. 7097 og 7103).
+Offline Whisper	Frakoblet Whisper
+unexpected SHA-256: file refused	uventet SHA-256: filen avvist
+cancelled	avbrutt
+detector missing from this build	detektoren mangler i denne versjonen
+Whisper model not downloaded	Whisper-modell ikke lastet ned
+unreadable Whisper model	uleselig Whisper-modell
+model not downloaded	modell ikke lastet ned
+daily quota reached	dagskvote brukt opp
+free quota reached	gratiskvote brukt opp
+key refused	nøkkel avvist
+no answer (Internet?)	ikke noe svar (Internett?)
+no engine checked	ingen motor avkrysset
+incomplete file ({0} bytes)	ufullstendig fil ({0} byte)
 SSTV: unsupported mode (VIS {0})	SSTV: modus støttes ikke (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signal funnet igjen, linje {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — starten mangler, mottak fanget underveis

@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Stlmenie TRX
 rig	transceiver
 FreeDV auto off	FreeDV auto vypnuté
  (FreeDV 3, under development)	 (FreeDV 3, vo vývoji)
+Voice detection	Rozpoznanie hlasu
 Translation	Preklad
 FreeDV: end of speech, back to normal audio	FreeDV: koniec reči, návrat k normálnemu zvuku
 sound card to choose	zvukovú kartu treba vybrať
 Mute the TRX while hearing the rig on the PC	Mute TX pri počúvaní transceivera na PC
 While the rig is heard on the PC, the rig's AF gain is set to 0	Počas počúvania transceivera na PC je zosilnenie NF transceivera 0
 The rig's AF gain is no longer cut while hearing it on the PC	Zosilnenie NF transceivera sa už pri počúvaní na PC nevypína
+Turn the rig's Monitor off while hearing the rig on the PC	Vypnúť monitor (MONI) pri počúvaní transceivera na PC
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Pri počúvaní transceivera na PC je jeho MONI vypnutý (potom sa vráti ako predtým)
+The rig's MONI is no longer touched while hearing it on the PC	Tlačidlo MONI transceivera sa pri počúvaní na PC už nemení
 Rig sound card…	Zvuková karta stanice…
 Transceiver TCI port…	Port TCI transceivera…
 Transceiver TCI port	Port TCI transceivera
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenovanie pozastavené na {0}
 Back one step: {0}	O krok späť: {0}
 Voice command unavailable: {0}	Hlasové ovládanie nie je k dispozícii: {0}
 Voice command: "{0}"	Hlasový príkaz: „{0}“
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Rozpoznanie hlasu: SDRLink môže počúvať zvuk ColibrinanoLink len vo Windows 11; detekcia počúva iný príjem
+off	vypnuté
+The scan, muted, only stops on a voice in the chosen language.	Skenovanie so stlmeným zvukom sa zastaví len na hlase vo zvolenom jazyku.
+Engines, tried in order (quota reached: the next one takes over):	Rozpoznávače, skúšané v poradí (vyčerpaný limit: prevezme ďalší):
+Translation key	Kľúč z Preklad
+no key: Translation > Settings	bez kľúča: Preklad > Nastavenia
+free key saved	bezplatný kľúč uložený
+no key	bez kľúča
+no limit, no Internet	bez obmedzenia, bez Internetu
+downloading	sťahuje sa
+142 MB model to download	model 142 MB na stiahnutie
+Google Gemini key (the Translation one)…	Kľúč Google Gemini (ten z Preklad)…
+Free Groq key…	Bezplatný kľúč Groq…
+Offline Whisper model: downloaded	Offline model Whisper: stiahnutý
+Offline Whisper model: downloading…	Offline model Whisper: sťahuje sa…
+Download the offline Whisper model (142 MB)…	Stiahnuť offline model Whisper (142 MB)…
+Voice detection off	Rozpoznanie hlasu vypnuté
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Stiahnuť teraz offline model Whisper (142 MB, len raz)? Funguje bez Internetu a bez obmedzenia.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Rozpoznanie hlasu: žiadny rozpoznávač nie je pripravený (kľúč Gemini, kľúč Groq alebo offline model Whisper: pravé tlačidlo na Prehľadávanie > Rozpoznanie hlasu)
+Free Groq key	Bezplatný kľúč Groq
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper rozpozná jazyk, keď je vyčerpaný bezplatný limit Google. Bezplatný kľúč (účet Groq): console.groq.com/keys. Ukladá sa šifrovane pre váš účet Windows.
+Groq key saved	Kľúč Groq uložený
+Groq key cleared	Kľúč Groq vymazaný
+Offline Whisper model downloaded and checked: voice detection works without Internet	Offline model Whisper stiahnutý a overený: rozpoznanie hlasu funguje bez Internetu
+On: stop only on a voice in {0}, muted while scanning	Zapnuté: zastavenie len na hlase v jazyku {0}, stlmené počas skenovania
+Language: {0}	Jazyk: {0}
+Voice detection: language {0}	Rozpoznanie hlasu: jazyk {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Rozpoznanie hlasu: skenovanie sa zastaví len na hlase v jazyku {0}, stlmené počas skenovania
+Scan: listening to {0} ({1}?)	Prehľadávanie: počúvanie {0} ({1}?)
+Scan: which language on {0}?	Prehľadávanie: aký jazyk na {0}?
+Voice detection: no engine available ({0})	Rozpoznanie hlasu: žiadny rozpoznávač nie je k dispozícii ({0})
+{0} voice on {1} ({2})	hlas v jazyku {0} na {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Stiahnuť model Whisper „base“ (142 MB, len raz) z huggingface.co?\n\nUloží sa do:\n{0}
+Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
+Whisper model not downloaded: {0}	Model Whisper nestiahnutý: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Pravé tlačidlo: squelch WebSDR v FM (potlačí šum medzi reláciami)
 0: open (squelch off)	0: otvorený (squelch vypnutý)
 10: the most demanding	10: najprísnejší
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Nahradiť profil „{0}“ zo
 The profile "{0}" already exists.	Profil „{0}“ už existuje.
 Delete the profile "{0}"?	Odstrániť profil „{0}“?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Vynechaný úsek č. {0}: zadajte dva kmitočty v kHz (napr. 7097 a 7103).
+Offline Whisper	Offline Whisper
+unexpected SHA-256: file refused	neočakávaný SHA-256: súbor odmietnutý
+cancelled	zrušené
+detector missing from this build	rozpoznávač v tejto verzii chýba
+Whisper model not downloaded	Model Whisper nestiahnutý
+unreadable Whisper model	nečitateľný model Whisper
+model not downloaded	model nestiahnutý
+daily quota reached	denný limit vyčerpaný
+free quota reached	bezplatný limit vyčerpaný
+key refused	kľúč odmietnutý
+no answer (Internet?)	bez odpovede (Internet?)
+no engine checked	žiadny rozpoznávač nie je zaškrtnutý
+incomplete file ({0} bytes)	neúplný súbor ({0} bajtov)
 SSTV: unsupported mode (VIS {0})	SSTV: nepodporovaný režim (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signál znova nájdený, riadok {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — chýba začiatok, príjem zachytený v priebehu

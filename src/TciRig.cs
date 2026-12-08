@@ -134,7 +134,7 @@ namespace SDRLink
     }
 
     // Protocole TCI (Expert Electronics SunSDR, Thetis, ...) : WebSocket texte, commandes "nom:args;".
-    public class TciRig : IRig, IRigBandwidth
+    public class TciRig : IRig, IRigBandwidth, IRigMoni
     {
         readonly string url;
         ClientWebSocket ws;
@@ -307,11 +307,32 @@ namespace SDRLink
             {
                 lock (sync) if (driveArgs == 0) driveArgs = a.Length >= 2 ? 2 : 1;
             }
+            else if (name == "mon_enable" && a.Length >= 1)
+            {
+                string v = a[0].Trim().ToLowerInvariant();
+                lock (sync) moni = v == "true" ? 1 : v == "false" ? 0 : moni;
+            }
             else if (name == "trx" && a.Length >= 2 && a[0] == "0")
             {
                 string v = a[1].Trim().ToLowerInvariant();
                 lock (sync) tx = v == "true" ? 1 : v == "false" ? 0 : tx;
             }
+        }
+
+        // MONI (1.74) : « mon_enable:true/false; » (TCI), état demandé par « mon_enable; » s'il n'a pas encore été annoncé.
+        int moni = -1;
+        public int ReadMoni()
+        {
+            lock (sync) if (moni >= 0) return moni;
+            Send("mon_enable;");
+            for (int i = 0; i < 12; i++) { Thread.Sleep(50); lock (sync) if (moni >= 0) return moni; }
+            return -1;
+        }
+
+        public void SetMoni(bool on)
+        {
+            lock (sync) moni = on ? 1 : 0;
+            Send("mon_enable:" + (on ? "true" : "false") + ";");
         }
 
         static string FromTci(string m)

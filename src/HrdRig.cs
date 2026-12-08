@@ -8,7 +8,7 @@ using System.Text;
 namespace SDRLink
 {
     // Ham Radio Deluxe : serveur IP (port 7809 par défaut), messages texte UTF-16 encadrés d'un en-tête de 16 octets.
-    public class HrdRig : IRig
+    public class HrdRig : IRig, IRigMoni
     {
         const uint Sanity1 = 0x1234ABCD, Sanity2 = 0xABCD1234;
 
@@ -26,6 +26,7 @@ namespace SDRLink
         string modeDropdown = "Mode";
         string[] modeList = new string[0];
         string[] allButtons = new string[0];
+        string btnMoni;
         string[] txButtons = new string[0];
         string voxBaseline;            // valeur du bouton VOX en réception, relevée à la connexion
         string lastUnknownMode;
@@ -80,6 +81,8 @@ namespace SDRLink
             if (!string.IsNullOrEmpty(list)) modeList = list.Split(',');
 
             allButtons = Distinct(Command("get buttons"));
+            btnMoni = null;   // 1.74 : touche MONI (« MONI » ou « MONITOR »), si le serveur la propose
+            foreach (string b in allButtons) { string n = Norm(b); if (n == "MONI" || n == "MONITOR") { btnMoni = b; break; } }
             List<string> found = new List<string>();
             foreach (string wanted in new[] { "MOX", "TX", "PTT" })
                 if (Array.IndexOf(allButtons, wanted) >= 0) found.Add(wanted);
@@ -401,6 +404,19 @@ namespace SDRLink
             if (afMax <= afMin) return;
             int v = afMin + (int)Math.Round(Math.Max(0, Math.Min(100, percent)) * (afMax - afMin) / 100.0);
             Command("set slider-pos " + SliderArgs() + " " + v.ToString(CultureInfo.InvariantCulture));
+        }
+
+        // MONI (1.74) : bouton « MONI » du serveur HRD / HamRadioLink ; -1 si le serveur ne le propose pas.
+        public int ReadMoni()
+        {
+            if (btnMoni == null) return -1;
+            string r = (Command("get button-select " + btnMoni.Replace(' ', '~')) ?? "").Trim();
+            return r == "1" ? 1 : r == "0" ? 0 : -1;
+        }
+
+        public void SetMoni(bool on)
+        {
+            if (btnMoni != null) Command("set button-select " + btnMoni.Replace(' ', '~') + " " + (on ? "1" : "0"));
         }
 
         // Même action que le bouton MOX de HRD (ou TX s'il n'y a pas de MOX).

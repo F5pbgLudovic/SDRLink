@@ -261,7 +261,7 @@ namespace SDRLink
             if (divRigSilenced)
             {
                 divRigSilenced = false;
-                if (worker != null && rigAfSupported == 1) worker.SetAfGain(rigMuted || monRigSilenced ? 0 : trkRigVolume.Value);
+                if (worker != null && rigAfSupported == 1) worker.SetAfGain(rigMuted || monRigSilenced || scanRigSilenced ? 0 : trkRigVolume.Value);
             }
             if (divEsdrSilenced)
             {

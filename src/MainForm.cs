@@ -90,6 +90,8 @@ namespace SDRLink
         DateTime divergedSince = DateTime.MinValue;   // depuis quand le WebSDR n'est plus sur la fréquence du poste
         DateTime pttSince;                            // début de l'émission lancée par le bouton PTT
         bool rigTx;
+        int rigTxReported = -1;   // dernier état émission/réception signalé par le poste
+        DateTime rigTxIgnoreUntil = DateTime.MinValue;   // 1.74 : lectures « émission » ignorées juste après le retour en réception
         bool pttActive;   // émission lancée par le bouton PTT de SDRLink
 
         ComboBox cbStep, cbFreq;
@@ -1872,6 +1874,10 @@ namespace SDRLink
             worker.ShareChanged += delegate(bool on) { BeginInvokeSafe(delegate { UpdateShareButton(); }); };
             rigAfSupported = -1;
             rigMuted = false;
+            // MONI éteint par SDRLink et pas encore rallumé (arrêt brutal) : il sera rallumé si l'option ne le veut plus éteint (1.74).
+            worker.MoniSaved = settings.MoniRestore;
+            moniWorker = null;
+            worker.MoniSavedChanged += delegate(bool v) { BeginInvokeSafe(delegate { if (settings.MoniRestore != v) { settings.MoniRestore = v; settings.Save(); } }); };
             worker.Start();
             UpdateRigVolumeControls();
             pttActive = false;
@@ -1938,11 +1944,12 @@ namespace SDRLink
             if (diversity != null && divSource == 1) StopDiversity(Lang.T("Diversité arrêtée : poste déconnecté", "Diversity off: rig disconnected"));
             RigWorker w = worker;
             // Son du poste coupé par SDRLink : on le rétablit avant de lâcher la liaison.
-            if (rigMuted || monRigSilenced) w.SetAfGain(trkRigVolume.Value);
-            monRigSilenced = false;
+            if (rigMuted || monRigSilenced || scanRigSilenced) w.SetAfGain(trkRigVolume.Value);
+            monRigSilenced = scanRigSilenced = false;
             StopLinkCheck();
             worker = null;
             w.Stop();
+            if (settings.MoniRestore != w.MoniSaved) { settings.MoniRestore = w.MoniSaved; settings.Save(); }   // MONI rallumé (ou pas) à l'arrêt de la liaison (1.74)
             rigPreamps = null;
             rigPower = null;
             Rigctld.Stop();
@@ -1952,6 +1959,7 @@ namespace SDRLink
             rigOnline = false;
             rigF = 0;
             rigTx = false;
+            rigTxReported = -1;
             pttActive = false;
             ApplyMute();
             UpdatePttButton();
@@ -2271,6 +2279,22 @@ namespace SDRLink
             if (!on && tuneTone != null) { tunePttOwned = false; StopTune(Lang.T("Tune arrêté", "Tune stopped")); }
             if (on) pttSince = DateTime.UtcNow;
             if (on && scanning && !SdrAlone) StopScan(Lang.T("émission", "transmitting"));   // synchro désactivée : le scan ne règle que le WebSDR (1.64)
+            // 1.74 : au retour en réception, l'état « émission » lu par CAT juste avant n'est plus cru ; sans cela le bouton passait
+            // par un état intermédiaire (« ● TX » rouge sans minuterie) jusqu'à la lecture CAT suivante.
+            if (!on && pttActive && rigTx)
+            {
+                rigTx = false;
+                rigTxIgnoreUntil = DateTime.UtcNow.AddMilliseconds(1500);
+                // Le poste ne signale que les changements : s'il émet encore après ce délai (VOX, autre logiciel), on le remontre.
+                Timer t = new Timer { Interval = 1600 };
+                t.Tick += delegate
+                {
+                    t.Stop(); t.Dispose();
+                    if (worker != null && !pttActive && !rigTx && rigTxReported == 1) OnRigTx(1);
+                };
+                t.Start();
+            }
+            if (on) rigTxIgnoreUntil = DateTime.MinValue;
             pttActive = on;
             if (worker != null) worker.SetPtt(on);
             UpdatePttButton();
@@ -2316,6 +2340,8 @@ namespace SDRLink
         void OnRigTx(int tx)
         {
             if (worker == null) return;
+            rigTxReported = tx;
+            if (tx == 1 && !pttActive && DateTime.UtcNow < rigTxIgnoreUntil) return;   // lecture CAT d'avant le retour en réception
             rigTx = tx == 1;
             UpdateDisplays();
             ApplyMute();
@@ -2351,7 +2377,10 @@ namespace SDRLink
         // 0, a sa propre coupure de page, IsMuted). Une réception déjà coupée à la main n'est pas touchée : elle reste coupée.
         readonly bool[] txMuted = new bool[SwapCount];
 
-        bool MuteOnTxFor(int i) { return !settings.MuteTxSkip.Contains(i); }
+        // 1.74 : le poste qui émet n'est jamais coupé au passage en émission, ni sa BF (AG0000 faisait commuter un relais du
+        // FT-2000 de F5PBG), ni son écoute sur le PC (coupure franche du souffle = clic dans les haut-parleurs, mesuré) : il se tait
+        // de lui-même pendant son émission (sortie BF du FT-2000 à -50 dB, mesuré).
+        bool MuteOnTxFor(int i) { return i != 1 && !settings.MuteTxSkip.Contains(i); }
 
         bool MutedForTx()
         {
@@ -2396,6 +2425,7 @@ namespace SDRLink
             string[] names = { "WebSDR", Lang.T("Poste (Mute TX)", "Rig (Mute TRX)"), EsdrName, "HDSDR" };
             for (int i = 0; i < SwapCount; i++)
             {
+                if (i == 1) continue;   // 1.74 : poste jamais coupé en émission (voir MuteOnTxFor)
                 int idx = i;
                 ToolStripMenuItem it = new ToolStripMenuItem(names[i]);
                 it.Checked = MuteOnTxFor(i);
@@ -3338,8 +3368,10 @@ namespace SDRLink
             bool raw = cableSink != null || ((freedv != null || DigiRunning || probe != null) && fdvSource == 0);
             // Traduction seule sur le WebSDR : son après notch et réducteur de bruit (plus facile à reconnaître).
             bool trWeb = translator != null && fdvSource == 0;
-            tapPost = !raw && (diversity != null || trWeb);
-            SetPageTap(raw || diversity != null || trWeb);
+            // Détection sur la voix du scan (1.74) : même son que la traduction.
+            bool lang = LangScan && fdvSource == 0;
+            tapPost = !raw && (diversity != null || trWeb || lang);
+            SetPageTap(raw || diversity != null || trWeb || lang);
         }
 
         bool tapPost;
@@ -3568,7 +3600,8 @@ namespace SDRLink
             lblVolume.Text = trkVolume.Value + " %";
             UpdateDiversityGains();
             if (web.CoreWebView2 == null) return;
-            double v = sdrMuted || (fdvVoice && fdvSource == 0) || diversity != null ? 0 : sdrVolume / 100.0;   // parole FreeDV jouée, diversité : page muette
+            // Parole FreeDV jouée, diversité, scan avec détection sur la voix (1.74) : page muette.
+            double v = sdrMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
             web.CoreWebView2.ExecuteScriptAsync(string.Format(CultureInfo.InvariantCulture,
                 "window.__sdrlink && window.__sdrlink.setVolume({0});", v));
         }
@@ -3608,13 +3641,13 @@ namespace SDRLink
         bool fdvVoice;               // parole FreeDV en cours
         System.Windows.Forms.Timer fdvTimer;
 
-        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1) || trDucking; } }
+        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1) || trDucking || LangScan; } }
 
         string FreeDvName { get { return "RADE " + (settings.FreeDvV2 ? "V2" : "V1"); } }
 
         string FreeDvSourceName(int i)
         {
-            return i == 0 ? "WebSDR" : i == 1 ? Lang.T("poste", "rig") : i == 2 ? "ExpertSDR" : i == 3 ? "HDSDR" : "—";
+            return i == 0 ? "WebSDR" : i == 1 ? Lang.T("poste", "rig") : i == 2 ? "ExpertSDR" : i == 3 ? "HDSDR" : i == 4 ? "ColibrinanoLink" : "—";
         }
 
         void SetFreeDv(bool on)
@@ -3683,7 +3716,8 @@ namespace SDRLink
                 fdvTimer.Tick += delegate { UpdateFreeDv(); };
             }
             if (!fdvTimer.Enabled) fdvTimer.Start();
-            int src = Transmitting && fdvSource >= -1 ? fdvSource : PickFreeDvSource();
+            // Scan sur la voix (1.74) : la réception choisie au départ du scan est gardée jusqu'à son arrêt.
+            int src = LangScan && scanSrc >= -1 ? scanSrc : Transmitting && fdvSource >= -1 ? fdvSource : PickFreeDvSource();
             if (src != fdvSource) SwitchFreeDvSource(src);
             if (freedv != null)
             {
@@ -3732,9 +3766,9 @@ namespace SDRLink
             if (src == 1) fdvTap = AudioTap.ForRigCard(settings.RecCardId, settings.RecCardName, DecodeFeed);
             // ExpertSDR : son de réception par TCI (la capture d'un programme ne rend que du silence sous Windows 10).
             else if (src == 2) fdvTap = new AudioTap(settings.EsdrTciPort, FreeDvSourceName(src), DecodeFeed);
-            else if (src == 3)
+            else if (src == 3 || src == 4)   // 4 : ColibrinanoLink, seulement pour le scan sur la voix (1.74), Windows 11
             {
-                int pid = RootProcess(hdsdrPids.Keys);
+                int pid = RootProcess(src == 3 ? hdsdrPids.Keys : colibriPids.Keys);
                 if (pid != 0) fdvTap = new AudioTap(null, pid, FreeDvSourceName(src), DecodeFeed);
             }
             if (fdvTap != null)
@@ -3753,9 +3787,9 @@ namespace SDRLink
             Log.Write(DecodersName + " : décodage de " + (src < 0 ? "aucune réception (toutes coupées)" : FreeDvSourceName(src)));
         }
 
-        bool DecodingOn { get { return freedv != null || DigiRunning || probe != null || translator != null; } }
+        bool DecodingOn { get { return freedv != null || DigiRunning || probe != null || translator != null || LangScan; } }
 
-        string DecodersName { get { if (freedv == null && !DigiRunning && probe == null) return Lang.T("Traduction", "Translation"); string d = digiRun != null ? DigiName(digiRun) : DigiName(CurDigiMode); return freedv != null && DigiRunning ? "FreeDV / " + d : DigiRunning ? d : "FreeDV"; } }
+        string DecodersName { get { if (freedv == null && !DigiRunning && probe == null) return translator == null && LangScan ? Lang.T("Détection sur la voix", "Voice detection") : Lang.T("Traduction", "Translation"); string d = digiRun != null ? DigiName(digiRun) : DigiName(CurDigiMode); return freedv != null && DigiRunning ? "FreeDV / " + d : DigiRunning ? d : "FreeDV"; } }
 
         // Son de la réception décodée (fil de capture, ou page WebSDR) vers les décodeurs en marche.
         void DecodeFeed(int rate, float[] x, int n)
@@ -3767,6 +3801,10 @@ namespace SDRLink
             if (pr != null) pr.Feed(rate, x, n);
             Translator tr = translator;
             if (tr != null) tr.Feed(rate, x, n);
+            LangCapture lc = langCap;   // scan sur la voix (1.74) : écoute d'une fréquence, et S/N hors WebSDR
+            if (lc != null) lc.Feed(rate, x, n);
+            SnrMeter sm = scanSnr;
+            if (sm != null) sm.Feed(rate, x, n);
         }
 
         // Programme le plus ancien du groupe (le principal ; ses sous-processus sont capturés avec lui).
@@ -3874,6 +3912,19 @@ namespace SDRLink
                 UpdateMonRigSilence();
             };
             m.Items.Add(muteRig);
+            ToolStripMenuItem moniOff = new ToolStripMenuItem(Lang.T("Désactiver le Monitoring lorsque écoute le poste sur PC", "Turn the rig's Monitor off while hearing the rig on the PC"));
+            moniOff.Checked = settings.RigMonitorMoniOff;
+            moniOff.Click += delegate
+            {
+                settings.RigMonitorMoniOff = !settings.RigMonitorMoniOff;
+                settings.Save();
+                Log.Write("MONI éteint pendant l'écoute du poste sur le PC : " + (settings.RigMonitorMoniOff ? "oui" : "non"));
+                ShowStatus(settings.RigMonitorMoniOff
+                    ? Lang.T("Pendant l'écoute du poste sur le PC, la touche MONI du poste est éteinte (puis remise comme avant)", "While the rig is heard on the PC, the rig's MONI is off (then put back as before)")
+                    : Lang.T("La touche MONI du poste n'est plus touchée pendant l'écoute sur le PC", "The rig's MONI is no longer touched while hearing it on the PC"));
+                UpdateMonMoni();
+            };
+            m.Items.Add(moniOff);
             ToolStripMenuItem pick = new ToolStripMenuItem(Lang.T("Carte son du poste…", "Rig sound card…"));
             pick.Click += delegate { AskRigCard(); };
             m.Items.Add(pick);
@@ -4057,13 +4108,29 @@ namespace SDRLink
             }
             if (rigMonitor != null) { rigMonitor.Muted = RigMonitorMuted; rigMonitor.Gain = settings.RigMonitorVolume / 100f; }
             UpdateMonRigSilence();
+            UpdateMonMoni();
             UpdateAudioRow();
+        }
+
+        // « Désactiver le Monitoring lorsque écoute le poste sur PC » (1.74) : MONI du poste éteint pendant l'écoute sur le PC,
+        // remis à son état d'avant ensuite (le relais du monitoring du FT-2000 claquait en émission avec la BF à 0).
+        RigWorker moniWorker;
+        bool moniWantOff;
+
+        void UpdateMonMoni()
+        {
+            if (worker == null) { moniWorker = null; return; }
+            bool want = settings.RigMonitorMoniOff && rigMonitor != null;
+            if (moniWorker == worker && want == moniWantOff) return;
+            moniWorker = worker;
+            moniWantOff = want;
+            worker.SetMoniOff(want);
         }
 
         // « Mute le TX lorsque écoute le poste sur PC » (1.68) : écoute sur le PC en marche et option cochée = BF du poste à 0,
         // comme la diversité sur le poste (Volume TX garde sa valeur, rendue quand l'écoute s'arrête ou l'option est décochée).
         bool monRigSilenced;
-        bool RigSpeakerSilenced { get { return divRigSilenced || monRigSilenced; } }
+        bool RigSpeakerSilenced { get { return divRigSilenced || monRigSilenced || scanRigSilenced; } }   // scanRigSilenced : scan sur la voix (1.74)
 
         void UpdateMonRigSilence()
         {
@@ -4071,7 +4138,7 @@ namespace SDRLink
             if (want == monRigSilenced) return;
             monRigSilenced = want;
             Log.Write(want ? "Écoute du poste sur le PC : BF du poste à 0" : "Écoute du poste sur le PC : BF du poste rendue");
-            if (worker == null || rigAfSupported != 1 || divRigSilenced) return;
+            if (worker == null || rigAfSupported != 1 || divRigSilenced || scanRigSilenced) return;
             worker.SetAfGain(want || rigMuted ? 0 : trkRigVolume.Value);
         }
 
@@ -4282,7 +4349,7 @@ namespace SDRLink
             if (hdsdrWin)
             {
                 hdsdrMuted = m.Value;
-                if (!divHdsdrSilenced) try { ShowHdsdrVolume(AudioEndpoints.ProcessVolume(IsHdsdr, null)); } catch { }   // diversité : -60 dB mis par SDRLink
+                if (!divHdsdrSilenced && !scanHdsdrSilenced) try { ShowHdsdrVolume(AudioEndpoints.ProcessVolume(IsHdsdr, null)); } catch { }   // diversité : -60 dB mis par SDRLink
             }
             else hdsdrMuted = false;
             if (!hdsdrRunning) hdsdrMutedByUs = false;
@@ -4413,8 +4480,8 @@ namespace SDRLink
             esdrWin = m.HasValue;
             if (esdrWin)
             {
-                if (!divEsdrSilenced && !(colibriMsg && esdrPids.Count == 0)) esdrMuted = m.Value;   // 1.73 : ColibrinanoLink seul à Mute partagé = état lu par message, pas dans le mélangeur ; diversité : la coupure dans le mélangeur est celle de SDRLink
-                try { ShowEsdrVolume(AudioEndpoints.ProcessVolume(IsExpertSdr, null)); } catch { }
+                if (!divEsdrSilenced && !scanEsdrSilenced && !(colibriMsg && esdrPids.Count == 0)) esdrMuted = m.Value;   // 1.73 : ColibrinanoLink seul à Mute partagé = état lu par message, pas dans le mélangeur ; diversité : la coupure dans le mélangeur est celle de SDRLink
+                if (!scanEsdrSilenced) try { ShowEsdrVolume(AudioEndpoints.ProcessVolume(IsExpertSdr, null)); } catch { }   // scan sur la voix : -60 dB mis par SDRLink
             }
             else if (esdrPids.Count > 0)
             {
@@ -4433,8 +4500,8 @@ namespace SDRLink
             if (esdrTci.Connected)
             {
                 bool? m = esdrTci.Mute;
-                if (m.HasValue && !divEsdrSilenced) esdrMuted = m.Value;
-                ShowEsdrVolume(esdrTci.VolumePercent);
+                if (m.HasValue && !divEsdrSilenced && !scanEsdrSilenced) esdrMuted = m.Value;
+                if (!scanEsdrSilenced) ShowEsdrVolume(esdrTci.VolumePercent);
             }
             UpdateEsdrControls();
         }

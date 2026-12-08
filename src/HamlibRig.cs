@@ -10,7 +10,7 @@ namespace SDRLink
 {
     // Hamlib : dialogue avec rigctld (serveur réseau de Hamlib, port 4532 par défaut), protocole texte d'une ligne
     // par commande : f / F (fréquence), m / M (mode), t / T (PTT), l AF / L AF (volume, de 0 à 1).
-    public class HamlibRig : IRig, IRigBandwidth
+    public class HamlibRig : IRig, IRigBandwidth, IRigMoni
     {
         readonly string host;
         readonly int port;
@@ -191,6 +191,15 @@ namespace SDRLink
             if (afUnsupported) return;
             Command("L AF " + (Math.Max(0, Math.Min(100, percent)) / 100.0).ToString("0.000", CultureInfo.InvariantCulture), 0);
         }
+
+        // MONI (1.74) : fonction MON de Hamlib (« u MON » / « U MON 0|1 »), -1 si le poste ne la connaît pas.
+        public int ReadMoni()
+        {
+            string[] a = Command("u MON", 1);
+            return a == null ? -1 : a[0] == "1" ? 1 : a[0] == "0" ? 0 : -1;
+        }
+
+        public void SetMoni(bool on) { Command("U MON " + (on ? "1" : "0"), 0); }
 
         public void SetFreq(long freqHz) { lastHz = freqHz; Command("F " + freqHz.ToString(CultureInfo.InvariantCulture), 0); }
 

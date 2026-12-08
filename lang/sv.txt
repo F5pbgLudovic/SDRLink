@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Tysta rigg u
 rig	rigg
 FreeDV auto off	FreeDV auto avstängt
  (FreeDV 3, under development)	 (FreeDV 3, under utveckling)
+Voice detection	Röstdetektering
 Translation	Översättning
 FreeDV: end of speech, back to normal audio	FreeDV: slut på talet, tillbaka till vanligt ljud
 sound card to choose	ljudkort att välja
 Mute the TRX while hearing the rig on the PC	Mute TX när transceivern hörs på datorn
 While the rig is heard on the PC, the rig's AF gain is set to 0	Medan transceivern hörs på datorn är dess LF-förstärkning 0
 The rig's AF gain is no longer cut while hearing it on the PC	Transceiverns LF-förstärkning stängs inte längre av när den hörs på datorn
+Turn the rig's Monitor off while hearing the rig on the PC	Stäng av monitorn (MONI) när radion lyssnas på i datorn
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Medan radion lyssnas på i datorn är dess MONI avstängd (sedan som förut)
+The rig's MONI is no longer touched while hearing it on the PC	Radions MONI-knapp ändras inte längre vid lyssning i datorn
 Rig sound card…	Riggens ljudkort…
 Transceiver TCI port…	Riggens TCI-port…
 Transceiver TCI port	Riggens TCI-port
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skanning pausad på {0}: signa
 Back one step: {0}	Ett steg tillbaka: {0}
 Voice command unavailable: {0}	Röststyrning inte tillgänglig: {0}
 Voice command: "{0}"	Röstkommando: ”{0}”
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Röstdetektering: SDRLink kan bara lyssna på ljudet från ColibrinanoLink i Windows 11; detekteringen lyssnar på en annan mottagning
+off	av
+The scan, muted, only stops on a voice in the chosen language.	Sökningen stannar, utan ljud, bara på en röst på det valda språket.
+Engines, tried in order (quota reached: the next one takes over):	Motorer, provas i tur och ordning (kvoten slut: nästa tar över):
+Translation key	Nyckel från Översättning
+no key: Translation > Settings	ingen nyckel: Översättning > Inställningar
+free key saved	gratis nyckel sparad
+no key	ingen nyckel
+no limit, no Internet	utan gräns, utan internet
+downloading	laddas ned
+142 MB model to download	modell på 142 MB att ladda ned
+Google Gemini key (the Translation one)…	Google Gemini-nyckel (den från Översättning)…
+Free Groq key…	Gratis Groq-nyckel…
+Offline Whisper model: downloaded	Offline Whisper-modell: nedladdad
+Offline Whisper model: downloading…	Offline Whisper-modell: laddas ned…
+Download the offline Whisper model (142 MB)…	Ladda ned offline Whisper-modellen (142 MB)…
+Voice detection off	Röstdetektering av
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Ladda ned offline Whisper-modellen nu (142 MB, bara en gång)? Den fungerar utan internet och utan gräns.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Röstdetektering: ingen motor redo (Gemini-nyckel, Groq-nyckel eller offline Whisper-modell: högerklicka på Avsök > Röstdetektering)
+Free Groq key	Gratis Groq-nyckel
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper känner igen språket när Googles gratiskvot är slut. Gratis nyckel (Groq-konto): console.groq.com/keys. Den sparas krypterad för ditt Windows-konto.
+Groq key saved	Groq-nyckel sparad
+Groq key cleared	Groq-nyckel raderad
+Offline Whisper model downloaded and checked: voice detection works without Internet	Offline Whisper-modell nedladdad och kontrollerad: röstdetekteringen fungerar utan internet
+On: stop only on a voice in {0}, muted while scanning	På: stopp bara på en röst på {0}, ljudet av under sökningen
+Language: {0}	Språk: {0}
+Voice detection: language {0}	Röstdetektering: språk {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Röstdetektering: sökningen stannar bara på en röst på {0}, ljudet av under sökningen
+Scan: listening to {0} ({1}?)	Avsök: lyssnar på {0} ({1}?)
+Scan: which language on {0}?	Avsök: vilket språk på {0}?
+Voice detection: no engine available ({0})	Röstdetektering: ingen motor tillgänglig ({0})
+{0} voice on {1} ({2})	röst på {0} på {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Ladda ned Whisper-modellen ”base” (142 MB, bara en gång) från huggingface.co?\n\nDen sparas i:\n{0}
+Whisper model: {0} / 142 MB	Whisper-modell: {0} / 142 MB
+Whisper model not downloaded: {0}	Whisper-modellen inte nedladdad: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Högerklick: WebSDR:ns brusspärr i FM (tar bort bruset mellan sändningarna)
 0: open (squelch off)	0: öppen (brusspärr av)
 10: the most demanding	10: den strängaste
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Ersätta profilen ”{0}” m
 The profile "{0}" already exists.	Profilen ”{0}” finns redan.
 Delete the profile "{0}"?	Ta bort profilen ”{0}”?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Överhoppat område nr {0}: ange två frekvenser i kHz (t.ex. 7097 och 7103).
+Offline Whisper	Offline Whisper
+unexpected SHA-256: file refused	oväntad SHA-256: filen avvisad
+cancelled	avbrutet
+detector missing from this build	detektorn saknas i den här versionen
+Whisper model not downloaded	Whisper-modellen inte nedladdad
+unreadable Whisper model	oläsbar Whisper-modell
+model not downloaded	modellen inte nedladdad
+daily quota reached	dagskvoten slut
+free quota reached	gratiskvoten slut
+key refused	nyckeln avvisad
+no answer (Internet?)	inget svar (internet?)
+no engine checked	ingen motor markerad
+incomplete file ({0} bytes)	ofullständig fil ({0} byte)
 SSTV: unsupported mode (VIS {0})	SSTV: läget stöds inte (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signal återfunnen, rad {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — början saknas, mottagning fångad mitt i

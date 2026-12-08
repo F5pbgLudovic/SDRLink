@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	TRX dempen o
 rig	transceiver
 FreeDV auto off	FreeDV auto uitgeschakeld
  (FreeDV 3, under development)	 (FreeDV 3, in ontwikkeling)
+Voice detection	Stemdetectie
 Translation	Vertaling
 FreeDV: end of speech, back to normal audio	FreeDV: einde van de spraak, terug naar normaal geluid
 sound card to choose	geluidskaart nog te kiezen
 Mute the TRX while hearing the rig on the PC	Mute TX wanneer de transceiver op de pc wordt beluisterd
 While the rig is heard on the PC, the rig's AF gain is set to 0	Terwijl de transceiver op de pc wordt beluisterd, staat zijn LF-versterking op 0
 The rig's AF gain is no longer cut while hearing it on the PC	De LF-versterking van de transceiver wordt niet meer uitgeschakeld bij luisteren op de pc
+Turn the rig's Monitor off while hearing the rig on the PC	Monitor (MONI) uitschakelen tijdens het beluisteren van de transceiver op de pc
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Tijdens het beluisteren van de transceiver op de pc staat zijn MONI uit (daarna weer zoals voorheen)
+The rig's MONI is no longer touched while hearing it on the PC	De MONI-toets van de transceiver wordt niet meer aangeraakt bij het beluisteren op de pc
 Rig sound card…	Geluidskaart van de transceiver…
 Transceiver TCI port…	TCI-poort van de transceiver…
 Transceiver TCI port	TCI-poort van de transceiver
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scan gepauzeerd op {0}: signaa
 Back one step: {0}	Eén stap terug: {0}
 Voice command unavailable: {0}	Spraakbesturing niet beschikbaar: {0}
 Voice command: "{0}"	Spraakcommando: „{0}”
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Stemdetectie: SDRLink kan het geluid van ColibrinanoLink alleen onder Windows 11 beluisteren; de detectie luistert naar een andere ontvangst
+off	uit
+The scan, muted, only stops on a voice in the chosen language.	De scan stopt, zonder geluid, alleen bij een stem in de gekozen taal.
+Engines, tried in order (quota reached: the next one takes over):	Herkenners, op volgorde geprobeerd (quotum bereikt: de volgende neemt over):
+Translation key	Sleutel van Vertaling
+no key: Translation > Settings	geen sleutel: Vertaling > Instellingen
+free key saved	gratis sleutel opgeslagen
+no key	geen sleutel
+no limit, no Internet	zonder limiet, zonder internet
+downloading	bezig met downloaden
+142 MB model to download	model van 142 MB te downloaden
+Google Gemini key (the Translation one)…	Google Gemini-sleutel (die van Vertaling)…
+Free Groq key…	Gratis Groq-sleutel…
+Offline Whisper model: downloaded	Offline Whisper-model: gedownload
+Offline Whisper model: downloading…	Offline Whisper-model: bezig met downloaden…
+Download the offline Whisper model (142 MB)…	Offline Whisper-model downloaden (142 MB)…
+Voice detection off	Stemdetectie uit
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Het offline Whisper-model nu downloaden (142 MB, eenmalig)? Het werkt zonder internet en zonder limiet.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Stemdetectie: geen herkenner klaar (Gemini-sleutel, Groq-sleutel of offline Whisper-model: rechtsklik op Scannen > Stemdetectie)
+Free Groq key	Gratis Groq-sleutel
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper herkent de taal wanneer het gratis quotum van Google bereikt is. Gratis sleutel (Groq-account): console.groq.com/keys. Hij wordt versleuteld opgeslagen voor uw Windows-account.
+Groq key saved	Groq-sleutel opgeslagen
+Groq key cleared	Groq-sleutel gewist
+Offline Whisper model downloaded and checked: voice detection works without Internet	Offline Whisper-model gedownload en gecontroleerd: stemdetectie werkt zonder internet
+On: stop only on a voice in {0}, muted while scanning	Aan: alleen stoppen bij een stem in het {0}, geen geluid tijdens het scannen
+Language: {0}	Taal: {0}
+Voice detection: language {0}	Stemdetectie: taal {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Stemdetectie: de scan stopt alleen bij een stem in het {0}, geen geluid tijdens het scannen
+Scan: listening to {0} ({1}?)	Scannen: luistert naar {0} ({1}?)
+Scan: which language on {0}?	Scannen: welke taal op {0}?
+Voice detection: no engine available ({0})	Stemdetectie: geen herkenner beschikbaar ({0})
+{0} voice on {1} ({2})	stem in het {0} op {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Het Whisper-model "base" (142 MB, eenmalig) downloaden van huggingface.co?\n\nHet wordt opgeslagen in:\n{0}
+Whisper model: {0} / 142 MB	Whisper-model: {0} / 142 MB
+Whisper model not downloaded: {0}	Whisper-model niet gedownload: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Rechtsklik: squelch van de WebSDR in FM (onderdrukt de ruis tussen de uitzendingen)
 0: open (squelch off)	0: open (squelch uit)
 10: the most demanding	10: het strengst
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Profiel "{0}" vervangen door 
 The profile "{0}" already exists.	Het profiel "{0}" bestaat al.
 Delete the profile "{0}"?	Profiel "{0}" verwijderen?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Overgeslagen bereik nr. {0}: geef twee frequenties in kHz op (bijv. 7097 en 7103).
+Offline Whisper	Offline Whisper
+unexpected SHA-256: file refused	onverwachte SHA-256: bestand geweigerd
+cancelled	geannuleerd
+detector missing from this build	herkenner ontbreekt in deze versie
+Whisper model not downloaded	Whisper-model niet gedownload
+unreadable Whisper model	Whisper-model onleesbaar
+model not downloaded	model niet gedownload
+daily quota reached	dagquotum bereikt
+free quota reached	gratis quotum bereikt
+key refused	sleutel geweigerd
+no answer (Internet?)	geen antwoord (internet?)
+no engine checked	geen herkenner aangevinkt
+incomplete file ({0} bytes)	onvolledig bestand ({0} bytes)
 SSTV: unsupported mode (VIS {0})	SSTV: mode niet ondersteund (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signaal teruggevonden, regel {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — begin ontbreekt, ontvangst halverwege opgepikt

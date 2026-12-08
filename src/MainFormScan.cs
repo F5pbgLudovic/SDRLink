@@ -118,6 +118,8 @@ namespace SDRLink
                                               : Lang.T("Commande vocale du scan coupée", "Scan voice command off"));
             };
             m.Items.Add(voice);
+            m.Items.Add(new ToolStripSeparator());
+            m.Items.Add(LangMenu());
         }
 
         ToolStripMenuItem ProfileItem(ScanProfile p, bool resume)
@@ -169,7 +171,8 @@ namespace SDRLink
                     + (scanRun.Mode != "" ? ", " + scanRun.Mode : "")
                     + (scanRun.Skips.Count > 0 ? ", sans " + string.Join(", ", scanRun.Skips.ConvertAll(z => Memory.KHz(z[0]) + "-" + Memory.KHz(z[1]) + " kHz").ToArray()) : "")
                     : scanMems.Count + " mémoire(s)")
-                + ", " + scanDwellMs + " ms" + (scanRun.PauseSec > 0 ? ", pause sur signal " + scanRun.PauseSec + " s dès S/N " + scanRun.SnrDb + " dB" : "") + ")");
+                + ", " + scanDwellMs + " ms" + (settings.ScanLangOn ? ", détection sur la voix (" + ScanLangCode + ") dès S/N " + scanRun.SnrDb + " dB"
+                    : scanRun.PauseSec > 0 ? ", pause sur signal " + scanRun.PauseSec + " s dès S/N " + scanRun.SnrDb + " dB" : "") + ")");
             snrPollMs = Math.Max(40, Math.Min(160, scanDwellMs / 3));   // lecture du S/N : 3 fois par durée de fréquence au moins
             snrSettleMs = Math.Min(400, scanDwellMs * 2 / 5);          // début de chaque fréquence ignoré (le son arrive après le réglage)
             VoiceStart();
@@ -177,7 +180,8 @@ namespace SDRLink
             ScanTune();
             scanTimer.Interval = scanDwellMs;
             scanTimer.Start();
-            if (scanRun.PauseSec > 0) SnrStart();
+            if (scanRun.PauseSec > 0 || LangScan) SnrStart();
+            LangScanChanged();   // détection sur la voix (1.74) : son coupé, prélèvement du son
             UpdateScanButton();
         }
 
@@ -259,10 +263,12 @@ namespace SDRLink
             scanning = false;
             scanTimer.Stop();
             SnrStop();
+            LangStop();
             Log.Write("Scan : arrêt" + (reason != null ? " (" + reason + ")" : ""));
             ShowStatus(reason != null ? Lang.F("Scan arrêté : {0}", "Scan stopped: {0}", reason) : Lang.T("Scan arrêté", "Scan stopped"));
             // La commande vocale reste à l'écoute 5 minutes : « start » doit pouvoir reprendre le scan.
             if (voice != null && voice.Active) { voiceIdle.Stop(); voiceIdle.Start(); }
+            LangScanChanged();
             UpdateScanButton();
         }
 
@@ -364,7 +370,15 @@ namespace SDRLink
 
         async void SnrPoll()
         {
-            if (!scanning || scanRun == null || scanRun.PauseSec <= 0) { snrTimer.Stop(); return; }
+            if (!scanning || scanRun == null || (scanRun.PauseSec <= 0 && !LangScan)) { snrTimer.Stop(); return; }
+            if (LangScan && LangTick()) return;   // écoute d'une fréquence en cours : pas de lecture du S/N
+            if (LangScan && scanSrc != 0)
+            {
+                // Réception écoutée autre que le WebSDR (1.74) : S/N mesuré par SDRLink sur le son capturé.
+                SnrMeter sm = scanSnr;
+                if (sm != null) OnSnr(sm.Db);
+                return;
+            }
             if (snrBusy || web == null || web.CoreWebView2 == null) return;
             snrBusy = true;
             string v;
@@ -374,7 +388,28 @@ namespace SDRLink
             snrBusy = false;
             double snr;
             if (v == null || !double.TryParse(v.Trim('"'), NumberStyles.Float, CultureInfo.InvariantCulture, out snr)) return;
-            if (scanning && scanRun.PauseSec > 0) OnSnr(snr);
+            if (scanning && (scanRun.PauseSec > 0 || LangScan)) OnSnr(snr);
+        }
+
+        // Signal repéré : le scan s'arrête et revient de « Pas en arrière » (le son arrive après le réglage) ; renvoie la
+        // fréquence où le signal a été vu.
+        string HoldOnSignal()
+        {
+            scanTimer.Stop();
+            holdFromHz = scanHz; holdFromIdx = scanIndex;   // fréquence où le signal a été repéré : le scan reprendra après elle
+            string seen = scanWhat;
+            // Le signal mesuré vient en fait de la fréquence précédente (le son arrive après le réglage) : retour d'un pas.
+            // Sauf sur la première fréquence du scan : il n'y a pas de fréquence précédente (7040 renvoyait à 7200).
+            if (scanFirst) { }
+            // « Pas en arrière » de Conf scan (0 = aucun recul, 1 à 99 ; PhoneSDRLink 1.33).
+            else if (settings.ScanType == 0)
+            {
+                long f = scanHz;
+                for (int i = 0; i < scanRun.Back; i++) { long g = scanRun.PrevFreq(f); if (g < 0 || g > f) break; f = g; }   // sans repasser par la fin de la plage
+                if (f != scanHz) { scanHz = f; ScanTune(); }
+            }
+            else if (scanMems.Count > 1 && scanRun.Back > 0) { int n = scanMems.Count; scanIndex = ((scanIndex - scanRun.Back) % n + n) % n; ScanTune(); }
+            return seen;
         }
 
         void OnSnr(double snr)
@@ -382,21 +417,10 @@ namespace SDRLink
             DateTime now = DateTime.UtcNow;
             if (!scanHolding)
             {
+                if (LangScan && langPhase != 0) return;
                 if ((now - scanTuneAt).TotalMilliseconds < snrSettleMs || snr < scanRun.SnrDb) return;
-                scanTimer.Stop();
-                holdFromHz = scanHz; holdFromIdx = scanIndex;   // fréquence où le signal a été repéré : le scan reprendra après elle
-                string seen = scanWhat;
-                // Le signal mesuré vient en fait de la fréquence précédente (le son arrive après le réglage) : retour d'un pas.
-                // Sauf sur la première fréquence du scan : il n'y a pas de fréquence précédente (7040 renvoyait à 7200).
-                if (scanFirst) { }
-                // « Pas en arrière » de Conf scan (0 = aucun recul, 1 à 99 ; PhoneSDRLink 1.33).
-                else if (settings.ScanType == 0)
-                {
-                    long f = scanHz;
-                    for (int i = 0; i < scanRun.Back; i++) { long g = scanRun.PrevFreq(f); if (g < 0 || g > f) break; f = g; }   // sans repasser par la fin de la plage
-                    if (f != scanHz) { scanHz = f; ScanTune(); }
-                }
-                else if (scanMems.Count > 1 && scanRun.Back > 0) { int n = scanMems.Count; scanIndex = ((scanIndex - scanRun.Back) % n + n) % n; ScanTune(); }
+                string seen = HoldOnSignal();
+                if (LangScan) { LangListen(seen, snr); return; }   // détection sur la voix (1.74) : écoute de la langue au lieu de la pause
                 scanHolding = true;
                 holdStart = now;
                 holdShownSec = -1;
@@ -555,6 +579,7 @@ namespace SDRLink
 
         void CloseScan()
         {
+            closingDownload = true;   // téléchargement du modèle Whisper en cours : abandonné
             StopScan(null);
             voiceIdle.Stop();
             if (voice != null) { voice.Dispose(); voice = null; }

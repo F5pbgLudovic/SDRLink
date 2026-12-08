@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	TRX nutildym
 rig	stotis
 FreeDV auto off	FreeDV auto išjungtas
  (FreeDV 3, under development)	 (FreeDV 3, kuriama)
+Voice detection	Balso atpažinimas
 Translation	Vertimas
 FreeDV: end of speech, back to normal audio	FreeDV: kalbos pabaiga, grįžtama prie įprasto garso
 sound card to choose	reikia pasirinkti garso plokštę
 Mute the TRX while hearing the rig on the PC	Mute TX, kai siųstuvas-imtuvas klausomas kompiuteryje
 While the rig is heard on the PC, the rig's AF gain is set to 0	Kol siųstuvas-imtuvas klausomas kompiuteryje, jo ŽD stiprinimas yra 0
 The rig's AF gain is no longer cut while hearing it on the PC	Siųstuvo-imtuvo ŽD stiprinimas klausantis kompiuteryje nebeišjungiamas
+Turn the rig's Monitor off while hearing the rig on the PC	Išjungti monitorių (MONI), kai stotis klausoma kompiuteryje
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Kol stotis klausoma kompiuteryje, jos MONI išjungtas (paskui kaip anksčiau)
+The rig's MONI is no longer touched while hearing it on the PC	Stoties MONI mygtukas klausantis kompiuteryje nebekeičiamas
 Rig sound card…	Stoties garso plokštė…
 Transceiver TCI port…	Stoties TCI prievadas…
 Transceiver TCI port	Stoties TCI prievadas
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Skenavimas pristabdytas ties {
 Back one step: {0}	Vienas žingsnis atgal: {0}
 Voice command unavailable: {0}	Balso komanda negalima: {0}
 Voice command: "{0}"	Balso komanda: „{0}“
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Balso atpažinimas: SDRLink gali klausytis ColibrinanoLink garso tik Windows 11; aptikimas klausosi kito priėmimo
+off	išjungta
+The scan, muted, only stops on a voice in the chosen language.	Skenavimas be garso sustoja tik ties balsu pasirinkta kalba.
+Engines, tried in order (quota reached: the next one takes over):	Atpažintuvai, bandomi iš eilės (pasiekta kvota: perima kitas):
+Translation key	Vertimas raktas
+no key: Translation > Settings	nėra rakto: Vertimas > Nustatymai
+free key saved	nemokamas raktas išsaugotas
+no key	nėra rakto
+no limit, no Internet	be apribojimų, be interneto
+downloading	atsisiunčiama
+142 MB model to download	142 MB modelis atsisiųsti
+Google Gemini key (the Translation one)…	Google Gemini raktas (iš Vertimas)…
+Free Groq key…	Nemokamas Groq raktas…
+Offline Whisper model: downloaded	Neprisijungus veikiantis Whisper modelis: atsisiųstas
+Offline Whisper model: downloading…	Neprisijungus veikiantis Whisper modelis: atsisiunčiama…
+Download the offline Whisper model (142 MB)…	Atsisiųsti neprisijungus veikiantį Whisper modelį (142 MB)…
+Voice detection off	Balso atpažinimas išjungtas
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Atsisiųsti neprisijungus veikiantį Whisper modelį dabar (142 MB, tik vieną kartą)? Jis veikia be interneto ir be apribojimų.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Balso atpažinimas: nėra paruošto atpažintuvo (Gemini raktas, Groq raktas arba neprisijungus veikiantis Whisper modelis: dešinysis spustelėjimas ant Skenuoti > Balso atpažinimas)
+Free Groq key	Nemokamas Groq raktas
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper atpažįsta kalbą, kai pasiekiama nemokama Google kvota. Nemokamas raktas (Groq paskyra): console.groq.com/keys. Jis išsaugomas užšifruotas jūsų Windows paskyrai.
+Groq key saved	Groq raktas išsaugotas
+Groq key cleared	Groq raktas ištrintas
+Offline Whisper model downloaded and checked: voice detection works without Internet	Neprisijungus veikiantis Whisper modelis atsisiųstas ir patikrintas: balso atpažinimas veikia be interneto
+On: stop only on a voice in {0}, muted while scanning	Įjungta: sustoti tik ties balsu kalba {0}, be garso skenuojant
+Language: {0}	Kalba: {0}
+Voice detection: language {0}	Balso atpažinimas: kalba {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Balso atpažinimas: skenavimas sustos tik ties balsu kalba {0}, be garso skenuojant
+Scan: listening to {0} ({1}?)	Skenuoti: klausomasi {0} ({1}?)
+Scan: which language on {0}?	Skenuoti: kokia kalba ties {0}?
+Voice detection: no engine available ({0})	Balso atpažinimas: nėra prieinamo atpažintuvo ({0})
+{0} voice on {1} ({2})	balsas kalba {0} ties {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Atsisiųsti Whisper modelį „base“ (142 MB, tik vieną kartą) iš huggingface.co?\n\nJis bus išsaugotas:\n{0}
+Whisper model: {0} / 142 MB	Whisper modelis: {0} / 142 MB
+Whisper model not downloaded: {0}	Whisper modelis neatsisiųstas: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Dešinysis spustelėjimas: WebSDR triukšmo slopintuvas FM režimu (nukerpa triukšmą tarp laidų)
 0: open (squelch off)	0: atidarytas (slopintuvas išjungtas)
 10: the most demanding	10: griežčiausias
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Pakeisti profilį „{0}“ r
 The profile "{0}" already exists.	Profilis „{0}“ jau yra.
 Delete the profile "{0}"?	Ištrinti profilį „{0}“?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Praleidžiamas ruožas Nr. {0}: įveskite du dažnius kHz (pvz., 7097 ir 7103).
+Offline Whisper	Neprisijungus veikiantis Whisper
+unexpected SHA-256: file refused	netikėtas SHA-256: failas atmestas
+cancelled	atšaukta
+detector missing from this build	šioje versijoje nėra atpažintuvo
+Whisper model not downloaded	Whisper modelis neatsisiųstas
+unreadable Whisper model	neperskaitomas Whisper modelis
+model not downloaded	modelis neatsisiųstas
+daily quota reached	dienos kvota pasiekta
+free quota reached	nemokama kvota pasiekta
+key refused	raktas atmestas
+no answer (Internet?)	nėra atsakymo (internetas?)
+no engine checked	nepažymėtas nė vienas atpažintuvas
+incomplete file ({0} bytes)	nepilnas failas ({0} baitų)
 SSTV: unsupported mode (VIS {0})	SSTV: nepalaikomas režimas (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — signalas vėl rastas, eilutė {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — trūksta pradžios, priėmimas pradėtas viduryje

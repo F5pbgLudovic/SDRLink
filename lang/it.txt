@@ -374,12 +374,16 @@ Mute TRX released: the rig will get its volume back after diversity	Muto RTX tol
 rig	apparato
 FreeDV auto off	FreeDV auto disattivato
  (FreeDV 3, under development)	 (FreeDV 3, in sviluppo)
+Voice detection	Rilevamento della voce
 Translation	Traduzione
 FreeDV: end of speech, back to normal audio	FreeDV: fine della voce, ritorno all'audio normale
 sound card to choose	scheda audio da scegliere
 Mute the TRX while hearing the rig on the PC	Mute TX durante l'ascolto del ricetrasmettitore sul PC
 While the rig is heard on the PC, the rig's AF gain is set to 0	Durante l'ascolto sul PC, il guadagno BF del ricetrasmettitore è a 0
 The rig's AF gain is no longer cut while hearing it on the PC	Il guadagno BF del ricetrasmettitore non viene più azzerato durante l'ascolto sul PC
+Turn the rig's Monitor off while hearing the rig on the PC	Disattivare il Monitor (MONI) durante l'ascolto del ricetrasmettitore sul PC
+While the rig is heard on the PC, the rig's MONI is off (then put back as before)	Durante l'ascolto del ricetrasmettitore sul PC, il suo MONI è spento (poi rimesso come prima)
+The rig's MONI is no longer touched while hearing it on the PC	Il tasto MONI del ricetrasmettitore non viene più toccato durante l'ascolto sul PC
 Rig sound card…	Scheda audio dell'apparato…
 Transceiver TCI port…	Porta TCI dell'RTX…
 Transceiver TCI port	Porta TCI dell'RTX
@@ -833,6 +837,41 @@ Scan paused on {0}: signal {1} dB, resumes in {2}	Scansione in pausa su {0}: seg
 Back one step: {0}	Indietro di un passo: {0}
 Voice command unavailable: {0}	Comando vocale non disponibile: {0}
 Voice command: "{0}"	Comando vocale: «{0}»
+Voice detection: SDRLink can only listen to ColibrinanoLink's sound on Windows 11; detection listens to another reception	Rilevamento della voce: SDRLink può ascoltare l'audio di ColibrinanoLink solo con Windows 11; il rilevamento ascolta un'altra ricezione
+off	disattivato
+The scan, muted, only stops on a voice in the chosen language.	La scansione, muta, si ferma solo su una voce nella lingua scelta.
+Engines, tried in order (quota reached: the next one takes over):	Motori, provati in ordine (quota raggiunta: il successivo subentra):
+Translation key	Chiave di Traduzione
+no key: Translation > Settings	nessuna chiave: Traduzione > Impostazioni
+free key saved	chiave gratuita salvata
+no key	nessuna chiave
+no limit, no Internet	senza limiti, senza Internet
+downloading	download in corso
+142 MB model to download	modello da 142 MB da scaricare
+Google Gemini key (the Translation one)…	Chiave Google Gemini (quella di Traduzione)…
+Free Groq key…	Chiave Groq gratuita…
+Offline Whisper model: downloaded	Modello Whisper offline: scaricato
+Offline Whisper model: downloading…	Modello Whisper offline: download in corso…
+Download the offline Whisper model (142 MB)…	Scarica il modello Whisper offline (142 MB)…
+Voice detection off	Rilevamento della voce disattivato
+Download the offline Whisper model now (142 MB, only once)? It works without Internet and without limit.	Scaricare ora il modello Whisper offline (142 MB, una sola volta)? Funziona senza Internet e senza limiti.
+Voice detection: no engine ready (Gemini key, Groq key or offline Whisper model: right-click Scan > Voice detection)	Rilevamento della voce: nessun motore pronto (chiave Gemini, chiave Groq o modello Whisper offline: clic destro su Scansione > Rilevamento della voce)
+Free Groq key	Chiave Groq gratuita
+Groq Whisper recognizes the language when the Google free quota is reached. Free key (Groq account): console.groq.com/keys. It is saved encrypted for your Windows account.	Groq Whisper riconosce la lingua quando la quota gratuita di Google è raggiunta. Chiave gratuita (account Groq): console.groq.com/keys. Viene salvata cifrata per il tuo account Windows.
+Groq key saved	Chiave Groq salvata
+Groq key cleared	Chiave Groq cancellata
+Offline Whisper model downloaded and checked: voice detection works without Internet	Modello Whisper offline scaricato e verificato: il rilevamento della voce funziona senza Internet
+On: stop only on a voice in {0}, muted while scanning	Attivo: arresto solo su una voce in {0}, audio muto durante la scansione
+Language: {0}	Lingua: {0}
+Voice detection: language {0}	Rilevamento della voce: lingua {0}
+Voice detection: the scan will only stop on a voice in {0}, muted while scanning	Rilevamento della voce: la scansione si fermerà solo su una voce in {0}, audio muto durante la scansione
+Scan: listening to {0} ({1}?)	Scansione: ascolto di {0} ({1}?)
+Scan: which language on {0}?	Scansione: quale lingua su {0}?
+Voice detection: no engine available ({0})	Rilevamento della voce: nessun motore disponibile ({0})
+{0} voice on {1} ({2})	voce in {0} su {1} ({2})
+Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Scaricare il modello Whisper «base» (142 MB, una sola volta) da huggingface.co?\n\nVerrà salvato in:\n{0}
+Whisper model: {0} / 142 MB	Modello Whisper: {0} / 142 MB
+Whisper model not downloaded: {0}	Modello Whisper non scaricato: {0}
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clic destro: squelch del WebSDR in FM (taglia il fruscio tra i passaggi)
 0: open (squelch off)	0: aperto (squelch spento)
 10: the most demanding	10: il più esigente
@@ -1036,6 +1075,19 @@ Replace the profile "{0}" with the settings shown?	Sostituire il profilo «{0}»
 The profile "{0}" already exists.	Il profilo «{0}» esiste già.
 Delete the profile "{0}"?	Eliminare il profilo «{0}»?
 Skipped range no. {0}: enter two frequencies in kHz (e.g. 7097 and 7103).	Intervallo escluso n. {0}: indicare due frequenze in kHz (ad es. 7097 e 7103).
+Offline Whisper	Whisper offline
+unexpected SHA-256: file refused	SHA-256 inatteso: file rifiutato
+cancelled	annullato
+detector missing from this build	rilevatore assente in questa versione
+Whisper model not downloaded	Modello Whisper non scaricato
+unreadable Whisper model	modello Whisper illeggibile
+model not downloaded	modello non scaricato
+daily quota reached	quota giornaliera raggiunta
+free quota reached	quota gratuita raggiunta
+key refused	chiave rifiutata
+no answer (Internet?)	nessuna risposta (Internet?)
+no engine checked	nessun motore selezionato
+incomplete file ({0} bytes)	file incompleto ({0} byte)
 SSTV: unsupported mode (VIS {0})	SSTV: modo non supportato (VIS {0})
 SSTV: {0} — signal found again, line {1}	SSTV: {0} — segnale ritrovato, riga {1}
 SSTV: {0} ({1}×{2}) — start missing, picked up in progress	SSTV: {0} ({1}×{2}) — manca l'inizio, ricezione presa a metà
