@@ -397,6 +397,9 @@ Mute ExpertSDR	ExpertSDR némítás
 ExpertSDR volume:	ExpertSDR hangerő:
 ExpertSDR TCI port	ExpertSDR TCI-portja
 TCI server port (ExpertSDR, Options > TCI):	TCI-kiszolgáló portja (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Első indítás: a számítógép helyzetének keresése…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Első indítás: a WebSDR-jegyzékek nem érhetők el, a keresés a következő indításkor megismétlődik.
+To sort	Rendezendő
 Add memory	Memória hozzáadása
 ; preamp cannot be set on this rig / interface	; az előerősítő ezen a rádión / interfészen nem állítható
 ; power cannot be set on this rig / interface	; a teljesítmény ezen a rádión / interfészen nem állítható
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	„{0}” hozzáadva a(z) „{1}” listához.
 This page is not in "{0}".	Ez az oldal nem szerepel a(z) „{0}” listában.
 Remove "{0}" from "{1}"?	Eltávolítja a(z) „{0}” elemet a(z) „{1}” listából?
+First start: looking for WebSDRs within {0} km of {1}…	Első indítás: WebSDR-ek keresése {1} {0} km-es körzetében…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR {1} km-en belül hozzáadva a(z) „{2}” kedvenclistához.
 Unexpected error, written to the log: {0}	Váratlan hiba, a naplóba írva: {0}
 Memory "{0}" added to "{1}".	A(z) „{0}” memória hozzáadva ide: „{1}”.
 Memory "{0}": {1} kHz	Memória: „{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Keresés a címtár
 Please select a receiver in the list first.	Először válasszon ki egy vevőt a listában.
 Please check the receivers to add first.	Előbb jelölje be a hozzáadandó vevőket.
 Add to favorites	Hozzáadás a kedvencekhez
+SDRLink: your position	SDRLink: az Ön helyzete
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Első indítás: az SDRLink megkeresi a közelében lévő WebSDR-eket (1500 km-en belül), és a „Rendezendő” kedvenclistába teszi őket.\n\nA számítógép helyzete nem ismert (a Windows helymeghatározása ki van kapcsolva). Írja be a lokátorát (például JN18du) vagy a koordinátáit (például 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Nem felismerhető: írjon be lokátort (JN18du) vagy „szélesség, hosszúság” értéket
 typed position: {0}	beírt helyzet: {0}
 computer: {0}	számítógép: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} vevő látható, {1} bejelölve, {2} már kedvencként elrejtve   —   források: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} kedvenc hozzáadva a(z) „{1}” listához. Átnevezheti őket a „Kedvencek kezelése…” menüpontban.
+Recognised: {0}	Felismerve: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nincs wfview itt: {0}:{1} (a wfview-ban: Settings > External Control, jelölje be az „Enable RigCtld” lehetőséget, port {1}).

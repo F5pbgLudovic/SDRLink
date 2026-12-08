@@ -397,6 +397,9 @@ Mute ExpertSDR	Mykistä ExpertSDR
 ExpertSDR volume:	ExpertSDR:n äänenvoimakkuus:
 ExpertSDR TCI port	ExpertSDR:n TCI-portti
 TCI server port (ExpertSDR, Options > TCI):	TCI-palvelimen portti (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Ensimmäinen käynnistys: tietokoneen sijaintia haetaan…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Ensimmäinen käynnistys: WebSDR-hakemistoihin ei saada yhteyttä, haku tehdään uudelleen seuraavalla käynnistyskerralla.
+To sort	Lajiteltavat
 Add memory	Lisää muisti
 ; preamp cannot be set on this rig / interface	; esivahvistinta ei voi ohjata tällä radiolla / liitännällä
 ; power cannot be set on this rig / interface	; tehoa ei voi ohjata tällä radiolla / liitännällä
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	”{0}” lisätty luetteloon ”{1}”.
 This page is not in "{0}".	Tämä sivu ei ole luettelossa ”{0}”.
 Remove "{0}" from "{1}"?	Poistetaanko ”{0}” luettelosta ”{1}”?
+First start: looking for WebSDRs within {0} km of {1}…	Ensimmäinen käynnistys: haetaan WebSDR-vastaanottimia {0} km:n säteeltä paikasta {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR-vastaanotinta {1} km:n säteeltä lisätty suosikkiluetteloon ”{2}”.
 Unexpected error, written to the log: {0}	Odottamaton virhe, kirjattu lokiin: {0}
 Memory "{0}" added to "{1}".	Muisti ”{0}” lisätty luetteloon ”{1}”.
 Memory "{0}": {1} kHz	Muisti ”{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Haetaan hakemistois
 Please select a receiver in the list first.	Valitse ensin vastaanotin luettelosta.
 Please check the receivers to add first.	Merkitse ensin lisättävät vastaanottimet.
 Add to favorites	Lisää suosikkeihin
+SDRLink: your position	SDRLink: sijaintisi
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Ensimmäinen käynnistys: SDRLink hakee lähelläsi olevat WebSDR-vastaanottimet (enintään 1500 km) ja tallentaa ne suosikkiluetteloon ”Lajiteltavat”.\n\nTietokoneen sijaintia ei tiedetä (Windowsin sijaintipalvelu on pois päältä). Kirjoita lokaattorisi (esimerkiksi JN18du) tai koordinaattisi (esimerkiksi 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Ei tunnistettu: kirjoita lokaattori (JN18du) tai ”leveys, pituus”
 typed position: {0}	kirjoitettu sijainti: {0}
 computer: {0}	tietokone: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} vastaanotin(ta) näkyvissä, {1} merkitty, {2} jo suosikeissa piilotettu   —   lähteet: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} suosikki(a) lisätty luetteloon ”{1}”. Voit nimetä ne uudelleen kohdassa ”Hallitse suosikkeja…”.
+Recognised: {0}	Tunnistettu: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Ei wfviewiä osoitteessa {0}:{1} (wfview: Settings > External Control, valitse ”Enable RigCtld”, portti {1}).

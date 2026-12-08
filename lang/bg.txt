@@ -397,6 +397,9 @@ Mute ExpertSDR	Без звук ExpertSDR
 ExpertSDR volume:	Сила на звука ExpertSDR:
 ExpertSDR TCI port	TCI порт на ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Порт на TCI сървъра (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Първо стартиране: търсене на местоположението на компютъра…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Първо стартиране: директориите на WebSDR са недостъпни, търсенето ще бъде повторено при следващото стартиране.
+To sort	За сортиране
 Add memory	Добавяне на памет
 ; preamp cannot be set on this rig / interface	; предусилвателят не може да се задава на този трансивър / интерфейс
 ; power cannot be set on this rig / interface	; мощността не може да се задава на този трансивър / интерфейс
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	„{0}“ е добавен в „{1}“.
 This page is not in "{0}".	Тази страница не е в „{0}“.
 Remove "{0}" from "{1}"?	Да се премахне ли „{0}“ от „{1}“?
+First start: looking for WebSDRs within {0} km of {1}…	Първо стартиране: търсене на WebSDR до {0} km от {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR до {1} km добавени в списъка с любими „{2}“.
 Unexpected error, written to the log: {0}	Неочаквана грешка, записана в дневника: {0}
 Memory "{0}" added to "{1}".	Паметта „{0}“ е добавена към „{1}“.
 Memory "{0}": {1} kHz	Памет „{0}“: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Търсене в �
 Please select a receiver in the list first.	Първо изберете приемник от списъка.
 Please check the receivers to add first.	Първо отметнете приемниците за добавяне.
 Add to favorites	Добавяне в предпочитани
+SDRLink: your position	SDRLink: вашето местоположение
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Първо стартиране: SDRLink ще потърси WebSDR близо до вас (до 1500 km) и ще ги постави в списъка с любими „За сортиране“.\n\nМестоположението на компютъра не е известно (местоположението в Windows е изключено). Въведете своя локатор (например JN18du) или координатите си (например 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Не е разпознато: въведете локатор (JN18du) или „ширина, дължина“
 typed position: {0}	въведено местоположение: {0}
 computer: {0}	компютър: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Показани приемници: {0}, отметнати: {1}, скрити (вече в предпочитани) – {2}   —   източници: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Добавени записи в „{1}“: {0}. Можете да ги преименувате в „Управление на предпочитани…“.
+Recognised: {0}	Разпознато: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Няма wfview на {0}:{1} (в wfview: Settings > External Control, отметнете „Enable RigCtld“, порт {1}).

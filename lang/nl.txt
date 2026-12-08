@@ -397,6 +397,9 @@ Mute ExpertSDR	ExpertSDR dempen
 ExpertSDR volume:	ExpertSDR-volume:
 ExpertSDR TCI port	TCI-poort van ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Poort van de TCI-server (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Eerste start: positie van de computer wordt gezocht…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Eerste start: de WebSDR-overzichten zijn niet bereikbaar, het zoeken wordt bij de volgende start herhaald.
+To sort	Te sorteren
 Add memory	Geheugen toevoegen
 ; preamp cannot be set on this rig / interface	; de voorversterker kan op deze transceiver / interface niet worden bediend
 ; power cannot be set on this rig / interface	; het vermogen kan op deze transceiver / interface niet worden bediend
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	"{0}" toegevoegd aan "{1}".
 This page is not in "{0}".	Deze pagina staat niet in "{0}".
 Remove "{0}" from "{1}"?	"{0}" uit "{1}" verwijderen?
+First start: looking for WebSDRs within {0} km of {1}…	Eerste start: WebSDR's binnen {0} km van {1} worden gezocht…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR's binnen {1} km toegevoegd aan de favorietenlijst „{2}”.
 Unexpected error, written to the log: {0}	Onverwachte fout, in het logboek gezet: {0}
 Memory "{0}" added to "{1}".	Geheugen "{0}" toegevoegd aan "{1}".
 Memory "{0}": {1} kHz	Geheugen "{0}": {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Zoeken in overzicht
 Please select a receiver in the list first.	Selecteer eerst een ontvanger in de lijst.
 Please check the receivers to add first.	Vink eerst de ontvangers aan die je wilt toevoegen.
 Add to favorites	Toevoegen aan favorieten
+SDRLink: your position	SDRLink: uw positie
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Eerste start: SDRLink zoekt de WebSDR's bij u in de buurt (binnen 1500 km) en zet ze in de favorietenlijst „Te sorteren”.\n\nDe positie van de computer is onbekend (Windows-locatie staat uit). Typ uw locator (bijvoorbeeld JN18du) of uw coördinaten (bijvoorbeeld 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Niet herkend: typ een locator (JN18du) of „breedte, lengte”
 typed position: {0}	getypte positie: {0}
 computer: {0}	computer: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} ontvanger(s) getoond, {1} aangevinkt, {2} al in favorieten verborgen   —   bronnen: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favoriet(en) toegevoegd aan "{1}". Je kunt ze hernoemen via "Favorieten beheren…".
+Recognised: {0}	Herkend: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Geen wfview op {0}:{1} (in wfview: Settings > External Control, vink "Enable RigCtld" aan, poort {1}).

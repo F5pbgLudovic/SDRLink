@@ -397,6 +397,9 @@ Mute ExpertSDR	Mut ExpertSDR
 ExpertSDR volume:	Volum ExpertSDR:
 ExpertSDR TCI port	Portul TCI al ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Portul serverului TCI (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Prima pornire: se caută poziția calculatorului…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Prima pornire: directoarele WebSDR nu sunt accesibile, căutarea va fi refăcută la următoarea pornire.
+To sort	De sortat
 Add memory	Adaugă memorie
 ; preamp cannot be set on this rig / interface	; preamplificatorul nu poate fi comandat pe această stație / interfață
 ; power cannot be set on this rig / interface	; puterea nu poate fi comandată pe această stație / interfață
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	„{0}” adăugat în „{1}”.
 This page is not in "{0}".	Această pagină nu este în „{0}”.
 Remove "{0}" from "{1}"?	Eliminați „{0}” din „{1}”?
+First start: looking for WebSDRs within {0} km of {1}…	Prima pornire: se caută WebSDR pe o rază de {0} km de {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR pe o rază de {1} km adăugate în lista de favorite „{2}”.
 Unexpected error, written to the log: {0}	Eroare neașteptată, notată în jurnal: {0}
 Memory "{0}" added to "{1}".	Memoria „{0}” a fost adăugată la „{1}”.
 Memory "{0}": {1} kHz	Memoria „{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Căutare în direct
 Please select a receiver in the list first.	Selectați mai întâi un receptor din listă.
 Please check the receivers to add first.	Bifați mai întâi receptoarele de adăugat.
 Add to favorites	Adăugare la favorite
+SDRLink: your position	SDRLink: poziția dvs.
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Prima pornire: SDRLink va căuta WebSDR-urile din apropiere (pe o rază de 1500 km) și le va pune în lista de favorite „De sortat”.\n\nPoziția calculatorului nu este cunoscută (localizarea Windows este dezactivată). Tastați locatorul dvs. (de exemplu JN18du) sau coordonatele (de exemplu 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Nerecunoscut: tastați un locator (JN18du) sau „latitudine, longitudine”
 typed position: {0}	poziție tastată: {0}
 computer: {0}	computer: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} receptor(i) afișat(i), {1} bifat(i), {2} deja în favorite ascuns(e)   —   surse: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favorit(e) adăugat(e) în „{1}”. Le puteți redenumi în „Gestionare favorite…”.
+Recognised: {0}	Recunoscut: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Niciun wfview la {0}:{1} (în wfview: Settings > External Control, bifați „Enable RigCtld”, port {1}).

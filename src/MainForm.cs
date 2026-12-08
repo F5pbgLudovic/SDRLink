@@ -4191,7 +4191,7 @@ namespace SDRLink
                 bool? r = SetExpertSdrMute(mute);
                 if (!r.HasValue) return;
                 esdrMuted = esdrMutedByUs = r.Value;
-                Log.Write((esdrMuted ? "Son coupé : " : "Son rétabli : ") + EsdrName + (esdrWin ? " (mélangeur Windows)" : " (TCI)"));
+                Log.Write((esdrMuted ? "Son coupé : " : "Son rétabli : ") + EsdrName + (colibriMsg && esdrPids.Count == 0 ? " (message Windows)" : esdrWin ? " (mélangeur Windows)" : " (TCI)"));
             }
             else SetHdsdrMute(mute);
         }
@@ -4363,7 +4363,9 @@ namespace SDRLink
             shownEsdrName = n;
         }
 
-        bool EsdrAvailable { get { return esdrWin || (esdrTci != null && esdrTci.Connected); } }
+        bool EsdrAvailable { get { return esdrWin || (esdrTci != null && esdrTci.Connected) || colibriMsg; } }
+        // Volume : mélangeur de Windows ou TCI seulement (ColibrinanoLink en mode exclusif : Mute seul).
+        bool EsdrVolumeAvailable { get { return esdrWin || (esdrTci != null && esdrTci.Connected); } }
 
         // Toutes les 3 secondes : processus ExpertSDR et HDSDR en cours, relevés en un seul passage.
         // Essais seulement : SDRLINK_TEST_ESDR = nom exact du faux ExpertSDR ; tout autre ExpertSDR ou HDSDR est alors ignoré
@@ -4402,7 +4404,7 @@ namespace SDRLink
             if (!esdrRunning)
             {
                 if (esdrTci != null) { esdrTci.Dispose(); esdrTci = null; }
-                esdrWin = esdrMuted = esdrMutedByUs = esdrUnreachableShown = false;
+                esdrWin = esdrMuted = esdrMutedByUs = esdrUnreachableShown = colibriMsg = false;
                 UpdateEsdrControls();
                 return;
             }
@@ -4411,7 +4413,7 @@ namespace SDRLink
             esdrWin = m.HasValue;
             if (esdrWin)
             {
-                if (!divEsdrSilenced) esdrMuted = m.Value;   // diversité : la coupure dans le mélangeur est celle de SDRLink
+                if (!divEsdrSilenced && !(colibriMsg && esdrPids.Count == 0)) esdrMuted = m.Value;   // 1.73 : ColibrinanoLink seul à Mute partagé = état lu par message, pas dans le mélangeur ; diversité : la coupure dans le mélangeur est celle de SDRLink
                 try { ShowEsdrVolume(AudioEndpoints.ProcessVolume(IsExpertSdr, null)); } catch { }
             }
             else if (esdrPids.Count > 0)
@@ -4419,12 +4421,14 @@ namespace SDRLink
                 ConnectExpertSdrTci();
                 RefreshExpertSdr();
             }
+            if (colibriPids.Count > 0) PollColibriMute(); else colibriMsg = false;
             UpdateEsdrControls();
         }
 
         // Chaque seconde : état annoncé par ExpertSDR sur la liaison TCI (réglages faits dans ExpertSDR compris).
         void RefreshExpertSdr()
         {
+            if (esdrRunning && colibriPids.Count > 0) { PollColibriMute(); if (esdrWin || esdrTci == null) { UpdateEsdrControls(); return; } }
             if (!esdrRunning || esdrWin || esdrTci == null) return;
             if (esdrTci.Connected)
             {
@@ -4509,7 +4513,7 @@ namespace SDRLink
         {
             if (shownEsdrName != EsdrName) RenameEsdrControls();
             UpdateAudioRow();
-            bool avail = EsdrAvailable;
+            bool avail = EsdrVolumeAvailable;
             trkEsdrVolume.Enabled = avail;
             lblEsdrVolume.Text = avail ? trkEsdrVolume.Value + " %" : "—";
             UpdateMuteButtons();
@@ -4526,7 +4530,7 @@ namespace SDRLink
         void OnEsdrVolumeChanged()
         {
             UpdateDiversityGains();
-            lblEsdrVolume.Text = EsdrAvailable ? trkEsdrVolume.Value + " %" : "—";
+            lblEsdrVolume.Text = EsdrVolumeAvailable ? trkEsdrVolume.Value + " %" : "—";
             if (esdrVolumeLoading || divEsdrByVolume) return;
             if (esdrWin) { try { AudioEndpoints.ProcessVolume(IsExpertSdr, trkEsdrVolume.Value); } catch { } }
             else if (esdrTci != null && esdrTci.Connected) esdrTci.SetVolumePercent(trkEsdrVolume.Value);
@@ -4560,7 +4564,7 @@ namespace SDRLink
             }
             esdrMuted = r.Value;
             esdrMutedByUs = esdrMuted;
-            Log.Write((esdrMuted ? "Son coupé : " : "Son rétabli : ") + EsdrName + (esdrWin ? " (mélangeur Windows)" : " (TCI)"));
+            Log.Write((esdrMuted ? "Son coupé : " : "Son rétabli : ") + EsdrName + (colibriMsg && esdrPids.Count == 0 ? " (message Windows)" : esdrWin ? " (mélangeur Windows)" : " (TCI)"));
             UpdateEsdrControls();
         }
 
@@ -4568,9 +4572,12 @@ namespace SDRLink
         bool? SetExpertSdrMute(bool mute)
         {
             if (divEsdrSilenced) return mute;   // diversité : ExpertSDR reste coupé, seule son oreille change
+            // 1.73 : ColibrinanoLink 1.39 et suivants coupés par leur propre touche Mute (aussi en mode exclusif).
+            bool colibri = colibriMsg && SetColibriMute(mute);
+            if (colibri && esdrPids.Count == 0) return mute;
             if (esdrWin)
             {
-                try { bool? r = AudioEndpoints.ProcessMute(IsExpertSdr, mute); if (r.HasValue) return r; }
+                try { bool? r = AudioEndpoints.ProcessMute(colibri ? (Predicate<int>)IsExpertSdrOnly : IsExpertSdr, mute); if (r.HasValue) return r; }
                 catch (Exception ex) { Log.Write("ExpertSDR, coupure du son : " + ex.Message); }
             }
             if (esdrTci != null && esdrTci.Connected) { esdrTci.SetMute(mute); return mute; }
@@ -4741,29 +4748,91 @@ namespace SDRLink
             settings.Save();
         }
 
-        // Premier démarrage : recherche des WebSDR pour remplir les favoris, si Internet répond. Faite une seule fois ;
-        // sans connexion, elle est retentée au démarrage suivant.
+        // Premier démarrage (1.73) : étape obligatoire. Position de l'ordinateur (localisation de Windows), sinon locator ou
+        // coordonnées demandés sans possibilité de passer ; puis, sans autre question, les WebSDR à moins de 1500 km sont
+        // ajoutés à la dernière liste de favoris, renommée « À trier ». Sans Internet (ou si aucun annuaire ne répond),
+        // la recherche est refaite au démarrage suivant (la position tapée est gardée).
+        public const double FirstRunRadiusKm = 1500;
+        bool firstRunBusy;
+        // Essais seulement : SDRLINK_TEST_NOGEO=1 fait comme si la position de l'ordinateur était inconnue.
+        static readonly bool testNoGeo = Environment.GetEnvironmentVariable("SDRLINK_TEST_NOGEO") == "1";
+
         void FirstRunSearch()
         {
-            if (settings.FirstSearchDone) return;
+            if (settings.FirstSearchDone || firstRunBusy) return;
+            firstRunBusy = true;
+            double plat, plon;
+            bool typed = GeoPosition.Parse(settings.SearchPosition, out plat, out plon);
+            if (!typed) ShowStatus(Lang.T("Premier démarrage : recherche de la position de l'ordinateur…", "First start: looking for the computer's position…"));
             System.Threading.Thread t = new System.Threading.Thread(delegate()
             {
-                bool online = InternetAvailable();
-                try
-                {
-                    BeginInvoke((Action)delegate
-                    {
-                        if (!online) { Log.Write("Premier démarrage : pas de connexion Internet, recherche des WebSDR reportée"); return; }
-                        settings.FirstSearchDone = true;
-                        settings.Save();
-                        Log.Write("Premier démarrage : recherche des WebSDR");
-                        SearchWebSdrs();
-                    });
-                }
+                double lat = plat, lon = plon;
+                bool pc = !typed && !testNoGeo && GeoPosition.FromWindows(10000, out lat, out lon);
+                try { BeginInvoke((Action)delegate { FirstRunPosition(typed || pc, lat, lon, pc); }); }
                 catch (InvalidOperationException) { }   // fenêtre fermée entre-temps
             });
             t.IsBackground = true;
             t.Start();
+        }
+
+        void FirstRunPosition(bool known, double lat, double lon, bool fromPc)
+        {
+            if (!known)
+            {
+                string pos = FirstRunPositionDialog.Ask(this);
+                if (pos == null) { firstRunBusy = false; return; }   // SDRLink se ferme
+                GeoPosition.Parse(pos, out lat, out lon);
+                settings.SearchPosition = pos;
+                settings.Save();
+            }
+            string loc = GeoPosition.ToLocator(lat, lon);
+            Log.Write("Premier démarrage : position " + loc + (fromPc ? " (ordinateur)" : " (tapée)"));
+            ShowStatus(Lang.F("Premier démarrage : recherche des WebSDR à moins de {0} km de {1}…", "First start: looking for WebSDRs within {0} km of {1}…", FirstRunRadiusKm, loc));
+            System.Threading.Thread t = new System.Threading.Thread(delegate()
+            {
+                List<string> report = new List<string>();
+                List<FoundSdr> found = InternetAvailable() ? WebSdrFinder.LoadAll(report) : null;
+                try { BeginInvoke((Action)delegate { FirstRunAdd(found, report, lat, lon, loc); }); }
+                catch (InvalidOperationException) { }
+            });
+            t.IsBackground = true;
+            t.Start();
+        }
+
+        void FirstRunAdd(List<FoundSdr> found, List<string> report, double lat, double lon, string loc)
+        {
+            firstRunBusy = false;
+            if (found == null || found.Count == 0)
+            {
+                Log.Write("Premier démarrage : " + (found == null ? "pas de connexion Internet" : "aucun annuaire n'a répondu (" + string.Join(", ", report.ToArray()) + ")") + ", recherche des WebSDR reportée");
+                ShowStatus(Lang.T("Premier démarrage : pas de connexion aux annuaires de WebSDR, la recherche sera refaite au prochain démarrage.",
+                                  "First start: the WebSDR directories cannot be reached, the search will be done again at the next start."));
+                return;
+            }
+            // Dernière liste existante ; si elle contient déjà des favoris (réinitialisation partielle), une nouvelle liste.
+            int list = Favorite.ListCount - 1;
+            if (settings.Favorites.Exists(delegate(Favorite f) { return f.List == list; }) && Favorite.ListCount < Favorite.MaxLists)
+                list = Favorite.ListCount++;
+            settings.ListNames[list] = Lang.T("À trier", "To sort");
+            WebSdrFinder.SetDistances(found, lat, lon);
+            found.Sort(delegate(FoundSdr a, FoundSdr b) { return a.DistanceKm.CompareTo(b.DistanceKm); });
+            int n = 0;
+            foreach (FoundSdr s in found)
+            {
+                if (s.DistanceKm > FirstRunRadiusKm) break;
+                if (settings.Favorites.Exists(delegate(Favorite f) { return f.Matches(s.Url); })) continue;
+                settings.Favorites.Add(new Favorite(WebSdrFinder.FavoriteName(s), s.Url) { List = list });
+                n++;
+            }
+            settings.FirstSearchDone = true;
+            if (n > 0) settings.CurrentList = list;
+            RefillUrlCombo();
+            if (web.CoreWebView2 != null) OnPageChanged(web.CoreWebView2.Source);
+            SaveUiToSettings();
+            settings.Save();
+            Log.Write("Premier démarrage : " + n + " WebSDR à moins de " + FirstRunRadiusKm + " km de " + loc + " ajoutés à la liste " + (list + 1) + " (" + string.Join(", ", report.ToArray()) + ")");
+            ShowStatus(Lang.F("{0} WebSDR à moins de {1} km ajoutés à la liste de favoris « {2} ».", "{0} WebSDRs within {1} km added to the \"{2}\" favorites list.",
+                n, FirstRunRadiusKm, FavoritesDialog.ListLabel(settings.ListNames, list)));
         }
 
         static bool InternetAvailable()

@@ -120,24 +120,123 @@ namespace SDRLink
         }
 
         // ColibrinanoLink : fenêtre « ColibrinanoLinkWnd » du processus, texte « famille largeur » (dwData 'SDBW').
+        // 1.73 : envoyé en arrière-plan, une seule fois par réglage. Avant, une réponse en plus de 0,5 s (ColibrinanoLink 1.35 à 1.38
+        // enregistraient alors leurs réglages, ~2 s) faisait renvoyer le message toutes les 3 s : ColibrinanoLink figé en boucle.
         bool SendColibriBw(int pid, string k, int hz)
         {
             IntPtr h = BwFindWindow(pid, "ColibrinanoLinkWnd");
             if (h == IntPtr.Zero) return false;
-            byte[] b = Encoding.ASCII.GetBytes(k + " " + hz);
-            IntPtr mem = Marshal.AllocHGlobal(b.Length);
+            IntPtr me = Handle;
+            string name = ModeKeyName(k);
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                byte[] b = Encoding.ASCII.GetBytes(k + " " + hz);
+                IntPtr mem = Marshal.AllocHGlobal(b.Length);
+                try
+                {
+                    Marshal.Copy(b, 0, mem, b.Length);
+                    CopyData cd = new CopyData { dwData = (IntPtr)0x53444257, cbData = b.Length, lpData = mem };
+                    IntPtr r;
+                    IntPtr ok = SendMessageTimeout(h, 0x004A, me, ref cd, 0x0002, 10000, out r);   // WM_COPYDATA, SMTO_ABORTIFHUNG
+                    Log.Write("ColibrinanoLink : bande passante " + name + " " + hz + " Hz" + (ok == IntPtr.Zero ? " (pas de réponse en 10 s)"
+                        : r == IntPtr.Zero ? " (non prise : version antérieure à la 1.35 ou WFM)" : ""));
+                }
+                catch (Exception ex) { Log.Write("ColibrinanoLink : bande passante non envoyée (" + ex.Message + ")"); }
+                finally { Marshal.FreeHGlobal(mem); }
+            });
+            return true;
+        }
+
+        // 1.73 : Mute partagé avec ColibrinanoLink 1.39 (dwData 'SDMU', texte « 1 » couper, « 0 » rétablir, « ? » demander).
+        // Réponse : 1 son actif, 2 coupé, 0 = pas de réponse (version antérieure : SDRLink garde alors le mélangeur de Windows).
+        bool colibriMsg;   // au moins un ColibrinanoLink répond : sa touche Mute et celle de SDRLink ne font qu'une
+        // ColibrinanoLink qui ont déjà répondu une fois : une réponse manquée (ColibrinanoLink occupé) ne fait pas repasser
+        // Mute par le mélangeur de Windows (sinon le bouton revenait tout seul).
+        readonly HashSet<int> colibriMsgPids = new HashSet<int>();
+
+        // Envoi du message (n'importe quel fil : pas de propriété de la fenêtre utilisée). Réponse 1 ou 2, 0 = sans Mute partagé,
+        // -1 = pas de réponse à temps. ColibrinanoLink peut rester occupé plusieurs secondes (affichage) : jamais dans le fil de la fenêtre.
+        static int ColibriMute(int pid, char c, uint timeoutMs, IntPtr from)
+        {
+            IntPtr h = BwFindWindow(pid, "ColibrinanoLinkWnd");
+            if (h == IntPtr.Zero) return 0;
+            IntPtr mem = Marshal.AllocHGlobal(1);
             try
             {
-                Marshal.Copy(b, 0, mem, b.Length);
-                CopyData cd = new CopyData { dwData = (IntPtr)0x53444257, cbData = b.Length, lpData = mem };
+                Marshal.WriteByte(mem, (byte)c);
+                CopyData cd = new CopyData { dwData = (IntPtr)0x53444D55, cbData = 1, lpData = mem };
                 IntPtr r;
-                IntPtr ok = SendMessageTimeout(h, 0x004A, Handle, ref cd, 0x0002, 500, out r);   // WM_COPYDATA, SMTO_ABORTIFHUNG
-                if (ok == IntPtr.Zero) return false;
-                Log.Write("ColibrinanoLink : bande passante " + ModeKeyName(k) + " " + hz + " Hz" + (r == IntPtr.Zero ? " (non prise : version antérieure à la 1.35 ou WFM)" : ""));
-                return true;
+                if (SendMessageTimeout(h, 0x004A, from, ref cd, 0x0002, timeoutMs, out r) == IntPtr.Zero) return -1;
+                int v = (int)r;
+                return v == 1 || v == 2 ? v : 0;
             }
             finally { Marshal.FreeHGlobal(mem); }
         }
+
+        volatile bool colibriPollBusy;
+        int colibriClickSeq;            // numéro du dernier clic sur Mute : une lecture commencée avant un clic est ignorée
+        DateTime colibriClickUntil;     // après un clic, l'état lu n'est pas affiché tant que l'envoi n'est pas fini (5 s au plus)
+
+        // Chaque seconde : état du Mute de ColibrinanoLink (changé dans ColibrinanoLink aussi), lu en arrière-plan.
+        void PollColibriMute()
+        {
+            colibriMsgPids.IntersectWith(colibriPids.Keys);
+            colibriMsg = colibriMsgPids.Count > 0;
+            if (colibriPollBusy || colibriPids.Count == 0) return;
+            colibriPollBusy = true;
+            List<int> pids = new List<int>(colibriPids.Keys);
+            IntPtr me = Handle;
+            int seq = colibriClickSeq;
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                int[] res = new int[pids.Count];
+                for (int k = 0; k < pids.Count; k++) res[k] = ColibriMute(pids[k], '?', 3000, me);
+                try { BeginInvoke((Action)delegate { colibriPollBusy = false; ApplyColibriPoll(pids, res, seq); }); }
+                catch (InvalidOperationException) { colibriPollBusy = false; }   // fenêtre fermée
+            });
+        }
+
+        void ApplyColibriPoll(List<int> pids, int[] res, int seq)
+        {
+            bool answered = false, muted = false;
+            for (int k = 0; k < pids.Count; k++)
+            {
+                if (!colibriPids.ContainsKey(pids[k])) continue;
+                if (res[k] > 0) { answered = true; colibriMsgPids.Add(pids[k]); if (res[k] == 2) muted = true; }
+                else if (res[k] == 0) colibriMsgPids.Remove(pids[k]);   // répond, mais sans le Mute partagé (version antérieure à la 1.39)
+            }
+            bool was = colibriMsg;
+            colibriMsg = colibriMsgPids.Count > 0;
+            if (!answered || seq != colibriClickSeq || DateTime.UtcNow < colibriClickUntil) { if (was != colibriMsg) UpdateEsdrControls(); return; }
+            if (!was) Log.Write("ColibrinanoLink : Mute partagé (message Windows), son " + (muted ? "coupé" : "actif"));
+            else if (muted != colibriLastMuted) Log.Write("ColibrinanoLink : Mute " + (muted ? "coupé" : "rétabli") + " (vu dans ColibrinanoLink)");
+            colibriLastMuted = muted;
+            if (esdrPids.Count == 0 && !divEsdrSilenced) esdrMuted = muted;
+            UpdateEsdrControls();
+        }
+
+        bool colibriLastMuted;
+
+        // Coupe ou rétablit tous les ColibrinanoLink à Mute partagé, en arrière-plan ; vrai s'il y en a au moins un.
+        bool SetColibriMute(bool mute)
+        {
+            if (colibriMsgPids.Count == 0) return false;
+            List<int> pids = new List<int>(colibriMsgPids);
+            IntPtr me = Handle;
+            colibriClickSeq++;
+            colibriClickUntil = DateTime.UtcNow.AddSeconds(5);
+            colibriLastMuted = mute;
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                int late = 0;
+                foreach (int pid in pids) if (ColibriMute(pid, mute ? '1' : '0', 5000, me) < 0) late++;
+                try { BeginInvoke((Action)delegate { colibriClickUntil = DateTime.MinValue; if (late > 0) Log.Write("ColibrinanoLink : Mute non confirmé (pas de réponse en 5 s)"); }); }
+                catch (InvalidOperationException) { }
+            });
+            return true;
+        }
+
+        bool IsExpertSdrOnly(int pid) { return esdrPids.ContainsKey(pid); }
 
         static IntPtr BwFindWindow(int pid, string cls)
         {

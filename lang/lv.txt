@@ -397,6 +397,9 @@ Mute ExpertSDR	Klusināt ExpertSDR
 ExpertSDR volume:	ExpertSDR skaļums:
 ExpertSDR TCI port	ExpertSDR TCI ports
 TCI server port (ExpertSDR, Options > TCI):	TCI servera ports (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Pirmā palaišana: tiek meklēta datora atrašanās vieta…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Pirmā palaišana: WebSDR katalogi nav pieejami, meklēšana tiks atkārtota nākamajā palaišanā.
+To sort	Šķirošanai
 Add memory	Pievienot atmiņu
 ; preamp cannot be set on this rig / interface	; pirmspastiprinātāju šajā raiduztvērējā / saskarnē nevar vadīt
 ; power cannot be set on this rig / interface	; jaudu šajā raiduztvērējā / saskarnē nevar vadīt
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	"{0}" pievienots sarakstam "{1}".
 This page is not in "{0}".	Šīs lapas nav sarakstā "{0}".
 Remove "{0}" from "{1}"?	Vai noņemt "{0}" no "{1}"?
+First start: looking for WebSDRs within {0} km of {1}…	Pirmā palaišana: tiek meklēti WebSDR līdz {0} km no {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR līdz {1} km pievienoti izlases sarakstam “{2}”.
 Unexpected error, written to the log: {0}	Negaidīta kļūda, ierakstīta žurnālā: {0}
 Memory "{0}" added to "{1}".	Atmiņa “{0}” pievienota sarakstam “{1}”.
 Memory "{0}": {1} kHz	Atmiņa “{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Meklē katalogos (w
 Please select a receiver in the list first.	Vispirms sarakstā atlasiet uztvērēju.
 Please check the receivers to add first.	Vispirms atzīmējiet pievienojamos uztvērējus.
 Add to favorites	Pievienot izlasei
+SDRLink: your position	SDRLink: jūsu atrašanās vieta
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Pirmā palaišana: SDRLink atradīs jums tuvākos WebSDR (līdz 1500 km) un ievietos tos izlases sarakstā “Šķirošanai”.\n\nDatora atrašanās vieta nav zināma (Windows atrašanās vietas noteikšana ir izslēgta). Ierakstiet savu lokatoru (piemēram, JN18du) vai koordinātas (piemēram, 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Nav atpazīts: ierakstiet lokatoru (JN18du) vai “platums, garums”
 typed position: {0}	ievadītā atrašanās vieta: {0}
 computer: {0}	dators: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Parādīti uztvērēji: {0}, atzīmēti: {1}, paslēpti (jau izlasē) – {2}   —   avoti: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Sarakstam "{1}" pievienoti izlases vienumi: {0}. Tos var pārdēvēt sadaļā "Pārvaldīt izlasi…".
+Recognised: {0}	Atpazīts: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nav wfview uz {0}:{1} (wfview: Settings > External Control, atzīmējiet «Enable RigCtld», ports {1}).

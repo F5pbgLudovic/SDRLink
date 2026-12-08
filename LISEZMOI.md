@@ -340,7 +340,7 @@ Les doublons sont retirés. La liste s'affiche **triée par distance depuis votr
 - **Écouter la sélection** (ou double-clic) : ouvre le récepteur dans SDRLink pour l'essayer.
 - Cocher ceux qui intéressent, puis **Ajouter les cochés aux favoris** : SDRLink demande dans quelle liste les enregistrer. Ils se renomment ensuite dans « Gérer les favoris… ».
 
-**Premier démarrage** : la recherche s'ouvre d'elle-même, une seule fois, si Internet répond, pour remplir les favoris. Sans connexion, elle est retentée au démarrage suivant.
+**Premier démarrage** (depuis la 1.73) : étape obligatoire. SDRLink demande la position de l'ordinateur à Windows ; si elle n'est pas connue (localisation de Windows désactivée), une fenêtre demande le **locator** (JN18du) ou les **coordonnées** (48.85, 2.35), sans possibilité de passer. Puis, sans autre question, tous les WebSDR à **moins de 1500 km** sont ajoutés à la **dernière liste de favoris**, renommée **« À trier »**, qui s'affiche alors. Sans Internet, ou si aucun annuaire ne répond, la recherche est refaite au démarrage suivant (la position tapée est gardée).
 
 Il faut un accès Internet. Si un annuaire ne répond pas, les autres sont quand même affichés : le bas de la fenêtre indique le résultat de chaque source.
 
@@ -448,7 +448,7 @@ wfview est le logiciel libre de télécommande des postes Icom (et de quelques K
   - sinon (son sorti par le poste lui-même, MB1, ou par ASIO) par la commande **TCI** `mute` : il faut alors activer le serveur TCI dans ExpertSDR (Options > TCI). SDRLink garde une liaison TCI avec ExpertSDR tant qu'il tourne, même si le poste est relié autrement (HRD…) : une coupure ou un volume réglé dans ExpertSDR s'affiche aussi dans SDRLink. Un message l'explique si le serveur TCI ne répond pas.
   - **Clic droit** sur Mute ExpertSDR, ou sur « Volume WebSDR » : port du serveur TCI d'ExpertSDR (**40001** par défaut), à régler comme dans ExpertSDR. Tant qu'ExpertSDR ne répond pas, Mute et Volume ExpertSDR sont masqués et la barre d'état indique de passer par « Volume WebSDR ».
   - Si SDRLink a coupé ExpertSDR, le son est rétabli à la fermeture de SDRLink.
-  - **ColibrinanoLink** (depuis la 1.59) : quand il tourne sur le même PC, il est traité comme ExpertSDR : les boutons deviennent **Mute ColibrinanoLink** et **Volume ColibrinanoLink**, avec les mêmes actions (coupure, volume, ⇄, coupure en émission). Ils passent par le **mélangeur de volume de Windows** seulement (ColibrinanoLink n'a pas de serveur TCI) : si ColibrinanoLink est en **mode exclusif** (latence minimale), il n'est pas dans le mélangeur et les commandes restent masquées. Si ExpertSDR tourne en même temps, les boutons gardent le nom ExpertSDR et règlent les deux. ColibrinanoLink n'est pas proposé comme réception pour FreeDV ni pour la diversité (son par TCI d'ExpertSDR seulement).
+  - **ColibrinanoLink** (depuis la 1.59) : quand il tourne sur le même PC, il est traité comme ExpertSDR : les boutons deviennent **Mute ColibrinanoLink** et **Volume ColibrinanoLink**, avec les mêmes actions (coupure, volume, ⇄, coupure en émission). Le volume passe par le **mélangeur de volume de Windows** (ColibrinanoLink n'a pas de serveur TCI). Depuis la **1.73**, avec **ColibrinanoLink 1.39** ou suivant, **Mute ColibrinanoLink** et la touche **Mute** de ColibrinanoLink ne font qu'un (message Windows local) : couper dans l'un se voit dans l'autre, aussi en **mode exclusif** (latence minimale), où seul le volume reste indisponible. Avec un ColibrinanoLink plus ancien, Mute passe par le mélangeur et les commandes restent masquées en mode exclusif. Si ExpertSDR tourne en même temps, les boutons gardent le nom ExpertSDR et règlent les deux. ColibrinanoLink n'est pas proposé comme réception pour FreeDV ni pour la diversité (son par TCI d'ExpertSDR seulement).
 - **Mute HDSDR** : n'apparaît que lorsque le logiciel **HDSDR** tourne (sur le même PC), qu'il soit relié au poste par HRD, OmniRig ou autrement. Il coupe et rétablit le son de HDSDR dans le **mélangeur de volume de Windows**, sans toucher à HDSDR ni à sa liaison CAT, et sans port COM supplémentaire. ExpertSDR et HDSDR peuvent tourner en même temps : chacun a son Mute et son volume.
   - HDSDR doit jouer par le son de Windows (sortie MME ou WDM, réglage habituel). Si sa réception est arrêtée ou si son son sort par ASIO, Mute HDSDR reste gris, Volume HDSDR affiche « — » et un clic sur Mute HDSDR l'explique dans la barre d'état.
   - Une coupure ou un volume réglé dans le mélangeur de Windows s'affiche aussi dans SDRLink (relu toutes les 3 secondes).
@@ -1156,6 +1156,10 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.73**
+  - **Premier démarrage obligatoire** : position de l'ordinateur, sinon locator ou coordonnées demandés ; puis les WebSDR à moins de 1500 km sont ajoutés automatiquement à la dernière liste de favoris, renommée « À trier ».
+  - **Mute ColibrinanoLink** et la touche Mute de **ColibrinanoLink 1.39** ne font qu'un, dans les deux sens, aussi en mode exclusif.
+  - **Bande passante vers ColibrinanoLink** : envoyée une seule fois par réglage, sans attendre ColibrinanoLink (son spectre ne se fige plus).
 - **1.72**
   - **Bande passante** (liste BP) envoyée aussi, au plus proche, au **poste** (CAT direct Yaesu, Icom, Kenwood, Elecraft ; TCI ; Hamlib ; wfview), à **ExpertSDR** (TCI) et à **ColibrinanoLink 1.35** ; clic droit sur BP pour choisir. HDSDR : impossible (aucune commande extérieure). Jamais essayé sur un vrai poste.
 - **1.71**
@@ -1194,7 +1198,7 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 - **1.60**
   - **Émetteur commandé par TCI** : Mute TX et Volume TX règlent le volume du récepteur 1 de Thetis, qui agit aussi sur le son du VAC (Brick SDR écouté par le VAC1) ; avant, seul le Master AF changeait, sans effet sur le VAC.
 - **1.59**
-  - **ColibrinanoLink détecté comme ExpertSDR** : Mute ColibrinanoLink et Volume ColibrinanoLink, par le mélangeur de Windows (pas en mode exclusif).
+  - **ColibrinanoLink détecté comme ExpertSDR** : Mute ColibrinanoLink et Volume ColibrinanoLink, par le mélangeur de Windows (pas en mode exclusif ; Mute partagé avec ColibrinanoLink 1.39 depuis la 1.73).
 - **1.58**
   - **Look > Redimensionner en conservant les proportions** : la fenêtre garde le rapport de l'écran et tout son contenu (texte, boutons, page du WebSDR) suit sa taille, comme le plein écran en plus petit. Non coché au départ.
 - **1.57**

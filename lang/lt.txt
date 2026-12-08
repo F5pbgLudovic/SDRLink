@@ -397,6 +397,9 @@ Mute ExpertSDR	Nutildyti ExpertSDR
 ExpertSDR volume:	ExpertSDR garsumas:
 ExpertSDR TCI port	ExpertSDR TCI prievadas
 TCI server port (ExpertSDR, Options > TCI):	TCI serverio prievadas (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Pirmasis paleidimas: ieškoma kompiuterio vietos…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Pirmasis paleidimas: WebSDR katalogai nepasiekiami, paieška bus pakartota kito paleidimo metu.
+To sort	Rūšiuoti
 Add memory	Pridėti atmintį
 ; preamp cannot be set on this rig / interface	; išankstinio stiprintuvo šioje stotyje / sąsajoje valdyti negalima
 ; power cannot be set on this rig / interface	; galios šioje stotyje / sąsajoje valdyti negalima
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	„{0}“ įtrauktas į „{1}“.
 This page is not in "{0}".	Šio puslapio nėra sąraše „{0}“.
 Remove "{0}" from "{1}"?	Šalinti „{0}“ iš „{1}“?
+First start: looking for WebSDRs within {0} km of {1}…	Pirmasis paleidimas: ieškoma WebSDR iki {0} km nuo {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR iki {1} km pridėti į mėgstamųjų sąrašą „{2}“.
 Unexpected error, written to the log: {0}	Netikėta klaida, įrašyta į žurnalą: {0}
 Memory "{0}" added to "{1}".	Atmintis „{0}“ pridėta prie „{1}“.
 Memory "{0}": {1} kHz	Atmintis „{0}“: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Ieškoma kataloguos
 Please select a receiver in the list first.	Pirmiausia sąraše pasirinkite imtuvą.
 Please check the receivers to add first.	Pirmiausia pažymėkite norimus įtraukti imtuvus.
 Add to favorites	Įtraukti į parankinius
+SDRLink: your position	SDRLink: jūsų vieta
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Pirmasis paleidimas: SDRLink suras netoli jūsų esančius WebSDR (iki 1500 km) ir įrašys juos į mėgstamųjų sąrašą „Rūšiuoti“.\n\nKompiuterio vieta nežinoma (Windows vietos nustatymas išjungtas). Įveskite savo lokatorių (pavyzdžiui, JN18du) arba koordinates (pavyzdžiui, 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Neatpažinta: įveskite lokatorių (JN18du) arba „platuma, ilguma“
 typed position: {0}	įvesta vieta: {0}
 computer: {0}	kompiuteris: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Rodoma imtuvų: {0}, pažymėta: {1}, paslėpta (jau parankiniuose) – {2}   —   šaltiniai: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Į sąrašą „{1}“ įtraukta parankinių: {0}. Juos galite pervardyti lange „Tvarkyti parankinius…“.
+Recognised: {0}	Atpažinta: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nėra wfview adresu {0}:{1} (wfview: Settings > External Control, pažymėkite „Enable RigCtld“, prievadas {1}).

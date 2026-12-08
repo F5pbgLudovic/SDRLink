@@ -397,6 +397,9 @@ Mute ExpertSDR	Lydløs ExpertSDR
 ExpertSDR volume:	ExpertSDR-lydstyrke:
 ExpertSDR TCI port	TCI-port for ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	TCI-serverens port (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Første start: computerens position søges…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Første start: WebSDR-oversigterne kan ikke nås, søgningen gentages ved næste start.
+To sort	Til sortering
 Add memory	Tilføj hukommelse
 ; preamp cannot be set on this rig / interface	; forforstærkeren kan ikke styres på denne radio / grænseflade
 ; power cannot be set on this rig / interface	; effekten kan ikke styres på denne radio / grænseflade
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	”{0}” føjet til ”{1}”.
 This page is not in "{0}".	Denne side er ikke i ”{0}”.
 Remove "{0}" from "{1}"?	Fjern ”{0}” fra ”{1}”?
+First start: looking for WebSDRs within {0} km of {1}…	Første start: WebSDR inden for {0} km af {1} søges…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR inden for {1} km tilføjet til favoritlisten "{2}".
 Unexpected error, written to the log: {0}	Uventet fejl, skrevet i loggen: {0}
 Memory "{0}" added to "{1}".	Hukommelsen “{0}” tilføjet til “{1}”.
 Memory "{0}": {1} kHz	Hukommelse “{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Søger i kataloger 
 Please select a receiver in the list first.	Vælg først en modtager på listen.
 Please check the receivers to add first.	Afkryds først de modtagere, der skal tilføjes.
 Add to favorites	Føj til favoritter
+SDRLink: your position	SDRLink: din position
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Første start: SDRLink søger efter WebSDR nær dig (inden for 1500 km) og lægger dem i favoritlisten "Til sortering".\n\nComputerens position kendes ikke (Windows-placering er slået fra). Skriv din locator (for eksempel JN18du) eller dine koordinater (for eksempel 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Ikke genkendt: skriv en locator (JN18du) eller "breddegrad, længdegrad"
 typed position: {0}	indtastet position: {0}
 computer: {0}	computer: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} modtager(e) vist, {1} afkrydset, {2} allerede i favoritter skjult   —   kilder: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favorit(ter) føjet til ”{1}”. Du kan omdøbe dem i ”Administrér favoritter…”.
+Recognised: {0}	Genkendt: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Ingen wfview på {0}:{1} (i wfview: Settings > External Control, sæt flueben i »Enable RigCtld«, port {1}).

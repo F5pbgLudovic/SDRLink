@@ -397,6 +397,9 @@ Mute ExpertSDR	Σίγαση ExpertSDR
 ExpertSDR volume:	Ένταση ExpertSDR:
 ExpertSDR TCI port	Θύρα TCI του ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Θύρα διακομιστή TCI (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Πρώτη εκκίνηση: αναζήτηση της θέσης του υπολογιστή…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Πρώτη εκκίνηση: οι κατάλογοι WebSDR δεν είναι προσβάσιμοι, η αναζήτηση θα γίνει ξανά στην επόμενη εκκίνηση.
+To sort	Για ταξινόμηση
 Add memory	Προσθήκη μνήμης
 ; preamp cannot be set on this rig / interface	; ο προενισχυτής δεν μπορεί να ρυθμιστεί σε αυτόν τον πομποδέκτη / αυτή τη διεπαφή
 ; power cannot be set on this rig / interface	; η ισχύς δεν μπορεί να ρυθμιστεί σε αυτόν τον πομποδέκτη / αυτή τη διεπαφή
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	Το «{0}» προστέθηκε στο «{1}».
 This page is not in "{0}".	Αυτή η σελίδα δεν υπάρχει στο «{0}».
 Remove "{0}" from "{1}"?	Αφαίρεση του «{0}» από το «{1}»;
+First start: looking for WebSDRs within {0} km of {1}…	Πρώτη εκκίνηση: αναζήτηση WebSDR σε απόσταση έως {0} km από {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR έως {1} km προστέθηκαν στη λίστα αγαπημένων «{2}».
 Unexpected error, written to the log: {0}	Απρόσμενο σφάλμα, καταγράφηκε στο αρχείο καταγραφής: {0}
 Memory "{0}" added to "{1}".	Η μνήμη «{0}» προστέθηκε στο «{1}».
 Memory "{0}": {1} kHz	Μνήμη «{0}»: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Αναζήτηση 
 Please select a receiver in the list first.	Επιλέξτε πρώτα έναν δέκτη από τη λίστα.
 Please check the receivers to add first.	Επιλέξτε πρώτα τους δέκτες που θα προστεθούν.
 Add to favorites	Προσθήκη στα αγαπημένα
+SDRLink: your position	SDRLink: η θέση σας
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Πρώτη εκκίνηση: το SDRLink θα αναζητήσει τα WebSDR κοντά σας (έως 1500 km) και θα τα βάλει στη λίστα αγαπημένων «Για ταξινόμηση».\n\nΗ θέση του υπολογιστή δεν είναι γνωστή (η τοποθεσία των Windows είναι απενεργοποιημένη). Πληκτρολογήστε τον locator σας (για παράδειγμα JN18du) ή τις συντεταγμένες σας (για παράδειγμα 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Δεν αναγνωρίστηκε: πληκτρολογήστε locator (JN18du) ή «πλάτος, μήκος»
 typed position: {0}	θέση που πληκτρολογήθηκε: {0}
 computer: {0}	υπολογιστής: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} δέκτες εμφανίζονται, {1} σημειωμένοι, {2} ήδη στα αγαπημένα κρυμμένα   —   πηγές: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Προστέθηκαν {0} αγαπημένα στο «{1}». Μπορείτε να τα μετονομάσετε στη «Διαχείριση αγαπημένων…».
+Recognised: {0}	Αναγνωρίστηκε: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Δεν υπάρχει wfview στο {0}:{1} (στο wfview: Settings > External Control, επιλέξτε «Enable RigCtld», θύρα {1}).

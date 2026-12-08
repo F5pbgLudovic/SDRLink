@@ -397,6 +397,9 @@ Mute ExpertSDR	Utišaj ExpertSDR
 ExpertSDR volume:	Glasnoća ExpertSDR-a:
 ExpertSDR TCI port	TCI priključak ExpertSDR-a
 TCI server port (ExpertSDR, Options > TCI):	Priključak TCI poslužitelja (ExpertSDR, Options > TCI):
+First start: looking for the computer's position…	Prvo pokretanje: traži se položaj računala…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Prvo pokretanje: imenici WebSDR-a nisu dostupni, pretraga će se ponoviti pri sljedećem pokretanju.
+To sort	Za razvrstavanje
 Add memory	Dodaj memoriju
 ; preamp cannot be set on this rig / interface	; pretpojačalo se ne može postaviti na ovom uređaju / sučelju
 ; power cannot be set on this rig / interface	; snaga se ne može postaviti na ovom uređaju / sučelju
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	„{0}” dodano u „{1}”.
 This page is not in "{0}".	Ova stranica nije u „{0}”.
 Remove "{0}" from "{1}"?	Ukloniti „{0}” iz „{1}”?
+First start: looking for WebSDRs within {0} km of {1}…	Prvo pokretanje: traže se WebSDR-i do {0} km od {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR-a do {1} km dodano je na popis favorita „{2}”.
 Unexpected error, written to the log: {0}	Neočekivana pogreška, zapisana u dnevnik: {0}
 Memory "{0}" added to "{1}".	Memorija „{0}” dodana u „{1}”.
 Memory "{0}": {1} kHz	Memorija „{0}”: {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Pretraživanje imen
 Please select a receiver in the list first.	Najprije odaberite prijemnik na popisu.
 Please check the receivers to add first.	Najprije označite prijamnike koje želite dodati.
 Add to favorites	Dodaj u favorite
+SDRLink: your position	SDRLink: vaš položaj
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Prvo pokretanje: SDRLink će potražiti WebSDR-e u vašoj blizini (do 1500 km) i spremiti ih na popis favorita „Za razvrstavanje”.\n\nPoložaj računala nije poznat (lokacija u Windowsima je isključena). Upišite svoj lokator (na primjer JN18du) ili koordinate (na primjer 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Nije prepoznato: upišite lokator (JN18du) ili „širina, dužina”
 typed position: {0}	upisani položaj: {0}
 computer: {0}	računalo: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Prikazani prijemnici: {0}, označeni: {1}, skriveni (već u favoritima): {2}   —   izvori: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Dodani favoriti: {0} (popis „{1}”). Možete ih preimenovati u „Upravljaj favoritima…”.
+Recognised: {0}	Prepoznato: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nema wfviewa na {0}:{1} (u wfviewu: Settings > External Control, označite „Enable RigCtld“, port {1}).

@@ -397,6 +397,9 @@ Mute ExpertSDR	Mute ExpertSDR
 ExpertSDR volume:	Volume ExpertSDR :
 ExpertSDR TCI port	Port TCI d'ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	Port du serveur TCI (ExpertSDR, Options > TCI) :
+First start: looking for the computer's position…	Premier démarrage : recherche de la position de l'ordinateur…
+First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Premier démarrage : pas de connexion aux annuaires de WebSDR, la recherche sera refaite au prochain démarrage.
+To sort	À trier
 Add memory	Ajouter une mémoire
 ; preamp cannot be set on this rig / interface	 ; préampli non pilotable sur ce poste / cette interface
 ; power cannot be set on this rig / interface	 ; puissance non pilotable sur ce poste / cette interface
@@ -491,6 +494,8 @@ SDRLink cannot mute ExpertSDR: ExpertSDR does not play through Windows sound (au
 "{0}" added to "{1}".	« {0} » ajouté à « {1} ».
 This page is not in "{0}".	Cette page n'est pas dans « {0} ».
 Remove "{0}" from "{1}"?	Retirer « {0} » de « {1} » ?
+First start: looking for WebSDRs within {0} km of {1}…	Premier démarrage : recherche des WebSDR à moins de {0} km de {1}…
+{0} WebSDRs within {1} km added to the "{2}" favorites list.	{0} WebSDR à moins de {1} km ajoutés à la liste de favoris « {2} ».
 Unexpected error, written to the log: {0}	Erreur inattendue, notée dans le journal : {0}
 Memory "{0}" added to "{1}".	Mémoire « {0} » ajoutée à « {1} ».
 Memory "{0}": {1} kHz	Mémoire « {0} » : {1} kHz
@@ -1108,8 +1113,12 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Recherche dans les 
 Please select a receiver in the list first.	Sélectionnez d'abord un récepteur dans la liste.
 Please check the receivers to add first.	Cochez d'abord les récepteurs à ajouter.
 Add to favorites	Ajouter aux favoris
+SDRLink: your position	SDRLink : votre position
+First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Premier démarrage : SDRLink va chercher les WebSDR proches de chez vous (moins de 1500 km) et les ranger dans la liste de favoris « À trier ».\n\nLa position de l'ordinateur n'est pas connue (localisation de Windows désactivée). Tapez votre locator (par exemple JN18du) ou vos coordonnées (par exemple 48.85, 2.35).
+Not recognised: type a locator (JN18du) or "latitude, longitude"	Non reconnu : tapez un locator (JN18du) ou « latitude, longitude »
 typed position: {0}	position tapée : {0}
 computer: {0}	ordinateur : {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} récepteur(s) affiché(s), {1} coché(s), {2} déjà en favoris masqué(s)   —   sources : 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favori(s) ajouté(s) à « {1} ». Vous pouvez les renommer dans « Gérer les favoris… ».
+Recognised: {0}	Reconnu : {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Pas de wfview sur {0}:{1} (dans wfview : Settings > External Control, cocher « Enable RigCtld », port {1}).

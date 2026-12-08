@@ -341,7 +341,7 @@ Duplicates are removed. The list is shown **sorted by distance from your positio
 - **Listen to selection** (or double-click): opens the receiver in SDRLink to try it.
 - Tick the ones you are interested in, then **Add checked to favorites**: SDRLink asks which list to save them to. They can then be renamed in "Manage favorites…".
 
-**First start**: the search opens by itself, once only, if the Internet answers, to fill in the favorites. Without a connection, it is tried again at the next start.
+**First start** (since 1.73): a step that cannot be skipped. SDRLink asks Windows for the computer's position; if it is not known (Windows location turned off), a window asks for the **locator** (JN18du) or the **coordinates** (48.85, 2.35), with no way to skip it. Then, with no further question, every WebSDR **within 1500 km** is added to the **last favorites list**, renamed **"To sort"**, which is then shown. Without the Internet, or if no directory answers, the search is done again at the next start (the typed position is kept).
 
 Internet access is required. If a directory does not answer, the others are still shown: the bottom of the window shows the result for each source.
 
@@ -449,7 +449,7 @@ To the right of the WebSDR volume:
   - otherwise (audio coming out of the rig itself, MB1, or through ASIO) through the **TCI** `mute` command: you must then enable the TCI server in ExpertSDR (Options > TCI). SDRLink keeps a TCI link with ExpertSDR as long as it is running, even if the rig is connected some other way (HRD…): a mute or a volume set in ExpertSDR is also shown in SDRLink. A message explains this if the TCI server does not answer.
   - **Right-click** Mute ExpertSDR, or "WebSDR volume": ExpertSDR TCI server port (**40001** by default), to be set as in ExpertSDR. As long as ExpertSDR does not answer, Mute ExpertSDR and ExpertSDR volume are hidden and the status bar says to use "WebSDR volume".
   - If SDRLink muted ExpertSDR, the audio is restored when SDRLink closes.
-  - **ColibrinanoLink** (since 1.59): when it runs on the same PC, it is handled like ExpertSDR: the buttons become **Mute ColibrinanoLink** and **ColibrinanoLink volume**, with the same actions (mute, volume, ⇄, mute while transmitting). They only go through the **Windows volume mixer** (ColibrinanoLink has no TCI server): if ColibrinanoLink is in **exclusive mode** (minimum latency), it is not in the mixer and the controls stay hidden. If ExpertSDR runs at the same time, the buttons keep the ExpertSDR name and control both. ColibrinanoLink is not offered as a reception for FreeDV or diversity (ExpertSDR TCI audio only).
+  - **ColibrinanoLink** (since 1.59): when it runs on the same PC, it is handled like ExpertSDR: the buttons become **Mute ColibrinanoLink** and **ColibrinanoLink volume**, with the same actions (mute, volume, ⇄, mute while transmitting). The volume goes through the **Windows volume mixer** (ColibrinanoLink has no TCI server). Since **1.73**, with **ColibrinanoLink 1.39** or later, **Mute ColibrinanoLink** and ColibrinanoLink's own **Mute** key are one and the same (local Windows message): muting in one shows in the other, also in **exclusive mode** (minimum latency), where only the volume stays unavailable. With an older ColibrinanoLink, Mute goes through the mixer and the controls stay hidden in exclusive mode. If ExpertSDR runs at the same time, the buttons keep the ExpertSDR name and control both. ColibrinanoLink is not offered as a reception for FreeDV or diversity (ExpertSDR TCI audio only).
 - **Mute HDSDR**: only appears when the **HDSDR** software is running (on the same PC), whether it is connected to the rig through HRD, OmniRig or otherwise. It mutes and restores HDSDR's audio in the **Windows volume mixer**, without touching HDSDR or its CAT link, and without any extra COM port. ExpertSDR and HDSDR can run at the same time: each has its own Mute and volume.
   - HDSDR must play through Windows audio (MME or WDM output, the usual setting). If its reception is stopped or its audio goes out through ASIO, Mute HDSDR stays grey, HDSDR volume shows "—" and clicking Mute HDSDR explains this in the status bar.
   - A mute or a volume set in the Windows mixer is also shown in SDRLink (read again every 3 seconds).
@@ -1157,6 +1157,10 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.73**
+  - **First start cannot be skipped**: the computer's position, otherwise the locator or coordinates are asked; then the WebSDRs within 1500 km are added automatically to the last favorites list, renamed "To sort".
+  - **Mute ColibrinanoLink** and the Mute key of **ColibrinanoLink 1.39** are one and the same, both ways, also in exclusive mode.
+  - **Bandwidth to ColibrinanoLink**: sent once per setting, without waiting for ColibrinanoLink (its spectrum no longer freezes).
 - **1.72**
   - **Bandwidth** (BW list) also sent, as closely as possible, to the **rig** (direct CAT Yaesu, Icom, Kenwood, Elecraft; TCI; Hamlib; wfview), to **ExpertSDR** (TCI) and to **ColibrinanoLink 1.35**; right-click BW to choose. HDSDR: not possible (no external command). Never tried on a real rig.
 - **1.71**
@@ -1195,7 +1199,7 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 - **1.60**
   - **Transceiver controlled by TCI**: Mute TRX and TRX volume set the Thetis receiver 1 volume, which also acts on the VAC sound (Brick SDR heard through VAC1); before, only the Master AF changed, with no effect on the VAC.
 - **1.59**
-  - **ColibrinanoLink detected like ExpertSDR**: Mute ColibrinanoLink and ColibrinanoLink volume, through the Windows mixer (not in exclusive mode).
+  - **ColibrinanoLink detected like ExpertSDR**: Mute ColibrinanoLink and ColibrinanoLink volume, through the Windows mixer (not in exclusive mode; Mute shared with ColibrinanoLink 1.39 since 1.73).
 - **1.58**
   - **Look > Resize keeping the proportions**: the window keeps the screen ratio and all its content (text, buttons, WebSDR page) follows its size, like the full-screen view, only smaller. Unticked at first.
 - **1.57**

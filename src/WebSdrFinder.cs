@@ -46,6 +46,14 @@ namespace SDRLink
             return all;
         }
 
+        // Nom donné au favori d'un récepteur trouvé : nom de l'annuaire (90 caractères au plus) et pays.
+        public static string FavoriteName(FoundSdr s)
+        {
+            string name = s.Name.Length > 90 ? s.Name.Substring(0, 90).Trim() + "…" : s.Name;
+            if (s.Country != "" && name.IndexOf(s.Country, StringComparison.OrdinalIgnoreCase) < 0) name += " (" + s.Country + ")";
+            return name;
+        }
+
         // Distances recalculées depuis la position de la station (recherche de WebSDR, depuis la 1.30).
         public static void SetDistances(List<FoundSdr> list, double lat, double lon)
         {
@@ -606,9 +614,7 @@ namespace SDRLink
                 // Déjà présent dans la liste choisie : pas ajouté une seconde fois.
                 if (!checkedKeys.ContainsKey(WebSdrFinder.UrlKey(s.Url))
                     || favs.Exists(delegate(Favorite f) { return f.List == list && f.Matches(s.Url); })) continue;
-                string name = s.Name.Length > 90 ? s.Name.Substring(0, 90).Trim() + "…" : s.Name;
-                if (s.Country != "" && name.IndexOf(s.Country, StringComparison.OrdinalIgnoreCase) < 0) name += " (" + s.Country + ")";
-                favs.Add(new Favorite(name, s.Url) { List = list });
+                favs.Add(new Favorite(WebSdrFinder.FavoriteName(s), s.Url) { List = list });
                 n++;
             }
             Added += n;
@@ -616,6 +622,80 @@ namespace SDRLink
             Fill();
             MessageBox.Show(this, Lang.F("{0} favori(s) ajouté(s) à « {1} ». Vous pouvez les renommer dans « Gérer les favoris… ».",
                                          "{0} favorite(s) added to \"{1}\". You can rename them in \"Manage favorites…\".", n, FavoritesDialog.ListLabel(listNames, list)), "SDRLink");
+        }
+    }
+    // Premier démarrage (1.73), position de l'ordinateur inconnue : locator ou coordonnées demandés. Pas de bouton
+    // Annuler ni de croix : on ne peut que donner une position reconnue (ou quitter SDRLink, qui redemandera).
+    public class FirstRunPositionDialog : Form
+    {
+        readonly TextBox txt = new TextBox();
+        readonly Label lblCheck = new Label();
+        readonly Button ok = new Button();
+        bool accepted;
+
+        // Position tapée, ou null si SDRLink se ferme pendant la question.
+        public static string Ask(IWin32Window owner)
+        {
+            using (FirstRunPositionDialog d = new FirstRunPositionDialog())
+            {
+                d.ShowDialog(owner);
+                return d.accepted ? d.txt.Text.Trim() : null;
+            }
+        }
+
+        FirstRunPositionDialog()
+        {
+            Text = Lang.T("SDRLink : votre position", "SDRLink: your position");
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            ControlBox = false;
+            MinimizeBox = MaximizeBox = false;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Font = new Font("Segoe UI", 9.5f);
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            Padding = new Padding(14);
+
+            FlowLayoutPanel p = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false };
+            Label head = new Label { AutoSize = true, MaximumSize = new Size(460, 0), Margin = new Padding(0, 0, 0, 10),
+                Text = Lang.T("Premier démarrage : SDRLink va chercher les WebSDR proches de chez vous (moins de 1500 km) et les ranger dans la liste de favoris « À trier ».\n\nLa position de l'ordinateur n'est pas connue (localisation de Windows désactivée). Tapez votre locator (par exemple JN18du) ou vos coordonnées (par exemple 48.85, 2.35).",
+                              "First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the \"To sort\" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).") };
+            p.Controls.Add(head);
+            p.Controls.Add(new Label { AutoSize = true, Text = Lang.T("Position (Grid locator) :", "Position (Grid locator):") });
+            txt.Width = 200;
+            p.Controls.Add(txt);
+            lblCheck.AutoSize = true;
+            lblCheck.MaximumSize = new Size(460, 0);
+            lblCheck.Margin = new Padding(3, 4, 3, 10);
+            p.Controls.Add(lblCheck);
+            ok.Text = "OK";
+            ok.AutoSize = true;
+            ok.MinimumSize = new Size(90, 30);
+            ok.Enabled = false;
+            ok.Click += delegate { accepted = true; Close(); };
+            p.Controls.Add(ok);
+            Controls.Add(p);
+            AcceptButton = ok;
+            txt.TextChanged += delegate { Check(); };
+            FormClosing += delegate(object s, FormClosingEventArgs e)
+            {
+                // Seule la fermeture de Windows ou de SDRLink passe sans position.
+                if (!accepted && e.CloseReason != CloseReason.WindowsShutDown && e.CloseReason != CloseReason.ApplicationExitCall
+                    && e.CloseReason != CloseReason.FormOwnerClosing) e.Cancel = true;
+            };
+            Theme.Apply(this);
+            Check();
+        }
+
+        void Check()
+        {
+            double lat, lon;
+            bool good = GeoPosition.Parse(txt.Text, out lat, out lon);
+            ok.Enabled = good;
+            if (txt.Text.Trim() == "") { lblCheck.Text = " "; return; }
+            lblCheck.Text = good ? Lang.F("Reconnu : {0}", "Recognised: {0}", GeoPosition.ToLocator(lat, lon))
+                                 : Lang.T("Non reconnu : tapez un locator (JN18du) ou « latitude, longitude »", "Not recognised: type a locator (JN18du) or \"latitude, longitude\"");
+            lblCheck.ForeColor = good ? Theme.Fore : Theme.TxFreq;
         }
     }
 }
