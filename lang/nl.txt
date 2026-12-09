@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Deelli
 Share link: {0} kHz {1} on {2}	Deellink: {0} kHz {1} op {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Verhoudingen behouden: het venster houdt de verhouding van het scherm en de hele inhoud volgt de grootte
 Free proportions: original content size	Vrije verhoudingen: oorspronkelijke grootte van de inhoud
+Floating PTT key when SDRLink is no longer visible	Zwevende PTT-toets wanneer SDRLink niet meer zichtbaar is
+Screen corner of the floating PTT key	Schermhoek van de zwevende PTT-toets
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Zwevende PTT-toets: verschijnt in een schermhoek zodra SDRLink niet meer zichtbaar is
+Floating PTT key turned off	Zwevende PTT-toets uitgeschakeld
 Scan of the extended 27 MHz band	Scan van de uitgebreide 27 MHz-band
 Scan of the 70 cm band	Scan van de 70-cm-band
 Resume the scan	Scan hervatten

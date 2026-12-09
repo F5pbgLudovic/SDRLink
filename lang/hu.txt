@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	A mego
 Share link: {0} kHz {1} on {2}	Megosztási hivatkozás: {0} kHz {1} itt: {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Arányok megtartva: az ablak megtartja a képernyő arányát, és teljes tartalma követi a méretét
 Free proportions: original content size	Szabad arányok: a tartalom eredeti mérete
+Floating PTT key when SDRLink is no longer visible	Lebegő PTT gomb, amikor az SDRLink már nem látható
+Screen corner of the floating PTT key	A lebegő PTT gomb képernyősarka
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Lebegő PTT gomb: a képernyő egyik sarkában jelenik meg, amint az SDRLink már nem látható
+Floating PTT key turned off	Lebegő PTT gomb kikapcsolva
 Scan of the extended 27 MHz band	A kiterjesztett 27 MHz-es sáv pásztázása
 Scan of the 70 cm band	A 70 cm-es sáv pásztázása
 Resume the scan	Pásztázás folytatása

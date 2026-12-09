@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Freiga
 Share link: {0} kHz {1} on {2}	Link zum Teilen: {0} kHz {1} auf {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportionen beibehalten: das Fenster behält das Seitenverhältnis des Bildschirms und sein ganzer Inhalt folgt seiner Größe
 Free proportions: original content size	Freie Proportionen: ursprüngliche Größe des Inhalts
+Floating PTT key when SDRLink is no longer visible	Schwebende PTT-Taste, wenn SDRLink nicht mehr sichtbar ist
+Screen corner of the floating PTT key	Bildschirmecke der schwebenden PTT-Taste
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Schwebende PTT-Taste: Sie erscheint in einer Bildschirmecke, sobald SDRLink nicht mehr sichtbar ist
+Floating PTT key turned off	Schwebende PTT-Taste ausgeschaltet
 Scan of the extended 27 MHz band	Scan des erweiterten 27-MHz-Bandes
 Scan of the 70 cm band	Scan des 70-cm-Bandes
 Resume the scan	Suchlauf fortsetzen

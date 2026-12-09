@@ -652,6 +652,7 @@ namespace SDRLink
             btnPtt.Click += delegate { SetPttButton(!pttActive); };
             btnPtt.Tag = Theme.Custom;
             btnPtt.ContextMenuStrip = BuildPttMenu();
+            InitPttFloat();   // 1.75 : touche PTT flottante quand SDRLink n'est plus visible
             lblRig = FreqLabel();
             lblSdr = FreqLabel();
             rowDisplay.Controls.Add(btnPtt);
@@ -2245,6 +2246,7 @@ namespace SDRLink
                     m.Items.Add(it);
                 }
                 AddMicRouteItems(m);   // 1.51 : micro du PC vers le poste
+                AddPttFloatItems(m);   // 1.75 : touche PTT flottante (avant les couleurs, ajoutées ensuite)
             };
             m.Items.Add("-");   // contenu construit à l'ouverture (langue et choix en cours)
             return m;
@@ -2333,6 +2335,7 @@ namespace SDRLink
             }
             // Toujours actif : désactivé, Windows grise le texte (illisible). Sans poste, un clic affiche un message.
             UpdateTuneButton();
+            SyncPttFloat();   // 1.75 : la touche flottante suit le bouton
         }
 
         bool Transmitting { get { return rigTx || pttActive; } }

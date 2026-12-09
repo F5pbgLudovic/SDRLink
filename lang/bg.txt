@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Връ
 Share link: {0} kHz {1} on {2}	Връзка за споделяне: {0} kHz {1} на {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Пропорциите са запазени: прозорецът пази съотношението на екрана и цялото му съдържание следва размера му
 Free proportions: original content size	Свободни пропорции: оригинален размер на съдържанието
+Floating PTT key when SDRLink is no longer visible	Плаващ бутон PTT, когато SDRLink вече не се вижда
+Screen corner of the floating PTT key	Ъгъл на екрана за плаващия бутон PTT
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Плаващ бутон PTT: появява се в ъгъл на екрана, щом SDRLink вече не се вижда
+Floating PTT key turned off	Плаващият бутон PTT е изключен
 Scan of the extended 27 MHz band	Сканиране на разширения обхват 27 MHz
 Scan of the 70 cm band	Сканиране на обхвата 70 cm
 Resume the scan	Продължаване на сканирането

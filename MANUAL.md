@@ -75,7 +75,7 @@ Overview; each feature is detailed further down in its own section.
 | SDRLINK cable (also on left-click) | output receiving the WebSDR audio, SDRLINK name, VB-CABLE download, colour when on / off |
 | TCI server… | colour when off / running (settings on left-click) |
 | Scan | **Scan of the band** you are in and its profiles, **Resume the scan**, current setting, other profiles, **Scan setup…**, **Media keys**, **Scan voice command** (since 1.52; the left click resumes the scan), **Voice detection** (language, engines, since 1.74), colour when stopped / while scanning |
-| PTT | TX safety timeout, **PC microphone to the rig** (box, microphone, rig transmit sound card; since 1.51), **microphone 10-band equalizer, noise gate, compressor / limiter** (since 1.54), colour when receiving / transmitting |
+| PTT | TX safety timeout, **PC microphone to the rig** (box, microphone, rig transmit sound card; since 1.51), **microphone 10-band equalizer, noise gate, compressor / limiter** (since 1.54), **Floating PTT key when SDRLink is no longer visible** and its screen corner (since 1.75), colour when receiving / transmitting |
 | TUNE | **rig transmit sound card**, **tone level** (1 to 100 %, slider and box, steps of 1), **duration** (5 s to 1 min), **keying: PTT on or rig VOX**, colour when idle / during Tune, **Close** as the last line (since 1.49) |
 | RIG | **VFO A / VFO B** controlled (since 1.49), background colour, text colour (left-click opens the frequency keypad) |
 | WEBSDR | background colour, text colour (left-click opens the frequency keypad) |
@@ -554,6 +554,7 @@ The large **PTT** button, to the left of "RIG", puts the rig into transmit over 
   - While transmitting, the button shows the time remaining ("● TX 1:45").
   - When it expires, SDRLink returns to receive and says so at the bottom of the window.
   - This timeout applies to transmissions started with SDRLink's PTT button, not the footswitch or the microphone.
+- **Floating PTT key when SDRLink is no longer visible** (since 1.75, right-click PTT, unticked at first): as soon as SDRLink's PTT button is no longer visible (window minimised or covered by another program), a plain PTT key, with no border and nothing around it, appears in a **screen corner** and stays **on top**; it disappears when SDRLink is visible again. Clicking it does exactly what the PTT button does (transmit / receive, safety timeout, time remaining, chosen colours) and does not take the keyboard away from the current program. The corner is chosen in **Screen corner of the floating PTT key**: top or bottom, left or right (bottom right at first), on SDRLink's screen, without covering the taskbar. Right-clicking the floating key gives the same two settings.
 - **PC microphone to the rig** (since 1.51, right-click PTT): the PC microphone is sent to the **rig transmit sound card**, with no window and nothing played back on the PC.
   - **PC microphone**: the microphone to use (Windows inputs). **Rig transmit sound card**: the PC output connected to the rig's modulation / USB input, **the same as Tune's** (changing it on one side changes it on the other). The box **PC microphone to the rig ("microphone" → "card")** turns it on or off; it is not ticked at first, and the choice is kept after a restart.
   - The microphone stays available to other programs: Windows shares it, SDRLink does not take it for itself.
@@ -1163,6 +1164,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.75**
+  - **Floating PTT key** (right-click PTT): when SDRLink is no longer visible, a plain PTT key stays on top in the chosen screen corner (top / bottom, left / right); a click switches to transmit or receive.
 - **1.74**
   - **Turn the rig's Monitor off while hearing the rig on the PC** (right-click Mute TRX): rig MONI off while listening on the PC, back on afterwards (FT-2000 monitoring relay clicking when transmitting with the AF at 0).
   - **PTT button**: return to receive shown at once (no more intermediate "● TX" state while waiting for the rig); when transmitting, the rig AF is no longer set to zero (relay switched for nothing), nor its listening on the PC muted (click in the speakers): the rig goes silent by itself.

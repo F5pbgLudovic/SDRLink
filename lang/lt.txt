@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Bendri
 Share link: {0} kHz {1} on {2}	Bendrinimo nuoroda: {0} kHz {1} – {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijos išlaikomos: langas išlaiko ekrano kraštinių santykį, o visas jo turinys seka jo dydį
 Free proportions: original content size	Laisvos proporcijos: pradinis turinio dydis
+Floating PTT key when SDRLink is no longer visible	Slankusis PTT mygtukas, kai SDRLink nebematomas
+Screen corner of the floating PTT key	Slankiojo PTT mygtuko ekrano kampas
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Slankusis PTT mygtukas: jis atsiranda ekrano kampe, kai tik SDRLink nebematomas
+Floating PTT key turned off	Slankusis PTT mygtukas išjungtas
 Scan of the extended 27 MHz band	Išplėstinės 27 MHz juostos skenavimas
 Scan of the 70 cm band	70 cm juostos skenavimas
 Resume the scan	Tęsti skenavimą

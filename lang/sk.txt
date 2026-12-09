@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Odkaz 
 Share link: {0} kHz {1} on {2}	Odkaz na zdieľanie: {0} kHz {1} na {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcie zachované: okno drží pomer strán obrazovky a celý jeho obsah sleduje jeho veľkosť
 Free proportions: original content size	Voľné proporcie: pôvodná veľkosť obsahu
+Floating PTT key when SDRLink is no longer visible	Plávajúce tlačidlo PTT, keď SDRLink už nie je vidieť
+Screen corner of the floating PTT key	Roh obrazovky pre plávajúce tlačidlo PTT
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Plávajúce tlačidlo PTT: objaví sa v rohu obrazovky, hneď ako SDRLink nie je vidieť
+Floating PTT key turned off	Plávajúce tlačidlo PTT vypnuté
 Scan of the extended 27 MHz band	Skenovanie rozšíreného pásma 27 MHz
 Scan of the 70 cm band	Skenovanie pásma 70 cm
 Resume the scan	Pokračovať v prehľadávaní

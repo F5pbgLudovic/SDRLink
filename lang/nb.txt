@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Deling
 Share link: {0} kHz {1} on {2}	Delingslenke: {0} kHz {1} på {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporsjoner bevart: vinduet beholder skjermens forhold, og hele innholdet følger størrelsen
 Free proportions: original content size	Frie proporsjoner: innholdets opprinnelige størrelse
+Floating PTT key when SDRLink is no longer visible	Flytende PTT-tast når SDRLink ikke lenger er synlig
+Screen corner of the floating PTT key	Skjermhjørne for den flytende PTT-tasten
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Flytende PTT-tast: den vises i et hjørne av skjermen så snart SDRLink ikke lenger er synlig
+Floating PTT key turned off	Flytende PTT-tast slått av
 Scan of the extended 27 MHz band	Skanning av det utvidede 27 MHz-båndet
 Scan of the 70 cm band	Skanning av 70 cm-båndet
 Resume the scan	Fortsett skanningen

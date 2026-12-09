@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Jagami
 Share link: {0} kHz {1} on {2}	Jagamislink: {0} kHz {1} aadressil {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportsioonid säilitatud: aken hoiab ekraani kuvasuhet ja kogu sisu järgib selle suurust
 Free proportions: original content size	Vabad proportsioonid: sisu algne suurus
+Floating PTT key when SDRLink is no longer visible	Hõljuv PTT-nupp, kui SDRLink pole enam nähtav
+Screen corner of the floating PTT key	Hõljuva PTT-nupu ekraaninurk
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Hõljuv PTT-nupp: see ilmub ekraani nurka kohe, kui SDRLink pole enam nähtav
+Floating PTT key turned off	Hõljuv PTT-nupp välja lülitatud
 Scan of the extended 27 MHz band	27 MHz laiendatud ala skannimine
 Scan of the 70 cm band	70 cm ala skaneerimine
 Resume the scan	Jätka skaneerimist

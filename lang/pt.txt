@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Ligaç
 Share link: {0} kHz {1} on {2}	Ligação de partilha: {0} kHz {1} em {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporções mantidas: a janela guarda a proporção do ecrã e todo o seu conteúdo segue o seu tamanho
 Free proportions: original content size	Proporções livres: tamanho original do conteúdo
+Floating PTT key when SDRLink is no longer visible	Tecla PTT flutuante quando o SDRLink deixa de estar visível
+Screen corner of the floating PTT key	Canto do ecrã da tecla PTT flutuante
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Tecla PTT flutuante: aparece num canto do ecrã assim que o SDRLink deixa de estar visível
+Floating PTT key turned off	Tecla PTT flutuante desligada
 Scan of the extended 27 MHz band	Varrimento da banda alargada dos 27 MHz
 Scan of the 70 cm band	Varrimento da banda dos 70 cm
 Resume the scan	Retomar o varrimento

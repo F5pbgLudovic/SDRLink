@@ -123,6 +123,8 @@ namespace SDRLink
             return n;
         }
         public int CurrentList;
+        public bool PttFloat;              // clic droit sur PTT (1.75) : touche PTT flottante quand SDRLink n'est plus visible
+        public int PttFloatCorner = 3;     // coin de l'écran : 0 haut gauche, 1 haut droite, 2 bas gauche, 3 bas droite
         public int PttTimeoutSec;          // délai de sécurité du bouton PTT (0 = désactivé)
         public string CableDevice = "";    // sortie audio recevant le son du WebSDR (câble virtuel), vide = choix automatique
         public bool CableEnabled = true;
@@ -375,6 +377,8 @@ namespace SDRLink
                     case "MemCurrentList": s.Memories.CurrentList = Math.Max(0, Math.Min(Memory.MaxLists - 1, Int(v, 0))); break;
                     case "FontScale": s.FontScale = Math.Max(FontScaleMin, Math.Min(FontScaleMax, Int(v, 100))); break;
                     case "HideMsg": if (v.Length > 0 && !s.HiddenMessages.Contains(v)) s.HiddenMessages.Add(v); break;
+                    case "PttFloat": s.PttFloat = v == "1"; break;
+                    case "PttFloatCorner": s.PttFloatCorner = Math.Min(3, Math.Max(0, Int(v, 3))); break;
                     case "PttTimeout": s.PttTimeoutSec = Math.Max(0, Int(v, 0)); break;
                     case "DigiDevice": case "CableDevice": s.CableDevice = v; break;
                     case "Cable": s.CableEnabled = v != "0"; break;
@@ -607,6 +611,8 @@ namespace SDRLink
             foreach (KeyValuePair<string, double> p in PageZooms) Line(sb, "PageZoom", p.Key + "|" + p.Value.ToString("0.###", CultureInfo.InvariantCulture));
             Line(sb, "CurrentList", CurrentList);
             Line(sb, "PttTimeout", PttTimeoutSec);
+            Line(sb, "PttFloat", PttFloat ? 1 : 0);
+            Line(sb, "PttFloatCorner", PttFloatCorner);
             Line(sb, "CableDevice", CableDevice);
             Line(sb, "Cable", CableEnabled ? 1 : 0);
             Line(sb, "AutoNotch", AutoNotch ? 1 : 0);

@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Ο σ�
 Share link: {0} kHz {1} on {2}	Σύνδεσμος κοινοποίησης: {0} kHz {1} στο {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Αναλογίες διατηρημένες: το παράθυρο κρατά την αναλογία της οθόνης και όλο το περιεχόμενό του ακολουθεί το μέγεθός του
 Free proportions: original content size	Ελεύθερες αναλογίες: αρχικό μέγεθος του περιεχομένου
+Floating PTT key when SDRLink is no longer visible	Αιωρούμενο πλήκτρο PTT όταν το SDRLink δεν είναι πλέον ορατό
+Screen corner of the floating PTT key	Γωνία οθόνης του αιωρούμενου πλήκτρου PTT
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Αιωρούμενο πλήκτρο PTT: εμφανίζεται σε μια γωνία της οθόνης μόλις το SDRLink δεν είναι πλέον ορατό
+Floating PTT key turned off	Το αιωρούμενο πλήκτρο PTT απενεργοποιήθηκε
 Scan of the extended 27 MHz band	Σάρωση της εκτεταμένης ζώνης 27 MHz
 Scan of the 70 cm band	Σάρωση της ζώνης των 70 cm
 Resume the scan	Συνέχιση σάρωσης

@@ -74,7 +74,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Câble SDRLINK (aussi au clic gauche) | sortie qui reçoit le son du WebSDR, nom SDRLINK, téléchargement de VB-CABLE, couleur activé / désactivé |
 | Serveur TCI… | couleur arrêté / en service (réglages au clic gauche) |
 | Scan | **Scan de la bande** où l'on se trouve et ses profils, **Reprendre le scan**, réglage actuel, autres profils, **Conf scan…**, **Touches multimédia**, **Commande vocale du scan** (depuis la 1.52 ; le clic gauche reprend le scan), **Détection sur la voix** (langue, moteurs, depuis la 1.74), couleur scan arrêté / en marche |
-| PTT | délai de sécurité TX, **micro du PC vers le poste** (case, micro, carte son d'émission du poste ; depuis la 1.51), **égaliseur 10 bandes, noise gate, compresseur / limiteur du micro** (depuis la 1.54), couleur en réception / en émission |
+| PTT | délai de sécurité TX, **micro du PC vers le poste** (case, micro, carte son d'émission du poste ; depuis la 1.51), **égaliseur 10 bandes, noise gate, compresseur / limiteur du micro** (depuis la 1.54), **Touche PTT flottante quand SDRLink n'est plus visible** et son coin de l'écran (depuis la 1.75), couleur en réception / en émission |
 | TUNE | **carte son d'émission du poste**, **niveau de la tonalité** (1 à 100 %, curseur et case, pas de 1), **durée** (5 s à 1 min), **passage en émission : PTT actif ou VOX du poste**, couleur au repos / pendant Tune, **Fermer** en dernière ligne (depuis la 1.49) |
 | RADIO | **VFO A / VFO B** commandé (depuis la 1.49), couleur du fond, couleur du texte (le clic gauche ouvre le clavier de fréquence) |
 | WEBSDR | couleur du fond, couleur du texte (le clic gauche ouvre le clavier de fréquence) |
@@ -553,6 +553,7 @@ Le gros bouton **PTT**, à gauche de « RADIO », fait passer le poste en émiss
   - Pendant l'émission, le bouton affiche le temps restant (« ● TX 1:45 »).
   - À l'échéance, SDRLink repasse en réception et l'indique en bas de la fenêtre.
   - Ce délai concerne l'émission lancée par le bouton PTT de SDRLink, pas la pédale ni le micro.
+- **Touche PTT flottante quand SDRLink n'est plus visible** (depuis la 1.75, clic droit sur PTT, non cochée au départ) : dès que le bouton PTT de SDRLink n'est plus visible (fenêtre réduite ou recouverte par un autre logiciel), une simple touche PTT, sans bordure ni rien autour, apparaît dans un **coin de l'écran** et reste **au premier plan** ; elle disparaît quand SDRLink redevient visible. Un clic dessus fait exactement comme le bouton PTT (émission / réception, délai de sécurité, temps restant, couleurs choisies) et ne prend pas le clavier au logiciel en cours. Le coin se choisit dans **Coin de l'écran de la touche PTT flottante** : en haut ou en bas, à gauche ou à droite (en bas à droite au départ), sur l'écran de SDRLink, sans recouvrir la barre des tâches. Le clic droit sur la touche flottante donne les mêmes deux réglages.
 - **Micro du PC vers le poste** (depuis la 1.51, clic droit sur PTT) : le micro du PC est envoyé sur la **carte son d'émission du poste**, sans fenêtre et sans rien rejouer sur le PC.
   - **Micro du PC** : le micro à prendre (entrées de Windows). **Carte son d'émission du poste** : la sortie du PC reliée à l'entrée modulation / USB du poste, **la même que celle de Tune** (la changer d'un côté la change de l'autre). La case **Micro du PC vers le poste (« micro » → « carte »)** met l'envoi en marche ou l'arrête ; elle n'est pas cochée au départ, et le choix est gardé après redémarrage.
   - Le micro reste disponible pour les autres logiciels : Windows le partage, SDRLink ne le prend pas pour lui seul.
@@ -1162,6 +1163,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.75**
+  - **Touche PTT flottante** (clic droit sur PTT) : quand SDRLink n'est plus visible, une simple touche PTT reste au premier plan dans le coin de l'écran choisi (haut / bas, gauche / droite) ; un clic passe en émission ou en réception.
 - **1.74**
   - **Désactiver le Monitoring lorsque écoute le poste sur PC** (clic droit sur Mute TX) : touche MONI du poste éteinte pendant l'écoute sur le PC, rallumée ensuite (relais du monitoring du FT-2000 qui claquait en émission avec la BF à 0).
   - **Bouton PTT** : retour en réception affiché tout de suite (plus d'état « ● TX » intermédiaire en attendant le poste) ; en émission, la BF du poste n'est plus mise à zéro (relais commuté pour rien), ni son écoute sur le PC coupée (clic dans les haut-parleurs) : le poste se tait de lui-même.

@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Povezn
 Share link: {0} kHz {1} on {2}	Poveznica za dijeljenje: {0} kHz {1} na {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Omjeri zadržani: prozor zadržava omjer zaslona i sav njegov sadržaj prati njegovu veličinu
 Free proportions: original content size	Slobodni omjeri: izvorna veličina sadržaja
+Floating PTT key when SDRLink is no longer visible	Plutajuća tipka PTT kada SDRLink više nije vidljiv
+Screen corner of the floating PTT key	Kut zaslona za plutajuću tipku PTT
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Plutajuća tipka PTT: pojavljuje se u kutu zaslona čim SDRLink više nije vidljiv
+Floating PTT key turned off	Plutajuća tipka PTT isključena
 Scan of the extended 27 MHz band	Skeniranje proširenog pojasa 27 MHz
 Scan of the 70 cm band	Skeniranje pojasa od 70 cm
 Resume the scan	Nastavi pretraživanje

@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Kopīg
 Share link: {0} kHz {1} on {2}	Kopīgošanas saite: {0} kHz {1} vietnē {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijas saglabātas: logs saglabā ekrāna malu attiecību, un viss tā saturs seko tā izmēram
 Free proportions: original content size	Brīvas proporcijas: satura sākotnējais izmērs
+Floating PTT key when SDRLink is no longer visible	Peldoša PTT poga, kad SDRLink vairs nav redzams
+Screen corner of the floating PTT key	Peldošās PTT pogas ekrāna stūris
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Peldoša PTT poga: tā parādās ekrāna stūrī, tiklīdz SDRLink vairs nav redzams
+Floating PTT key turned off	Peldošā PTT poga izslēgta
 Scan of the extended 27 MHz band	Paplašinātās 27 MHz joslas skenēšana
 Scan of the 70 cm band	70 cm joslas skenēšana
 Resume the scan	Turpināt skenēšanu

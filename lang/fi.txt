@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Jakoli
 Share link: {0} kHz {1} on {2}	Jakolinkki: {0} kHz {1} kohteessa {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Mittasuhteet säilytetään: ikkuna pitää näytön kuvasuhteen ja koko sisältö seuraa sen kokoa
 Free proportions: original content size	Vapaat mittasuhteet: sisällön alkuperäinen koko
+Floating PTT key when SDRLink is no longer visible	Kelluva PTT-painike, kun SDRLink ei enää näy
+Screen corner of the floating PTT key	Kelluvan PTT-painikkeen näytön kulma
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Kelluva PTT-painike: se näkyy näytön kulmassa heti, kun SDRLink ei enää näy
+Floating PTT key turned off	Kelluva PTT-painike pois päältä
 Scan of the extended 27 MHz band	Laajennetun 27 MHz:n kaistan skannaus
 Scan of the 70 cm band	70 cm:n kaistan skannaus
 Resume the scan	Jatka pyyhkäisyä

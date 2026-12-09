@@ -798,6 +798,10 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Linkul
 Share link: {0} kHz {1} on {2}	Link de partajare: {0} kHz {1} pe {2}
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporții păstrate: fereastra păstrează raportul ecranului și tot conținutul ei îi urmează dimensiunea
 Free proportions: original content size	Proporții libere: dimensiunea originală a conținutului
+Floating PTT key when SDRLink is no longer visible	Tastă PTT plutitoare când SDRLink nu mai este vizibil
+Screen corner of the floating PTT key	Colțul ecranului pentru tasta PTT plutitoare
+Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Tastă PTT plutitoare: apare într-un colț al ecranului imediat ce SDRLink nu mai este vizibil
+Floating PTT key turned off	Tastă PTT plutitoare dezactivată
 Scan of the extended 27 MHz band	Scanarea benzii extinse de 27 MHz
 Scan of the 70 cm band	Scanarea benzii de 70 cm
 Resume the scan	Reluare scanare
