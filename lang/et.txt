@@ -767,6 +767,14 @@ Searching… {0} s	Otsin… {0} s
 Searching for the mode being heard ({0} s at most)…	Otsin kuuldavat režiimi (kuni {0} s)…
 Mode found: {0} ({1})	Leitud režiim: {0} ({1})
 BW:	RL:
+address not found	aadressi ei leitud
+server unreachable	server pole kättesaadav
+Open this address and correct the favourite?	Kas avada see aadress ja parandada lemmik?
+Open this address?	Kas avada see aadress?
+“{0}” is not answering: looking for a nearby address…	„{0}” ei vasta: naaberaadressi otsimine…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}” ei vasta ({1}): WebSDR on peatatud või aadressi vahetanud (ükski naaberaadress ei vasta)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}” ei vasta enam oma aadressil ({1}), kuid naaberaadressil vastab WebSDR:\n\n{2}
+Favourite “{0}” corrected	Lemmik „{0}” parandatud
 No	Ei
 Yes	Jah
  (right-click: position of the buttons)	 (paremklõps: nuppude asukoht)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Peida WebSDR-i aadress
 Page zoom: automatic	Lehe suum: automaatne
 No WebSDR to share	Pole ühtegi WebSDR-i, mida jagada
 Clipboard busy: link not copied	Lõikelaud on hõivatud: linki ei kopeeritud
+Open in the browser	Ava brauseris
 WebSDR address hidden (right-click the page to show it again)	WebSDR-i aadress on peidetud (uuesti kuvamiseks paremklõpsake lehel)
 WebSDR address shown	WebSDR-i aadress on nähtav
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Aadress on peidetud: nool avab endiselt loendi (aadressi uuesti kuvamiseks paremklõpsake WebSDR-i lehel)

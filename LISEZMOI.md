@@ -99,7 +99,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Diversité | réception mise dans l'autre oreille (poste, ExpertSDR, HDSDR sous Windows 11, ou **Sur deux WebSDR** depuis la 1.44), **WebSDR dans l'oreille droite**, retard mesuré (depuis la 1.40), couleur arrêtée / recherche du retard / calée (depuis la 1.41) |
 | EQ | égaliseur de la **réception** (WebSDR et poste écouté sur le PC) ou de l'**émission** (micro du PC), couleur arrêté / en marche (depuis la 1.54) |
 | Traduction | marche, **Paramètres** (clé Google gratuite, langue, modèle, voix), lire à voix haute, couper le son reçu pendant la lecture, fenêtre de traduction, couleurs arrêtée / en marche (depuis la 1.62) |
-| Page du WebSDR | **Masquer l'adresse du WebSDR** en tête du menu de la page (depuis la 1.43) |
+| Page du WebSDR | **Masquer l'adresse du WebSDR** en tête du menu de la page (depuis la 1.43), **Ouvrir dans le navigateur** (depuis la 1.76) |
 | Ronds partage, +, − sur la page | **position des boutons** (6 places, verticale ou horizontale), **Zoom de la page : automatique**, **Masquer l'adresse du WebSDR** (depuis la 1.43) |
 | Barre d'état | 20 derniers messages, types de messages à ne plus afficher |
 
@@ -277,6 +277,7 @@ Bouton **Pseudo/Call** (1re ligne, après Import/Export) : nom ou indicatif donn
   - la fréquence et le mode sont appliqués **comme le rappel d'une mémoire** : le **poste** suit aussi, si la synchro va du WebSDR vers le poste (Synchro désactivée : le WebSDR seul). Si le poste se connecte après, c'est lui qui prend la fréquence partagée.
 - Un lien de partage (de SDRLink ou de PhoneSDRLink) **collé dans la case WebSDR**, puis Entrée ou Aller, fait la même chose.
 - **Adresse masquée** : **clic droit sur la page** du WebSDR, **Masquer l'adresse du WebSDR** (en tête du menu ; aussi au clic droit sur un rond). La case de l'adresse reste en place mais n'affiche que des **étoiles** ; sa flèche ouvre toujours la liste des favoris, et l'adresse ne peut plus être copiée. Le même clic droit (élément coché) la fait revenir. Pratique pour une capture d'écran ou une vidéo. Retenu (ligne `HideUrl=` des réglages).
+- **WebSDR qui ne répond plus** (depuis la 1.76) : quand la page ne s'ouvre pas (connexion refusée, délai dépassé, adresse introuvable), SDRLink essaie aussitôt, en arrière-plan et en quelques secondes, des **adresses voisines de la même machine** : http au lieu de https (ou l'inverse), ports proches, ports habituels des WebSDR (8073, 8901, 8080…), sans port. Seule une page qui ressemble à un WebSDR (titre ou scripts) est retenue. Trouvée, SDRLink demande s'il faut **l'ouvrir et corriger le favori** (rien n'est changé sans « Oui ») ; sinon, il l'indique en bas de la fenêtre (« le WebSDR est arrêté ou a changé d'adresse »). Une même adresse n'est recherchée qu'une fois toutes les 10 minutes. Adresse masquée : la question ne montre que le port. Pour comparer, **clic droit sur la page > Ouvrir dans le navigateur**.
 
 ## Favoris
 
@@ -1163,6 +1164,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.76**
+  - **WebSDR qui ne répond plus** : recherche d'une adresse voisine de la même machine (autre port, http / https), proposée avec correction du favori ; sinon message clair. Clic droit sur la page : **Ouvrir dans le navigateur**.
 - **1.75**
   - **Touche PTT flottante** (clic droit sur PTT) : quand SDRLink n'est plus visible, une simple touche PTT reste au premier plan dans le coin de l'écran choisi (haut / bas, gauche / droite) ; un clic passe en émission ou en réception.
 - **1.74**

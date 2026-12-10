@@ -767,6 +767,14 @@ Searching… {0} s	Söker… {0} s
 Searching for the mode being heard ({0} s at most)…	Söker efter trafiksättet som hörs (högst {0} s)…
 Mode found: {0} ({1})	Trafiksätt hittat: {0} ({1})
 BW:	BB:
+address not found	adressen hittades inte
+server unreachable	servern kan inte nås
+Open this address and correct the favourite?	Öppna den här adressen och rätta favoriten?
+Open this address?	Öppna den här adressen?
+“{0}” is not answering: looking for a nearby address…	”{0}” svarar inte: söker en närliggande adress…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	”{0}” svarar inte ({1}): WebSDR:en är avstängd eller har flyttat (ingen närliggande adress svarar)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	”{0}” svarar inte längre på sin adress ({1}), men en WebSDR svarar på en närliggande adress:\n\n{2}
+Favourite “{0}” corrected	Favoriten ”{0}” rättad
 No	Nej
 Yes	Ja
  (right-click: position of the buttons)	 (högerklicka: knapparnas placering)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Dölj WebSDR-adressen
 Page zoom: automatic	Sidzoom: automatisk
 No WebSDR to share	Ingen WebSDR att dela
 Clipboard busy: link not copied	Urklipp är upptaget: länken kopierades inte
+Open in the browser	Öppna i webbläsaren
 WebSDR address hidden (right-click the page to show it again)	WebSDR-adressen är dold (högerklicka på sidan för att visa den igen)
 WebSDR address shown	WebSDR-adressen visas
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adressen är dold: pilen öppnar fortfarande listan (högerklicka på WebSDR-sidan för att visa adressen igen)

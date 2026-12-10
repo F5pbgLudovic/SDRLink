@@ -767,6 +767,14 @@ Searching… {0} s	Zoeken… {0} s
 Searching for the mode being heard ({0} s at most)…	Zoeken naar de gehoorde mode (maximaal {0} s)…
 Mode found: {0} ({1})	Mode gevonden: {0} ({1})
 BW:	BB:
+address not found	adres niet gevonden
+server unreachable	server onbereikbaar
+Open this address and correct the favourite?	Dit adres openen en de favoriet corrigeren?
+Open this address?	Dit adres openen?
+“{0}” is not answering: looking for a nearby address…	“{0}” antwoordt niet: zoeken naar een naburig adres…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	“{0}” antwoordt niet ({1}): de WebSDR staat uit of is verhuisd (geen naburig adres antwoordt)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	“{0}” antwoordt niet meer op zijn adres ({1}), maar een WebSDR antwoordt op een naburig adres:\n\n{2}
+Favourite “{0}” corrected	Favoriet “{0}” gecorrigeerd
 No	Nee
 Yes	Ja
  (right-click: position of the buttons)	 (rechtsklik: positie van de knoppen)
@@ -787,6 +795,7 @@ Hide the WebSDR address	WebSDR-adres verbergen
 Page zoom: automatic	Paginazoom: automatisch
 No WebSDR to share	Geen WebSDR om te delen
 Clipboard busy: link not copied	Klembord bezet: link niet gekopieerd
+Open in the browser	Openen in de browser
 WebSDR address hidden (right-click the page to show it again)	WebSDR-adres verborgen (rechtsklik op de pagina om het weer te tonen)
 WebSDR address shown	WebSDR-adres getoond
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adres verborgen: de pijl opent nog steeds de lijst (rechtsklik op de WebSDR-pagina om het adres weer te tonen)

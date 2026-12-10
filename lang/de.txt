@@ -767,6 +767,14 @@ Searching… {0} s	Suche… {0} s
 Searching for the mode being heard ({0} s at most)…	Suche nach der gehörten Betriebsart (höchstens {0} s)…
 Mode found: {0} ({1})	Betriebsart gefunden: {0} ({1})
 BW:	BB:
+address not found	Adresse nicht gefunden
+server unreachable	Server nicht erreichbar
+Open this address and correct the favourite?	Diese Adresse öffnen und den Favoriten korrigieren?
+Open this address?	Diese Adresse öffnen?
+“{0}” is not answering: looking for a nearby address…	„{0}“ antwortet nicht: Suche nach einer benachbarten Adresse…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}“ antwortet nicht ({1}): Der WebSDR ist abgeschaltet oder umgezogen (keine benachbarte Adresse antwortet)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}“ antwortet nicht mehr unter seiner Adresse ({1}), aber ein WebSDR antwortet unter einer benachbarten Adresse:\n\n{2}
+Favourite “{0}” corrected	Favorit „{0}“ korrigiert
 No	Nein
 Yes	Ja
  (right-click: position of the buttons)	 (Rechtsklick: Position der Schaltflächen)
@@ -787,6 +795,7 @@ Hide the WebSDR address	WebSDR-Adresse ausblenden
 Page zoom: automatic	Seitenzoom: automatisch
 No WebSDR to share	Kein WebSDR zum Teilen
 Clipboard busy: link not copied	Zwischenablage belegt: Link nicht kopiert
+Open in the browser	Im Browser öffnen
 WebSDR address hidden (right-click the page to show it again)	WebSDR-Adresse ausgeblendet (Rechtsklick auf die Seite, um sie wieder anzuzeigen)
 WebSDR address shown	WebSDR-Adresse angezeigt
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adresse ausgeblendet: der Pfeil öffnet weiterhin die Liste (Rechtsklick auf die WebSDR-Seite, um die Adresse wieder anzuzeigen)

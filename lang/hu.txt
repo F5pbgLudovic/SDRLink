@@ -767,6 +767,14 @@ Searching… {0} s	Keresés… {0} s
 Searching for the mode being heard ({0} s at most)…	A hallott üzemmód keresése (legfeljebb {0} s)…
 Mode found: {0} ({1})	Talált üzemmód: {0} ({1})
 BW:	Ssz:
+address not found	a cím nem található
+server unreachable	a kiszolgáló nem érhető el
+Open this address and correct the favourite?	Megnyitja ezt a címet és javítja a kedvencet?
+Open this address?	Megnyitja ezt a címet?
+“{0}” is not answering: looking for a nearby address…	„{0}” nem válaszol: szomszédos cím keresése…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}” nem válaszol ({1}): a WebSDR leállt vagy címet váltott (egyetlen szomszédos cím sem válaszol)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}” már nem válaszol a címén ({1}), de egy szomszédos címen válaszol egy WebSDR:\n\n{2}
+Favourite “{0}” corrected	„{0}” kedvenc javítva
 No	Nem
 Yes	Igen
  (right-click: position of the buttons)	 (jobb kattintás: a gombok helye)
@@ -787,6 +795,7 @@ Hide the WebSDR address	A WebSDR címének elrejtése
 Page zoom: automatic	Oldalnagyítás: automatikus
 No WebSDR to share	Nincs megosztható WebSDR
 Clipboard busy: link not copied	A vágólap foglalt: a hivatkozás nem lett átmásolva
+Open in the browser	Megnyitás a böngészőben
 WebSDR address hidden (right-click the page to show it again)	A WebSDR címe el van rejtve (újbóli megjelenítéséhez kattintson jobb gombbal az oldalon)
 WebSDR address shown	A WebSDR címe megjelenik
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	A cím el van rejtve: a nyíl továbbra is megnyitja a listát (a cím újbóli megjelenítéséhez kattintson jobb gombbal a WebSDR-oldalon)

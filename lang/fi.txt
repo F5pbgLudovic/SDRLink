@@ -767,6 +767,14 @@ Searching… {0} s	Haetaan… {0} s
 Searching for the mode being heard ({0} s at most)…	Haetaan kuultavaa lähetelajia (enintään {0} s)…
 Mode found: {0} ({1})	Lähetelaji löytyi: {0} ({1})
 BW:	KL:
+address not found	osoitetta ei löytynyt
+server unreachable	palvelin ei tavoitettavissa
+Open this address and correct the favourite?	Avataanko tämä osoite ja korjataanko suosikki?
+Open this address?	Avataanko tämä osoite?
+“{0}” is not answering: looking for a nearby address…	”{0}” ei vastaa: haetaan läheistä osoitetta…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	”{0}” ei vastaa ({1}): WebSDR on pysähtynyt tai vaihtanut osoitetta (mikään läheinen osoite ei vastaa)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	”{0}” ei enää vastaa osoitteessaan ({1}), mutta WebSDR vastaa läheisessä osoitteessa:\n\n{2}
+Favourite “{0}” corrected	Suosikki ”{0}” korjattu
 No	Ei
 Yes	Kyllä
  (right-click: position of the buttons)	 (hiiren kakkospainike: painikkeiden sijainti)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Piilota WebSDR-osoite
 Page zoom: automatic	Sivun zoomaus: automaattinen
 No WebSDR to share	Ei jaettavaa WebSDR:ää
 Clipboard busy: link not copied	Leikepöytä on varattu: linkkiä ei kopioitu
+Open in the browser	Avaa selaimessa
 WebSDR address hidden (right-click the page to show it again)	WebSDR-osoite piilotettu (näytä se uudelleen napsauttamalla sivua hiiren kakkospainikkeella)
 WebSDR address shown	WebSDR-osoite näytetään
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Osoite piilotettu: nuoli avaa edelleen luettelon (näytä osoite uudelleen napsauttamalla WebSDR-sivua hiiren kakkospainikkeella)

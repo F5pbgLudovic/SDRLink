@@ -145,7 +145,7 @@ namespace SDRLink
             fitTimer.Tick += delegate { fitTimer.Stop(); FitPage(); };
             core.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs e) { if (!e.IsRedirected) pageZoomNav = true; };
             core.ContentLoading += delegate { ApplyHostZoom(); };
-            core.NavigationCompleted += delegate { ApplyHostZoom(); pageZoomNav = false; };
+            core.NavigationCompleted += delegate(object s, CoreWebView2NavigationCompletedEventArgs e) { ApplyHostZoom(); pageZoomNav = false; OnNavCompletedNearby(core, e); };   // 1.76 : adresse voisine si la page ne s'ouvre pas
             web.ZoomFactorChanged += delegate
             {
                 // Ctrl + molette dans la page : zoom choisi à la main, retenu pour ce WebSDR comme avec + et −.
@@ -375,7 +375,10 @@ namespace SDRLink
                 it.CustomItemSelected += delegate { BeginInvoke((Action)delegate { SetHideUrl(!settings.HideUrl); }); };
                 IList<CoreWebView2ContextMenuItem> items = e.MenuItems;
                 items.Insert(0, it);
-                items.Insert(1, webEnv.CreateContextMenuItem("", null, CoreWebView2ContextMenuItemKind.Separator));
+                CoreWebView2ContextMenuItem br = webEnv.CreateContextMenuItem(Lang.T("Ouvrir dans le navigateur", "Open in the browser"), null, CoreWebView2ContextMenuItemKind.Command);
+                br.CustomItemSelected += delegate { BeginInvoke((Action)OpenPageInBrowser); };   // 1.76 : comparer avec le navigateur
+                items.Insert(1, br);
+                items.Insert(2, webEnv.CreateContextMenuItem("", null, CoreWebView2ContextMenuItemKind.Separator));
             }
             catch (Exception ex) { Log.Write("Menu de la page : " + ex.Message); }
         }

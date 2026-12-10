@@ -767,6 +767,14 @@ Searching… {0} s	Търсене… {0} s
 Searching for the mode being heard ({0} s at most)…	Търсене на чувания режим (най-много {0} s)…
 Mode found: {0} ({1})	Намерен режим: {0} ({1})
 BW:	ЧЛ:
+address not found	адресът не е намерен
+server unreachable	сървърът е недостъпен
+Open this address and correct the favourite?	Да се отвори ли този адрес и да се поправи ли любимото?
+Open this address?	Да се отвори ли този адрес?
+“{0}” is not answering: looking for a nearby address…	„{0}“ не отговаря: търсене на съседен адрес…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}“ не отговаря ({1}): WebSDR е спрян или е сменил адреса си (никой съседен адрес не отговаря)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}“ вече не отговаря на адреса си ({1}), но WebSDR отговаря на съседен адрес:\n\n{2}
+Favourite “{0}” corrected	Любимото „{0}“ е поправено
 No	Не
 Yes	Да
  (right-click: position of the buttons)	 (десен клик: позиция на бутоните)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Скриване на адреса на WebSDR
 Page zoom: automatic	Мащаб на страницата: автоматичен
 No WebSDR to share	Няма WebSDR за споделяне
 Clipboard busy: link not copied	Клипбордът е зает: връзката не е копирана
+Open in the browser	Отвори в браузъра
 WebSDR address hidden (right-click the page to show it again)	Адресът на WebSDR е скрит (десен клик върху страницата, за да се покаже отново)
 WebSDR address shown	Адресът на WebSDR е показан
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Адресът е скрит: стрелката все още отваря списъка (десен клик върху страницата на WebSDR, за да се покаже адресът отново)

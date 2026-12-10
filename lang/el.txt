@@ -767,6 +767,14 @@ Searching… {0} s	Αναζήτηση… {0} s
 Searching for the mode being heard ({0} s at most)…	Αναζήτηση του τρόπου που ακούγεται (το πολύ {0} s)…
 Mode found: {0} ({1})	Βρέθηκε τρόπος: {0} ({1})
 BW:	ΕΖ:
+address not found	η διεύθυνση δεν βρέθηκε
+server unreachable	ο διακομιστής δεν είναι προσβάσιμος
+Open this address and correct the favourite?	Άνοιγμα αυτής της διεύθυνσης και διόρθωση του αγαπημένου;
+Open this address?	Άνοιγμα αυτής της διεύθυνσης;
+“{0}” is not answering: looking for a nearby address…	Το «{0}» δεν απαντά: αναζήτηση γειτονικής διεύθυνσης…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	Το «{0}» δεν απαντά ({1}): το WebSDR είναι σταματημένο ή άλλαξε διεύθυνση (καμία γειτονική διεύθυνση δεν απαντά)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	Το «{0}» δεν απαντά πια στη διεύθυνσή του ({1}), αλλά ένα WebSDR απαντά σε γειτονική διεύθυνση:\n\n{2}
+Favourite “{0}” corrected	Το αγαπημένο «{0}» διορθώθηκε
 No	Όχι
 Yes	Ναι
  (right-click: position of the buttons)	 (δεξί κλικ: θέση των κουμπιών)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Απόκρυψη της διεύθυνσης του WebS
 Page zoom: automatic	Ζουμ σελίδας: αυτόματο
 No WebSDR to share	Κανένα WebSDR προς κοινοποίηση
 Clipboard busy: link not copied	Το πρόχειρο είναι απασχολημένο: ο σύνδεσμος δεν αντιγράφηκε
+Open in the browser	Άνοιγμα στο πρόγραμμα περιήγησης
 WebSDR address hidden (right-click the page to show it again)	Η διεύθυνση του WebSDR είναι κρυμμένη (δεξί κλικ στη σελίδα για να εμφανιστεί ξανά)
 WebSDR address shown	Η διεύθυνση του WebSDR εμφανίζεται
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Η διεύθυνση είναι κρυμμένη: το βέλος ανοίγει ακόμα τη λίστα (δεξί κλικ στη σελίδα του WebSDR για να εμφανιστεί ξανά η διεύθυνση)

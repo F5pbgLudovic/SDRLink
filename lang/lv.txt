@@ -767,6 +767,14 @@ Searching… {0} s	Meklē… {0} s
 Searching for the mode being heard ({0} s at most)…	Meklē dzirdamo darba veidu (ne ilgāk kā {0} s)…
 Mode found: {0} ({1})	Atrasts darba veids: {0} ({1})
 BW:	JP:
+address not found	adrese nav atrasta
+server unreachable	serveris nav sasniedzams
+Open this address and correct the favourite?	Atvērt šo adresi un labot izlasi?
+Open this address?	Atvērt šo adresi?
+“{0}” is not answering: looking for a nearby address…	“{0}” neatbild: meklē tuvējo adresi…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	“{0}” neatbild ({1}): WebSDR ir apturēts vai mainījis adresi (neviena tuvējā adrese neatbild)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	“{0}” vairs neatbild savā adresē ({1}), bet tuvējā adresē atbild WebSDR:\n\n{2}
+Favourite “{0}” corrected	Izlase “{0}” labota
 No	Nē
 Yes	Jā
  (right-click: position of the buttons)	 (labais klikšķis: pogu novietojums)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Paslēpt WebSDR adresi
 Page zoom: automatic	Lapas tālummaiņa: automātiska
 No WebSDR to share	Nav WebSDR, ko kopīgot
 Clipboard busy: link not copied	Starpliktuve ir aizņemta: saite nav nokopēta
+Open in the browser	Atvērt pārlūkā
 WebSDR address hidden (right-click the page to show it again)	WebSDR adrese ir paslēpta (lai to atkal parādītu, noklikšķiniet uz lapas ar labo peles pogu)
 WebSDR address shown	WebSDR adrese ir parādīta
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adrese ir paslēpta: bultiņa joprojām atver sarakstu (lai adresi atkal parādītu, noklikšķiniet uz WebSDR lapas ar labo peles pogu)

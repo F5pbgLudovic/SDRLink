@@ -767,6 +767,14 @@ Searching… {0} s	Traženje… {0} s
 Searching for the mode being heard ({0} s at most)…	Traženje vrste rada koja se čuje (najviše {0} s)…
 Mode found: {0} ({1})	Pronađena vrsta rada: {0} ({1})
 BW:	ŠP:
+address not found	adresa nije pronađena
+server unreachable	poslužitelj nedostupan
+Open this address and correct the favourite?	Otvoriti ovu adresu i ispraviti favorit?
+Open this address?	Otvoriti ovu adresu?
+“{0}” is not answering: looking for a nearby address…	„{0}” ne odgovara: traženje susjedne adrese…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}” ne odgovara ({1}): WebSDR je zaustavljen ili je promijenio adresu (nijedna susjedna adresa ne odgovara)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}” više ne odgovara na svojoj adresi ({1}), ali WebSDR odgovara na susjednoj adresi:\n\n{2}
+Favourite “{0}” corrected	Favorit „{0}” ispravljen
 No	Ne
 Yes	Da
  (right-click: position of the buttons)	 (desni klik: položaj gumba)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Sakrij adresu WebSDR-a
 Page zoom: automatic	Zumiranje stranice: automatsko
 No WebSDR to share	Nema WebSDR-a za dijeljenje
 Clipboard busy: link not copied	Međuspremnik je zauzet: poveznica nije kopirana
+Open in the browser	Otvori u pregledniku
 WebSDR address hidden (right-click the page to show it again)	Adresa WebSDR-a je skrivena (desni klik na stranicu za ponovni prikaz)
 WebSDR address shown	Adresa WebSDR-a je prikazana
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adresa je skrivena: strelica i dalje otvara popis (desni klik na stranicu WebSDR-a za ponovni prikaz adrese)

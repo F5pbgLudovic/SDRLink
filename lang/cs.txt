@@ -767,6 +767,14 @@ Searching… {0} s	Hledání… {0} s
 Searching for the mode being heard ({0} s at most)…	Hledání slyšeného druhu provozu (nejvýše {0} s)…
 Mode found: {0} ({1})	Nalezen druh provozu: {0} ({1})
 BW:	ŠP:
+address not found	adresa nenalezena
+server unreachable	server nedostupný
+Open this address and correct the favourite?	Otevřít tuto adresu a opravit oblíbenou položku?
+Open this address?	Otevřít tuto adresu?
+“{0}” is not answering: looking for a nearby address…	„{0}“ neodpovídá: hledání sousední adresy…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}“ neodpovídá ({1}): WebSDR je vypnutý nebo změnil adresu (žádná sousední adresa neodpovídá)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}“ už na své adrese neodpovídá ({1}), ale na sousední adrese odpovídá WebSDR:\n\n{2}
+Favourite “{0}” corrected	Oblíbená položka „{0}“ opravena
 No	Ne
 Yes	Ano
  (right-click: position of the buttons)	 (pravé tlačítko: poloha tlačítek)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Skrýt adresu WebSDR
 Page zoom: automatic	Zoom stránky: automatický
 No WebSDR to share	Žádný WebSDR ke sdílení
 Clipboard busy: link not copied	Schránka je zaneprázdněná: odkaz nebyl zkopírován
+Open in the browser	Otevřít v prohlížeči
 WebSDR address hidden (right-click the page to show it again)	Adresa WebSDR je skrytá (znovu ji zobrazíte pravým tlačítkem na stránce)
 WebSDR address shown	Adresa WebSDR je zobrazena
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adresa je skrytá: šipka stále otevírá seznam (adresu znovu zobrazíte pravým tlačítkem na stránce WebSDR)

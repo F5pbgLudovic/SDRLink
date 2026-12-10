@@ -767,6 +767,14 @@ Searching… {0} s	Ieškoma… {0} s
 Searching for the mode being heard ({0} s at most)…	Ieškoma girdimos darbo rūšies (ne ilgiau kaip {0} s)…
 Mode found: {0} ({1})	Rasta darbo rūšis: {0} ({1})
 BW:	JP:
+address not found	adresas nerastas
+server unreachable	serveris nepasiekiamas
+Open this address and correct the favourite?	Atverti šį adresą ir pataisyti mėgstamą?
+Open this address?	Atverti šį adresą?
+“{0}” is not answering: looking for a nearby address…	„{0}“ neatsako: ieškomas gretimas adresas…
+“{0}” is not answering ({1}): the WebSDR is stopped or has moved (no nearby address answers)	„{0}“ neatsako ({1}): WebSDR išjungtas arba pakeitė adresą (joks gretimas adresas neatsako)
+“{0}” no longer answers at its address ({1}), but a WebSDR answers at a nearby address:\n\n{2}	„{0}“ nebeatsako savo adresu ({1}), bet gretimu adresu atsako WebSDR:\n\n{2}
+Favourite “{0}” corrected	Mėgstamas „{0}“ pataisytas
 No	Ne
 Yes	Taip
  (right-click: position of the buttons)	 (dešinysis spustelėjimas: mygtukų padėtis)
@@ -787,6 +795,7 @@ Hide the WebSDR address	Slėpti WebSDR adresą
 Page zoom: automatic	Puslapio mastelis: automatinis
 No WebSDR to share	Nėra WebSDR, kurį galima bendrinti
 Clipboard busy: link not copied	Iškarpinė užimta: nuoroda nenukopijuota
+Open in the browser	Atverti naršyklėje
 WebSDR address hidden (right-click the page to show it again)	WebSDR adresas paslėptas (norėdami jį vėl parodyti, spustelėkite puslapį dešiniuoju pelės mygtuku)
 WebSDR address shown	WebSDR adresas rodomas
 Address hidden: the arrow still opens the list (right-click the WebSDR page to show the address again)	Adresas paslėptas: rodyklė vis dar atveria sąrašą (norėdami vėl parodyti adresą, spustelėkite WebSDR puslapį dešiniuoju pelės mygtuku)
