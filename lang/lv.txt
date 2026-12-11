@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	We
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	WebSDR lapa samazināta līdz {0}, lai būtu redzams viss vadības panelis (+ un − izvēlei)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Kopīgošanas saite nokopēta starpliktuvē ({0} kHz {1}): ielīmējiet to ziņojumā
 Share link: {0} kHz {1} on {2}	Kopīgošanas saite: {0} kHz {1} vietnē {2}
+Hide all of SDRLink except the WebSDR page	Paslēpt visu SDRLink, izņemot WebSDR lapu
+All SDRLink rows are back	Visas SDRLink rindas ir atgriezušās
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijas saglabātas: logs saglabā ekrāna malu attiecību, un viss tā saturs seko tā izmēram
 Free proportions: original content size	Brīvas proporcijas: satura sākotnējais izmērs
 Floating PTT key when SDRLink is no longer visible	Peldoša PTT poga, kad SDRLink vairs nav redzams

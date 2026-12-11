@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	Pa
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	Page du WebSDR réduite à {0} pour voir tout son panneau de commande (+ et − pour choisir)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Lien de partage copié dans le presse-papiers ({0} kHz {1}) : à coller dans un message
 Share link: {0} kHz {1} on {2}	Lien de partage : {0} kHz {1} sur {2}
+Hide all of SDRLink except the WebSDR page	Masquer tout SDRLink sauf la page du WebSDR
+All SDRLink rows are back	Toutes les lignes de SDRLink sont revenues
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportions conservées : la fenêtre garde le rapport de l'écran et tout son contenu suit sa taille
 Free proportions: original content size	Proportions libres : taille d'origine du contenu
 Floating PTT key when SDRLink is no longer visible	Touche PTT flottante quand SDRLink n'est plus visible

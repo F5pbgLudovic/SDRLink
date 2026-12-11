@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	We
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	WebSDR-siden er formindsket til {0} for at vise hele kontrolpanelet (+ og − for at vælge)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Delingslink kopieret til udklipsholderen ({0} kHz {1}): indsæt det i en besked
 Share link: {0} kHz {1} on {2}	Delingslink: {0} kHz {1} på {2}
+Hide all of SDRLink except the WebSDR page	Skjul hele SDRLink undtagen WebSDR-siden
+All SDRLink rows are back	Alle SDRLink-linjer er tilbage
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportioner bevaret: vinduet bevarer skærmens forhold, og hele indholdet følger dets størrelse
 Free proportions: original content size	Frie proportioner: indholdets oprindelige størrelse
 Floating PTT key when SDRLink is no longer visible	Svævende PTT-tast, når SDRLink ikke længere er synlig

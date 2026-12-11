@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	We
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	A WebSDR-oldal {0}-ra kicsinyítve, hogy a teljes vezérlőpult látszódjon (+ és − a választáshoz)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	A megosztási hivatkozás a vágólapra másolva ({0} kHz {1}): illessze be egy üzenetbe
 Share link: {0} kHz {1} on {2}	Megosztási hivatkozás: {0} kHz {1} itt: {2}
+Hide all of SDRLink except the WebSDR page	Az egész SDRLink elrejtése a WebSDR oldal kivételével
+All SDRLink rows are back	Az SDRLink összes sora visszatért
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Arányok megtartva: az ablak megtartja a képernyő arányát, és teljes tartalma követi a méretét
 Free proportions: original content size	Szabad arányok: a tartalom eredeti mérete
 Floating PTT key when SDRLink is no longer visible	Lebegő PTT gomb, amikor az SDRLink már nem látható

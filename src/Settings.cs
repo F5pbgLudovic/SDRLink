@@ -111,6 +111,7 @@ namespace SDRLink
         public bool RigMonitorMuteRig;                     // clic droit sur Mute TX (1.68) : BF du poste à 0 pendant l'écoute du poste sur le PC
         public bool HamRadioLink;                          // Interface « HamRadioLink » choisie (Interface = 3, même protocole que HRD, 1.68)
         public bool HideUrl;                               // adresse du WebSDR masquée par des étoiles (1.43)
+        public bool PageOnly;                              // 1.77 : toutes les lignes masquées, page du WebSDR seule (clic droit sur un rond)
         public int PageBtnPos = MainForm.PageBtnDefault;   // ronds partage, +, − sur la page (MainForm.PlacePageButtons)
         public readonly Dictionary<string, double> PageZooms = new Dictionary<string, double>(StringComparer.Ordinal);   // zoom de la page choisi par WebSDR (hôte:port)
         public int FontScale = 100;                        // taille du texte de la fenêtre principale, en %
@@ -357,6 +358,7 @@ namespace SDRLink
                     }
                     break;
                     case "HideUrl": s.HideUrl = v == "1"; break;
+                    case "PageOnly": s.PageOnly = v == "1"; break;
                     case "KeepProportions": s.KeepProportions = v == "1"; break;
                     case "KeepAwake": s.KeepAwake = v == "1"; break;
                     case "RigMonitorMuteRig": s.RigMonitorMuteRig = v == "1"; break;
@@ -601,6 +603,7 @@ namespace SDRLink
             foreach (KeyValuePair<string, int> p in Memories.DigiPowers) Line(sb, "MemDigiPwr", p.Key + "|" + p.Value.ToString(CultureInfo.InvariantCulture));
             Line(sb, "PowerLimit", Powers.Limit);
             Line(sb, "HideUrl", HideUrl ? 1 : 0);
+            Line(sb, "PageOnly", PageOnly ? 1 : 0);
             Line(sb, "KeepProportions", KeepProportions ? 1 : 0);
             Line(sb, "KeepAwake", KeepAwake ? 1 : 0);
             Line(sb, "RigMonitorMuteRig", RigMonitorMuteRig ? 1 : 0);

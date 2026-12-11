@@ -176,7 +176,7 @@ namespace SDRLink
             };
             Shown += delegate
             {
-                ApplyView(); InitProportions(); if (settings.KeepAwake) ApplyKeepAwake(true); UpdateMicRoute(); FirstRunSearch(); if (settings.CheckUpdates) CheckForUpdate(); UpdateFreeDv();
+                ApplyView(); ApplyPageOnly(); InitProportions(); if (settings.KeepAwake) ApplyKeepAwake(true); UpdateMicRoute(); FirstRunSearch(); if (settings.CheckUpdates) CheckForUpdate(); UpdateFreeDv();
                 if (Program.JustUpdated)
                 {
                     Log.Write("Mise à jour automatique : V" + Program.Version + " démarrée");
@@ -1592,7 +1592,7 @@ namespace SDRLink
             pnlNet.Visible = i >= 2;
             pnlHrdTx.Visible = i == 3;
             pnlHamlib.Visible = i == 4;
-            rowHamlib.Visible = i == 4 && !TopRowsHidden;
+            rowHamlib.Visible = i == 4 && !TopRowsHidden && !PageOnlyShown;
             if (i != lastInterfaceShown && i >= 2)
             {
                 if (lastInterfaceShown >= 2) StoreNetSettings(lastInterfaceShown);
@@ -2007,6 +2007,7 @@ namespace SDRLink
             else chkReduced.Checked = chkMini.Checked = false;
             viewSwitching = false;
             ApplyView();
+            ApplyPageOnly();
         }
 
         // Affichage demandé par les cases (Visible n'est pas fiable avant l'affichage de la fenêtre).
@@ -2044,8 +2045,8 @@ namespace SDRLink
             }
             MaximumSize = Size.Empty;
             bool top = want == 0;
-            rowConn.Visible = rowParams.Visible = top;
-            rowHamlib.Visible = top && IfaceSel == 4;
+            rowConn.Visible = rowParams.Visible = top && !PageOnlyShown;
+            rowHamlib.Visible = top && IfaceSel == 4 && !PageOnlyShown;
             web.Visible = web.Parent.Visible = want != 2;   // la page et la fenêtre SSTV posée dessus
             viewShown = want;
             Log.Write("Affichage : " + (want == 0 ? "normal" : want == 1 ? "réduit" : "mini"));
@@ -2192,7 +2193,8 @@ namespace SDRLink
                 pttParents[i].Controls.Add(pttMoved[i]);
                 pttParents[i].Controls.SetChildIndex(pttMoved[i], pttIndexes[i]);
             }
-            mainTable.Visible = strip.Visible = true;
+            mainTable.Visible = true;
+            strip.Visible = !PageOnlyShown;
             WindowState = FormWindowState.Normal;
             MinimumSize = Size.Empty;
             MaximumSize = Size.Empty;

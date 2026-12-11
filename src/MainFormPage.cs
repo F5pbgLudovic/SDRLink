@@ -121,6 +121,8 @@ namespace SDRLink
             auto.Click += delegate { ResetPageZoom(); };
             m.Items.Add(auto);
             m.Items.Add(HideUrlMenuItem());
+            m.Items.Add(new ToolStripSeparator());
+            m.Items.Add(PageOnlyMenuItem());
         }
 
         ToolStripMenuItem HideUrlMenuItem()

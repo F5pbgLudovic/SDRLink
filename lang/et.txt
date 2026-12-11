@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	We
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	WebSDR-i leht vähendati suuruseni {0}, et kogu juhtpaneel oleks nähtav (valimiseks + ja −)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Jagamislink kopeeriti lõikelauale ({0} kHz {1}): kleepige see sõnumisse
 Share link: {0} kHz {1} on {2}	Jagamislink: {0} kHz {1} aadressil {2}
+Hide all of SDRLink except the WebSDR page	Peida kogu SDRLink peale WebSDR-i lehe
+All SDRLink rows are back	Kõik SDRLinki read on tagasi
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportsioonid säilitatud: aken hoiab ekraani kuvasuhet ja kogu sisu järgib selle suurust
 Free proportions: original content size	Vabad proportsioonid: sisu algne suurus
 Floating PTT key when SDRLink is no longer visible	Hõljuv PTT-nupp, kui SDRLink pole enam nähtav

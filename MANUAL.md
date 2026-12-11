@@ -101,7 +101,7 @@ Overview; each feature is detailed further down in its own section.
 | EQ | **receive** equalizer (WebSDR and rig heard on the PC) or **transmit** equalizer (PC microphone), colour when off / on (since 1.54) |
 | Translation | on, **Settings** (free Google key, language, model, voice), read aloud, mute received audio while reading, translation window, colours when off / on (since 1.62) |
 | WebSDR page | **Hide the WebSDR address** at the top of the page menu (since 1.43), **Open in the browser** (since 1.76) |
-| Share, +, − round buttons on the page | **position of the buttons** (6 places, vertical or horizontal), **Page zoom: automatic**, **Hide the WebSDR address** (since 1.43) |
+| Share, +, − round buttons on the page | **position of the buttons** (6 places, vertical or horizontal), **Page zoom: automatic**, **Hide the WebSDR address** (since 1.43), **Hide all of SDRLink except the WebSDR page** (since 1.77) |
 | Status bar | last 20 messages, message types to hide |
 
 ## SDRLink files
@@ -278,6 +278,7 @@ The type is detected automatically (shown in brackets):
   - the frequency and mode are applied **like recalling a memory**: the **rig** follows too, if sync goes from the WebSDR to the rig (Sync off: the WebSDR only). If the rig connects afterwards, the rig takes the shared frequency.
 - A share link (from SDRLink or PhoneSDRLink) **pasted into the WebSDR box**, then Enter or Go, does the same.
 - **Hidden address**: **right-click the WebSDR page**, **Hide the WebSDR address** (at the top of the menu; also on the right-click of a round button). The address box stays in place but shows only **stars**; its arrow still opens the favourites list, and the address can no longer be copied. The same right-click (ticked item) brings it back. Handy for a screenshot or a video. Kept (`HideUrl=` line of the settings).
+- **WebSDR page only** (since 1.77, off at first): **right-click a round button** (share, +, −), **Hide all of SDRLink except the WebSDR page**. All the rows (connection, settings, sync, PTT and frequencies, WebSDR, sound) and the status bar disappear; the page fills the whole window, which keeps its size. The round buttons stay on the page: the **same right-click** (ticked item) brings everything back, in the view used before (normal or reduced). No effect in mini view (no page). Kept (`PageOnly=` line of the settings).
 - **WebSDR no longer answering** (since 1.76): when the page does not open (connection refused, timed out, address not found), SDRLink at once tries, in the background and within a few seconds, **nearby addresses on the same machine**: http instead of https (or the reverse), close ports, usual WebSDR ports (8073, 8901, 8080…), no port. Only a page that looks like a WebSDR (title or scripts) is kept. If one is found, SDRLink asks whether to **open it and correct the favourite** (nothing changes without "Yes"); otherwise it says so at the bottom of the window ("the WebSDR is stopped or has moved"). The same address is searched only once every 10 minutes. Hidden address: the question only shows the port. To compare, **right-click the page > Open in the browser**.
 
 ## Favorites
@@ -1165,6 +1166,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.77**
+  - **WebSDR page only** (right-click a share, + or − round button, off at first): all SDRLink rows and the status bar hidden, only the page is left; the same right-click brings everything back.
 - **1.76**
   - **WebSDR no longer answering**: search for a nearby address on the same machine (other port, http / https), offered with correction of the favourite; otherwise a clear message. Right-click the page: **Open in the browser**.
 - **1.75**

@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	We
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	WebSDR puslapis sumažintas iki {0}, kad būtų matomas visas valdymo skydelis (+ ir − pasirinkimui)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Bendrinimo nuoroda nukopijuota į iškarpinę ({0} kHz {1}): įklijuokite ją į žinutę
 Share link: {0} kHz {1} on {2}	Bendrinimo nuoroda: {0} kHz {1} – {2}
+Hide all of SDRLink except the WebSDR page	Slėpti visą SDRLink, išskyrus WebSDR puslapį
+All SDRLink rows are back	Visos SDRLink eilutės grįžo
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijos išlaikomos: langas išlaiko ekrano kraštinių santykį, o visas jo turinys seka jo dydį
 Free proportions: original content size	Laisvos proporcijos: pradinis turinio dydis
 Floating PTT key when SDRLink is no longer visible	Slankusis PTT mygtukas, kai SDRLink nebematomas

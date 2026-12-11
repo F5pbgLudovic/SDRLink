@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	St
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	Stránka WebSDR zmenšená na {0}, aby bol vidieť celý jej ovládací panel (voľba pomocou + a −)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Odkaz na zdieľanie skopírovaný do schránky ({0} kHz {1}): vložte ho do správy
 Share link: {0} kHz {1} on {2}	Odkaz na zdieľanie: {0} kHz {1} na {2}
+Hide all of SDRLink except the WebSDR page	Skryť celý SDRLink okrem stránky WebSDR
+All SDRLink rows are back	Všetky riadky SDRLink sú späť
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcie zachované: okno drží pomer strán obrazovky a celý jeho obsah sleduje jeho veľkosť
 Free proportions: original content size	Voľné proporcie: pôvodná veľkosť obsahu
 Floating PTT key when SDRLink is no longer visible	Plávajúce tlačidlo PTT, keď SDRLink už nie je vidieť

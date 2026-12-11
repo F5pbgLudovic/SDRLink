@@ -805,6 +805,8 @@ WebSDR page: {0} (kept for this WebSDR; right-click a button: automatic zoom)	St
 WebSDR page reduced to {0} to show its whole control panel (+ and − to choose)	Stranica WebSDR-a smanjena na {0} kako bi se vidjela cijela upravljačka ploča (+ i − za odabir)
 Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Poveznica za dijeljenje kopirana u međuspremnik ({0} kHz {1}): zalijepite je u poruku
 Share link: {0} kHz {1} on {2}	Poveznica za dijeljenje: {0} kHz {1} na {2}
+Hide all of SDRLink except the WebSDR page	Sakrij cijeli SDRLink osim stranice WebSDR-a
+All SDRLink rows are back	Svi redovi SDRLinka su se vratili
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Omjeri zadržani: prozor zadržava omjer zaslona i sav njegov sadržaj prati njegovu veličinu
 Free proportions: original content size	Slobodni omjeri: izvorna veličina sadržaja
 Floating PTT key when SDRLink is no longer visible	Plutajuća tipka PTT kada SDRLink više nije vidljiv
