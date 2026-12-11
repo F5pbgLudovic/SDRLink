@@ -915,6 +915,7 @@ State: stopped	Stan: zatrzymany
 TCI server stopped	Serwer TCI zatrzymany
 TCI server: {0} ({1})	Serwer TCI: {0} ({1})
 TCI server: {0}	Serwer TCI: {0}
+TCI server: port {0} is not free yet, trying again…	Serwer TCI: port {0} nie jest jeszcze wolny, kolejna próba…
 TCI server: port {0} is already in use or not allowed ({1})	Serwer TCI: port {0} jest już zajęty lub niedozwolony ({1})
 State: running on port {0}, {1} program(s) connected	Stan: działa na porcie {0}, połączone programy: {1}
 TCI server running: address 127.0.0.1, port {0}	Serwer TCI działa: adres 127.0.0.1, port {0}

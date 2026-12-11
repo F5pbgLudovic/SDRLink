@@ -915,6 +915,7 @@ State: stopped	Stav: zastavené
 TCI server stopped	Server TCI zastavený
 TCI server: {0} ({1})	Server TCI: {0} ({1})
 TCI server: {0}	Server TCI: {0}
+TCI server: port {0} is not free yet, trying again…	Server TCI: port {0} ešte nie je voľný, nový pokus…
 TCI server: port {0} is already in use or not allowed ({1})	Server TCI: port {0} je už obsadený alebo nie je povolený ({1})
 State: running on port {0}, {1} program(s) connected	Stav: beží na porte {0}, pripojené programy: {1}
 TCI server running: address 127.0.0.1, port {0}	Server TCI beží: adresa 127.0.0.1, port {0}

@@ -915,6 +915,7 @@ State: stopped	Stare: oprit
 TCI server stopped	Server TCI oprit
 TCI server: {0} ({1})	Server TCI: {0} ({1})
 TCI server: {0}	Server TCI: {0}
+TCI server: port {0} is not free yet, trying again…	Server TCI: portul {0} nu este încă liber, o nouă încercare…
 TCI server: port {0} is already in use or not allowed ({1})	Server TCI: portul {0} este deja ocupat sau nepermis ({1})
 State: running on port {0}, {1} program(s) connected	Stare: funcționează pe portul {0}, programe conectate: {1}
 TCI server running: address 127.0.0.1, port {0}	Server TCI în funcțiune: adresa 127.0.0.1, portul {0}

@@ -915,6 +915,7 @@ State: stopped	Κατάσταση: σταματημένος
 TCI server stopped	Ο διακομιστής TCI σταμάτησε
 TCI server: {0} ({1})	Διακομιστής TCI: {0} ({1})
 TCI server: {0}	Διακομιστής TCI: {0}
+TCI server: port {0} is not free yet, trying again…	Διακομιστής TCI: η θύρα {0} δεν είναι ακόμη ελεύθερη, νέα προσπάθεια…
 TCI server: port {0} is already in use or not allowed ({1})	Διακομιστής TCI: η θύρα {0} χρησιμοποιείται ήδη ή δεν επιτρέπεται ({1})
 State: running on port {0}, {1} program(s) connected	Κατάσταση: λειτουργεί στη θύρα {0}, συνδεδεμένα προγράμματα: {1}
 TCI server running: address 127.0.0.1, port {0}	Ο διακομιστής TCI λειτουργεί: διεύθυνση 127.0.0.1, θύρα {0}

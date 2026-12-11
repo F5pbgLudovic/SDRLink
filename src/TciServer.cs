@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -74,6 +75,46 @@ namespace SDRLink
 
         public int ClientCount { get { lock (gate) return clients.Count; } }
 
+        [DllImport("kernel32.dll", SetLastError = true)] static extern bool SetHandleInformation(IntPtr h, int mask, int flags);
+
+        // 1.78 : prise non transmise aux programmes lancés par SDRLink (nouvelle version après une mise à jour, rigctld…).
+        // Sinon le programme lancé garde le port ouvert après la fermeture de SDRLink, et le serveur TCI ne peut plus démarrer.
+        static void NoInherit(Socket s)
+        {
+            try { SetHandleInformation(s.Handle, 1, 0); } catch { }   // HANDLE_FLAG_INHERIT
+        }
+
+        [DllImport("ws2_32.dll")] static extern int getsockname(IntPtr s, byte[] name, ref int len);
+        [DllImport("ws2_32.dll")] static extern int getsockopt(IntPtr s, int level, int opt, ref int val, ref int len);
+        [DllImport("ws2_32.dll")] static extern int closesocket(IntPtr s);
+
+        // 1.78 : jusqu'à la 1.77, la mise à jour lançait la nouvelle version en lui transmettant les prises de l'ancienne :
+        // la nouvelle gardait ainsi, sans le savoir, l'écoute TCI de l'ancienne, et son propre serveur ne pouvait pas démarrer.
+        // Appelé quand SDRLink n'a aucun serveur TCI ouvert : ferme les prises en écoute sur ce port trouvées dans ce processus
+        // (poignées parcourues une à une ; getsockname échoue sans dommage sur ce qui n'est pas une prise). Renvoie leur nombre.
+        public static int CloseInheritedListeners(int port)
+        {
+            int n = 0;
+            try
+            {
+                byte[] addr = new byte[128];
+                for (long h = 4; h < 0x20000; h += 4)
+                {
+                    IntPtr s = new IntPtr(h);
+                    int len = addr.Length;
+                    if (getsockname(s, addr, ref len) != 0 || len < 4) continue;
+                    int fam = addr[0] | addr[1] << 8;
+                    if (fam != 2 && fam != 23) continue;   // AF_INET, AF_INET6
+                    if ((addr[2] << 8 | addr[3]) != port) continue;
+                    int on = 0, ol = 4;
+                    if (getsockopt(s, 0xffff, 0x0002, ref on, ref ol) != 0 || on == 0) continue;   // SO_ACCEPTCONN : en écoute
+                    if (closesocket(s) == 0) n++;
+                }
+            }
+            catch { }
+            return n;
+        }
+
         // Ouvre le port (exception si déjà pris).
         public void Start()
         {
@@ -92,6 +133,7 @@ namespace SDRLink
                 // « localhost » donne parfois ::1 d'abord : on écoute aussi là (sans erreur si IPv6 est absent).
                 try { TcpListener l6 = new TcpListener(IPAddress.IPv6Loopback, Port); l6.Start(); listeners.Add(l6); } catch { }
             }
+            foreach (TcpListener l in listeners) NoInherit(l.Server);
             running = true;
             foreach (TcpListener l in listeners)
             {
@@ -124,6 +166,7 @@ namespace SDRLink
                 TcpClient tc;
                 try { tc = l.AcceptTcpClient(); }
                 catch { if (!running) return; Thread.Sleep(200); continue; }
+                NoInherit(tc.Client);
                 Client c = new Client(this, tc);
                 Thread t = new Thread(c.Run);
                 t.IsBackground = true;

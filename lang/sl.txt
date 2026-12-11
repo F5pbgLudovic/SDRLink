@@ -915,6 +915,7 @@ State: stopped	Stanje: ustavljeno
 TCI server stopped	Strežnik TCI ustavljen
 TCI server: {0} ({1})	Strežnik TCI: {0} ({1})
 TCI server: {0}	Strežnik TCI: {0}
+TCI server: port {0} is not free yet, trying again…	Strežnik TCI: vrata {0} še niso prosta, nov poskus…
 TCI server: port {0} is already in use or not allowed ({1})	Strežnik TCI: vrata {0} so že zasedena ali niso dovoljena ({1})
 State: running on port {0}, {1} program(s) connected	Stanje: deluje na vratih {0}, povezanih programov: {1}
 TCI server running: address 127.0.0.1, port {0}	Strežnik TCI deluje: naslov 127.0.0.1, vrata {0}

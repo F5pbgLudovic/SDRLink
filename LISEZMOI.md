@@ -166,6 +166,7 @@ En CAT direct, SDRLink tient le port COM du poste : un autre logiciel (WSJT-X, l
 Le bouton **Serveur TCI…** (1re ligne, après « Port COM virtuel… ») transforme SDRLink en **serveur TCI**, comme ExpertSDR ou Thetis : un logiciel de journal, JTDX, MSHV… se connecte en TCI à SDRLink, qui garde la liaison avec le poste. Utile par exemple avec un poste en CAT direct (FT-891…) : SDRLink garde ses réglages (volume, Mute TX, puissance…) et l'autre logiciel suit et règle le poste par TCI.
 - **Désactivé par défaut.** Dans la fenêtre : case **Activer le serveur TCI**, **port** (41001 au départ), case **Accepter les autres ordinateurs du réseau local** (décochée : seul ce PC peut se connecter, aucune question du pare-feu).
 - Dans l'autre logiciel : TCI, adresse **127.0.0.1** (ou l'adresse de ce PC sur le réseau local) et le même port.
+- **Port pas encore libre au démarrage** (depuis la 1.78) : SDRLink réessaie toutes les 2 s pendant 30 s avant d'afficher « le port est déjà pris ». Jusqu'à la 1.77, après une **mise à jour automatique**, la nouvelle version gardait par erreur le port de l'ancienne et le serveur TCI ne démarrait qu'après avoir relancé SDRLink ; corrigé, et la 1.78 ferme d'elle-même ce port hérité.
 - **Fonctionne avec toutes les interfaces** (CAT direct, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), en même temps que le port COM virtuel.
 - **Ce que les logiciels connectés peuvent faire** (une case pour chaque) :
   - **changer la fréquence et le mode** (coché au départ) : le WebSDR suit comme si le VFO du poste avait été tourné ;
@@ -1165,6 +1166,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.78**
+  - **Serveur TCI après une mise à jour automatique** : il ne démarrait pas (port gardé par erreur par la nouvelle version) tant que SDRLink n'était pas relancé ; corrigé. Port pas encore libre au démarrage : nouvel essai toutes les 2 s pendant 30 s.
 - **1.77**
   - **Page du WebSDR seule** (clic droit sur un rond partage, + ou −, désactivée au départ) : toutes les lignes de SDRLink et la barre d'état masquées, il ne reste que la page ; le même clic droit fait tout revenir.
 - **1.76**

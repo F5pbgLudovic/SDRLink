@@ -915,6 +915,7 @@ State: stopped	Stanje: zaustavljeno
 TCI server stopped	TCI poslužitelj zaustavljen
 TCI server: {0} ({1})	TCI poslužitelj: {0} ({1})
 TCI server: {0}	TCI poslužitelj: {0}
+TCI server: port {0} is not free yet, trying again…	TCI poslužitelj: port {0} još nije slobodan, novi pokušaj…
 TCI server: port {0} is already in use or not allowed ({1})	TCI poslužitelj: priključak {0} je već zauzet ili nije dopušten ({1})
 State: running on port {0}, {1} program(s) connected	Stanje: radi na priključku {0}, spojenih programa: {1}
 TCI server running: address 127.0.0.1, port {0}	TCI poslužitelj radi: adresa 127.0.0.1, priključak {0}

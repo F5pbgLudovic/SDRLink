@@ -915,6 +915,7 @@ State: stopped	Būsena: sustabdytas
 TCI server stopped	TCI serveris sustabdytas
 TCI server: {0} ({1})	TCI serveris: {0} ({1})
 TCI server: {0}	TCI serveris: {0}
+TCI server: port {0} is not free yet, trying again…	TCI serveris: prievadas {0} dar neatlaisvintas, bandoma dar kartą…
 TCI server: port {0} is already in use or not allowed ({1})	TCI serveris: prievadas {0} jau užimtas arba neleidžiamas ({1})
 State: running on port {0}, {1} program(s) connected	Būsena: veikia prievade {0}, prijungtų programų: {1}
 TCI server running: address 127.0.0.1, port {0}	TCI serveris veikia: adresas 127.0.0.1, prievadas {0}

@@ -915,6 +915,7 @@ State: stopped	Tila: pysäytetty
 TCI server stopped	TCI-palvelin pysäytetty
 TCI server: {0} ({1})	TCI-palvelin: {0} ({1})
 TCI server: {0}	TCI-palvelin: {0}
+TCI server: port {0} is not free yet, trying again…	TCI-palvelin: portti {0} ei ole vielä vapaa, uusi yritys…
 TCI server: port {0} is already in use or not allowed ({1})	TCI-palvelin: portti {0} on jo käytössä tai ei sallittu ({1})
 State: running on port {0}, {1} program(s) connected	Tila: käynnissä portissa {0}, yhdistettyjä ohjelmia: {1}
 TCI server running: address 127.0.0.1, port {0}	TCI-palvelin käynnissä: osoite 127.0.0.1, portti {0}

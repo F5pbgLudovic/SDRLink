@@ -915,6 +915,7 @@ State: stopped	Status: gestopt
 TCI server stopped	TCI-server gestopt
 TCI server: {0} ({1})	TCI-server: {0} ({1})
 TCI server: {0}	TCI-server: {0}
+TCI server: port {0} is not free yet, trying again…	TCI-server: poort {0} is nog niet vrij, nieuwe poging…
 TCI server: port {0} is already in use or not allowed ({1})	TCI-server: poort {0} is al in gebruik of niet toegestaan ({1})
 State: running on port {0}, {1} program(s) connected	Status: actief op poort {0}, {1} programma('s) verbonden
 TCI server running: address 127.0.0.1, port {0}	TCI-server actief: adres 127.0.0.1, poort {0}

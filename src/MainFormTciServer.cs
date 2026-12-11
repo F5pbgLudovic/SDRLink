@@ -42,6 +42,7 @@ namespace SDRLink
         void ApplyTciServer()
         {
             bool want = settings.TciSrv;
+            if (!want) tciRetries = 0;
             if (tciServer != null && (!want || tciServer.Port != settings.TciSrvPort || tciLan != settings.TciSrvLan)) StopTciServer();
             if (want && tciServer == null)
             {
@@ -64,11 +65,35 @@ namespace SDRLink
                     tciClients = 0;
                     if (rigF > 0) s.SetRigState(rigF, rigM);
                     s.SetTx(Transmitting, tuneTone != null);
+                    if (tciRetries > 0) Log.Write("Serveur TCI : port ouvert au nouvel essai " + tciRetries);
+                    tciRetries = 0;
                 }
                 catch (Exception ex)
                 {
                     s.Dispose();
                     Log.Write("Serveur TCI : port " + settings.TciSrvPort + " impossible à ouvrir : " + ex.Message);
+                    int inherited = TciServer.CloseInheritedListeners(settings.TciSrvPort);
+                    if (inherited > 0 && tciRetries == 0)
+                    {
+                        // Écoute héritée de l'ancienne version (mise à jour depuis la 1.77 ou avant) : fermée, on rouvre aussitôt.
+                        Log.Write("Serveur TCI : " + inherited + " écoute(s) héritée(s) de l'ancienne version fermée(s)");
+                        tciRetries = 1;
+                        ApplyTciServer();
+                        return;
+                    }
+                    // 1.78 : le port peut se libérer quelques secondes plus tard (ancienne version qui se ferme après une
+                    // mise à jour, autre logiciel qui le rend) : nouvel essai toutes les 2 s pendant 30 s avant le message.
+                    if (tciRetries < 15)
+                    {
+                        tciRetries++;
+                        ShowStatus(Lang.F("Serveur TCI : le port {0} n'est pas encore libre, nouvel essai…", "TCI server: port {0} is not free yet, trying again…", settings.TciSrvPort));
+                        Timer t = new Timer { Interval = 2000 };
+                        t.Tick += delegate { t.Stop(); t.Dispose(); if (!IsDisposed && settings.TciSrv && tciServer == null) ApplyTciServer(); };
+                        t.Start();
+                        UpdateTciButton();
+                        return;
+                    }
+                    tciRetries = 0;
                     ShowStatus(Lang.F("Serveur TCI : le port {0} est déjà pris ou interdit ({1})", "TCI server: port {0} is already in use or not allowed ({1})", settings.TciSrvPort, ex.Message));
                 }
             }
@@ -85,6 +110,7 @@ namespace SDRLink
         }
 
         bool tciLan;
+        int tciRetries;
 
         void StopTciServer()
         {

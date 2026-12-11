@@ -167,6 +167,7 @@ In direct CAT, SDRLink holds the rig's COM port: another program (WSJT-X, loggin
 The **TCI server…** button (1st row, after "Virtual COM port…") turns SDRLink into a **TCI server**, like ExpertSDR or Thetis: a logging program, JTDX, MSHV… connects to SDRLink by TCI, and SDRLink keeps the link with the rig. Useful for example with a rig in direct CAT (FT-891…): SDRLink keeps its controls (volume, Mute TX, power…) and the other program follows and sets the rig by TCI.
 - **Off by default.** In the window: **Turn on the TCI server** box, **port** (41001 at first), **Accept other computers on the local network** box (unticked: only this PC can connect, no firewall question).
 - In the other program: TCI, address **127.0.0.1** (or this PC's address on the local network) and the same port.
+- **Port not free yet at startup** (since 1.78): SDRLink tries again every 2 s for 30 s before showing "the port is already in use". Up to 1.77, after an **automatic update**, the new version wrongly kept the old one's port and the TCI server only started after restarting SDRLink; fixed, and 1.78 closes that inherited port by itself.
 - **Works with every interface** (direct CAT, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), at the same time as the virtual COM port.
 - **What connected programs may do** (one box each):
   - **change the frequency and mode** (ticked at first): the WebSDR follows as if the rig's VFO had been turned;
@@ -1166,6 +1167,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.78**
+  - **TCI server after an automatic update**: it did not start (port wrongly kept by the new version) until SDRLink was restarted; fixed. Port not free yet at startup: new attempt every 2 s for 30 s.
 - **1.77**
   - **WebSDR page only** (right-click a share, + or − round button, off at first): all SDRLink rows and the status bar hidden, only the page is left; the same right-click brings everything back.
 - **1.76**

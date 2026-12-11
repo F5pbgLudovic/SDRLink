@@ -5866,7 +5866,9 @@ namespace SDRLink
             {
                 System.Diagnostics.ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(exe,
                     Updater.AfterUpdateArg + " " + System.Diagnostics.Process.GetCurrentProcess().Id);
-                psi.UseShellExecute = false;
+                // 1.78 : lancement par le shell, sans transmettre les prises et fichiers ouverts (le port du serveur TCI
+                // restait pris par la nouvelle version après la fermeture de l'ancienne).
+                psi.UseShellExecute = true;
                 psi.WorkingDirectory = dir;
                 System.Diagnostics.Process.Start(psi).Dispose();
             }

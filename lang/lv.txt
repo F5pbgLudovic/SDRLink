@@ -915,6 +915,7 @@ State: stopped	Stāvoklis: apturēts
 TCI server stopped	TCI serveris apturēts
 TCI server: {0} ({1})	TCI serveris: {0} ({1})
 TCI server: {0}	TCI serveris: {0}
+TCI server: port {0} is not free yet, trying again…	TCI serveris: ports {0} vēl nav brīvs, jauns mēģinājums…
 TCI server: port {0} is already in use or not allowed ({1})	TCI serveris: ports {0} jau ir aizņemts vai nav atļauts ({1})
 State: running on port {0}, {1} program(s) connected	Stāvoklis: darbojas portā {0}, pievienotās programmas: {1}
 TCI server running: address 127.0.0.1, port {0}	TCI serveris darbojas: adrese 127.0.0.1, ports {0}

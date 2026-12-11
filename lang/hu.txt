@@ -915,6 +915,7 @@ State: stopped	Állapot: leállítva
 TCI server stopped	TCI-kiszolgáló leállítva
 TCI server: {0} ({1})	TCI-kiszolgáló: {0} ({1})
 TCI server: {0}	TCI-kiszolgáló: {0}
+TCI server: port {0} is not free yet, trying again…	TCI-szerver: a(z) {0} port még nem szabad, újabb próbálkozás…
 TCI server: port {0} is already in use or not allowed ({1})	TCI-kiszolgáló: a(z) {0} port már foglalt vagy nem engedélyezett ({1})
 State: running on port {0}, {1} program(s) connected	Állapot: fut a(z) {0} porton, csatlakozott programok: {1}
 TCI server running: address 127.0.0.1, port {0}	TCI-kiszolgáló fut: cím 127.0.0.1, port {0}
