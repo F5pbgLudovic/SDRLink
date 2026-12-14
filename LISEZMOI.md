@@ -1166,6 +1166,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.79**
+  - **Couleur des touches au passage clair / sombre** : Serveur TCI, Port COM virtuel, EQ, Traduction, FreeDV auto, TUNE et REC repassaient à la couleur du thème (gris) au lieu de garder la couleur de leur état (vert en marche…) jusqu'au clic suivant ; corrigé.
 - **1.78**
   - **Serveur TCI après une mise à jour automatique** : il ne démarrait pas (port gardé par erreur par la nouvelle version) tant que SDRLink n'était pas relancé ; corrigé. Port pas encore libre au démarrage : nouvel essai toutes les 2 s pendant 30 s.
 - **1.77**

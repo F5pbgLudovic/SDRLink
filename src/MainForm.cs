@@ -1529,6 +1529,14 @@ namespace SDRLink
             UpdateNotchButton();
             UpdateDnrButton();
             UpdateSstvButton();
+            // 1.79 : touches à état oubliées ici, qui restaient à la couleur du thème (serveur TCI gris alors qu'il tourne).
+            UpdateTciButton();
+            UpdateShareButton();
+            UpdateEqButton();
+            UpdateTranslateButton();
+            UpdateFreeDvButton();
+            UpdateTuneButton();
+            if (btnRec != null) UpdateRecButton();
         }
 
         // Largeur fixe des fréquences, calculée sur une fréquence HF avec le mode le plus long : les boutons à droite

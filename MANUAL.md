@@ -1167,6 +1167,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.79**
+  - **Button colours when switching light / dark**: TCI server, Virtual COM port, EQ, Translation, FreeDV auto, TUNE and REC went back to the theme colour (grey) instead of keeping the colour of their state (green when running…) until the next click; fixed.
 - **1.78**
   - **TCI server after an automatic update**: it did not start (port wrongly kept by the new version) until SDRLink was restarted; fixed. Port not free yet at startup: new attempt every 2 s for 30 s.
 - **1.77**
