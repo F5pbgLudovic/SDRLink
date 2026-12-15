@@ -25,6 +25,22 @@ namespace SDRLink
             // Essais (copie isolée seulement) : fenêtre du serveur ouverte au démarrage, pour la capture d'écran.
             if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_TCIDLG") != null)
                 Shown += delegate { BeginInvoke((Action)ShowTciDialog); };
+            // 1.80, essai : copie isolée seulement, fausse V9.99 pour voir l'avis de la barre d'état et la fenêtre de mise à jour.
+            // Adresse de téléchargement vide : un clic sur « Mettre à jour » échouerait sans rien remplacer.
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_UPDWIN") != null)
+                Shown += delegate
+                {
+                    BeginInvoke((Action)delegate
+                    {
+                        updateVersion = "9.99";
+                        updateUrl = ReleasesUrl;
+                        updateAsset = new Updater.Asset { Url = "", Size = 1 };
+                        lblUpdate.Text = Lang.F("⚠ Mise à jour V{0} disponible : cliquez pour la télécharger", "⚠ Update V{0} available: click to download it", updateVersion);
+                        lblUpdate.Visible = true;
+                        StyleUpdateLabel();
+                        ShowUpdateWindow(updateVersion, updateUrl, updateAsset);
+                    });
+                };
         }
 
         void UpdateTciButton()

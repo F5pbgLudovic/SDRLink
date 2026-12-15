@@ -185,6 +185,8 @@ namespace SDRLink
         public int WinX, WinY, WinW, WinH;
         public bool WinMax;
         public int DefaultVolume = 100;   // volume des WebSDR qui ne sont pas en favoris
+        public int MixerVolume = 100;     // 1.80 : curseur « SDRLink » du mélangeur de volume de Windows (0 à 100)
+        public bool MixerMute;            // 1.80 : bouton muet de ce curseur
         // Recherche des WebSDR lancée une seule fois, au premier démarrage (pas encore de fichier de réglages).
         public bool FirstSearchDone;
         public bool CheckUpdates = true;   // recherche d'une nouvelle version sur GitHub au démarrage
@@ -452,6 +454,8 @@ namespace SDRLink
                     case "WinH": s.WinH = Int(v, 0); break;
                     case "WinMax": s.WinMax = v == "1"; break;
                     case "Volume": s.DefaultVolume = Math.Max(0, Math.Min(100, Int(v, 100))); break;
+                    case "MixerVolume": s.MixerVolume = Math.Max(0, Math.Min(100, Int(v, 100))); break;
+                    case "MixerMute": s.MixerMute = v == "1"; break;
                     case "FirstSearch": s.FirstSearchDone = v != "0"; break;
                     case "CheckUpdates": s.CheckUpdates = v != "0"; break;
                     case "RigMonitor": s.RigMonitor = v == "1"; break;
@@ -686,6 +690,8 @@ namespace SDRLink
             Line(sb, "WinH", WinH);
             Line(sb, "WinMax", WinMax ? 1 : 0);
             Line(sb, "Volume", DefaultVolume);
+            Line(sb, "MixerVolume", MixerVolume);
+            Line(sb, "MixerMute", MixerMute ? 1 : 0);
             Line(sb, "FirstSearch", FirstSearchDone ? 1 : 0);
             Line(sb, "CheckUpdates", CheckUpdates ? 1 : 0);
             Line(sb, "RigMonitor", RigMonitor ? 1 : 0);

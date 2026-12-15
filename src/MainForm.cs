@@ -166,7 +166,12 @@ namespace SDRLink
             {
                 InitWebView();
                 StartWindowGuard();   // 1.65 : fenêtres jamais bloquantes
-                ShareLink.Listen(delegate(string l) { BeginInvokeSafe(delegate { OpenShareText(l); }); });
+                ShareLink.Listen(delegate(string l)
+                {
+                    // 1.80 : second lancement (même dossier de données) : cette fenêtre vient devant à sa place.
+                    if (l == ShareLink.ShowRequest) BeginInvokeSafe(BringToFront2);
+                    else BeginInvokeSafe(delegate { OpenShareText(l); });
+                });
                 if (settings.AutoConnect)
                 {
                     Connect();
@@ -191,6 +196,7 @@ namespace SDRLink
             FormClosing += delegate
             {
                 syncTimer.Stop();   // plus de surveillance pendant et après la fermeture (contrôles en cours de destruction)
+                StopMixerGrouping();
                 // Enregistrement en cours : arrêté, et le fichier est proposé avant de quitter.
                 if (recorder != null) StopRecording(true);
                 // Affichage ptt : on revient d'abord à l'affichage d'avant, celui qui est enregistré.
@@ -1014,8 +1020,23 @@ namespace SDRLink
             strip.ContextMenuStrip = history;
             lblUpdate = new ToolStripStatusLabel();
             lblUpdate.Visible = false;
-            lblUpdate.IsLink = true;
+            // 1.80 : pavé vert à texte blanc, façon bouton (un simple lien passait inaperçu).
             lblUpdate.Font = new Font(Font, FontStyle.Bold);
+            lblUpdate.BorderSides = ToolStripStatusLabelBorderSides.All;
+            lblUpdate.BorderStyle = Border3DStyle.Raised;
+            lblUpdate.Padding = new Padding(8, 0, 8, 0);
+            // Dessiné ici : en mode clair, le dessin de la barre d'état ignore la couleur de fond (texte blanc sur gris clair).
+            lblUpdate.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Rectangle r = new Rectangle(Point.Empty, lblUpdate.Size);
+                r.Inflate(0, -1);
+                using (SolidBrush b = new SolidBrush(Color.FromArgb(0, 150, 75))) e.Graphics.FillRectangle(b, r);
+                ControlPaint.DrawBorder3D(e.Graphics, r, Border3DStyle.Raised);
+                TextRenderer.DrawText(e.Graphics, lblUpdate.Text, lblUpdate.Font, r, Color.White,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+            };
+            lblUpdate.MouseEnter += delegate { strip.Cursor = Cursors.Hand; };
+            lblUpdate.MouseLeave += delegate { strip.Cursor = Cursors.Default; };
             // Clic : la fenêtre de mise à jour (mise à jour automatique ou page de téléchargement).
             lblUpdate.Click += delegate { if (updateVersion != null) ShowUpdateWindow(updateVersion, updateUrl, updateAsset); else OpenUpdatePage(); };
             Tr(delegate { if (updateVersion != null) lblUpdate.Text = Lang.F("⚠ Mise à jour V{0} disponible : cliquez pour la télécharger", "⚠ Update V{0} available: click to download it", updateVersion); });
@@ -3019,6 +3040,8 @@ namespace SDRLink
                 CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, dataDir, opts);
                 await web.EnsureCoreWebView2Async(env);
                 CoreWebView2 core = web.CoreWebView2;
+                StartMixerAnchor();                                // 1.80 : curseur SDRLink toujours présent dans le mélangeur de volume
+                StartMixerGrouping((int)core.BrowserProcessId);   // 1.80 : un seul curseur SDRLink dans le mélangeur de volume
                 InitPageTools(env, core);
                 await core.AddScriptToExecuteOnDocumentCreatedAsync(WebSdrBridge.Script);
                 await ApplyCallsign();
@@ -5924,16 +5947,24 @@ namespace SDRLink
                 f.Controls.Add(info);
                 y += 48;
                 List<LinkLabel> links = new List<LinkLabel>();
-                LinkLabel auto = null;
+                Button auto = null;
                 if (newer && asset != null)
                 {
-                    // Lien de mise à jour automatique ; les liens vers la page restent dessous (certains antivirus
-                    // bloquent un programme qui se remplace lui-même).
-                    auto = new LinkLabel { AutoSize = true, Location = new Point(14, y), Font = new Font(font, FontStyle.Bold),
+                    // 1.80 : gros bouton vert (un simple lien passait inaperçu) ; les liens vers la page restent dessous
+                    // (certains antivirus bloquent un programme qui se remplace lui-même).
+                    auto = new Button { Font = new Font(font.FontFamily, font.Size * 1.25f, FontStyle.Bold), Tag = Theme.Custom,
+                        FlatStyle = FlatStyle.Flat, UseVisualStyleBackColor = false, Cursor = Cursors.Hand,
+                        BackColor = Color.FromArgb(0, 150, 75), ForeColor = Color.White,
                         Text = Lang.F("➜ Mettre à jour automatiquement en V{0} maintenant", "➜ Update to V{0} automatically now", latest) };
-                    auto.LinkClicked += delegate { f.DialogResult = DialogResult.Yes; if (!f.Modal) f.Close(); };
+                    auto.FlatAppearance.BorderColor = Color.FromArgb(0, 100, 50);
+                    auto.FlatAppearance.BorderSize = 2;
+                    auto.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 175, 90);
+                    auto.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 120, 60);
+                    Size ts = TextRenderer.MeasureText(auto.Text, auto.Font);
+                    auto.SetBounds(14, y, ts.Width + 48, ts.Height + 22);
+                    auto.Click += delegate { f.DialogResult = DialogResult.Yes; if (!f.Modal) f.Close(); };
                     f.Controls.Add(auto);
-                    y += 24;
+                    y = auto.Bottom + 8;
                     f.Controls.Add(new Label { AutoSize = true, Location = new Point(14, y), Text =
                         Lang.T("Télécharge SDRLink.exe sur GitHub, vérifie son empreinte, le met à la place de celui-ci et redémarre SDRLink.",
                                "Downloads SDRLink.exe from GitHub, checks its fingerprint, puts it in place of this one and restarts SDRLink.") + "\r\n" +
@@ -5977,7 +6008,7 @@ namespace SDRLink
                     int ow = Math.Max(240, TextRenderer.MeasureText(open.Text, font).Width + 30);
                     open.SetBounds(close.Left - 8 - ow, y, ow, 30);
                     f.Controls.Add(open);
-                    f.AcceptButton = open;
+                    f.AcceptButton = auto != null ? (IButtonControl)auto : open;
                 }
                 f.Controls.Add(close);
                 f.CancelButton = close;
@@ -5986,7 +6017,7 @@ namespace SDRLink
                 Theme.Apply(f);
                 foreach (LinkLabel l in links)
                     l.LinkColor = l.ActiveLinkColor = l.VisitedLinkColor = Theme.RigFreq;
-                if (auto != null) auto.LinkColor = auto.ActiveLinkColor = auto.VisitedLinkColor = Theme.Dark ? Color.FromArgb(255, 170, 60) : Color.FromArgb(200, 80, 0);
+                if (auto != null) f.Shown += delegate { auto.Focus(); };
             }
             return f;
         }
@@ -5994,7 +6025,8 @@ namespace SDRLink
         void StyleUpdateLabel()
         {
             if (lblUpdate == null) return;
-            lblUpdate.LinkColor = lblUpdate.ActiveLinkColor = lblUpdate.VisitedLinkColor = Theme.Dark ? Color.FromArgb(255, 170, 60) : Color.FromArgb(200, 80, 0);
+            lblUpdate.BackColor = Color.FromArgb(0, 150, 75);
+            lblUpdate.ForeColor = Color.White;
         }
         void ManageFavorites()
         {

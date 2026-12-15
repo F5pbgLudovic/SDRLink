@@ -15,6 +15,8 @@ If the download fails, the official Microsoft page opens in the browser.
 
 On first launch, SDRLink places `WebView2Loader.dll` in `%LOCALAPPDATA%\SDRLink\runtime\`: Windows cannot load this file directly from the exe.
 
+**Only one SDRLink at a time** (since 1.80): starting SDRLink again while it is already open brings its window to the front instead of opening a second one. Two SDRLink open together would fight over the radio, the ports (TCI server, virtual COM port) and the settings.
+
 To rebuild after a change: `powershell -ExecutionPolicy Bypass -File build.ps1` (output in `dist\`).
 
 ### On Windows 7 SP1 and 8.1 (untested)
@@ -417,6 +419,8 @@ The audio row, always at the start of the row below the WebSDR bar, reads from l
 | **ExpertSDR volume**, **HDSDR volume** | the program's volume (Windows mixer or TCI) | when the program is running | in the program |
 
 All the volumes kept by SDRLink are part of settings export and import.
+
+**Windows volume mixer** (since 1.80): a single **SDRLink** slider sets all SDRLink sound (WebSDR, rig heard on the PC, FreeDV…). It is there as soon as SDRLink starts, even without sound. Before, the WebSDR sound appeared separately, under “Microsoft Edge WebView2”. SDRLink remembers the level of this slider; when closing, it puts the web engine back to 100 % so the volume of other programs using it (Teams…) is not changed.
 
 **1 % steps** (since 1.47): on all these sliders (WebSDR / FreeDV volume, TRX volume on PC, TRX volume, ExpertSDR volume, HDSDR volume), one **wheel** notch, one **arrow key** or one **click** beside the thumb changes the volume by **1 %**. Before, the wheel moved by the number of lines set in Windows (often 3 or 6), and a click by 10 %. The thumb can still be dragged with the mouse to go fast.
 
@@ -1141,9 +1145,9 @@ No power command driven by SDRLink (the power is set by hand):
 - **Click anywhere else on the button** (or Enter / Space when it has the focus): immediate check ("Checking GitHub for updates…" in the status bar), then the update window opens in every case, with a matching text: new version available, "You are using the latest version of SDRLink" or "Could not reach GitHub". At the bottom, it says whether the automatic check is on or off and how to change it.
 - **Right-click**: button colour.
 
-Box ticked: at startup, if the Internet answers, SDRLink looks up the latest version published on GitHub. If there is a newer one, a window opens (since 1.18): it shows the version in use and the latest published version, with the direct link to that version's page (download and what's new) and the link to the list of all versions (https://github.com/F5pbgLudovic/SDRLink/releases, where the latest one is marked "Latest"). The **Open the update page** button opens that page in the browser; **Later** closes the window. An orange link "⚠ Update Vx.y available" also stays at the bottom right of the window, in the status bar (also visible in reduced and mini views): one click opens this window again (since 1.27; before, it opened the page). To stop these notices, untick the button's box.
+Box ticked: at startup, if the Internet answers, SDRLink looks up the latest version published on GitHub. If there is a newer one, a window opens (since 1.18): it shows the version in use and the latest published version, with the direct link to that version's page (download and what's new) and the link to the list of all versions (https://github.com/F5pbgLudovic/SDRLink/releases, where the latest one is marked "Latest"). The **Open the update page** button opens that page in the browser; **Later** closes the window. A green block "⚠ Update Vx.y available: click to download it" (since 1.80; before, an orange link) also stays at the bottom right of the window, in the status bar (also visible in reduced and mini views): one click opens this window again (since 1.27; before, it opened the page). To stop these notices, untick the button's box.
 
-**Automatic update** (since 1.27): in this window, the orange link **➜ Update to Vx.y automatically now** does everything by itself:
+**Automatic update** (since 1.27): in this window, the big green button **➜ Update to Vx.y automatically now** (since 1.80; before, an orange link; it is also the Enter key button) does everything by itself:
 - it downloads the new version's `SDRLink.exe` from GitHub, with a progress bar and a **Cancel** button;
 - it checks the file: size, **SHA-256 fingerprint** published by GitHub and version number; if it does not match, nothing is changed;
 - it puts the new version in place of this one, **with the same name `SDRLink.exe` and in the same folder**: a shortcut on the desktop or the taskbar therefore always starts the new version;
@@ -1167,6 +1171,10 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.80**
+  - **Update easy to see**: in the update window, “Update automatically” is now a big green button (Enter key) instead of a link; the status bar notice is a green block.
+  - **A single SDRLink slider in the Windows volume mixer**: the WebSDR sound, played by the web engine, appeared under “Microsoft Edge WebView2” and the “SDRLink” slider did not move. All SDRLink sound is now set by the single “SDRLink” slider, shown in the mixer as soon as SDRLink starts, even without sound. SDRLink remembers its level and, when closing, puts the web engine back to 100 % so the volume of other programs using it is not changed.
+  - **SDRLink no longer opens twice**: two SDRLink open at the same time fought over the radio, the ports (TCI, virtual COM port) and the settings. Starting SDRLink again while it is already open now brings its window to the front.
 - **1.79**
   - **Button colours when switching light / dark**: TCI server, Virtual COM port, EQ, Translation, FreeDV auto, TUNE and REC went back to the theme colour (grey) instead of keeping the colour of their state (green when running…) until the next click; fixed.
 - **1.78**

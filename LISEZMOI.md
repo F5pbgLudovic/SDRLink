@@ -14,6 +14,8 @@ Si le téléchargement échoue, la page officielle de Microsoft s'ouvre dans le 
 
 Au premier lancement, SDRLink dépose `WebView2Loader.dll` dans `%LOCALAPPDATA%\SDRLink\runtime\` : Windows ne peut pas charger ce fichier directement depuis l'exe.
 
+**Un seul SDRLink à la fois** (depuis la 1.80) : relancer SDRLink alors qu'il est déjà ouvert met sa fenêtre au premier plan au lieu d'en ouvrir un second. Deux SDRLink ouverts ensemble se disputeraient le poste, les ports (serveur TCI, port COM virtuel) et les réglages.
+
 Pour recompiler après une modification : `powershell -ExecutionPolicy Bypass -File build.ps1` (résultat dans `dist\`).
 
 ### Sous Windows 7 SP1 et 8.1 (non testé)
@@ -416,6 +418,8 @@ La ligne de son, toujours en début de ligne sous la barre WebSDR, se lit de gau
 | **Volume ExpertSDR**, **Volume HDSDR** | le volume du logiciel (mélangeur de Windows ou TCI) | quand le logiciel tourne | dans le logiciel |
 
 Tous les volumes gardés par SDRLink font partie de l'export et de l'import des réglages.
+
+**Mélangeur de volume de Windows** (depuis la 1.80) : un seul curseur **SDRLink** règle tout le son de SDRLink (WebSDR, poste écouté sur le PC, FreeDV…). Il est présent dès le lancement de SDRLink, même sans son. Avant, le son du WebSDR apparaissait à part, sous « Microsoft Edge WebView2 ». SDRLink retient le niveau de ce curseur ; à la fermeture, il remet le moteur web à 100 % pour ne pas changer le volume des autres logiciels qui l'utilisent (Teams…).
 
 **Pas de 1 %** (depuis la 1.47) : sur tous ces curseurs (Volume WebSDR / FreeDV, Volume TX sur PC, Volume TX, Volume ExpertSDR, Volume HDSDR), un cran de **molette**, une **flèche du clavier** ou un **clic** à côté du curseur change le volume de **1 %**. Avant, la molette avançait du nombre de lignes réglé dans Windows (souvent 3 ou 6), et le clic de 10 %. Le curseur se tire toujours à la souris pour aller vite.
 
@@ -1140,9 +1144,9 @@ Bouton **Vérifier les mises à jour** (1re ligne, après « Taille du texte… 
 - **Clic ailleurs sur le bouton** (ou Entrée / Espace quand il a le focus) : vérification tout de suite (« Recherche des mises à jour sur GitHub… » dans la barre d'état), puis la fenêtre de mise à jour s'ouvre dans tous les cas, avec un texte adapté : nouvelle version disponible, « Vous utilisez la dernière version de SDRLink » ou « Impossible de joindre GitHub ». En bas, elle rappelle si la vérification automatique est activée ou désactivée et comment la changer.
 - **Clic droit** : couleur du bouton.
 
-Case cochée : au démarrage, si Internet répond, SDRLink regarde la dernière version publiée sur GitHub. S'il en existe une plus récente, une fenêtre s'ouvre (depuis la 1.18) : elle indique la version utilisée et la dernière version publiée, avec le lien direct vers la page de cette version (téléchargement et nouveautés) et le lien vers la liste de toutes les versions (https://github.com/F5pbgLudovic/SDRLink/releases, la dernière y est marquée « Latest »). Le bouton **Ouvrir la page de la mise à jour** ouvre cette page dans le navigateur ; **Plus tard** ferme la fenêtre. Un lien orange « ⚠ Mise à jour Vx.y disponible » reste aussi en bas à droite de la fenêtre, dans la barre d'état (visible aussi en affichages réduit et mini) : un clic rouvre cette fenêtre (depuis la 1.27 ; avant, il ouvrait la page). Pour ne plus être prévenu, décochez la case du bouton.
+Case cochée : au démarrage, si Internet répond, SDRLink regarde la dernière version publiée sur GitHub. S'il en existe une plus récente, une fenêtre s'ouvre (depuis la 1.18) : elle indique la version utilisée et la dernière version publiée, avec le lien direct vers la page de cette version (téléchargement et nouveautés) et le lien vers la liste de toutes les versions (https://github.com/F5pbgLudovic/SDRLink/releases, la dernière y est marquée « Latest »). Le bouton **Ouvrir la page de la mise à jour** ouvre cette page dans le navigateur ; **Plus tard** ferme la fenêtre. Un pavé vert « ⚠ Mise à jour Vx.y disponible : cliquez pour la télécharger » (depuis la 1.80 ; avant, un lien orange) reste aussi en bas à droite de la fenêtre, dans la barre d'état (visible aussi en affichages réduit et mini) : un clic rouvre cette fenêtre (depuis la 1.27 ; avant, il ouvrait la page). Pour ne plus être prévenu, décochez la case du bouton.
 
-**Mise à jour automatique** (depuis la 1.27) : dans cette fenêtre, le lien orange **➜ Mettre à jour automatiquement en Vx.y maintenant** fait tout seul :
+**Mise à jour automatique** (depuis la 1.27) : dans cette fenêtre, le gros bouton vert **➜ Mettre à jour automatiquement en Vx.y maintenant** (depuis la 1.80 ; avant, un lien orange ; c'est aussi le bouton de la touche Entrée) fait tout seul :
 - il télécharge `SDRLink.exe` de la nouvelle version sur GitHub, avec une barre de progression et un bouton **Annuler** ;
 - il vérifie le fichier : taille, **empreinte SHA-256** publiée par GitHub et numéro de version ; s'il ne correspond pas, rien n'est changé ;
 - il met la nouvelle version à la place de celle-ci, **sous le même nom `SDRLink.exe` et dans le même dossier** : un raccourci sur le bureau ou dans la barre des tâches lance donc toujours la nouvelle version ;
@@ -1166,6 +1170,10 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.80**
+  - **Mise à jour bien visible** : dans la fenêtre de mise à jour, « Mettre à jour automatiquement » est maintenant un gros bouton vert (touche Entrée) au lieu d'un lien ; l'avis de la barre d'état est un pavé vert.
+  - **Un seul curseur SDRLink dans le mélangeur de volume de Windows** : le son du WebSDR, joué par le moteur web, apparaissait sous « Microsoft Edge WebView2 » et le curseur « SDRLink » ne bougeait pas. Tout le son de SDRLink est maintenant réglé par le seul curseur « SDRLink », présent dans le mélangeur dès le lancement de SDRLink, même sans son. SDRLink retient son niveau et, à la fermeture, remet le moteur web à 100 % pour ne pas changer le volume des autres logiciels qui l'utilisent.
+  - **SDRLink ne s'ouvre plus deux fois** : deux SDRLink ouverts en même temps se disputaient le poste, les ports (TCI, port COM virtuel) et les réglages. Relancer SDRLink alors qu'il est déjà ouvert met maintenant sa fenêtre au premier plan.
 - **1.79**
   - **Couleur des touches au passage clair / sombre** : Serveur TCI, Port COM virtuel, EQ, Traduction, FreeDV auto, TUNE et REC repassaient à la couleur du thème (gris) au lieu de garder la couleur de leur état (vert en marche…) jusqu'au clic suivant ; corrigé.
 - **1.78**

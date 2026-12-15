@@ -116,6 +116,22 @@ namespace SDRLink
             return Activate(null, iid, out name);
         }
 
+        // Identifiant de la sortie son par défaut, ou null s'il n'y en a pas (1.80).
+        public static string DefaultOutputId()
+        {
+            IMMDeviceEnumerator en = (IMMDeviceEnumerator)new MMDeviceEnumeratorCom();
+            try
+            {
+                IMMDevice d;
+                if (en.GetDefaultAudioEndpoint(eRender, 0, out d) != 0 || d == null) return null;
+                string id;
+                int hr = d.GetId(out id);
+                Marshal.ReleaseComObject(d);
+                return hr == 0 ? id : null;
+            }
+            finally { Marshal.ReleaseComObject(en); }
+        }
+
         // Même chose pour un périphérique donné par son identifiant (entrée d'une carte son, par exemple).
         public static IntPtr ActivateDevice(string id, Guid iid, out string name)
         {
@@ -189,9 +205,48 @@ namespace SDRLink
         }
 
         delegate void SessionAction(ISimpleAudioVolume vol);
+        delegate void SessionControlAction(object session, IAudioSessionControl2 ctl);
+
+        // 1.80 : range toutes les sessions audio des processus choisis (SDRLink et son moteur web) dans un même groupe,
+        // avec un même nom et une même icône : le mélangeur de volume de Windows n'affiche alors qu'un curseur pour elles.
+        // Ne touche qu'aux sessions qui ne sont pas encore dans le groupe ; retourne le nombre de sessions rangées.
+        // Une session qui entre dans le groupe prend le volume et la coupure donnés (ceux du curseur SDRLink).
+        // Valeurs données à Windows, gardées (allouées une fois par groupe, jamais libérées : quelques octets).
+        static Guid keptGroup;
+        static IntPtr keptGroupPtr, keptName, keptIcon;
+
+        public static int GroupSessions(Predicate<int> isProcess, Guid group, string name, string icon, float level, bool mute)
+        {
+            if (keptGroupPtr == IntPtr.Zero || keptGroup != group)
+            {
+                keptGroup = group;
+                keptGroupPtr = Marshal.AllocCoTaskMem(16);
+                Marshal.StructureToPtr(group, keptGroupPtr, false);
+                if (keptName == IntPtr.Zero) keptName = Marshal.StringToCoTaskMemUni(name);
+                if (keptIcon == IntPtr.Zero) keptIcon = Marshal.StringToCoTaskMemUni(icon);
+            }
+            int done = 0;
+            ForEachSession(isProcess, delegate(object session, IAudioSessionControl2 ctl)
+            {
+                Guid g;
+                if (ctl.GetGroupingParam(out g) == 0 && g == group) return;
+                ctl.SetDisplayName(keptName, IntPtr.Zero);
+                ctl.SetIconPath(keptIcon, IntPtr.Zero);
+                ISimpleAudioVolume vol = (ISimpleAudioVolume)session;
+                vol.SetMasterVolume(Math.Max(0f, Math.Min(1f, level)), IntPtr.Zero);
+                vol.SetMute(mute ? 1 : 0, IntPtr.Zero);
+                if (ctl.SetGroupingParam(keptGroupPtr, IntPtr.Zero) == 0) done++;
+            });
+            return done;
+        }
 
         // Applique l'action à chaque session audio (toutes les sorties) des processus choisis ; false s'il n'y en a aucune.
         static bool ForEachSession(Predicate<int> isProcess, SessionAction action)
+        {
+            return ForEachSession(isProcess, delegate(object session, IAudioSessionControl2 ctl) { action((ISimpleAudioVolume)session); });
+        }
+
+        static bool ForEachSession(Predicate<int> isProcess, SessionControlAction action)
         {
             bool any = false;
             IMMDeviceEnumerator en = (IMMDeviceEnumerator)new MMDeviceEnumeratorCom();
@@ -224,7 +279,7 @@ namespace SDRLink
                                 int pid;
                                 if (ctl != null && ctl.GetProcessId(out pid) == 0 && isProcess(pid))
                                 {
-                                    action((ISimpleAudioVolume)o);
+                                    action(o, ctl);
                                     any = true;
                                 }
                                 Marshal.ReleaseComObject(o);

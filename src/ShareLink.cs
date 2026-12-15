@@ -139,17 +139,23 @@ namespace SDRLink
         // ---------------------------------------------------------------- Transmission à SDRLink déjà ouvert
 
         // Un tube nommé par dossier de données : la copie d'essai et la vraie station ne se parlent pas.
-        static string PipeName
+        static string PipeName { get { return "SDRLink.share." + DataKey; } }
+
+        // Clé du dossier de données (aussi pour le verrou « un seul SDRLink par dossier », 1.80).
+        public static string DataKey
         {
             get
             {
                 using (MD5 md5 = MD5.Create())
                 {
                     byte[] h = md5.ComputeHash(Encoding.UTF8.GetBytes(Log.DataDir.TrimEnd('\\').ToLowerInvariant()));
-                    return "SDRLink.share." + BitConverter.ToString(h, 0, 8).Replace("-", "");
+                    return BitConverter.ToString(h, 0, 8).Replace("-", "");
                 }
             }
         }
+
+        // Ligne envoyée par un second lancement : « mets ta fenêtre au premier plan » (1.80).
+        public const string ShowRequest = "sdrlink-show-window";
 
         [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int processId);
 
