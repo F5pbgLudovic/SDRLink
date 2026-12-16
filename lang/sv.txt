@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Rigg
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	WebSDR-ljudet är tillbaka på det valda ljudkortet
+held in exclusive mode by another program	används i exklusivt läge av ett annat program
+WebSDR sound card	WebSDR-ljudkort
+Sound card for hearing the rig on the PC	Ljudkort för att höra riggen i datorn
+Windows default output	Windows standardutgång
+0 dB (none)	0 dB (ingen)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR-ljud: ljudkortet "{0}" är inte tillgängligt ({1})
+{0} (not present)	{0} (finns inte)
+Sound boost ({0})	Ljudförstärkning ({0})
+WebSDR sound: {0}	WebSDR-ljud: {0}
+Rig on the PC: {0}	Riggen i datorn: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Riggen i datorn: {0} (markera "Hör riggen även i datorn")
+WebSDR sound boost: {0}	WebSDR-ljudförstärkning: {0}
+Boost of the rig sound on the PC: {0}	Förstärkning av riggens ljud i datorn: {0}
 The computer screen will not go to sleep while SDRLink is open	Datorns skärm går inte i viloläge så länge SDRLink är öppet
 Screen sleep handed back to Windows, as before	Skärmens viloläge överlämnat till Windows igen, som tidigare
 Also set the rig's bandwidth	Ställ även in radions bandbredd

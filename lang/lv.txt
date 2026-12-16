@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	WebSDR skaņa atkal ir izvēlētajā skaņas kartē
+held in exclusive mode by another program	to ekskluzīvajā režīmā izmanto cita programma
+WebSDR sound card	WebSDR skaņas karte
+Sound card for hearing the rig on the PC	Skaņas karte raiduztvērēja klausīšanai datorā
+Windows default output	Windows noklusējuma izeja
+0 dB (none)	0 dB (nav)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR skaņa: skaņas karte “{0}” nav pieejama ({1})
+{0} (not present)	{0} (nav pieejama)
+Sound boost ({0})	Skaņas pastiprinājums ({0})
+WebSDR sound: {0}	WebSDR skaņa: {0}
+Rig on the PC: {0}	Raiduztvērējs datorā: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Raiduztvērējs datorā: {0} (atzīmējiet “Klausīties raiduztvērēju arī datorā”)
+WebSDR sound boost: {0}	WebSDR skaņas pastiprinājums: {0}
+Boost of the rig sound on the PC: {0}	Raiduztvērēja skaņas pastiprinājums datorā: {0}
 The computer screen will not go to sleep while SDRLink is open	Datora ekrāns nepāries miega režīmā, kamēr SDRLink ir atvērts
 Screen sleep handed back to Windows, as before	Ekrāna miega režīms atdots atpakaļ Windows, kā iepriekš
 Also set the rig's bandwidth	Iestatīt arī raidītāja joslas platumu

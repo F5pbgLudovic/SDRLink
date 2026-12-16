@@ -91,8 +91,9 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Mode ? | couleur du bouton, couleur pendant la recherche (depuis la 1.41) |
 | Couper le son du WebSDR en émission | réceptions dont le son est coupé en émission : WebSDR, ExpertSDR, HDSDR (cases à cocher, toutes cochées au départ) |
 | ⇄ | réceptions que ⇄ laisse coupées (cases à cocher, deux au plus), couleur du bouton (depuis la 1.41) |
-| Mute WebSDR, Mute HDSDR | couleur son coupé / son actif |
-| Mute TX | **écouter aussi le poste sur le PC**, **Mute le TX lorsque écoute le poste sur PC** (depuis la 1.68), **Désactiver le Monitoring lorsque écoute le poste sur PC** (depuis la 1.74), carte son du poste (depuis la 1.23), **émetteur commandé par TCI** et son port (depuis la 1.57), couleur son coupé / son actif |
+| Mute WebSDR | **carte son du WebSDR** et **renfort du son** 0 / +10 / +20 dB (depuis la 1.81), couleur son coupé / son actif |
+| Mute HDSDR | couleur son coupé / son actif |
+| Mute TX | **écouter aussi le poste sur le PC**, **Mute le TX lorsque écoute le poste sur PC** (depuis la 1.68), **Désactiver le Monitoring lorsque écoute le poste sur PC** (depuis la 1.74), carte son du poste (depuis la 1.23), **carte son de l'écoute du poste sur le PC** et **renfort du son** 0 / +10 / +20 dB (depuis la 1.81), **émetteur commandé par TCI** et son port (depuis la 1.57), couleur son coupé / son actif |
 | Mute ExpertSDR | port TCI d'ExpertSDR, couleur son coupé / son actif |
 | « Volume WebSDR » | port TCI d'ExpertSDR |
 | « Volume TX » | **émetteur commandé par TCI** et **port TCI de l'émetteur-récepteur** (depuis la 1.68, comme sur Mute TX) |
@@ -420,6 +421,12 @@ La ligne de son, toujours en début de ligne sous la barre WebSDR, se lit de gau
 Tous les volumes gardés par SDRLink font partie de l'export et de l'import des réglages.
 
 **Mélangeur de volume de Windows** (depuis la 1.80) : un seul curseur **SDRLink** règle tout le son de SDRLink (WebSDR, poste écouté sur le PC, FreeDV…). Il est présent dès le lancement de SDRLink, même sans son. Avant, le son du WebSDR apparaissait à part, sous « Microsoft Edge WebView2 ». SDRLink retient le niveau de ce curseur ; à la fermeture, il remet le moteur web à 100 % pour ne pas changer le volume des autres logiciels qui l'utilisent (Teams…).
+
+**Carte son et renfort du WebSDR et du poste** (depuis la 1.81) : clic droit sur **Mute WebSDR** (son du WebSDR) ou sur **Mute TX** (poste écouté sur le PC).
+- **Carte son** : « Sortie par défaut de Windows » (au départ, comme avant) ou une carte précise : casque, câble virtuel pour OBS, Discord, un enregistreur ou un décodeur… Le reste de l'ordinateur ne change pas. Avec une carte précise, SDRLink reprend le son de la page du WebSDR (après volume, Mute, notch, DNR, EQ) et le joue lui-même sur cette carte, avec environ 0,1 à 0,2 s de retard en plus ; la voix de la traduction suit. La parole FreeDV et le câble du mode DIGI gardent leur sortie.
+- **Renfort du son** : 0 dB (aucun), +10 dB ou +20 dB, pour un son trop faible (vu-mètres du mélangeur ou d'OBS presque à zéro). Les crêtes trop fortes sont arrondies (écrêtage doux) au lieu de saturer.
+- Une carte prise **en exclusivité** par un autre logiciel (par exemple le câble de VoiceMeeter) ne peut pas être utilisée : la barre d'état le dit.
+- ExpertSDR, ColibrinanoLink et HDSDR jouent leur son eux-mêmes : leur carte se choisit dans leurs propres réglages.
 
 **Pas de 1 %** (depuis la 1.47) : sur tous ces curseurs (Volume WebSDR / FreeDV, Volume TX sur PC, Volume TX, Volume ExpertSDR, Volume HDSDR), un cran de **molette**, une **flèche du clavier** ou un **clic** à côté du curseur change le volume de **1 %**. Avant, la molette avançait du nombre de lignes réglé dans Windows (souvent 3 ou 6), et le clic de 10 %. Le curseur se tire toujours à la souris pour aller vite.
 
@@ -1170,6 +1177,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.81**
+  - **Carte son et renfort du son du WebSDR et du poste** : clic droit sur Mute WebSDR ou sur Mute TX. Choix de la carte de sortie (par défaut : sortie de Windows, comme avant), par exemple un câble virtuel pour OBS ou un casque, et renfort 0 / +10 / +20 dB avec écrêtage doux.
 - **1.80**
   - **Mise à jour bien visible** : dans la fenêtre de mise à jour, « Mettre à jour automatiquement » est maintenant un gros bouton vert (touche Entrée) au lieu d'un lien ; l'avis de la barre d'état est un pavé vert.
   - **Un seul curseur SDRLink dans le mélangeur de volume de Windows** : le son du WebSDR, joué par le moteur web, apparaissait sous « Microsoft Edge WebView2 » et le curseur « SDRLink » ne bougeait pas. Tout le son de SDRLink est maintenant réglé par le seul curseur « SDRLink », présent dans le mélangeur dès le lancement de SDRLink, même sans son. SDRLink retient son niveau et, à la fermeture, remet le moteur web à 100 % pour ne pas changer le volume des autres logiciels qui l'utilisent.

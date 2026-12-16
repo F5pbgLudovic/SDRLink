@@ -7,7 +7,7 @@ namespace SDRLink
         public const string Script = @"
 (function () {
   if (window.top !== window || window.__sdrlink) return;
-  var L = window.__sdrlink = { last: '', volume: 1, gains: [], ctxs: [], tapOn: false };
+  var L = window.__sdrlink = { last: '', volume: 1, gains: [], ctxs: [], tapOn: false, ext: false, boostDb: 0, boostLin: 1 };
 
   // Son du WebSDR : tout ce que la page envoie vers la sortie audio passe par une entrée commune, puis
   //   - vers le haut-parleur, à travers le gain réglable (volume, Mute WebSDR) ;
@@ -19,15 +19,24 @@ namespace SDRLink
     var master = function (ctx) {
       if (!ctx.__sdrlinkIn) {
         var input = ctx.createGain(), g = ctx.createGain();
-        g.gain.value = L.volume;
+        g.gain.value = (L.sayDucked ? 0 : L.volume) * L.boostLin;
         origConnect.call(input, g);
-        origConnect.call(g, ctx.destination);
+        // 1.81 : gain de sortie → [renfort : écrêtage doux] → mélange (voix de la traduction) → haut-parleur → sortie.
+        // Autre carte choisie : haut-parleur à 0 et mélange recopié vers SDRLink (out|), qui le joue sur cette carte.
+        var mix = ctx.createGain(), spk = ctx.createGain();
+        spk.gain.value = L.ext ? 0 : 1;
+        origConnect.call(mix, spk);
+        origConnect.call(spk, ctx.destination);
+        ctx.__sdrlinkMix = mix;
+        ctx.__sdrlinkSpk = spk;
         ctx.__sdrlinkLinks = [[input, g]];
         ctx.__sdrlinkIn = input;
         ctx.__sdrlinkOut = g;
         ctx.__sdrlinkSq = ctx.createGain();   // squelch FM (1.64) : juste avant le gain de sortie, ouvert (1) par défaut
         L.gains.push(g);
         L.ctxs.push(ctx);
+        outWire(ctx);
+        if (L.ext) extTap(ctx);
         if (L.tapOn) tap(ctx);
         if (L.notchOn) { if (L.notchAlgo === 0) notch(ctx, true); nf(ctx, L.notchAlgo > 0); }
         if (L.dnrOn) dnr(ctx, true);
@@ -1090,6 +1099,76 @@ namespace SDRLink
       return origDisconnect.apply(this, arguments);
     };
 
+    // Renfort (1.81) : gain de sortie × 3,16 (+10 dB) ou × 10 (+20 dB), puis écrêtage doux (linéaire jusqu'à 0,7, puis tend
+    // vers 1 sans le dépasser) ; sans renfort, le gain de sortie va droit au mélange comme avant.
+    var clipCurve = null;
+    var outWire = function (ctx) {
+      var g = ctx.__sdrlinkOut, mix = ctx.__sdrlinkMix;
+      if (!g || !mix) return;
+      try { origDisconnect.call(g); } catch (e) { }
+      if (ctx.__sdrlinkSh) { try { origDisconnect.call(ctx.__sdrlinkSh); } catch (e) { } }
+      if (L.boostDb > 0 && ctx.createWaveShaper) {
+        if (!ctx.__sdrlinkSh) {
+          if (!clipCurve) {
+            clipCurve = new Float32Array(4097);
+            for (var i = 0; i < 4097; i++) {
+              var x = (i / 2048 - 1) * 8, a = Math.abs(x), y = a <= 0.7 ? a : 0.7 + 0.3 * Math.tanh((a - 0.7) / 0.3);
+              clipCurve[i] = x < 0 ? -y : y;
+            }
+          }
+          var pre = ctx.createGain(), sh = ctx.createWaveShaper();
+          pre.gain.value = 1 / 8;   // la courbe couvre -8 à +8 (jusqu'à +18 dB au-dessus de la pleine échelle)
+          sh.curve = clipCurve;
+          origConnect.call(pre, sh);
+          ctx.__sdrlinkPre = pre;
+          ctx.__sdrlinkSh = sh;
+        }
+        origConnect.call(g, ctx.__sdrlinkPre);
+        origConnect.call(ctx.__sdrlinkSh, mix);
+      } else origConnect.call(g, mix);
+    };
+    // Autre carte son (1.81) : blocs de 2048 échantillons mono 16 bits du mélange (après volume, Mute et renfort), en base64
+    // (out|numéro du contexte|fréquence|données).
+    var extTap = function (ctx) {
+      if (ctx.__sdrlinkExt || !ctx.createScriptProcessor || !ctx.__sdrlinkMix) return;
+      var sp = ctx.createScriptProcessor(2048, 1, 1), silent = ctx.createGain(), id = L.ctxs.indexOf(ctx);
+      sp.channelCount = 1;
+      sp.channelCountMode = 'explicit';
+      silent.gain.value = 0;
+      origConnect.call(ctx.__sdrlinkMix, sp);
+      origConnect.call(sp, silent);
+      origConnect.call(silent, ctx.destination);
+      sp.onaudioprocess = function (e) {
+        if (!L.ext) return;
+        var d = e.inputBuffer.getChannelData(0), b = new Uint8Array(d.length * 2);
+        for (var i = 0; i < d.length; i++) {
+          var v = Math.max(-1, Math.min(1, d[i])) * 32767 | 0;
+          b[2 * i] = v & 255;
+          b[2 * i + 1] = (v >> 8) & 255;
+        }
+        var s = '';
+        for (var j = 0; j < b.length; j += 8192) s += String.fromCharCode.apply(null, b.subarray(j, j + 8192));
+        try { window.chrome.webview.postMessage('out|' + id + '|' + ctx.sampleRate + '|' + btoa(s)); } catch (x) { }
+      };
+      ctx.__sdrlinkExt = sp;
+    };
+    L.setOut = function (ext, db) {
+      ext = !!ext;
+      db = +db || 0;
+      if (ext === L.ext && db === L.boostDb) return;
+      var rewireOut = db !== L.boostDb;
+      L.ext = ext;
+      L.boostDb = db;
+      L.boostLin = Math.pow(10, db / 20);
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i];
+        if (rewireOut) outWire(c);
+        if (c.__sdrlinkSpk) c.__sdrlinkSpk.gain.value = ext ? 0 : 1;
+        if (ext) extTap(c);
+      }
+      L.setVolume(L.volume);
+    };
+
     // Dérivation DIGI : blocs de 4096 échantillons mono 16 bits, envoyés en base64 (pcm|fréquence|données).
     var tap = function (ctx) {
       if (ctx.__sdrlinkTap || !ctx.createScriptProcessor) return;
@@ -1299,7 +1378,7 @@ namespace SDRLink
     var sayPlay = function (c, buf) {
       var s = c.createBufferSource();
       s.buffer = buf;
-      origConnect.call(s, c.destination);
+      origConnect.call(s, c.__sdrlinkMix || c.destination);   // 1.81 : par le mélange, pour suivre la carte choisie
       L.saySrc = s;
       if (L.sayDuckOn) sayDuck(true);
       s.onended = function () {
@@ -1365,7 +1444,7 @@ namespace SDRLink
   L.setVolume = function (v) {
     L.volume = v;
     var gv = L.sayDucked ? 0 : v;
-    for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = gv;
+    for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = gv * L.boostLin;
     var media = document.querySelectorAll('audio,video');
     for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, gv);
   };

@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Rádió
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	A WebSDR hangja ismét a kiválasztott hangkártyán szól
+held in exclusive mode by another program	egy másik program kizárólagos módban használja
+WebSDR sound card	A WebSDR hangkártyája
+Sound card for hearing the rig on the PC	Hangkártya a rádió hallgatásához a gépen
+Windows default output	A Windows alapértelmezett kimenete
+0 dB (none)	0 dB (nincs)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR hang: a(z) „{0}” hangkártya nem érhető el ({1})
+{0} (not present)	{0} (nincs jelen)
+Sound boost ({0})	Hangerősítés ({0})
+WebSDR sound: {0}	WebSDR hang: {0}
+Rig on the PC: {0}	Rádió a gépen: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Rádió a gépen: {0} (jelölje be: „A rádió hallgatása a gépen is”)
+WebSDR sound boost: {0}	A WebSDR hangerősítése: {0}
+Boost of the rig sound on the PC: {0}	A rádió hangjának erősítése a gépen: {0}
 The computer screen will not go to sleep while SDRLink is open	A számítógép képernyője nem kapcsol alvó módba, amíg az SDRLink nyitva van
 Screen sleep handed back to Windows, as before	A képernyő alvó módja visszaadva a Windowsnak, mint korábban
 Also set the rig's bandwidth	A rádió sávszélességének beállítása is

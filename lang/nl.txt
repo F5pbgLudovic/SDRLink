@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	WebSDR-geluid weer op de gekozen geluidskaart
+held in exclusive mode by another program	exclusief in gebruik door een ander programma
+WebSDR sound card	Geluidskaart van de WebSDR
+Sound card for hearing the rig on the PC	Geluidskaart om de transceiver op de pc te horen
+Windows default output	Standaarduitvoer van Windows
+0 dB (none)	0 dB (geen)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR-geluid: geluidskaart "{0}" niet beschikbaar ({1})
+{0} (not present)	{0} (niet aanwezig)
+Sound boost ({0})	Geluidsversterking ({0})
+WebSDR sound: {0}	WebSDR-geluid: {0}
+Rig on the PC: {0}	Transceiver op de pc: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Transceiver op de pc: {0} (vink "De transceiver ook op de pc horen" aan)
+WebSDR sound boost: {0}	Geluidsversterking van de WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Geluidsversterking van de transceiver op de pc: {0}
 The computer screen will not go to sleep while SDRLink is open	Het computerscherm gaat niet in slaapstand zolang SDRLink open is
 Screen sleep handed back to Windows, as before	Slaapstand van het scherm teruggegeven aan Windows, zoals voorheen
 Also set the rig's bandwidth	Ook de bandbreedte van de transceiver instellen

@@ -25,6 +25,10 @@ namespace SDRLink
         // « Volume TX sur PC » (1.45) : seulement le son rejoué dans les haut-parleurs. REC, la diversité et les décodeurs
         // ouvrent leur propre capture de la carte : ce volume, même à 0, ne leur enlève rien.
         public volatile float Gain = 1f;
+        // Renfort du son (1.81, +10 ou +20 dB dans Gain) : écrêtage doux au-dessus de 0,7 au lieu d'une saturation brutale.
+        public volatile bool SoftClip;
+        // Son du WebSDR joué sur une autre carte (1.81) : arrive par blocs de ~40 ms, donc matelas et retard admis plus grands.
+        bool relaxed;
         // Problème d'ouverture ou de lecture (appelé depuis le fil audio, une fois par message différent) ; null = tout va bien.
         public event Action<string> Problem;
         public string CardName { get; private set; }
@@ -95,6 +99,13 @@ namespace SDRLink
         }
 
         // Son d'un client TCI joué sur outputId : feed remplit le tableau (mono) et rend le nombre de valeurs (0 = rien).
+        // Son du WebSDR sur une autre carte (1.81) : comme ci-dessus, avec un retard admis plus grand ; le fil démarre aussitôt.
+        public RigMonitor(Func<float[], int> feed, int rate, string outputId, bool start) : this(feed, rate, outputId)
+        {
+            relaxed = true;
+            if (start) Begin();
+        }
+
         public RigMonitor(Func<float[], int> feed, int rate, string outputId) : this(null, outputId, false, true, null)
         {
             this.feed = feed;
@@ -278,19 +289,29 @@ namespace SDRLink
             Play();
         }
 
+        // Écrêtage doux (1.81) : linéaire jusqu'à 0,7, puis courbe qui tend vers 1 sans jamais le dépasser.
+        public static float Clip(float x)
+        {
+            float a = Math.Abs(x);
+            if (a <= 0.7f) return x;
+            float y = 0.7f + 0.3f * (float)Math.Tanh((a - 0.7f) / 0.3f);
+            return x < 0 ? -y : y;
+        }
+
         // Sortie : le son en attente est donné aux haut-parleurs, autant qu'ils en acceptent.
         void Play()
         {
             // Retard limité : au-delà de 120 ms en attente, on saute pour revenir à 50 ms (micro : 60 ms, retour à 25 ms).
             int rate = outFmt.Rate;
-            if (raw) { if (count > rate * 6 / 100) Drop(count - rate * 25 / 1000); }
+            if (relaxed) { if (count > rate / 4) Drop(count - rate / 10); }   // WebSDR sur une autre carte : 250 ms, retour à 100 ms
+            else if (raw) { if (count > rate * 6 / 100) Drop(count - rate * 25 / 1000); }
             else if (count > rate * 12 / 100) Drop(count - rate * 5 / 100);
 
             int padding;
             Marshal.ThrowExceptionForHR(outClient.GetCurrentPadding(out padding));
             if (waiting)
             {
-                if (count < rate * (raw ? 15 : 30) / 1000) return;   // matelas de 30 ms (micro : 15 ms) avant de (re)commencer
+                if (count < rate * (relaxed ? 60 : raw ? 15 : 30) / 1000) return;   // matelas de 30 ms (micro : 15 ms) avant de (re)commencer
                 waiting = false;
             }
             int free = outBuffer - padding, todo = Math.Min(free, count);
@@ -302,10 +323,12 @@ namespace SDRLink
             if (outBytes.Length < size) outBytes = new byte[size];
             int o = 0, bytes = outFmt.Bits / 8;
             float g = Gain;
+            bool clip = SoftClip;
             for (int i = 0; i < todo; i++)
             {
                 int k = (head + i) % (ring.Length / 2) * 2;
                 float l = ring[k] * g, r = ring[k + 1] * g;
+                if (clip) { l = Clip(l); r = Clip(r); }
                 for (int c = 0; c < outFmt.Channels; c++)
                 {
                     float v = outFmt.Channels == 1 ? (l + r) * 0.5f : c % 2 == 0 ? l : r;

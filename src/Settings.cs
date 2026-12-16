@@ -187,6 +187,9 @@ namespace SDRLink
         public int DefaultVolume = 100;   // volume des WebSDR qui ne sont pas en favoris
         public int MixerVolume = 100;     // 1.80 : curseur « SDRLink » du mélangeur de volume de Windows (0 à 100)
         public bool MixerMute;            // 1.80 : bouton muet de ce curseur
+        // 1.81 : carte son de sortie (vide = sortie par défaut de Windows) et renfort (0, 10 ou 20 dB) du WebSDR et du poste écouté sur le PC
+        public string WebOutId = "", WebOutName = "", RigOutId = "", RigOutName = "";
+        public int WebBoost, RigBoost;
         // Recherche des WebSDR lancée une seule fois, au premier démarrage (pas encore de fichier de réglages).
         public bool FirstSearchDone;
         public bool CheckUpdates = true;   // recherche d'une nouvelle version sur GitHub au démarrage
@@ -456,6 +459,12 @@ namespace SDRLink
                     case "Volume": s.DefaultVolume = Math.Max(0, Math.Min(100, Int(v, 100))); break;
                     case "MixerVolume": s.MixerVolume = Math.Max(0, Math.Min(100, Int(v, 100))); break;
                     case "MixerMute": s.MixerMute = v == "1"; break;
+                    case "WebOutId": s.WebOutId = v; break;
+                    case "WebOutName": s.WebOutName = v; break;
+                    case "RigOutId": s.RigOutId = v; break;
+                    case "RigOutName": s.RigOutName = v; break;
+                    case "WebBoost": s.WebBoost = Boost(Int(v, 0)); break;
+                    case "RigBoost": s.RigBoost = Boost(Int(v, 0)); break;
                     case "FirstSearch": s.FirstSearchDone = v != "0"; break;
                     case "CheckUpdates": s.CheckUpdates = v != "0"; break;
                     case "RigMonitor": s.RigMonitor = v == "1"; break;
@@ -692,6 +701,12 @@ namespace SDRLink
             Line(sb, "Volume", DefaultVolume);
             Line(sb, "MixerVolume", MixerVolume);
             Line(sb, "MixerMute", MixerMute ? 1 : 0);
+            Line(sb, "WebOutId", WebOutId);
+            Line(sb, "WebOutName", WebOutName);
+            Line(sb, "RigOutId", RigOutId);
+            Line(sb, "RigOutName", RigOutName);
+            Line(sb, "WebBoost", WebBoost);
+            Line(sb, "RigBoost", RigBoost);
             Line(sb, "FirstSearch", FirstSearchDone ? 1 : 0);
             Line(sb, "CheckUpdates", CheckUpdates ? 1 : 0);
             Line(sb, "RigMonitor", RigMonitor ? 1 : 0);
@@ -784,6 +799,8 @@ namespace SDRLink
         {
             sb.Append(k).Append('=').Append(Convert.ToString(v, CultureInfo.InvariantCulture)).Append("\r\n");
         }
+
+        static int Boost(int db) { return db >= 20 ? 20 : db >= 10 ? 10 : 0; }
 
         static int Int(string v, int def)
         {

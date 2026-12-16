@@ -41,6 +41,28 @@ namespace SDRLink
                         ShowUpdateWindow(updateVersion, updateUrl, updateAsset);
                     });
                 };
+            // 1.81, essai : copie isolée seulement, ouvre le clic droit de Mute WebSDR (websdr) ou de Mute TX (rig) avec le
+            // sous-menu des cartes (card) ou du renfort (boost) déroulé, pour une capture d'écran.
+            string tm = Environment.GetEnvironmentVariable("SDRLINK_DATA") != null ? Environment.GetEnvironmentVariable("SDRLINK_TEST_MENU") : null;
+            if (!string.IsNullOrEmpty(tm))
+                Shown += delegate
+                {
+                    Timer t = new Timer { Interval = 4000 };
+                    t.Tick += delegate
+                    {
+                        t.Stop();
+                        ContextMenuStrip m = tm.StartsWith("rig") ? btnMuteRig.ContextMenuStrip : btnMuteSdr.ContextMenuStrip;
+                        m.Show(btnMuteSdr, new System.Drawing.Point(0, btnMuteSdr.Height));
+                        foreach (ToolStripItem it in m.Items)
+                        {
+                            ToolStripMenuItem mi = it as ToolStripMenuItem;
+                            if (mi == null || mi.DropDownItems.Count == 0) continue;
+                            bool boostItem = mi.DropDownItems.Count == 3 && mi.DropDownItems[0].Text.StartsWith("0 dB");
+                            if (tm.EndsWith("boost") == boostItem) { mi.ShowDropDown(); break; }
+                        }
+                    };
+                    t.Start();
+                };
         }
 
         void UpdateTciButton()

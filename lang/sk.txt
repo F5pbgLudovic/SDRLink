@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Zvuk WebSDR je opäť na zvolenej zvukovej karte
+held in exclusive mode by another program	výhradne používaná iným programom
+WebSDR sound card	Zvuková karta WebSDR
+Sound card for hearing the rig on the PC	Zvuková karta na počúvanie stanice na PC
+Windows default output	Predvolený výstup Windows
+0 dB (none)	0 dB (žiadne)
+WebSDR sound: sound card "{0}" not available ({1})	Zvuk WebSDR: zvuková karta „{0}“ nie je dostupná ({1})
+{0} (not present)	{0} (chýba)
+Sound boost ({0})	Zosilnenie zvuku ({0})
+WebSDR sound: {0}	Zvuk WebSDR: {0}
+Rig on the PC: {0}	Stanica na PC: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Stanica na PC: {0} (začiarknite „Počúvať stanicu aj na PC“)
+WebSDR sound boost: {0}	Zosilnenie zvuku WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Zosilnenie zvuku stanice na PC: {0}
 The computer screen will not go to sleep while SDRLink is open	Obrazovka počítača neprejde do režimu spánku, kým je SDRLink otvorený
 Screen sleep handed back to Windows, as before	Uspávanie obrazovky vrátené Windows, ako predtým
 Also set the rig's bandwidth	Nastaviť aj šírku pásma transceivera

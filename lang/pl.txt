@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Dźwięk WebSDR znów na wybranej karcie dźwiękowej
+held in exclusive mode by another program	używana w trybie wyłącznym przez inny program
+WebSDR sound card	Karta dźwiękowa WebSDR
+Sound card for hearing the rig on the PC	Karta dźwiękowa do słuchania radiostacji na komputerze
+Windows default output	Domyślne wyjście systemu Windows
+0 dB (none)	0 dB (brak)
+WebSDR sound: sound card "{0}" not available ({1})	Dźwięk WebSDR: karta dźwiękowa „{0}” niedostępna ({1})
+{0} (not present)	{0} (brak)
+Sound boost ({0})	Wzmocnienie dźwięku ({0})
+WebSDR sound: {0}	Dźwięk WebSDR: {0}
+Rig on the PC: {0}	Radiostacja na komputerze: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Radiostacja na komputerze: {0} (zaznacz „Słuchaj radiostacji także na komputerze”)
+WebSDR sound boost: {0}	Wzmocnienie dźwięku WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Wzmocnienie dźwięku radiostacji na komputerze: {0}
 The computer screen will not go to sleep while SDRLink is open	Ekran komputera nie przejdzie w stan uśpienia, dopóki SDRLink jest otwarty
 Screen sleep handed back to Windows, as before	Usypianie ekranu oddane z powrotem systemowi Windows, jak wcześniej
 Also set the rig's bandwidth	Ustawiaj też szerokość pasma radiostacji

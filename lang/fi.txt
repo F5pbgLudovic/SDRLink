@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Radio
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	WebSDR:n ääni taas valitulla äänikortilla
+held in exclusive mode by another program	toisen ohjelman yksinomaisessa käytössä
+WebSDR sound card	WebSDR:n äänikortti
+Sound card for hearing the rig on the PC	Äänikortti radion kuunteluun tietokoneella
+Windows default output	Windowsin oletuslähtö
+0 dB (none)	0 dB (ei mitään)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR:n ääni: äänikortti ”{0}” ei ole käytettävissä ({1})
+{0} (not present)	{0} (puuttuu)
+Sound boost ({0})	Äänen vahvistus ({0})
+WebSDR sound: {0}	WebSDR:n ääni: {0}
+Rig on the PC: {0}	Radio tietokoneella: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Radio tietokoneella: {0} (valitse ”Kuuntele radiota myös tietokoneella”)
+WebSDR sound boost: {0}	WebSDR:n äänen vahvistus: {0}
+Boost of the rig sound on the PC: {0}	Radion äänen vahvistus tietokoneella: {0}
 The computer screen will not go to sleep while SDRLink is open	Tietokoneen näyttö ei siirry lepotilaan, kun SDRLink on auki
 Screen sleep handed back to Windows, as before	Näytön lepotila palautettu Windowsille, kuten ennen
 Also set the rig's bandwidth	Säädä myös radion kaistanleveys

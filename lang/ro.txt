@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Stație
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Sunetul WebSDR este din nou pe placa de sunet aleasă
+held in exclusive mode by another program	folosită în mod exclusiv de alt program
+WebSDR sound card	Placa de sunet a WebSDR
+Sound card for hearing the rig on the PC	Placa de sunet pentru ascultarea stației pe PC
+Windows default output	Ieșirea implicită Windows
+0 dB (none)	0 dB (fără)
+WebSDR sound: sound card "{0}" not available ({1})	Sunet WebSDR: placa de sunet „{0}” nu este disponibilă ({1})
+{0} (not present)	{0} (absentă)
+Sound boost ({0})	Amplificarea sunetului ({0})
+WebSDR sound: {0}	Sunet WebSDR: {0}
+Rig on the PC: {0}	Stația pe PC: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Stația pe PC: {0} (bifați „Ascultă stația și pe PC”)
+WebSDR sound boost: {0}	Amplificarea sunetului WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Amplificarea sunetului stației pe PC: {0}
 The computer screen will not go to sleep while SDRLink is open	Ecranul calculatorului nu va trece în repaus cât timp SDRLink este deschis
 Screen sleep handed back to Windows, as before	Repausul ecranului redat Windows, ca înainte
 Also set the rig's bandwidth	Reglează și lățimea de bandă a stației

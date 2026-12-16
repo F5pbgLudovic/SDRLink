@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Ο ήχος του WebSDR επανήλθε στην επιλεγμένη κάρτα ήχου
+held in exclusive mode by another program	χρησιμοποιείται αποκλειστικά από άλλο πρόγραμμα
+WebSDR sound card	Κάρτα ήχου του WebSDR
+Sound card for hearing the rig on the PC	Κάρτα ήχου για ακρόαση του πομποδέκτη στον υπολογιστή
+Windows default output	Προεπιλεγμένη έξοδος των Windows
+0 dB (none)	0 dB (καμία)
+WebSDR sound: sound card "{0}" not available ({1})	Ήχος WebSDR: η κάρτα ήχου «{0}» δεν είναι διαθέσιμη ({1})
+{0} (not present)	{0} (δεν υπάρχει)
+Sound boost ({0})	Ενίσχυση ήχου ({0})
+WebSDR sound: {0}	Ήχος WebSDR: {0}
+Rig on the PC: {0}	Πομποδέκτης στον υπολογιστή: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Πομποδέκτης στον υπολογιστή: {0} (επιλέξτε «Ακρόαση του πομποδέκτη και στον υπολογιστή»)
+WebSDR sound boost: {0}	Ενίσχυση ήχου του WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Ενίσχυση ήχου του πομποδέκτη στον υπολογιστή: {0}
 The computer screen will not go to sleep while SDRLink is open	Η οθόνη του υπολογιστή δεν θα περνά σε αναστολή όσο το SDRLink είναι ανοιχτό
 Screen sleep handed back to Windows, as before	Η αναστολή της οθόνης επιστράφηκε στα Windows, όπως πριν
 Also set the rig's bandwidth	Ρύθμιση και του εύρους ζώνης του πομποδέκτη

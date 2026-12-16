@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Radio
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Son du WebSDR rétabli sur la carte choisie
+held in exclusive mode by another program	prise en exclusivité par un autre logiciel
+WebSDR sound card	Carte son du WebSDR
+Sound card for hearing the rig on the PC	Carte son de l'écoute du poste sur le PC
+Windows default output	Sortie par défaut de Windows
+0 dB (none)	0 dB (aucun)
+WebSDR sound: sound card "{0}" not available ({1})	Son du WebSDR : carte son « {0} » indisponible ({1})
+{0} (not present)	{0} (absente)
+Sound boost ({0})	Renfort du son ({0})
+WebSDR sound: {0}	Son du WebSDR : {0}
+Rig on the PC: {0}	Écoute du poste sur le PC : {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Écoute du poste sur le PC : {0} (cochez « Écouter aussi le poste sur le PC »)
+WebSDR sound boost: {0}	Renfort du son du WebSDR : {0}
+Boost of the rig sound on the PC: {0}	Renfort du son du poste sur le PC : {0}
 The computer screen will not go to sleep while SDRLink is open	L'écran de l'ordinateur ne passera plus en veille tant que SDRLink est ouvert
 Screen sleep handed back to Windows, as before	Mise en veille de l'écran rendue à Windows, comme avant
 Also set the rig's bandwidth	Régler aussi la bande passante du poste

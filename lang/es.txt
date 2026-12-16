@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → Equipo
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	Sonido del WebSDR de nuevo en la tarjeta de sonido elegida
+held in exclusive mode by another program	usada en modo exclusivo por otro programa
+WebSDR sound card	Tarjeta de sonido del WebSDR
+Sound card for hearing the rig on the PC	Tarjeta de sonido para escuchar el equipo en el PC
+Windows default output	Salida predeterminada de Windows
+0 dB (none)	0 dB (ninguno)
+WebSDR sound: sound card "{0}" not available ({1})	Sonido del WebSDR: tarjeta de sonido «{0}» no disponible ({1})
+{0} (not present)	{0} (no presente)
+Sound boost ({0})	Refuerzo del sonido ({0})
+WebSDR sound: {0}	Sonido del WebSDR: {0}
+Rig on the PC: {0}	Equipo en el PC: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Equipo en el PC: {0} (marque «Escuchar también el equipo en el PC»)
+WebSDR sound boost: {0}	Refuerzo del sonido del WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Refuerzo del sonido del equipo en el PC: {0}
 The computer screen will not go to sleep while SDRLink is open	La pantalla del ordenador no entrará en reposo mientras SDRLink esté abierto
 Screen sleep handed back to Windows, as before	Reposo de la pantalla devuelto a Windows, como antes
 Also set the rig's bandwidth	Ajustar también el ancho de banda del equipo

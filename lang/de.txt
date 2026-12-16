@@ -600,6 +600,20 @@ WebSDR → Rig	WebSDR → TRX
 2.5 kHz	2,5 kHz
 5 kHz	5 kHz
 10 kHz	10 kHz
+WebSDR sound back on the chosen sound card	WebSDR-Ton wieder auf der gewählten Soundkarte
+held in exclusive mode by another program	von einem anderen Programm im exklusiven Modus belegt
+WebSDR sound card	Soundkarte des WebSDR
+Sound card for hearing the rig on the PC	Soundkarte zum Hören des Funkgeräts am PC
+Windows default output	Windows-Standardausgabe
+0 dB (none)	0 dB (keine)
+WebSDR sound: sound card "{0}" not available ({1})	WebSDR-Ton: Soundkarte „{0}“ nicht verfügbar ({1})
+{0} (not present)	{0} (nicht vorhanden)
+Sound boost ({0})	Tonverstärkung ({0})
+WebSDR sound: {0}	WebSDR-Ton: {0}
+Rig on the PC: {0}	Funkgerät am PC: {0}
+Rig on the PC: {0} (tick "Also hear the rig on the PC")	Funkgerät am PC: {0} („Funkgerät auch am PC hören“ ankreuzen)
+WebSDR sound boost: {0}	Tonverstärkung des WebSDR: {0}
+Boost of the rig sound on the PC: {0}	Tonverstärkung des Funkgeräts am PC: {0}
 The computer screen will not go to sleep while SDRLink is open	Der Bildschirm des Computers geht nicht in den Ruhezustand, solange SDRLink geöffnet ist
 Screen sleep handed back to Windows, as before	Bildschirm-Ruhezustand wieder an Windows übergeben, wie zuvor
 Also set the rig's bandwidth	Auch die Bandbreite des Funkgeräts einstellen

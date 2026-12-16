@@ -92,8 +92,9 @@ Overview; each feature is detailed further down in its own section.
 | Mode? | button colour, colour while searching (since 1.41) |
 | Mute WebSDR while transmitting | receivers muted while transmitting: WebSDR, ExpertSDR, HDSDR (check boxes, all ticked at the start) |
 | ⇄ | receivers that ⇄ keeps muted (check boxes, two at most), button colour (since 1.41) |
-| Mute WebSDR, Mute HDSDR | colour when muted / sound on |
-| Mute TRX | **also hear the rig on the PC**, **mute the TRX while hearing the rig on the PC** (since 1.68), **Turn the rig's Monitor off while hearing the rig on the PC** (since 1.74), rig sound card (since 1.23), **transceiver controlled by TCI** and its port (since 1.57), colour when muted / sound on |
+| Mute WebSDR | **WebSDR sound card** and **sound boost** 0 / +10 / +20 dB (since 1.81), colour when muted / sound on |
+| Mute HDSDR | colour when muted / sound on |
+| Mute TRX | **also hear the rig on the PC**, **mute the TRX while hearing the rig on the PC** (since 1.68), **Turn the rig's Monitor off while hearing the rig on the PC** (since 1.74), rig sound card (since 1.23), **sound card for hearing the rig on the PC** and **sound boost** 0 / +10 / +20 dB (since 1.81), **transceiver controlled by TCI** and its port (since 1.57), colour when muted / sound on |
 | Mute ExpertSDR | ExpertSDR TCI port, colour when muted / sound on |
 | "WebSDR volume" | ExpertSDR TCI port |
 | "TRX volume" | **transceiver controlled by TCI** and **transceiver TCI port** (since 1.68, as on Mute TRX) |
@@ -421,6 +422,12 @@ The audio row, always at the start of the row below the WebSDR bar, reads from l
 All the volumes kept by SDRLink are part of settings export and import.
 
 **Windows volume mixer** (since 1.80): a single **SDRLink** slider sets all SDRLink sound (WebSDR, rig heard on the PC, FreeDV…). It is there as soon as SDRLink starts, even without sound. Before, the WebSDR sound appeared separately, under “Microsoft Edge WebView2”. SDRLink remembers the level of this slider; when closing, it puts the web engine back to 100 % so the volume of other programs using it (Teams…) is not changed.
+
+**Sound card and boost of the WebSDR and the rig** (since 1.81): right-click **Mute WebSDR** (WebSDR sound) or **Mute TRX** (rig heard on the PC).
+- **Sound card**: “Windows default output” (at first, as before) or a given card: headphones, virtual cable for OBS, Discord, a recorder or a decoder… The rest of the computer does not change. With a given card, SDRLink takes the sound of the WebSDR page (after volume, Mute, notch, DNR, EQ) and plays it itself on that card, with about 0.1 to 0.2 s more delay; the translation voice follows. FreeDV speech and the DIGI mode cable keep their output.
+- **Sound boost**: 0 dB (none), +10 dB or +20 dB, for a sound that is too weak (mixer or OBS meters almost at zero). Peaks that are too strong are rounded off (soft clipping) instead of saturating.
+- A card held **in exclusive mode** by another program (for example VoiceMeeter's cable) cannot be used: the status bar says so.
+- ExpertSDR, ColibrinanoLink and HDSDR play their sound themselves: their card is chosen in their own settings.
 
 **1 % steps** (since 1.47): on all these sliders (WebSDR / FreeDV volume, TRX volume on PC, TRX volume, ExpertSDR volume, HDSDR volume), one **wheel** notch, one **arrow key** or one **click** beside the thumb changes the volume by **1 %**. Before, the wheel moved by the number of lines set in Windows (often 3 or 6), and a click by 10 %. The thumb can still be dragged with the mouse to go fast.
 
@@ -1171,6 +1178,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.81**
+  - **Sound card and sound boost of the WebSDR and the rig**: right-click Mute WebSDR or Mute TRX. Choice of the output card (default: Windows output, as before), for example a virtual cable for OBS or headphones, and boost 0 / +10 / +20 dB with soft clipping.
 - **1.80**
   - **Update easy to see**: in the update window, “Update automatically” is now a big green button (Enter key) instead of a link; the status bar notice is a green block.
   - **A single SDRLink slider in the Windows volume mixer**: the WebSDR sound, played by the web engine, appeared under “Microsoft Edge WebView2” and the “SDRLink” slider did not move. All SDRLink sound is now set by the single “SDRLink” slider, shown in the mixer as soon as SDRLink starts, even without sound. SDRLink remembers its level and, when closing, puts the web engine back to 100 % so the volume of other programs using it is not changed.

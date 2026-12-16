@@ -208,6 +208,7 @@ namespace SDRLink
                 StopDiversity(null);   // sons rendus à chaque réception avant de fermer
                 Disconnect();
                 StopRigMonitor();
+                StopWebOut();
                 StopMicRoute();
                 StopTciServer();
                 CloseScan();
@@ -1067,6 +1068,7 @@ namespace SDRLink
             foreach (Button b in modeButtons)
                 AddColorMenu(b, Slot("ModeOn", () => Lang.T("Couleur du mode sélectionné", "Colour of the selected mode")),
                     Slot("ModeOff", () => Lang.T("Couleur des modes non sélectionnés", "Colour of the other modes")));
+            InitWebOutMenu();   // 1.81 : carte son et renfort du WebSDR, avant les couleurs
             AddColorMenu(btnMuteSdr, Slot("MuteSdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteSdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
             // Clic droit sur Mute TX : écoute du poste sur le PC (carte son de REC), puis les couleurs.
             ContextMenuStrip rigMenu = new ContextMenuStrip();
@@ -3168,6 +3170,7 @@ namespace SDRLink
             string msg;
             try { msg = e.TryGetWebMessageAsString(); } catch { return; }
             if (msg != null && msg.StartsWith("pcm|")) { OnPcm(msg); return; }
+            if (msg != null && msg.StartsWith("out|")) { OnWebOut(msg); return; }
             if (msg == "say|1" || msg == "say|0") { OnTranslateDuck(msg == "say|1"); return; }
             if (msg == "click") { OnPageClick(); return; }
             if (msg == "kept") { if (reinitPending) { reinitPending = false; ShowStatus(Lang.T("WebSDR relancé : filtre et zoom remis comme avant", "WebSDR restarted: filter and zoom restored")); } return; }
@@ -3640,6 +3643,8 @@ namespace SDRLink
             double v = sdrMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
             web.CoreWebView2.ExecuteScriptAsync(string.Format(CultureInfo.InvariantCulture,
                 "window.__sdrlink && window.__sdrlink.setVolume({0});", v));
+            web.CoreWebView2.ExecuteScriptAsync(WebOutScript());   // 1.81 : carte son et renfort du WebSDR
+            if (settings.WebOutId.Length == 0) StopWebOut();
         }
 
         // ---------------------------------------------------------------- Volume et coupure du son du poste
@@ -3964,6 +3969,7 @@ namespace SDRLink
             ToolStripMenuItem pick = new ToolStripMenuItem(Lang.T("Carte son du poste…", "Rig sound card…"));
             pick.Click += delegate { AskRigCard(); };
             m.Items.Add(pick);
+            AddOutputItems(m, false);   // 1.81 : carte son de sortie et renfort de l'écoute sur le PC
             // Mute TX et Volume TX par une liaison TCI à part (1.56) : commandes TCI standard, pour tout émetteur commandé en TCI
             // (Thetis pour un Brick SDR ou un Hermes-Lite, ExpertSDR…), quelle que soit l'interface choisie pour le poste.
             m.Items.Add(new ToolStripSeparator());
@@ -4068,7 +4074,7 @@ namespace SDRLink
         {
             lblMonVolume.Text = trkMonVolume.Value + " %";
             settings.RigMonitorVolume = trkMonVolume.Value;
-            if (rigMonitor != null) rigMonitor.Gain = settings.RigMonitorVolume / 100f;
+            ApplyRigMonitorGain();
         }
 
         // Pas de carte choisie (ou carte débranchée) : la fenêtre de choix s'ouvre au lieu d'un message d'erreur.
@@ -4134,15 +4140,15 @@ namespace SDRLink
         void UpdateRigMonitor()
         {
             bool want = settings.RigMonitor && settings.RecCardId.Length > 0 && worker != null && rigAfSupported == 1;
-            if (rigMonitor != null && (!want || rigMonitor.CaptureId != settings.RecCardId)) StopRigMonitor();
+            if (rigMonitor != null && (!want || rigMonitor.CaptureId != settings.RecCardId || (rigMonitor.OutputId ?? "") != settings.RigOutId)) StopRigMonitor();
             if (want && rigMonitor == null)
             {
-                RigMonitor mon = new RigMonitor(settings.RecCardId, RigMonitorMuted);
+                RigMonitor mon = new RigMonitor(settings.RecCardId, settings.RigOutId.Length > 0 ? settings.RigOutId : null, RigMonitorMuted, false, "Écoute du poste");
                 mon.Problem += msg => BeginInvokeSafe(delegate { if (rigMonitor == mon) OnRigMonitorProblem(msg); });
                 rigMonitor = mon;
                 rigMonitorTrouble = false;
             }
-            if (rigMonitor != null) { rigMonitor.Muted = RigMonitorMuted; rigMonitor.Gain = settings.RigMonitorVolume / 100f; }
+            if (rigMonitor != null) { rigMonitor.Muted = RigMonitorMuted; ApplyRigMonitorGain(); }
             UpdateMonRigSilence();
             UpdateMonMoni();
             UpdateAudioRow();
@@ -4189,7 +4195,7 @@ namespace SDRLink
             }
             rigMonitorTrouble = true;
             Log.Write("Écoute du poste : « " + settings.RecCardName + " » : " + msg);
-            ShowStatus(Lang.F("Écoute du poste : carte son « {0} » indisponible ({1})", "Rig on the PC: sound card \"{0}\" not available ({1})", settings.RecCardName, msg));
+            ShowStatus(Lang.F("Écoute du poste : carte son « {0} » indisponible ({1})", "Rig on the PC: sound card \"{0}\" not available ({1})", settings.RecCardName, CardProblemText(msg)));
         }
 
         void StopRigMonitor()
