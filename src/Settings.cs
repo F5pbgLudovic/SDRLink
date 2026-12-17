@@ -190,6 +190,8 @@ namespace SDRLink
         // 1.81 : carte son de sortie (vide = sortie par défaut de Windows) et renfort (0, 10 ou 20 dB) du WebSDR et du poste écouté sur le PC
         public string WebOutId = "", WebOutName = "", RigOutId = "", RigOutName = "";
         public int WebBoost, RigBoost;
+        public bool VolumeCouple = true;
+        public bool WebLossless;   // 1.82 : son sans perte (lossless) sur UberSDR   // 1.82 : curseur Volume WebSDR couplé au volume de la page du WebSDR
         // Recherche des WebSDR lancée une seule fois, au premier démarrage (pas encore de fichier de réglages).
         public bool FirstSearchDone;
         public bool CheckUpdates = true;   // recherche d'une nouvelle version sur GitHub au démarrage
@@ -464,6 +466,8 @@ namespace SDRLink
                     case "RigOutId": s.RigOutId = v; break;
                     case "RigOutName": s.RigOutName = v; break;
                     case "WebBoost": s.WebBoost = Boost(Int(v, 0)); break;
+                    case "VolumeCouple": s.VolumeCouple = v != "0"; break;
+                    case "WebLossless": s.WebLossless = v == "1"; break;
                     case "RigBoost": s.RigBoost = Boost(Int(v, 0)); break;
                     case "FirstSearch": s.FirstSearchDone = v != "0"; break;
                     case "CheckUpdates": s.CheckUpdates = v != "0"; break;
@@ -706,6 +710,8 @@ namespace SDRLink
             Line(sb, "RigOutId", RigOutId);
             Line(sb, "RigOutName", RigOutName);
             Line(sb, "WebBoost", WebBoost);
+            Line(sb, "VolumeCouple", VolumeCouple ? 1 : 0);
+            Line(sb, "WebLossless", WebLossless ? 1 : 0);
             Line(sb, "RigBoost", RigBoost);
             Line(sb, "FirstSearch", FirstSearchDone ? 1 : 0);
             Line(sb, "CheckUpdates", CheckUpdates ? 1 : 0);

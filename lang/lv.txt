@@ -286,6 +286,7 @@ Store the current frequency…	Saglabāt pašreizējo frekvenci…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: runa tiek dekodēta, tiklīdz tiek uztverts FreeDV signāls (klikšķis: ieslēgt / izslēgt; labais klikšķis: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Pārslēgt skaņu uz nākamo uztvērēju (labais klikšķis: uztvērējs, kas paliek apklusināts)
 Button colour	Pogas krāsa
+Link to the WebSDR page volume	Sasaistīt ar WebSDR lapas skaļumu
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Datorā klausītā raiduztvērēja skaļums (neietekmē REC, diversity un dekoderus)
 Colour when connected	Krāsa, kad savienots
 Colour when disconnected	Krāsa, kad atvienots
@@ -363,6 +364,8 @@ permission denied	atļauja liegta
 error	kļūda
 SDRLINK cable	SDRLINK kabelis
  (off) ▾	 (izsl.) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	WebSDR skaļums sasaistīts ar lapas skaļumu (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	WebSDR skaļumu regulē tikai SDRLink, lapas skaļums paliek nemainīgs
 FreeDV volume:	FreeDV skaļums:
 WebSDR volume:	WebSDR skaļums:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	FreeDV runas skaļums (saglabāts atsevišķi no WebSDR skaļuma, regulējams tikai FreeDV runas laikā)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	to ekskluzīvajā režīmā izmanto ci
 WebSDR sound card	WebSDR skaņas karte
 Sound card for hearing the rig on the PC	Skaņas karte raiduztvērēja klausīšanai datorā
 Windows default output	Windows noklusējuma izeja
+Lossless sound on UberSDR	Skaņa bez zudumiem (lossless) UberSDR
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Skaņa bez zudumiem (lossless) UberSDR: apmēram 2 reizes lielāka datu plūsma SSB, 3 reizes AM un FM
+Lossless sound on UberSDR off: normal sound (Opus)	Skaņa bez zudumiem (lossless) UberSDR izslēgta: parasta skaņa (Opus)
 0 dB (none)	0 dB (nav)
 WebSDR sound: sound card "{0}" not available ({1})	WebSDR skaņa: skaņas karte “{0}” nav pieejama ({1})
 {0} (not present)	{0} (nav pieejama)

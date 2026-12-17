@@ -286,6 +286,7 @@ Store the current frequency…	Uložit aktuální kmitočet…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: řeč se dekóduje, jakmile je přijat signál FreeDV (klik: zapnout / vypnout; pravé tlačítko: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Přepnout zvuk na další přijímač (pravé tlačítko: přijímač, který zůstane ztlumený)
 Button colour	Barva tlačítka
+Link to the WebSDR page volume	Propojit s hlasitostí stránky WebSDR
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Hlasitost stanice poslouchané na PC (neovlivňuje REC, diverzitu ani dekodéry)
 Colour when connected	Barva při připojení
 Colour when disconnected	Barva při odpojení
@@ -363,6 +364,8 @@ permission denied	přístup odepřen
 error	chyba
 SDRLINK cable	Kabel SDRLINK
  (off) ▾	 (vyp.) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	Hlasitost WebSDR propojena s hlasitostí stránky (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	Hlasitost WebSDR nastavuje jen SDRLink, hlasitost stránky zůstává beze změny
 FreeDV volume:	Hlasitost FreeDV:
 WebSDR volume:	Hlasitost WebSDR:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	Hlasitost řeči FreeDV (ukládá se zvlášť od hlasitosti WebSDR, nastavitelná jen během přehrávání řeči FreeDV)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	výhradně používána jiným program
 WebSDR sound card	Zvuková karta WebSDR
 Sound card for hearing the rig on the PC	Zvuková karta pro poslech stanice na PC
 Windows default output	Výchozí výstup Windows
+Lossless sound on UberSDR	Bezeztrátový zvuk (lossless) na UberSDR
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Bezeztrátový zvuk (lossless) na UberSDR: asi dvojnásobný datový tok v SSB, trojnásobný v AM a FM
+Lossless sound on UberSDR off: normal sound (Opus)	Bezeztrátový zvuk (lossless) na UberSDR vypnut: normální zvuk (Opus)
 0 dB (none)	0 dB (žádné)
 WebSDR sound: sound card "{0}" not available ({1})	Zvuk WebSDR: zvuková karta „{0}“ není dostupná ({1})
 {0} (not present)	{0} (chybí)

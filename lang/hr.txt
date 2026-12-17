@@ -286,6 +286,7 @@ Store the current frequency…	Spremi trenutačnu frekvenciju…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: govor se dekodira čim se primi FreeDV signal (klik: uključi / isključi; desni klik: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Prebaci zvuk na sljedeći prijemnik (desni klik: prijemnik koji ostaje utišan)
 Button colour	Boja gumba
+Link to the WebSDR page volume	Poveži s glasnoćom stranice WebSDR-a
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Glasnoća uređaja koji se sluša na računalu (ne utječe na REC, diversity ni dekodere)
 Colour when connected	Boja kad je spojeno
 Colour when disconnected	Boja kad nije spojeno
@@ -363,6 +364,8 @@ permission denied	pristup odbijen
 error	pogreška
 SDRLINK cable	SDRLINK kabel
  (off) ▾	 (isklj.) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	Glasnoća WebSDR-a povezana je s glasnoćom stranice (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	Glasnoću WebSDR-a podešava samo SDRLink, glasnoća stranice ostaje nepromijenjena
 FreeDV volume:	Glasnoća FreeDV:
 WebSDR volume:	Glasnoća WebSDR-a:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	Glasnoća FreeDV govora (pamti se odvojeno od glasnoće WebSDR-a, podesiva samo dok se reproducira FreeDV govor)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	drugi program je koristi u isključivo
 WebSDR sound card	Zvučna kartica WebSDR-a
 Sound card for hearing the rig on the PC	Zvučna kartica za slušanje uređaja na računalu
 Windows default output	Zadani izlaz sustava Windows
+Lossless sound on UberSDR	Zvuk bez gubitaka (lossless) na UberSDR-u
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Zvuk bez gubitaka (lossless) na UberSDR-u: oko 2 puta veći protok u SSB-u, 3 puta u AM-u i FM-u
+Lossless sound on UberSDR off: normal sound (Opus)	Zvuk bez gubitaka (lossless) na UberSDR-u isključen: normalan zvuk (Opus)
 0 dB (none)	0 dB (bez)
 WebSDR sound: sound card "{0}" not available ({1})	Zvuk WebSDR-a: zvučna kartica „{0}” nije dostupna ({1})
 {0} (not present)	{0} (nije prisutna)

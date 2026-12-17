@@ -207,6 +207,52 @@ namespace SDRLink
                 boost.DropDownItems.Add(it);
             }
             m.Items.Add(boost);
+            if (web)
+            {
+                ToolStripMenuItem ll = new ToolStripMenuItem(Lang.T("Son sans perte (lossless) sur UberSDR", "Lossless sound on UberSDR"));
+                ll.Checked = settings.WebLossless;
+                ll.Click += delegate { SetWebLossless(!settings.WebLossless); };
+                m.Items.Add(ll);
+            }
+        }
+
+        // Son sans perte sur UberSDR (1.82) : la page garde son format de son dans localStorage (« ubersdr.v2.radio »,
+        // audioFormat = « pcm-zstd » pour le lossless, « opus » sinon) et le lit au démarrage. Un script posé à la création
+        // de chaque page y écrit le lossless avant les scripts de la page, seulement si ce réglage existe déjà (site UberSDR
+        // déjà visité) ; à la première visite, le pont l'écrit dès que la page est reconnue et la recharge une fois.
+        string losslessScript;
+
+        const string LosslessJs = @"(function () {
+  if (window.top !== window) return;
+  window.__sdrlinkLossless = true;
+  try {
+    var k = 'ubersdr.v2.radio', r = localStorage.getItem(k);
+    if (r == null) return;
+    var o = JSON.parse(r);
+    if (o && typeof o === 'object' && !Array.isArray(o) && o.audioFormat !== 'pcm-zstd') { o.audioFormat = 'pcm-zstd'; localStorage.setItem(k, JSON.stringify(o)); }
+  } catch (e) { }
+})();";
+
+        async System.Threading.Tasks.Task ApplyLosslessScript()
+        {
+            Microsoft.Web.WebView2.Core.CoreWebView2 core = web.CoreWebView2;
+            if (core == null) return;
+            if (losslessScript != null) { core.RemoveScriptToExecuteOnDocumentCreated(losslessScript); losslessScript = null; }
+            if (settings.WebLossless) losslessScript = await core.AddScriptToExecuteOnDocumentCreatedAsync(LosslessJs);
+        }
+
+        async void SetWebLossless(bool on)
+        {
+            settings.WebLossless = on;
+            settings.Save();
+            Log.Write("Son sans perte (lossless) sur UberSDR : " + (on ? "oui" : "non"));
+            try { await ApplyLosslessScript(); } catch (Exception ex) { Log.Write("Lossless : script non installé : " + ex.Message); }
+            // Page UberSDR ouverte : format changé tout de suite (réglage de la page écrit, puis page rechargée).
+            if (web.CoreWebView2 != null)
+                await web.CoreWebView2.ExecuteScriptAsync("window.__sdrlink && __sdrlink.setLossless && __sdrlink.setLossless(" + (on ? "true" : "false") + ");");
+            ShowStatus(on ? Lang.T("Son sans perte (lossless) sur UberSDR : environ 2 fois plus de débit en BLU, 3 fois en AM et FM",
+                                   "Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM")
+                          : Lang.T("Son sans perte (lossless) sur UberSDR arrêté : son normal (Opus)", "Lossless sound on UberSDR off: normal sound (Opus)"));
         }
 
         static string BoostText(int db) { return db == 0 ? Lang.T("0 dB (aucun)", "0 dB (none)") : "+" + db + " dB"; }

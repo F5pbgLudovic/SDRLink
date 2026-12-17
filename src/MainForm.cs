@@ -887,6 +887,20 @@ namespace SDRLink
             btnMuteEsdr.ContextMenuStrip = esdrMenu;
             // Mute ExpertSDR est masqué tant qu'ExpertSDR ne répond pas : le port se règle aussi par clic droit sur « Volume WebSDR ».
             lblVolumeCaption.ContextMenuStrip = audio.ContextMenuStrip = esdrMenu;
+            // 1.82 : couplage du curseur Volume WebSDR avec le curseur de volume de la page (clic droit sur le volume).
+            ContextMenuStrip volMenu = new ContextMenuStrip();
+            foreach (ContextMenuStrip m in new[] { volMenu, esdrMenu })
+            {
+                ToolStripMenuItem couple = new ToolStripMenuItem();
+                if (m == esdrMenu) m.Items.Insert(0, couple); else m.Items.Add(couple);
+                m.Opening += delegate
+                {
+                    couple.Text = Lang.T("Coupler au volume de la page du WebSDR", "Link to the WebSDR page volume");
+                    couple.Checked = settings.VolumeCouple;
+                };
+                couple.Click += delegate { SetVolumeCouple(!settings.VolumeCouple); };
+            }
+            trkVolume.ContextMenuStrip = lblVolume.ContextMenuStrip = volMenu;
             btnMuteSwap.Visible = false;
             // Visible seulement quand HDSDR tourne : coupe son son dans le mélangeur de volume de Windows.
             btnMuteHdsdr = Btn("Mute HDSDR", "Mute HDSDR", delegate { ToggleHdsdrMute(); });
@@ -3047,6 +3061,7 @@ namespace SDRLink
                 InitPageTools(env, core);
                 await core.AddScriptToExecuteOnDocumentCreatedAsync(WebSdrBridge.Script);
                 await ApplyCallsign();
+                await ApplyLosslessScript();   // 1.82 : son sans perte sur UberSDR, gardé d'un lancement à l'autre
                 core.WebMessageReceived += OnWebMessage;
                 core.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs e)
                 {
@@ -3067,7 +3082,7 @@ namespace SDRLink
                     OnPageChanged(core.Source);
                 };
                 // Dès que la page est chargée : son volume (les gains audio créés plus tard le reprennent aussi).
-                core.DOMContentLoaded += delegate { ApplyVolume(); if (tapShown) SetPageTap(true); SetPageNotch(); };
+                core.DOMContentLoaded += delegate { ApplyVolume(); if (tapShown) SetPageTap(true); SetPageNotch(); TestVolume(); };
                 ApplyCable();
                 UpdateCableButton();
                 // Lien de partage reçu au lancement (1.46) : ce WebSDR à la place du dernier ouvert.
@@ -3173,6 +3188,8 @@ namespace SDRLink
             if (msg != null && msg.StartsWith("out|")) { OnWebOut(msg); return; }
             if (msg == "say|1" || msg == "say|0") { OnTranslateDuck(msg == "say|1"); return; }
             if (msg == "click") { OnPageClick(); return; }
+            if (msg == "vol?") { ApplyVolume(); return; }
+            if (msg != null && msg.StartsWith("vol|")) { OnPageVolume(msg.Substring(4)); return; }
             if (msg == "kept") { if (reinitPending) { reinitPending = false; ShowStatus(Lang.T("WebSDR relancé : filtre et zoom remis comme avant", "WebSDR restarted: filter and zoom restored")); } return; }
             string[] p = (msg ?? "").Split('|');
             long f;
@@ -3617,6 +3634,32 @@ namespace SDRLink
             ApplyVolume();
         }
 
+        void SetVolumeCouple(bool on)
+        {
+            settings.VolumeCouple = on;
+            settings.Save();
+            ApplyVolume();
+            ShowStatus(on ? Lang.T("Volume WebSDR couplé au volume de la page (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)",
+                                   "WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)")
+                          : Lang.T("Volume WebSDR réglé par SDRLink seul, volume de la page laissé tel quel",
+                                   "WebSDR volume set by SDRLink alone, page volume left as is"));
+        }
+
+        // Curseur de volume de la page bougé par l'utilisateur (couplage, 1.82) : le curseur Volume WebSDR le suit et le
+        // garde pour ce favori, comme s'il avait été bougé dans SDRLink.
+        void OnPageVolume(string s)
+        {
+            int n;
+            if (!settings.VolumeCouple || !int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out n)) return;
+            n = Math.Max(0, Math.Min(100, n));
+            if (n == sdrVolume) return;
+            sdrVolume = n;
+            if (currentFav != null) currentFav.Volume = sdrVolume;
+            else settings.DefaultVolume = sdrVolume;
+            if (!volumeShowsFdv) ShowVolumeSlider(sdrVolume);
+            ApplyVolume(false);
+        }
+
         // Le curseur passe au volume FreeDV au début de la parole FreeDV, et revient au volume du WebSDR à sa fin (1.45).
         void ShowFreeDvVolume(bool fdv)
         {
@@ -3634,7 +3677,9 @@ namespace SDRLink
                 : Lang.T("Volume du WebSDR (mémorisé pour chaque favori)", "WebSDR volume (kept for each favorite)"));
         }
 
-        void ApplyVolume()
+        // pushPage : le volume de SDRLink est aussi donné au curseur de volume de la page (couplage, 1.82) ; faux quand
+        // le changement vient justement de la page.
+        void ApplyVolume(bool pushPage = true)
         {
             lblVolume.Text = trkVolume.Value + " %";
             UpdateDiversityGains();
@@ -3642,7 +3687,10 @@ namespace SDRLink
             // Parole FreeDV jouée, diversité, scan avec détection sur la voix (1.74) : page muette.
             double v = sdrMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
             web.CoreWebView2.ExecuteScriptAsync(string.Format(CultureInfo.InvariantCulture,
-                "window.__sdrlink && window.__sdrlink.setVolume({0});", v));
+                "if (window.__sdrlink) {{ __sdrlink.setVolCouple({0}); {1}__sdrlink.setVolume({2}); }}",
+                settings.VolumeCouple ? "true" : "false",
+                pushPage && settings.VolumeCouple ? string.Format(CultureInfo.InvariantCulture, "__sdrlink.setPageVolume({0}); ", sdrVolume / 100.0) : "",
+                v));
             web.CoreWebView2.ExecuteScriptAsync(WebOutScript());   // 1.81 : carte son et renfort du WebSDR
             if (settings.WebOutId.Length == 0) StopWebOut();
         }

@@ -286,6 +286,7 @@ Store the current frequency…	Spara aktuell frekvens…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: talet avkodas så snart en FreeDV-signal tas emot (klick: på / av; högerklick: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Växla ljudet till nästa mottagare (högerklick: mottagare som förblir avstängd)
 Button colour	Knappfärg
+Link to the WebSDR page volume	Koppla till volymen på WebSDR-sidan
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Volym för riggen som hörs i datorn (påverkar varken REC, diversity eller avkodarna)
 Colour when connected	Färg när ansluten
 Colour when disconnected	Färg när frånkopplad
@@ -363,6 +364,8 @@ permission denied	åtkomst nekad
 error	fel
 SDRLINK cable	SDRLINK-kabel
  (off) ▾	 (av) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	WebSDR-volymen kopplad till sidans volym (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	WebSDR-volymen styrs bara av SDRLink, sidans volym lämnas oförändrad
 FreeDV volume:	FreeDV-volym:
 WebSDR volume:	WebSDR-volym:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	Volym för FreeDV-tal (sparas separat från WebSDR-volymen, kan bara justeras medan FreeDV-tal spelas)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	används i exklusivt läge av ett anna
 WebSDR sound card	WebSDR-ljudkort
 Sound card for hearing the rig on the PC	Ljudkort för att höra riggen i datorn
 Windows default output	Windows standardutgång
+Lossless sound on UberSDR	Förlustfritt ljud (lossless) på UberSDR
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Förlustfritt ljud (lossless) på UberSDR: ungefär dubbel bandbredd på SSB, tre gånger på AM och FM
+Lossless sound on UberSDR off: normal sound (Opus)	Förlustfritt ljud (lossless) på UberSDR av: normalt ljud (Opus)
 0 dB (none)	0 dB (ingen)
 WebSDR sound: sound card "{0}" not available ({1})	WebSDR-ljud: ljudkortet "{0}" är inte tillgängligt ({1})
 {0} (not present)	{0} (finns inte)

@@ -286,6 +286,7 @@ Store the current frequency…	Αποθήκευση της τρέχουσας σ
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: η ομιλία αποκωδικοποιείται μόλις ληφθεί σήμα FreeDV (κλικ: ενεργό / ανενεργό· δεξί κλικ: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Μεταφορά του ήχου στον επόμενο δέκτη (δεξί κλικ: δέκτης που μένει σε σίγαση)
 Button colour	Χρώμα κουμπιού
+Link to the WebSDR page volume	Σύνδεση με την ένταση της σελίδας του WebSDR
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Ένταση του πομποδέκτη που ακούγεται στον υπολογιστή (δεν επηρεάζει το REC, το diversity ή τους αποκωδικοποιητές)
 Colour when connected	Χρώμα όταν είναι συνδεδεμένο
 Colour when disconnected	Χρώμα όταν είναι αποσυνδεδεμένο
@@ -363,6 +364,8 @@ permission denied	δεν επιτρέπεται η πρόσβαση
 error	σφάλμα
 SDRLINK cable	Καλώδιο SDRLINK
  (off) ▾	 (ανενεργό) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	Η ένταση του WebSDR συνδέθηκε με την ένταση της σελίδας (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	Η ένταση του WebSDR ρυθμίζεται μόνο από το SDRLink, η ένταση της σελίδας μένει ως έχει
 FreeDV volume:	Ένταση FreeDV:
 WebSDR volume:	Ένταση WebSDR:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	Ένταση της ομιλίας FreeDV (αποθηκεύεται χωριστά από την ένταση του WebSDR, ρυθμίζεται μόνο όσο παίζει ομιλία FreeDV)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	χρησιμοποιείται απο�
 WebSDR sound card	Κάρτα ήχου του WebSDR
 Sound card for hearing the rig on the PC	Κάρτα ήχου για ακρόαση του πομποδέκτη στον υπολογιστή
 Windows default output	Προεπιλεγμένη έξοδος των Windows
+Lossless sound on UberSDR	Ήχος χωρίς απώλειες (lossless) στο UberSDR
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Ήχος χωρίς απώλειες (lossless) στο UberSDR: περίπου διπλάσιο εύρος ζώνης σε SSB, τριπλάσιο σε AM και FM
+Lossless sound on UberSDR off: normal sound (Opus)	Ήχος χωρίς απώλειες (lossless) στο UberSDR απενεργοποιήθηκε: κανονικός ήχος (Opus)
 0 dB (none)	0 dB (καμία)
 WebSDR sound: sound card "{0}" not available ({1})	Ήχος WebSDR: η κάρτα ήχου «{0}» δεν είναι διαθέσιμη ({1})
 {0} (not present)	{0} (δεν υπάρχει)

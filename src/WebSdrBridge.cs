@@ -19,7 +19,7 @@ namespace SDRLink
     var master = function (ctx) {
       if (!ctx.__sdrlinkIn) {
         var input = ctx.createGain(), g = ctx.createGain();
-        g.gain.value = (L.sayDucked ? 0 : L.volume) * L.boostLin;
+        g.gain.value = ourGain() * L.boostLin;
         origConnect.call(input, g);
         // 1.81 : gain de sortie → [renfort : écrêtage doux] → mélange (voix de la traduction) → haut-parleur → sortie.
         // Autre carte choisie : haut-parleur à 0 et mélange recopié vers SDRLink (out|), qui le joue sur cette carte.
@@ -1441,13 +1441,151 @@ namespace SDRLink
   };
   // v : 0 à 1. Agit aussi sur les éléments <audio>/<video> éventuels.
   // Pendant la voix de la traduction (L.sayDucked), le son du WebSDR est coupé sans perdre le volume choisi.
+  // Couplé au volume de la page (1.82), le volume se règle sur la page elle-même : le gain de SDRLink reste alors à 1
+  // (0 seulement pour Mute WebSDR, la diversité, la parole FreeDV… et le volume à 0 %).
+  function ourGain() {
+    if (L.sayDucked) return 0;
+    return L.volLinked ? (L.volume > 0 ? 1 : 0) : L.volume;
+  }
   L.setVolume = function (v) {
     L.volume = v;
-    var gv = L.sayDucked ? 0 : v;
+    var gv = ourGain();
     for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = gv * L.boostLin;
     var media = document.querySelectorAll('audio,video');
     for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, gv);
   };
+
+  // Volume de la page couplé au curseur Volume WebSDR de SDRLink (1.82) : même position de curseur des deux côtés,
+  // 0 % = bas de l'échelle de la page, 100 % = bout de son échelle (au-dessus du volume de départ de la page sur
+  // websdr.org, KiwiSDR, OpenWebRX+ et PhantomSDR : le son peut y être plus fort qu'avant).
+  //   websdr.org : curseur volumecontrol2, -20 à +6 dB ; KiwiSDR : kiwi.volume 0 à 200 (setvolume) ;
+  //   OpenWebRX / OpenWebRX+ : curseur openwebrx-panel-volume (0 à 150) ; UberSDR : sujet et commande « volume » 0 à 1 ;
+  //   PhantomSDR : curseur 0 à 100. 0 % coupe aussi le son côté SDRLink (le bas de websdr.org n'est que -20 dB).
+  // Autre page : pas de couplage, SDRLink règle le volume lui-même comme avant.
+  L.volCouple = false;  // option (clic droit sur le volume), donnée par SDRLink (page principale seulement)
+  L.volLinked = false;  // vrai quand le curseur de la page est trouvé et suivi
+  L.volWant = null;     // position voulue par SDRLink (0 à 1), à donner à la page dès qu'elle est prête
+  L.volSeen = null;     // dernière valeur lue sur la page (texte), pour voir les changements faits sur la page
+  function volCtl() {
+    var k = detect(), el = null, c = null;
+    try {
+      if (k === 'ubersdr') {
+        var a = uberAudio();
+        if (!a || typeof a.volume !== 'number') return null;
+        c = { min: 0, max: 1, step: 0.01, get: function () { return Math.round(uberAudio().volume * 100) / 100; },
+              put: function (v) { UberSDR.command('volume', { volume: v }).catch(function () { }); } };
+      } else if (k === 'kiwi') {
+        if (!window.kiwi || typeof kiwi.volume !== 'number' || typeof window.setvolume !== 'function') return null;
+        c = { min: 0, max: 200, step: 1, get: function () { return +kiwi.volume; }, put: function (v) { setvolume(true, v); } };
+      } else {
+        if (k === 'websdr') el = document.getElementById('volumecontrol2');
+        else if (k === 'owrx' || k === 'owrx+') el = document.getElementById('openwebrx-panel-volume');
+        else if (k === 'phantom') {
+          var s = document.querySelectorAll('input.glass-slider');
+          for (var j = 0; j < s.length; j++) if (s[j].min === '0' && s[j].max === '100' && !s[j].disabled) { el = s[j]; break; }
+        }
+        if (!el || el.type !== 'range') return null;
+        var mn = parseFloat(el.min), mx = parseFloat(el.max);
+        if (!(mx > mn)) return null;
+        c = { min: mn, max: mx, step: parseFloat(el.step) || 1,
+              get: function () { return parseFloat(el.value); }, put: function (v) { slide(el, String(v)); } };
+      }
+    } catch (e) { return null; }
+    c.k = k;
+    c.pct = function (v) { return Math.round(Math.max(0, Math.min(1, (v - c.min) / (c.max - c.min))) * 100); };
+    // Valeur de la page à cette position (au pas de son curseur).
+    c.find = function (f) {
+      var v = c.min + Math.round(Math.max(0, Math.min(1, f)) * (c.max - c.min) / c.step) * c.step;
+      return Math.round(Math.max(c.min, Math.min(c.max, v)) * 1000) / 1000;
+    };
+    return c;
+  }
+  // UberSDR : sujet « audio » (volume 0 à 1) suivi par abonnement ; un abonnement fait avant que la page soit prête reste
+  // sans effet : lecture de secours (get) et nouvel abonnement toutes les 5 s tant que le sujet n'arrive pas.
+  function uberAudio() {
+    var a = UberSDR.state('audio');
+    if (a && typeof a.volume === 'number') return a;
+    if (!L.uberABusy) {
+      L.uberABusy = true;
+      UberSDR.get('audio').then(function (v) { L.uberAudio = v; L.uberABusy = false; }, function () { L.uberABusy = false; });
+    }
+    if (!L.uberAAt || Date.now() - L.uberAAt > 5000) {
+      L.uberAAt = Date.now();
+      try { Promise.resolve(UberSDR.subscribe(['tuning', 'audio'])).catch(function () { }); } catch (e) { }
+    }
+    return L.uberAudio;
+  }
+  L.volCtl = volCtl;   // essais (SDRLINK_TEST_VOL)
+
+  // Son sans perte (lossless) sur UberSDR (1.82, Mute WebSDR clic droit) : window.__sdrlinkLossless est posé par le script
+  // de SDRLink installé seulement quand l'option est cochée. Page UberSDR en marche dont le réglage gardé n'est pas le
+  // lossless (première visite du site) : réglage écrit puis page rechargée, une seule fois par onglet et par site.
+  function uberFormat(want) {
+    var k = 'ubersdr.v2.radio', o = {};
+    try { o = JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    if (want == null) return o.audioFormat || 'opus';
+    o.audioFormat = want;
+    try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { }
+  }
+  function losslessCheck(k) {
+    if (k !== 'ubersdr' || !window.__sdrlinkLossless || L.losslessDone) return;
+    L.losslessDone = true;
+    if (uberFormat() === 'pcm-zstd') return;
+    var key = '__sdrlink_lossless_reload';
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+    uberFormat('pcm-zstd');
+    try { L.keep(); } catch (e) { }
+    location.reload();
+  }
+  L.setLossless = function (on) {
+    window.__sdrlinkLossless = !!on;
+    if (detect() !== 'ubersdr') return;
+    var want = on ? 'pcm-zstd' : 'opus';
+    if (uberFormat() === want) return;
+    uberFormat(want);
+    try { L.keep(); } catch (e) { }
+    location.reload();
+  };
+  // Appelé par SDRLink quand son curseur bouge ou qu'une page s'ouvre (f : 0 à 1).
+  L.setPageVolume = function (f) { L.volWant = Math.max(0, Math.min(1, +f || 0)); volSync(); };
+  L.setVolCouple = function (on) {
+    L.volCouple = !!on;
+    if (!on && L.volLinked) { L.volLinked = false; L.volSeen = null; L.setVolume(L.volume); }
+    if (on) volSync();
+  };
+  // Tous les 125 ms (L.poll) : position voulue donnée à la page, ou changement fait sur la page signalé à SDRLink (vol|N).
+  function volSync() {
+    if (!L.volCouple) return;
+    var c = volCtl();
+    if (!c) { if (L.volLinked) { L.volLinked = false; L.volSeen = null; L.setVolume(L.volume); } return; }
+    try {
+      if (L.volWant != null) {
+        // Déjà à la bonne position (au pas du curseur près) : la page n'est pas touchée.
+        if (c.pct(c.get()) !== Math.round(L.volWant * 100)) c.put(c.find(L.volWant));
+        L.volPushed = L.volWant;
+        L.volWant = null;
+        L.volSeen = String(c.get());
+        if (!L.volLinked) { L.volLinked = true; L.setVolume(L.volume); }
+        return;
+      }
+      var r = String(c.get());
+      if (!L.volLinked) {
+        // Curseur de la page trouvé avant que SDRLink ait donné son volume : SDRLink est prié de le redonner.
+        L.volLinked = true; L.volSeen = r; L.setVolume(L.volume);
+        if (L.volPushed == null) { try { window.chrome.webview.postMessage('vol?'); } catch (x) { } return; }
+      }
+      if (r === L.volSeen) return;
+      // Changement sans geste de l'utilisateur sur la page (souris, touche, molette) : c'est la page qui remet son propre
+      // volume (gardé dans ses cookies, au chargement ou au démarrage du son) ; le volume de SDRLink lui est redonné.
+      if (L.volPushed == null) { L.volSeen = r; return; }
+      if (Date.now() - L.userAt > 1500) { L.volWant = L.volPushed; volSync(); return; }
+      L.volSeen = r;
+      var n = c.pct(+r);
+      L.volPushed = n / 100;
+      try { window.chrome.webview.postMessage('vol|' + n); } catch (x) { }
+    } catch (e) { }
+  }
 
   function detect() {
     if (window.UberSDR && typeof UberSDR.command === 'function' && typeof UberSDR.state === 'function') return 'ubersdr';
@@ -1513,7 +1651,7 @@ namespace SDRLink
       L.uberSub = true;
       try {
         UberSDR.on('tuning', function (v) { if (v && v.frequency) { L.uberTuning = v; L.poll(); } });
-        Promise.resolve(UberSDR.subscribe(['tuning'])).catch(function () { });
+        Promise.resolve(UberSDR.subscribe(['tuning', 'audio'])).catch(function () { });   // audio : volume (1.82)
       } catch (e) { }
     }
     if (!L.uberBusy) {
@@ -1702,8 +1840,9 @@ namespace SDRLink
       L.pending = null;
     }
     // Éléments <audio>/<video> créés après le dernier réglage (sortie vers un autre périphérique, par ex.).
-    if (L.volume !== 1) {
-      var media = document.querySelectorAll('audio,video'), mv = Math.min(1, L.volume);
+    volSync();
+    if (ourGain() !== 1) {
+      var media = document.querySelectorAll('audio,video'), mv = Math.min(1, ourGain());
       for (var i = 0; i < media.length; i++) if (media[i].volume !== mv) media[i].volume = mv;
     }
     var s = L.get();
@@ -1712,6 +1851,7 @@ namespace SDRLink
     // du son ; signalée plus tôt, SDRLink la réglerait pour rien et recopierait ensuite ce saut sur le poste.
     if (s.k === 'websdr' && !(window.allloadeddone || (L.loadedAt && Date.now() - L.loadedAt > 4000))) return;
     if (s.k === 'ubersdr' && !uberRunning()) return;
+    losslessCheck(s.k);
     // PhantomSDR : réglé avant les premiers échantillons audio, il restait muet ; on attend que le son joue.
     if (s.k === 'phantom' && !(window.spectrumAudio && spectrumAudio.playTime)) return;
     squelch(s);

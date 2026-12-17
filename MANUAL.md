@@ -92,11 +92,11 @@ Overview; each feature is detailed further down in its own section.
 | Mode? | button colour, colour while searching (since 1.41) |
 | Mute WebSDR while transmitting | receivers muted while transmitting: WebSDR, ExpertSDR, HDSDR (check boxes, all ticked at the start) |
 | ⇄ | receivers that ⇄ keeps muted (check boxes, two at most), button colour (since 1.41) |
-| Mute WebSDR | **WebSDR sound card** and **sound boost** 0 / +10 / +20 dB (since 1.81), colour when muted / sound on |
+| Mute WebSDR | **WebSDR sound card** and **sound boost** 0 / +10 / +20 dB (since 1.81), **lossless sound on UberSDR** (since 1.82), colour when muted / sound on |
 | Mute HDSDR | colour when muted / sound on |
 | Mute TRX | **also hear the rig on the PC**, **mute the TRX while hearing the rig on the PC** (since 1.68), **Turn the rig's Monitor off while hearing the rig on the PC** (since 1.74), rig sound card (since 1.23), **sound card for hearing the rig on the PC** and **sound boost** 0 / +10 / +20 dB (since 1.81), **transceiver controlled by TCI** and its port (since 1.57), colour when muted / sound on |
 | Mute ExpertSDR | ExpertSDR TCI port, colour when muted / sound on |
-| "WebSDR volume" | ExpertSDR TCI port |
+| "WebSDR volume" and its slider | **link to the WebSDR page volume** (since 1.82, ticked at first); ExpertSDR TCI port (on "WebSDR volume") |
 | "TRX volume" | **transceiver controlled by TCI** and **transceiver TCI port** (since 1.68, as on Mute TRX) |
 | REC | rig sound card (a Windows input or, since 1.68, the **transceiver TCI port**), REC button colour |
 | Reset WebSDR | **Auto** (restart when the sound is lost) and its time, **full reset** of the current WebSDR, colours of both states (since 1.37) |
@@ -428,6 +428,16 @@ All the volumes kept by SDRLink are part of settings export and import.
 - **Sound boost**: 0 dB (none), +10 dB or +20 dB, for a sound that is too weak (mixer or OBS meters almost at zero). Peaks that are too strong are rounded off (soft clipping) instead of saturating.
 - A card held **in exclusive mode** by another program (for example VoiceMeeter's cable) cannot be used: the status bar says so.
 - ExpertSDR, ColibrinanoLink and HDSDR play their sound themselves: their card is chosen in their own settings.
+
+**Lossless sound on UberSDR** (since 1.82): right-click **Mute WebSDR**, below "Sound boost". Ticked, every UberSDR page gets its sound **uncompressed** (the page's "Lossless" format instead of Opus) as soon as it opens, and the option stays ticked after a restart. On the first visit of an UberSDR site, the page is reloaded once to take this format. It uses more bandwidth: about twice as much on SSB, three times on AM and FM. Unticked, the open page goes back to normal sound (Opus). The other WebSDR types do not offer this choice.
+
+**Volume linked to the WebSDR page** (since 1.82): the **WebSDR volume** slider and the volume slider of the WebSDR page move together. Moving one moves the other, and the volume is still kept per favorite. Right-click the WebSDR volume slider (or "WebSDR volume"): **Link to the WebSDR page volume**, ticked at first.
+- Works with **websdr.org**, **KiwiSDR**, **OpenWebRX / OpenWebRX+**, **UberSDR** and **PhantomSDR**. On another page, SDRLink sets the volume itself as before.
+- Both sliders are **at the same position**: 0 % = bottom of the page scale, 100 % = top of the scale (websdr.org -20 to +6 dB, KiwiSDR 0 to 200, OpenWebRX 0 to 150, UberSDR and PhantomSDR 0 to 100). 0 % mutes the sound.
+- The top of the scale **amplifies** on websdr.org, KiwiSDR, OpenWebRX+ and PhantomSDR: at the same volume in SDRLink, these pages sound louder than in 1.81. The volume kept for each favorite does not change; just lower it once if needed.
+- Volume set back by the page on its own (its cookies, while loading): SDRLink gives it its own volume again.
+- Mute WebSDR, diversity, FreeDV speech and translation still mute the sound without touching the page slider.
+- Unticked: SDRLink sets the volume alone, without touching the page slider.
 
 **1 % steps** (since 1.47): on all these sliders (WebSDR / FreeDV volume, TRX volume on PC, TRX volume, ExpertSDR volume, HDSDR volume), one **wheel** notch, one **arrow key** or one **click** beside the thumb changes the volume by **1 %**. Before, the wheel moved by the number of lines set in Windows (often 3 or 6), and a click by 10 %. The thumb can still be dragged with the mouse to go fast.
 
@@ -1178,6 +1188,9 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.82**
+  - **WebSDR volume linked to the WebSDR page volume** (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR): both sliders move together, 100 % = top of the page scale. Right-click the WebSDR volume slider to turn it off.
+  - **Lossless sound on UberSDR**: right-click Mute WebSDR, kept after a restart.
 - **1.81**
   - **Sound card and sound boost of the WebSDR and the rig**: right-click Mute WebSDR or Mute TRX. Choice of the output card (default: Windows output, as before), for example a virtual cable for OBS or headphones, and boost 0 / +10 / +20 dB with soft clipping.
 - **1.80**

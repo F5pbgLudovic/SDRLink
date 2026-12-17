@@ -286,6 +286,7 @@ Store the current frequency…	Gem den aktuelle frekvens…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: talen afkodes, så snart et FreeDV-signal modtages (klik: til / fra; højreklik: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Skift lyden til næste modtager (højreklik: modtager, der forbliver slået fra)
 Button colour	Knapfarve
+Link to the WebSDR page volume	Kobl til lydstyrken på WebSDR-siden
 Volume of the rig heard on the PC (does not affect REC, diversity or the decoders)	Lydstyrke for radioen hørt på pc'en (påvirker hverken REC, diversity eller dekoderne)
 Colour when connected	Farve når forbundet
 Colour when disconnected	Farve når afbrudt
@@ -363,6 +364,8 @@ permission denied	adgang nægtet
 error	fejl
 SDRLINK cable	SDRLINK-kabel
  (off) ▾	 (fra) ▾
+WebSDR volume linked to the page volume (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)	WebSDR-lydstyrken er koblet til sidens lydstyrke (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR)
+WebSDR volume set by SDRLink alone, page volume left as is	WebSDR-lydstyrken styres kun af SDRLink, sidens lydstyrke forbliver uændret
 FreeDV volume:	FreeDV-lydstyrke:
 WebSDR volume:	WebSDR-lydstyrke:
 Volume of the FreeDV speech (kept apart from the WebSDR volume, adjustable only while FreeDV speech is played)	Lydstyrke for FreeDV-tale (gemmes adskilt fra WebSDR-lydstyrken, kan kun justeres mens FreeDV-tale afspilles)
@@ -605,6 +608,9 @@ held in exclusive mode by another program	bruges i eksklusiv tilstand af et ande
 WebSDR sound card	WebSDR-lydkort
 Sound card for hearing the rig on the PC	Lydkort til at høre radioen på pc'en
 Windows default output	Windows' standardudgang
+Lossless sound on UberSDR	Tabsfri lyd (lossless) på UberSDR
+Lossless sound on UberSDR: about twice the bandwidth on SSB, three times on AM and FM	Tabsfri lyd (lossless) på UberSDR: omkring dobbelt så meget båndbredde på SSB, tre gange på AM og FM
+Lossless sound on UberSDR off: normal sound (Opus)	Tabsfri lyd (lossless) på UberSDR slået fra: normal lyd (Opus)
 0 dB (none)	0 dB (ingen)
 WebSDR sound: sound card "{0}" not available ({1})	WebSDR-lyd: lydkortet "{0}" er ikke tilgængeligt ({1})
 {0} (not present)	{0} (ikke til stede)

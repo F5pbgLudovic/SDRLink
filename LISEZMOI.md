@@ -91,11 +91,11 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Mode ? | couleur du bouton, couleur pendant la recherche (depuis la 1.41) |
 | Couper le son du WebSDR en émission | réceptions dont le son est coupé en émission : WebSDR, ExpertSDR, HDSDR (cases à cocher, toutes cochées au départ) |
 | ⇄ | réceptions que ⇄ laisse coupées (cases à cocher, deux au plus), couleur du bouton (depuis la 1.41) |
-| Mute WebSDR | **carte son du WebSDR** et **renfort du son** 0 / +10 / +20 dB (depuis la 1.81), couleur son coupé / son actif |
+| Mute WebSDR | **carte son du WebSDR** et **renfort du son** 0 / +10 / +20 dB (depuis la 1.81), **son sans perte (lossless) sur UberSDR** (depuis la 1.82), couleur son coupé / son actif |
 | Mute HDSDR | couleur son coupé / son actif |
 | Mute TX | **écouter aussi le poste sur le PC**, **Mute le TX lorsque écoute le poste sur PC** (depuis la 1.68), **Désactiver le Monitoring lorsque écoute le poste sur PC** (depuis la 1.74), carte son du poste (depuis la 1.23), **carte son de l'écoute du poste sur le PC** et **renfort du son** 0 / +10 / +20 dB (depuis la 1.81), **émetteur commandé par TCI** et son port (depuis la 1.57), couleur son coupé / son actif |
 | Mute ExpertSDR | port TCI d'ExpertSDR, couleur son coupé / son actif |
-| « Volume WebSDR » | port TCI d'ExpertSDR |
+| « Volume WebSDR » et son curseur | **coupler au volume de la page du WebSDR** (depuis la 1.82, coché au départ) ; port TCI d'ExpertSDR (sur « Volume WebSDR ») |
 | « Volume TX » | **émetteur commandé par TCI** et **port TCI de l'émetteur-récepteur** (depuis la 1.68, comme sur Mute TX) |
 | REC | carte son du poste (une entrée de Windows ou, depuis la 1.68, le **port TCI de l'émetteur-récepteur**), couleur du bouton REC |
 | Réinit WebSDR | **Auto** (relance quand le son est perdu) et son délai, **réinitialisation totale** du WebSDR en cours, couleurs des deux états (depuis la 1.37) |
@@ -427,6 +427,16 @@ Tous les volumes gardés par SDRLink font partie de l'export et de l'import des 
 - **Renfort du son** : 0 dB (aucun), +10 dB ou +20 dB, pour un son trop faible (vu-mètres du mélangeur ou d'OBS presque à zéro). Les crêtes trop fortes sont arrondies (écrêtage doux) au lieu de saturer.
 - Une carte prise **en exclusivité** par un autre logiciel (par exemple le câble de VoiceMeeter) ne peut pas être utilisée : la barre d'état le dit.
 - ExpertSDR, ColibrinanoLink et HDSDR jouent leur son eux-mêmes : leur carte se choisit dans leurs propres réglages.
+
+**Son sans perte (lossless) sur UberSDR** (depuis la 1.82) : clic droit sur **Mute WebSDR**, sous « Renfort du son ». Coché, chaque page UberSDR reçoit le son **sans compression** (format « Lossless » de la page au lieu d'Opus), dès son ouverture, et l'option reste cochée après un redémarrage. À la première visite d'un site UberSDR, la page est rechargée une fois pour prendre ce format. Le débit est plus élevé : environ 2 fois plus en BLU, 3 fois en AM et FM. Décoché, la page ouverte repasse en son normal (Opus). Les autres types de WebSDR n'ont pas ce choix.
+
+**Volume couplé à la page du WebSDR** (depuis la 1.82) : le curseur **Volume WebSDR** et le curseur de volume de la page du WebSDR bougent ensemble. Bouger l'un déplace l'autre, et le volume reste gardé par favori comme avant. Clic droit sur le curseur Volume WebSDR (ou sur « Volume WebSDR ») : **Coupler au volume de la page du WebSDR**, coché au départ.
+- Fonctionne avec **websdr.org**, **KiwiSDR**, **OpenWebRX / OpenWebRX+**, **UberSDR** et **PhantomSDR**. Sur une autre page, SDRLink règle le volume lui-même comme avant.
+- Les deux curseurs sont **à la même position** : 0 % = bas de l'échelle de la page, 100 % = bout de l'échelle (websdr.org de -20 à +6 dB, KiwiSDR de 0 à 200, OpenWebRX de 0 à 150, UberSDR et PhantomSDR de 0 à 100). 0 % coupe le son.
+- Le bout de l'échelle **amplifie** sur websdr.org, KiwiSDR, OpenWebRX+ et PhantomSDR : à volume égal dans SDRLink, le son de ces pages est plus fort qu'en 1.81. Le volume gardé pour chaque favori ne change pas, il suffit de le baisser une fois si besoin.
+- Volume remis par la page seule (ses cookies, au chargement) : SDRLink lui redonne le sien.
+- Mute WebSDR, la diversité, la parole FreeDV et la traduction coupent toujours le son sans toucher au curseur de la page.
+- Décoché : SDRLink règle le volume seul, sans toucher au curseur de la page.
 
 **Pas de 1 %** (depuis la 1.47) : sur tous ces curseurs (Volume WebSDR / FreeDV, Volume TX sur PC, Volume TX, Volume ExpertSDR, Volume HDSDR), un cran de **molette**, une **flèche du clavier** ou un **clic** à côté du curseur change le volume de **1 %**. Avant, la molette avançait du nombre de lignes réglé dans Windows (souvent 3 ou 6), et le clic de 10 %. Le curseur se tire toujours à la souris pour aller vite.
 
@@ -1177,6 +1187,9 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.82**
+  - **Volume WebSDR couplé au volume de la page du WebSDR** (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR) : les deux curseurs bougent ensemble, 100 % = bout de l'échelle de la page. Clic droit sur le curseur Volume WebSDR pour l'arrêter.
+  - **Son sans perte (lossless) sur UberSDR** : clic droit sur Mute WebSDR, gardé après un redémarrage.
 - **1.81**
   - **Carte son et renfort du son du WebSDR et du poste** : clic droit sur Mute WebSDR ou sur Mute TX. Choix de la carte de sortie (par défaut : sortie de Windows, comme avant), par exemple un câble virtuel pour OBS ou un casque, et renfort 0 / +10 / +20 dB avec écrêtage doux.
 - **1.80**
