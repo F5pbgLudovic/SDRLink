@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
@@ -136,6 +137,85 @@ namespace SDRLink
             return new int[] { 100, 101 };
         }
 
+        // Windows 11 (mise à jour d'avril 2026) ne fait plus confiance aux anciens pilotes à signature croisée, dont
+        // com0com 3.0.0.0 : le pilote reste arrêté (code 52) et les ports des paires n'existent pas. (1.84, comme PartageCOM 1.06)
+        public const string CrossSignedPolicy = "{8F9CB695-5D48-48D6-A329-7202B44607E3}";
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+        static extern int CM_Locate_DevNodeW(out uint devInst, string id, uint flags);
+        [DllImport("cfgmgr32.dll")]
+        static extern int CM_Get_DevNode_Status(out uint status, out uint problem, uint devInst, uint flags);
+
+        // Code d'erreur Windows du pilote com0com s'il est refusé (37, 38, 39 ou 52), sinon 0. Sans droits d'administrateur.
+        public static int Blocked()
+        {
+            // Essai (copie isolée seulement) : simule le refus de Windows 11 avec le code donné.
+            int fake;
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && int.TryParse(Environment.GetEnvironmentVariable("SDRLINK_TEST_C0CBLOCK"), out fake)) return fake;
+            foreach (string root in new string[] { @"ROOT\COM0COM", @"COM0COM\PORT" })
+            {
+                try
+                {
+                    using (RegistryKey k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Enum\" + root))
+                    {
+                        if (k == null) continue;
+                        foreach (string n in k.GetSubKeyNames())
+                        {
+                            uint dev, st, pb;
+                            if (CM_Locate_DevNodeW(out dev, root + "\\" + n, 0) != 0) continue;   // absent (ancienne trace)
+                            if (CM_Get_DevNode_Status(out st, out pb, dev, 0) != 0) continue;
+                            if ((st & 0x400) != 0 && (pb == 37 || pb == 38 || pb == 39 || pb == 52))
+                            {
+                                Log.Write("com0com : périphérique " + root + "\\" + n + " refusé par Windows, code " + pb);
+                                return (int)pb;
+                            }
+                        }
+                    }
+                }
+                catch { }
+            }
+            return 0;
+        }
+
+        static string CiToolPath()
+        {
+            string w = Environment.GetEnvironmentVariable("windir") ?? @"C:\Windows";
+            string a = Path.Combine(w, @"Sysnative\CiTool.exe"), b = Path.Combine(w, @"System32\CiTool.exe");
+            return File.Exists(a) ? a : File.Exists(b) ? b : null;
+        }
+
+        public static bool CiToolPresent { get { return CiToolPath() != null; } }
+
+        // Retire la SEULE politique Windows des pilotes à signature croisée (Secure Boot et intégrité de la mémoire
+        // restent actifs). Windows demande l'autorisation d'administrateur ; un redémarrage est ensuite nécessaire.
+        public static bool AllowDriver(out string err)
+        {
+            err = null;
+            if (!CiToolPresent) { err = Lang.T("CiTool.exe est absent de ce Windows.", "CiTool.exe is missing from this Windows."); return false; }
+            string dir = Path.Combine(Path.GetTempPath(), "SDRLink-com0com");
+            Directory.CreateDirectory(dir);
+            string cmdf = Path.Combine(dir, "autoriser.cmd"), log = Path.Combine(dir, "citool-sortie.txt");
+            try { File.Delete(log); } catch { }
+            // cmd.exe élevé est un processus 64 bits : Sysnative n'existe que pour un processus 32 bits, d'où le choix dans le script.
+            File.WriteAllText(cmdf, "@echo off\r\nset \"P=%windir%\\System32\\CiTool.exe\"\r\n" +
+                "if exist \"%windir%\\Sysnative\\CiTool.exe\" set \"P=%windir%\\Sysnative\\CiTool.exe\"\r\n" +
+                "cd /d \"%~dp0\"\r\n\"%P%\" --remove-policy \"" + CrossSignedPolicy + "\" < nul > citool-sortie.txt 2>&1\r\nexit %errorlevel%\r\n");
+            Log.Write("com0com : retrait demandé de la politique Windows " + CrossSignedPolicy + " (CiTool)");
+            int code;
+            bool ok = RunAdmin(Path.Combine(Environment.SystemDirectory, "cmd.exe"), "/c \"" + cmdf + "\"", dir, 120000, out err, out code);
+            string outp = "";
+            try { if (File.Exists(log)) outp = File.ReadAllText(log).Trim(); } catch { }
+            if (outp.Length > 0) Log.Write("com0com : CiTool : " + outp.Replace("\r", " ").Replace("\n", " | "));
+            if (!ok) { Log.Write("com0com : autorisation refusée : " + err); return false; }
+            Log.Write("com0com : CiTool, code de sortie " + code);
+            if (code != 0)
+            {
+                err = Lang.F("CiTool a répondu par le code {0}", "CiTool returned code {0}", code) + (outp.Length > 0 ? " — " + (outp.Length > 300 ? outp.Substring(0, 300) : outp) : "");
+                return false;
+            }
+            return true;
+        }
+
         // Installation silencieuse (installateur signé embarqué, vérifié par son empreinte). Windows demande l'autorisation.
         public static bool Install(out string err)
         {
@@ -242,7 +322,14 @@ namespace SDRLink
 
         static bool RunAdmin(string exe, string args, string workDir, int timeoutMs, out string err)
         {
+            int code;
+            return RunAdmin(exe, args, workDir, timeoutMs, out err, out code);
+        }
+
+        static bool RunAdmin(string exe, string args, string workDir, int timeoutMs, out string err, out int code)
+        {
             err = null;
+            code = -1;
             try
             {
                 ProcessStartInfo psi = new ProcessStartInfo(exe, args);
@@ -254,6 +341,7 @@ namespace SDRLink
                 {
                     if (p == null) { err = Lang.T("démarrage impossible", "cannot start"); return false; }
                     if (!p.WaitForExit(timeoutMs)) { err = Lang.T("délai dépassé", "timed out"); return false; }
+                    try { code = p.ExitCode; } catch { }
                 }
                 return true;
             }

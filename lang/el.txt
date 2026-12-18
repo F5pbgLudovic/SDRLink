@@ -4,6 +4,7 @@ output not found	η έξοδος δεν βρέθηκε
 output already used in exclusive mode by another program	η έξοδος χρησιμοποιείται ήδη σε αποκλειστική λειτουργία από άλλο πρόγραμμα
 cannot open, error 	αδυναμία ανοίγματος, σφάλμα 
    (in use by another program)	   (σε χρήση από άλλο πρόγραμμα)
+CiTool.exe is missing from this Windows.	Το CiTool.exe λείπει από αυτά τα Windows.
 com0com installer missing from this version	το πρόγραμμα εγκατάστασης com0com λείπει από αυτή την έκδοση
 com0com installer altered (different fingerprint)	το πρόγραμμα εγκατάστασης com0com έχει τροποποιηθεί (διαφορετικό αποτύπωμα)
 the installation did not complete (setupc.exe not found)	η εγκατάσταση δεν ολοκληρώθηκε (το setupc.exe δεν βρέθηκε)
@@ -15,6 +16,7 @@ cannot start	δεν είναι δυνατή η εκκίνηση
 timed out	λήξη χρονικού ορίου
 administrator permission refused	άρνηση άδειας διαχειριστή
 SDRLink: {0}  ↔  your program: {1}	SDRLink: {0}  ↔  το πρόγραμμά σας: {1}
+CiTool returned code {0}	Το CiTool επέστρεψε κωδικό {0}
 WEFAX: waiting for the start tone	WEFAX: αναμονή για τον τόνο έναρξης
 WEFAX: listening	WEFAX: σε ακρόαση
 WEFAX: stop tone	WEFAX: τόνος λήξης
@@ -972,6 +974,9 @@ Port for the other program:	Θύρα για το άλλο πρόγραμμα:
 Create	Δημιουργία
 Choose two different ports.	Επιλέξτε δύο διαφορετικές θύρες.
 Virtual COM port…	Εικονική θύρα COM…
+Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Τα Windows 11 απορρίπτουν το πρόγραμμα οδήγησης com0com (υπογραφή παλαιού τύπου), απαραίτητο για τις εικονικές θύρες COM.\n\nΤο SDRLink μπορεί να επιτρέψει αυτό το είδος προγραμμάτων οδήγησης αφαιρώντας ΜΟΝΟ τον κανόνα των Windows που τα μπλοκάρει. Το Secure Boot και η ακεραιότητα μνήμης παραμένουν ενεργά. Τα Windows ζητούν άδεια διαχειριστή και μετά χρειάζεται επανεκκίνηση του υπολογιστή.\n\nΝα επιτραπεί τώρα;
+The permission could not be given: 	Δεν ήταν δυνατό να δοθεί η άδεια: 
+Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Η άδεια δόθηκε. Επανεκκίνηση του υπολογιστή τώρα;\n\nΜετά την επανεκκίνηση, ανοίξτε ξανά το SDRLink: τα ζεύγη εικονικών θυρών COM θα λειτουργούν.
 Virtual COM port (rig sharing)	Εικονική θύρα COM (κοινή χρήση πομποδέκτη)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	Το SDRLink κρατά τη θύρα COM του πομποδέκτη και ανοίγει μία από τις δύο θύρες ενός ζεύγους com0com· το άλλο σας πρόγραμμα (WSJT-X, πρόγραμμα ημερολογίου…) ανοίγει την άλλη θύρα, με το ίδιο μοντέλο πομποδέκτη, σαν να ήταν συνδεδεμένο στον πομποδέκτη. Οι εντολές του προωθούνται στον πομποδέκτη ανάμεσα στις δικές του εντολές του SDRLink. Μόνο με τη διεπαφή "θύρα COM (άμεσο CAT)".
 Install com0com…	Εγκατάσταση com0com…
@@ -979,6 +984,7 @@ Share the rig on the port pair:	Κοινή χρήση του πομποδέκτ�
 Remove the chosen pair…	Κατάργηση του επιλεγμένου ζεύγους…
 com0com: installed	com0com: εγκατεστημένο
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	Το com0com δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή (πρόγραμμα οδήγησης εικονικής θύρας COM, δωρεάν, άδεια GPL).
+Allow com0com…	Να επιτραπεί το com0com…
 Create a pair…	Δημιουργία ζεύγους…
 No COM port pair: create one.	Κανένα ζεύγος θυρών COM: δημιουργήστε ένα.
 com0com could not be installed: 	Το com0com δεν μπόρεσε να εγκατασταθεί: 
@@ -994,7 +1000,10 @@ Tune: transmit sound card unavailable ({0})	Tune: η κάρτα ήχου εκπ�
 Tune finished ({0} s)	Το Tune ολοκληρώθηκε ({0} s)
 VFO {0} controlled	VFO {0} υπό έλεγχο
 Virtual COM port: {0}	Εικονική θύρα COM: {0}
+This Windows does not have the CiTool.exe tool (it comes with the July 2026 update). Install the Windows updates and try again, or follow Microsoft's manual procedure: {0}	Αυτά τα Windows δεν έχουν το εργαλείο CiTool.exe (έρχεται με την ενημέρωση Ιουλίου 2026). Εγκαταστήστε τις ενημερώσεις των Windows και δοκιμάστε ξανά ή ακολουθήστε τη χειροκίνητη διαδικασία της Microsoft: {0}
+Windows refuses to load the com0com driver (error code {0}): since the April 2026 update, Windows 11 blocks old cross-signed drivers, com0com included. The port pairs do not work until this kind of driver is allowed.	Τα Windows αρνούνται να φορτώσουν το πρόγραμμα οδήγησης com0com (κωδικός σφάλματος {0}): από την ενημέρωση Απριλίου 2026, τα Windows 11 μπλοκάρουν τα παλαιά προγράμματα οδήγησης με διασταυρούμενη υπογραφή, μαζί και το com0com. Τα ζεύγη θυρών δεν λειτουργούν μέχρι να επιτραπεί αυτό το είδος προγράμματος οδήγησης.
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	Στο άλλο σας πρόγραμμα: θύρα {0}, ίδιο μοντέλο πομποδέκτη όπως στο SDRLink (ο ρυθμός baud δεν έχει σημασία σε εικονική θύρα). Εφαρμόζεται στην επόμενη σύνδεση του πομποδέκτη.
+The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Το ζεύγος δηλώθηκε, αλλά τα Windows αρνούνται να φορτώσουν το πρόγραμμα οδήγησης com0com (κωδικός σφάλματος {0}). Κάντε κλικ στο «Να επιτραπεί το com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Κατάργηση του ζεύγους θυρών {0} ↔ {1};\n\nΈνα πρόγραμμα που χρησιμοποιεί τη {1} δεν θα μπορεί πλέον να την ανοίξει. Τα Windows ζητούν άδεια διαχειριστή.
 Rig sharing on {0}: at the next rig connection	Κοινή χρήση πομποδέκτη στο {0}: στην επόμενη σύνδεση του πομποδέκτη
 Mode:	Τρόπος:

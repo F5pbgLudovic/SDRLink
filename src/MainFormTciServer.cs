@@ -25,6 +25,9 @@ namespace SDRLink
             // Essais (copie isolée seulement) : fenêtre du serveur ouverte au démarrage, pour la capture d'écran.
             if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_TCIDLG") != null)
                 Shown += delegate { BeginInvoke((Action)ShowTciDialog); };
+            // 1.84, essai : copie isolée seulement, ouvre la fenêtre du port COM virtuel (partage du poste).
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_SHAREDLG") != null)
+                Shown += delegate { BeginInvoke((Action)ShowShareDialog); };
             // 1.80, essai : copie isolée seulement, fausse V9.99 pour voir l'avis de la barre d'état et la fenêtre de mise à jour.
             // Adresse de téléchargement vide : un clic sur « Mettre à jour » échouerait sans rien remplacer.
             if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_UPDWIN") != null)

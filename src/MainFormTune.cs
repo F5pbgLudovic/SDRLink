@@ -561,6 +561,44 @@ namespace SDRLink
             else PaintKeyed(btnVcom, "VcomOff");
         }
 
+        // Windows 11 refuse com0com (pilote à signature croisée) : propose de retirer la seule politique Windows qui
+        // le bloque (CiTool), puis le redémarrage. Secure Boot et l'intégrité de la mémoire restent actifs. (1.84)
+        void AllowCom0Com(Form owner)
+        {
+            if (!Com0Com.CiToolPresent)
+            {
+                MessageBox.Show(owner, Lang.F("Ce Windows n'a pas l'outil CiTool.exe (il arrive avec la mise à jour de juillet 2026). Installez les mises à jour de Windows puis réessayez, ou suivez la procédure manuelle de Microsoft : {0}",
+                    "This Windows does not have the CiTool.exe tool (it comes with the July 2026 update). Install the Windows updates and try again, or follow Microsoft's manual procedure: {0}", "https://support.microsoft.com/en-us/windows/hardware/drivers/the-windows-driver-policy"),
+                    "SDRLink", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (MessageBox.Show(owner, Lang.T("Windows 11 refuse le pilote com0com (pilote à signature ancienne), nécessaire aux ports COM virtuels.\n\nSDRLink peut autoriser ce type de pilote en retirant UNIQUEMENT la règle Windows qui les bloque. Secure Boot et l'intégrité de la mémoire restent actifs. Windows demande l'autorisation d'administrateur, puis un redémarrage de l'ordinateur est nécessaire.\n\nAutoriser maintenant ?",
+                    "Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?"),
+                    "SDRLink", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                Log.Write("com0com : autorisation du pilote refusée par l'utilisateur");
+                return;
+            }
+            string err;
+            Cursor old = owner.Cursor;
+            owner.Cursor = Cursors.WaitCursor;
+            bool ok = Com0Com.AllowDriver(out err);
+            owner.Cursor = old;
+            if (!ok)
+            {
+                MessageBox.Show(owner, Lang.T("L'autorisation n'a pas pu être faite : ", "The permission could not be given: ") + err, "SDRLink", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (MessageBox.Show(owner, Lang.T("Autorisation faite. Redémarrer l'ordinateur maintenant ?\n\nAprès le redémarrage, relancez SDRLink : les paires de ports COM virtuels fonctionneront.",
+                    "Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work."),
+                    "SDRLink", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Log.Write("com0com : redémarrage de l'ordinateur demandé");
+                try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("shutdown.exe", "/r /t 5") { UseShellExecute = false, CreateNoWindow = true }); }
+                catch (Exception ex) { MessageBox.Show(owner, ex.Message, "SDRLink"); }
+            }
+        }
+
         void ShowShareDialog()
         {
             Form f = new Form();
@@ -590,6 +628,7 @@ namespace SDRLink
             Label state = new Label();
             state.AutoSize = true;
             state.Margin = new Padding(3, 10, 3, 3);
+            state.MaximumSize = new Size(560, 0);
             col.Controls.Add(state);
             Button install = new Button();
             install.AutoSize = true;
@@ -640,13 +679,20 @@ namespace SDRLink
             string rigPort = cbPort.Text.Trim();
             bool busy = false;
             string prefer = null;   // paire tout juste créée : choisie d'office
+            int blocked = 0;        // code d'erreur du pilote com0com refusé par Windows 11 (0 : pas refusé)
             Action refresh = null;
             refresh = delegate
             {
                 bool inst = Com0Com.Installed;
-                state.Text = inst ? Lang.T("com0com : installé", "com0com: installed")
-                                  : Lang.T("com0com n'est pas installé sur ce PC (pilote de ports COM virtuels, gratuit, licence GPL).", "com0com is not installed on this PC (virtual COM port driver, free, GPL licence).");
-                install.Visible = !inst;
+                blocked = inst ? Com0Com.Blocked() : 0;
+                state.Text = blocked != 0
+                    ? Lang.F("Windows refuse de charger le pilote com0com (code d'erreur {0}) : depuis la mise à jour d'avril 2026, Windows 11 bloque les anciens pilotes à signature croisée, dont com0com. Les paires de ports ne fonctionnent pas tant que ce type de pilote n'est pas autorisé.",
+                             "Windows refuses to load the com0com driver (error code {0}): since the April 2026 update, Windows 11 blocks old cross-signed drivers, com0com included. The port pairs do not work until this kind of driver is allowed.", blocked)
+                    : inst ? Lang.T("com0com : installé", "com0com: installed")
+                           : Lang.T("com0com n'est pas installé sur ce PC (pilote de ports COM virtuels, gratuit, licence GPL).", "com0com is not installed on this PC (virtual COM port driver, free, GPL licence).");
+                state.ForeColor = blocked != 0 ? Color.Firebrick : SystemColors.ControlText;
+                install.Text = blocked != 0 ? Lang.T("Autoriser com0com…", "Allow com0com…") : Lang.T("Installer com0com…", "Install com0com…");
+                install.Visible = !inst || blocked != 0;
                 string keep = prefer ?? (pairs.SelectedItem is Com0Com.Pair ? ((Com0Com.Pair)pairs.SelectedItem).A : settings.ShareCom);
                 prefer = null;
                 pairs.Items.Clear();
@@ -699,6 +745,7 @@ namespace SDRLink
             };
             install.Click += delegate
             {
+                if (blocked != 0) { AllowCom0Com(f); refresh(); return; }
                 work(delegate
                 {
                     string err;
@@ -717,7 +764,13 @@ namespace SDRLink
                 work(delegate
                 {
                     string err;
-                    if (!Com0Com.CreatePair(a, b, out err)) return Lang.T("La paire n'a pas pu être créée : ", "The pair could not be created: ") + err;
+                    if (!Com0Com.CreatePair(a, b, out err))
+                    {
+                        int code = Com0Com.Blocked();
+                        if (code != 0) return Lang.F("La paire est déclarée, mais Windows refuse de charger le pilote com0com (code d'erreur {0}). Cliquez sur « Autoriser com0com… ».",
+                                                     "The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click \"Allow com0com…\".", code);
+                        return Lang.T("La paire n'a pas pu être créée : ", "The pair could not be created: ") + err;
+                    }
                     BeginInvokeSafe(delegate { prefer = a; on.Checked = true; });
                     return null;
                 });

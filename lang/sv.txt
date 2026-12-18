@@ -4,6 +4,7 @@ output not found	utgången hittades inte
 output already used in exclusive mode by another program	utgången används redan i exklusivt läge av ett annat program
 cannot open, error 	kan inte öppnas, fel 
    (in use by another program)	   (används av ett annat program)
+CiTool.exe is missing from this Windows.	CiTool.exe saknas i detta Windows.
 com0com installer missing from this version	Installationsprogrammet för com0com saknas i den här versionen
 com0com installer altered (different fingerprint)	Installationsprogrammet för com0com har ändrats (annat fingeravtryck)
 the installation did not complete (setupc.exe not found)	installationen slutfördes inte (setupc.exe hittades inte)
@@ -15,6 +16,7 @@ cannot start	kan inte starta
 timed out	tidsgränsen överskreds
 administrator permission refused	administratörsbehörighet nekad
 SDRLink: {0}  ↔  your program: {1}	SDRLink: {0}  ↔  ditt program: {1}
+CiTool returned code {0}	CiTool returnerade kod {0}
 WEFAX: waiting for the start tone	WEFAX: väntar på starttonen
 WEFAX: listening	WEFAX: lyssnar
 WEFAX: stop tone	WEFAX: stoppton
@@ -972,6 +974,9 @@ Port for the other program:	Port för det andra programmet:
 Create	Skapa
 Choose two different ports.	Välj två olika portar.
 Virtual COM port…	Virtuell COM-port…
+Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 avvisar com0com-drivrutinen (gammal signaturtyp), som behövs för de virtuella COM-portarna.\n\nSDRLink kan tillåta den här typen av drivrutiner genom att ta bort ENDAST den Windows-regel som blockerar dem. Secure Boot och minnesintegritet förblir på. Windows ber om administratörsbehörighet, sedan måste datorn startas om.\n\nTillåt nu?
+The permission could not be given: 	Behörigheten kunde inte ges: 
+Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Behörighet given. Starta om datorn nu?\n\nStarta SDRLink igen efter omstarten: de virtuella COM-portparen kommer att fungera.
 Virtual COM port (rig sharing)	Virtuell COM-port (dela radion)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink behåller radions COM-port och öppnar en av de två portarna i ett com0com-par; ditt andra program (WSJT-X, loggprogram…) öppnar den andra porten, med samma radiomodell, som om det vore anslutet till radion. Dess kommandon skickas till radion mellan SDRLinks egna. Endast med gränssnittet "COM-port (direkt CAT)".
 Install com0com…	Installera com0com…
@@ -979,6 +984,7 @@ Share the rig on the port pair:	Dela radion på portparet:
 Remove the chosen pair…	Ta bort det valda paret…
 com0com: installed	com0com: installerat
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com är inte installerat på den här datorn (drivrutin för virtuell COM-port, gratis, GPL-licens).
+Allow com0com…	Tillåt com0com…
 Create a pair…	Skapa ett par…
 No COM port pair: create one.	Inget COM-portpar: skapa ett.
 com0com could not be installed: 	com0com kunde inte installeras: 
@@ -994,7 +1000,10 @@ Tune: transmit sound card unavailable ({0})	Tune: sändningsljudkortet är inte 
 Tune finished ({0} s)	Tune avslutad ({0} s)
 VFO {0} controlled	VFO {0} styrd
 Virtual COM port: {0}	Virtuell COM-port: {0}
+This Windows does not have the CiTool.exe tool (it comes with the July 2026 update). Install the Windows updates and try again, or follow Microsoft's manual procedure: {0}	Detta Windows har inte verktyget CiTool.exe (det kommer med uppdateringen från juli 2026). Installera Windows-uppdateringarna och försök igen, eller följ Microsofts manuella procedur: {0}
+Windows refuses to load the com0com driver (error code {0}): since the April 2026 update, Windows 11 blocks old cross-signed drivers, com0com included. The port pairs do not work until this kind of driver is allowed.	Windows vägrar läsa in com0com-drivrutinen (felkod {0}): sedan uppdateringen i april 2026 blockerar Windows 11 gamla korssignerade drivrutiner, även com0com. Portparen fungerar inte förrän den här typen av drivrutiner tillåts.
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	I ditt andra program: port {0}, samma radiomodell som i SDRLink (överföringshastigheten spelar ingen roll på en virtuell port). Tillämpas vid nästa radioanslutning.
+The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Paret är skapat, men Windows vägrar läsa in com0com-drivrutinen (felkod {0}). Klicka på ”Tillåt com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Ta bort portparet {0} ↔ {1}?\n\nEtt program som använder {1} kan inte längre öppna den. Windows ber om administratörsbehörighet.
 Rig sharing on {0}: at the next rig connection	Radiodelning på {0}: vid nästa radioanslutning
 Mode:	Trafiksätt:

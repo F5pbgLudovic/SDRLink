@@ -4,6 +4,7 @@ output not found	a kimenet nem található
 output already used in exclusive mode by another program	a kimenetet egy másik program már kizárólagos módban használja
 cannot open, error 	nem nyitható meg, hiba 
    (in use by another program)	   (másik program használja)
+CiTool.exe is missing from this Windows.	Ebben a Windowsban nincs CiTool.exe.
 com0com installer missing from this version	A com0com telepítője hiányzik ebből a verzióból
 com0com installer altered (different fingerprint)	A com0com telepítője módosítva lett (eltérő ujjlenyomat)
 the installation did not complete (setupc.exe not found)	a telepítés nem fejeződött be (a setupc.exe nem található)
@@ -15,6 +16,7 @@ cannot start	nem indítható
 timed out	időtúllépés
 administrator permission refused	a rendszergazdai engedélyt megtagadták
 SDRLink: {0}  ↔  your program: {1}	SDRLink: {0}  ↔  az Ön programja: {1}
+CiTool returned code {0}	A CiTool {0} kóddal tért vissza
 WEFAX: waiting for the start tone	WEFAX: várakozás a kezdőhangra
 WEFAX: listening	WEFAX: figyel
 WEFAX: stop tone	WEFAX: záróhang
@@ -972,6 +974,9 @@ Port for the other program:	Port a másik program számára:
 Create	Létrehozás
 Choose two different ports.	Válasszon két különböző portot.
 Virtual COM port…	Virtuális COM port…
+Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	A Windows 11 elutasítja a com0com illesztőprogramot (régi típusú aláírás), amely a virtuális COM-portokhoz kell.\n\nAz SDRLink engedélyezheti az ilyen illesztőprogramokat úgy, hogy CSAK azt a Windows-szabályt távolítja el, amely blokkolja őket. A Secure Boot és a memóriaintegritás bekapcsolva marad. A Windows rendszergazdai engedélyt kér, utána újra kell indítani a számítógépet.\n\nEngedélyezi most?
+The permission could not be given: 	Az engedélyt nem sikerült megadni: 
+Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Engedély megadva. Újraindítja most a számítógépet?\n\nAz újraindítás után indítsa el újra az SDRLinket: a virtuális COM-portpárok működni fognak.
 Virtual COM port (rig sharing)	Virtuális COM port (rádiómegosztás)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	Az SDRLink megtartja a rádió COM portját, és megnyitja a com0com pár két portjának egyikét; a másik programja (WSJT-X, naplózó program…) a másik portot nyitja meg, ugyanazzal a rádiótípussal, mintha a rádióhoz lenne csatlakoztatva. Parancsait az SDRLink saját parancsai között továbbítja a rádiónak. Csak a „COM port (közvetlen CAT)” felülettel.
 Install com0com…	A com0com telepítése…
@@ -979,6 +984,7 @@ Share the rig on the port pair:	Rádió megosztása a portpáron:
 Remove the chosen pair…	A kiválasztott pár eltávolítása…
 com0com: installed	com0com: telepítve
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	A com0com nincs telepítve ezen a számítógépen (virtuális COM port illesztőprogram, ingyenes, GPL licenc).
+Allow com0com…	com0com engedélyezése…
 Create a pair…	Pár létrehozása…
 No COM port pair: create one.	Nincs COM portpár: hozzon létre egyet.
 com0com could not be installed: 	A com0com telepítése nem sikerült: 
@@ -994,7 +1000,10 @@ Tune: transmit sound card unavailable ({0})	Tune: az adási hangkártya nem érh
 Tune finished ({0} s)	Tune befejeződött ({0} s)
 VFO {0} controlled	VFO {0} vezérelve
 Virtual COM port: {0}	Virtuális COM port: {0}
+This Windows does not have the CiTool.exe tool (it comes with the July 2026 update). Install the Windows updates and try again, or follow Microsoft's manual procedure: {0}	Ebben a Windowsban nincs CiTool.exe eszköz (a 2026. júliusi frissítéssel érkezik). Telepítse a Windows-frissítéseket, és próbálja újra, vagy kövesse a Microsoft kézi eljárását: {0}
+Windows refuses to load the com0com driver (error code {0}): since the April 2026 update, Windows 11 blocks old cross-signed drivers, com0com included. The port pairs do not work until this kind of driver is allowed.	A Windows nem hajlandó betölteni a com0com illesztőprogramot (hibakód: {0}): a 2026. áprilisi frissítés óta a Windows 11 blokkolja a régi, keresztaláírt illesztőprogramokat, köztük a com0com-ot. A portpárok addig nem működnek, amíg az ilyen illesztőprogramok nincsenek engedélyezve.
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	A másik programban: {0} port, ugyanaz a rádiótípus, mint az SDRLinkben (az átviteli sebesség mindegy virtuális porton). A rádió következő csatlakozásakor lép érvénybe.
+The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	A pár létrejött, de a Windows nem hajlandó betölteni a com0com illesztőprogramot (hibakód: {0}). Kattintson a „com0com engedélyezése…” gombra.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eltávolítja a {0} ↔ {1} portpárt?\n\nA {1} portot használó program többé nem tudja megnyitni. A Windows rendszergazdai engedélyt kér.
 Rig sharing on {0}: at the next rig connection	Rádiómegosztás itt: {0}: a rádió következő csatlakozásakor
 Mode:	Üzemmód:

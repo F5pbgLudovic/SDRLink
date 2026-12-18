@@ -4,6 +4,7 @@ output not found	výstup nenalezen
 output already used in exclusive mode by another program	výstup již používá jiný program ve výhradním režimu
 cannot open, error 	nelze otevřít, chyba 
    (in use by another program)	   (používá jiný program)
+CiTool.exe is missing from this Windows.	V tomto Windows chybí CiTool.exe.
 com0com installer missing from this version	instalátor com0com v této verzi chybí
 com0com installer altered (different fingerprint)	instalátor com0com byl změněn (jiný otisk)
 the installation did not complete (setupc.exe not found)	instalace nebyla dokončena (setupc.exe nenalezen)
@@ -15,6 +16,7 @@ cannot start	nelze spustit
 timed out	vypršel časový limit
 administrator permission refused	oprávnění správce odepřeno
 SDRLink: {0}  ↔  your program: {1}	SDRLink: {0}  ↔  váš program: {1}
+CiTool returned code {0}	CiTool vrátil kód {0}
 WEFAX: waiting for the start tone	WEFAX: čekání na úvodní tón
 WEFAX: listening	WEFAX: poslech
 WEFAX: stop tone	WEFAX: ukončovací tón
@@ -972,6 +974,9 @@ Port for the other program:	Port pro druhý program:
 Create	Vytvořit
 Choose two different ports.	Zvolte dva různé porty.
 Virtual COM port…	Virtuální port COM…
+Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 odmítá ovladač com0com (starý typ podpisu), potřebný pro virtuální porty COM.\n\nSDRLink může tento druh ovladačů povolit tím, že odstraní POUZE pravidlo Windows, které je blokuje. Secure Boot a integrita paměti zůstanou zapnuté. Windows požádá o oprávnění správce, poté je nutné restartovat počítač.\n\nPovolit nyní?
+The permission could not be given: 	Povolení se nepodařilo udělit: 
+Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Povolení uděleno. Restartovat počítač nyní?\n\nPo restartu znovu spusťte SDRLink: páry virtuálních portů COM budou fungovat.
 Virtual COM port (rig sharing)	Virtuální port COM (sdílení transceiveru)
 SDRLink keeps the rig's COM port and opens one of the two ports of a com0com pair; your other program (WSJT-X, logging program…) opens the other port, with the same rig model, as if it were connected to the rig. Its commands are passed to the rig between SDRLink's own. Only with the "COM port (direct CAT)" interface.	SDRLink si ponechá port COM transceiveru a otevře jeden ze dvou portů dvojice com0com; váš druhý program (WSJT-X, deník…) otevře druhý port se stejným modelem transceiveru, jako by byl připojen k transceiveru. Jeho příkazy se předávají transceiveru mezi příkazy programu SDRLink. Pouze s rozhraním "port COM (přímý CAT)".
 Install com0com…	Nainstalovat com0com…
@@ -979,6 +984,7 @@ Share the rig on the port pair:	Sdílet transceiver na dvojici portů:
 Remove the chosen pair…	Odebrat vybranou dvojici…
 com0com: installed	com0com: nainstalován
 com0com is not installed on this PC (virtual COM port driver, free, GPL licence).	com0com není v tomto PC nainstalován (ovladač virtuálního portu COM, zdarma, licence GPL).
+Allow com0com…	Povolit com0com…
 Create a pair…	Vytvořit pár…
 No COM port pair: create one.	Žádná dvojice portů COM: vytvořte ji.
 com0com could not be installed: 	com0com se nepodařilo nainstalovat: 
@@ -994,7 +1000,10 @@ Tune: transmit sound card unavailable ({0})	Tune: vysílací zvuková karta nen�
 Tune finished ({0} s)	Tune dokončeno ({0} s)
 VFO {0} controlled	VFO {0} řízeno
 Virtual COM port: {0}	Virtuální port COM: {0}
+This Windows does not have the CiTool.exe tool (it comes with the July 2026 update). Install the Windows updates and try again, or follow Microsoft's manual procedure: {0}	Tento Windows nemá nástroj CiTool.exe (přichází s aktualizací z července 2026). Nainstalujte aktualizace Windows a zkuste to znovu, nebo postupujte podle ručního postupu Microsoftu: {0}
+Windows refuses to load the com0com driver (error code {0}): since the April 2026 update, Windows 11 blocks old cross-signed drivers, com0com included. The port pairs do not work until this kind of driver is allowed.	Windows odmítá načíst ovladač com0com (kód chyby {0}): od aktualizace z dubna 2026 Windows 11 blokuje staré křížově podepsané ovladače, včetně com0com. Páry portů nefungují, dokud tento druh ovladačů není povolen.
 In your other program: port {0}, same rig model as in SDRLink (the baud rate does not matter on a virtual port). Applied at the next rig connection.	V druhém programu: port {0}, stejný model transceiveru jako v SDRLink (přenosová rychlost na virtuálním portu nehraje roli). Použije se při příštím připojení transceiveru.
+The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pár je vytvořen, ale Windows odmítá načíst ovladač com0com (kód chyby {0}). Klikněte na „Povolit com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odebrat dvojici portů {0} ↔ {1}?\n\nProgram používající {1} jej již nebude moci otevřít. Windows požádá o oprávnění správce.
 Rig sharing on {0}: at the next rig connection	Sdílení transceiveru na {0}: při příštím připojení transceiveru
 Mode:	Druh provozu:
