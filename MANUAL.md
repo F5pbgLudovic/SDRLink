@@ -19,6 +19,29 @@ On first launch, SDRLink places `WebView2Loader.dll` in `%LOCALAPPDATA%\SDRLink\
 
 To rebuild after a change: `powershell -ExecutionPolicy Bypass -File build.ps1` (output in `dist\`).
 
+### First start (since 1.73, reworked in 1.83)
+
+At the very first start (no settings saved in `%APPDATA%\SDRLink`), SDRLink prepares itself, in a single step that cannot be skipped:
+
+1. **Starting settings**: **dark** mode, black background (0A0A0A), light bluish background (D4E4F5) for light mode, **AI Neon** buttons and **Look > Resize keeping the proportions** ticked. Everything can then be changed as usual (Dark mode box, palette, Look).
+2. **Starting favorite lists**: four lists, **"HF"**, List 2, List 3 and **"To sort"**.
+   - **HF** holds 20 chosen and tried HF WebSDRs (Wessex, F5LFE, P0HER, Plougastel, Bordeaux, F4GFZ, Hack Green, F1JEK, F4JOY, F4KKF, SV1BTL…), each with a volume already set.
+   - **To sort** is filled by the search (step 5).
+3. **Station position**: SDRLink first asks Windows (location service, 10 seconds at most).
+   - If Windows does not give it (location turned off), the **"SDRLink : votre position / your position"** window opens. Its texts are **in French and in English**, since the person's language is not known yet.
+   - Type your **locator** (for example JN18du) or your **coordinates** (for example 48.85, 2.35), **or** choose your **country** in the list (about 70 countries, names in English and French). The country set in Windows is already chosen: often, clicking **OK** is enough.
+   - Below the boxes, SDRLink shows what it understood (locator of the point used) and the **language** that will be used. **OK** stays greyed out as long as the position is not recognised. A typed locator or coordinates take priority over the country.
+   - **The window is blocking**: always on top, in the **middle of the SDRLink window** (it follows it if you move or resize it), with no Cancel button and no close cross. A click or a key in SDRLink plays **a sound** and makes the window **flash** and come back to the front. SDRLink cannot be minimised while it is open.
+   - **Only SDRLink's close cross** closes the program. Nothing is then saved as done: **at the next start, the position is asked again**.
+4. **Language**: it follows the **chosen country** (France, Belgium, Switzerland, Luxembourg, Monaco, Andorra, Morocco, Algeria, Tunisia, Senegal, Ivory Coast and the French overseas territories: French; Germany and Austria: German; Spain, Mexico, Argentina and Chile: Spanish; Italy: Italian; Portugal and Brazil: Portuguese; and likewise for SDRLink's other languages). A country whose language is not translated gets **English**. With a typed locator or coordinates and no country chosen, it is the Windows language (English if SDRLink does not know it). If Windows gave the position (no window), it is the language of the country set in Windows. The language can then be changed at any time with the **Language** menu.
+5. **Creating the list**: during the search, a **"Creating the WebSDR list, please wait…"** panel (in French and English, then in the chosen language) covers the page, so you know why SDRLink takes time to start (usually a few seconds to a minute). SDRLink reads the websdr.org, KiwiSDR and ReceiverBook directories and puts every WebSDR **within 2000 km** of the position, nearest first, in the **"To sort"** list (often several hundred in Europe). WebSDRs already in HF are not repeated there.
+6. **Start**: no page opens before the end of the search. Then the panel goes away and SDRLink opens the **first WebSDR of the HF list**, with the HF list shown.
+
+- **Without the Internet**, or if no directory answers, SDRLink still opens the first WebSDR of HF; the search is done again at the next start (the given position is kept, it is not asked again).
+- The given position is also the starting point of **Find WebSDRs…** (distances).
+- A **reset** of the WebSDRs, or a full reset (right-click Import/Export), runs this first start again.
+- **Updates** never run the first start again: existing settings are kept as they are.
+
 ### On Windows 7 SP1 and 8.1 (untested)
 
 SDRLink has only been tried on Windows 10 and 11. It should run on Windows 7 SP1 and 8.1, with these limits:
@@ -290,7 +313,7 @@ The type is detected automatically (shown in brackets):
 - The drop-down list in the WebSDR bar shows the favorites by **name**. Choosing one opens the WebSDR.
 - **Lists that stay open** (since 1.56): the **WebSDR** list, the favorite **lists** menu and the **second WebSDR** box (diversity) no longer close by themselves (on Windows 11 especially, they closed as soon as opened and you had to click several times). An open list only closes with a **new click** on the arrow, the **choice** of a line (click, or ↓ / ↑ then **Enter**), **Esc**, **F4** or **Alt+↑**. **Debounce**: a second click less than 0.35 s after opening is ignored. Neither the WebSDR page, nor a click elsewhere, nor another window closes it; it follows the window when moved, and the mouse wheel scrolls it. Before, only the lists menu was opened again if it closed less than 0.5 s after being opened (1.41).
 - **Suggestions while typing** (since 1.19): as soon as you type a word (two letters at least) in the WebSDR bar, the WebSDRs whose **name or address contains that word** are shown just below, as in a search engine. **One of the words** typed is enough ("twente", "kiwi", "brittany"…), regardless of capitals and accents; the best matches are at the top. A **click** on a suggestion opens the WebSDR; with the keyboard, **↓ / ↑** to choose, **Enter** to open, **Esc** to close. Only the WebSDRs of the **list chosen** in the menu on the right are suggested. The **arrow** of the drop-down list always shows **all** the WebSDRs of the list, even if text is typed. A full address typed then **Enter** (without choosing a suggestion) opens as before.
-- **Favorite lists**: from 1 to **10 lists** (4 at the start: List 1 to List 4) to sort the WebSDRs.
+- **Favorite lists**: from 1 to **10 lists** (4 at the start: "HF", List 2, List 3 and "To sort", since 1.83) to sort the WebSDRs.
   - The menu just to the right of the WebSDR list chooses the list shown.
   - **Right-click** this menu to rename the list (e.g. "HF France", "VHF"…).
   - Each time you add one (★, manager, search), SDRLink **asks for the list** to save to (the list shown is suggested). Imported favorites go into their own list (see Import). Existing favorites are in list 1.
@@ -325,7 +348,7 @@ The type is detected automatically (shown in brackets):
     - CSV file `nom;adresse;volume;liste;numéro` (name; address; volume; list; number), or `nom;adresse` (name; address), or a plain list of addresses: the list with the same name, otherwise the one with that number (created if needed); an unknown list name without a number creates a new list if there is room left; without a list column, the list shown.
     - a WebSDR already in its list is not added a second time. The final message gives the number imported per list.
     - the volume is taken from an SDRLink export (HTML or CSV); Firefox does not keep it.
-- The default favorites include the websdr.org, KiwiSDR and OpenWebRX directories, as well as Twente, Wessex and French Alps.
+- Starting favorites (since 1.83): the **HF** list (20 HF WebSDRs, each with its volume); the websdr.org, KiwiSDR and OpenWebRX directories remain available through **Find WebSDRs…**. See **Starting > First start**.
 - If SDRLink starts on a blank page ("about:blank"), it opens the **Wessex** WebSDR straight away (since 1.66).
 
 ## Finding WebSDRs
@@ -348,7 +371,7 @@ Duplicates are removed. The list is shown **sorted by distance from your positio
 - **Listen to selection** (or double-click): opens the receiver in SDRLink to try it.
 - Tick the ones you are interested in, then **Add checked to favorites**: SDRLink asks which list to save them to. They can then be renamed in "Manage favorites…".
 
-**First start** (since 1.73): a step that cannot be skipped. SDRLink asks Windows for the computer's position; if it is not known (Windows location turned off), a window asks for the **locator** (JN18du) or the **coordinates** (48.85, 2.35), with no way to skip it. Then, with no further question, every WebSDR **within 1500 km** is added to the **last favorites list**, renamed **"To sort"**, which is then shown. Without the Internet, or if no directory answers, the search is done again at the next start (the typed position is kept).
+**First start**: SDRLink asks for the position (Windows, otherwise a blocking window: locator, coordinates or country), then puts every WebSDR **within 2000 km** in the last list, **"To sort"**, and opens the first WebSDR of the **HF** list. Details: see **Starting > First start**.
 
 Internet access is required. If a directory does not answer, the others are still shown: the bottom of the window shows the result for each source.
 
@@ -498,6 +521,7 @@ Commands used (checked against the Yaesu CAT manual and Hamlib):
 ## Dark mode
 
 The **Dark mode** box, to the right of "Open log", switches the whole interface to dark colours: window, title bar (Windows 10 20H1 and later, Windows 11), lists, buttons and favorite manager. The WebSDR page keeps its own colours.
+- **At the first start** (since 1.83), dark mode is on, with a black background (0A0A0A); in light mode, the starting background is bluish (D4E4F5).
 - Frequencies, PTT and mode buttons take lighter shades, readable in low light.
 - Settings greyed out while connected remain readable.
 - **Palette**: the small multicoloured square to the right of "Dark mode" opens a choice of background colours: 64 shades, in two halves of 32 on either side of the button (neutral and cool shades on the left, warm shades on the right).
@@ -507,14 +531,14 @@ The **Dark mode** box, to the right of "Open log", switches the whole interface 
   - The rest of the interface (fields, buttons, borders) adjusts automatically. "Default" returns to the original colours.
   - The choice is remembered separately for dark mode and light mode.
 - **Look ▾** (since 1.33), to the right of the palette: the style of all the buttons, chosen from a menu. The buttons keep exactly their size and place; only the drawing changes.
-  - **Classic**: the usual style (default).
+  - **Classic**: the usual style (default before 1.83).
   - **Win3.11**: grey, black frame and period bevel, for fun.
-  - **AI Neon**: dark glass (pearly in light mode), cyan-violet gradient outline, glow on hover.
+  - **AI Neon**: dark glass (pearly in light mode), cyan-violet gradient outline, glow on hover. Starting style since 1.83.
   - **Modern**: flat, slightly rounded corners, Windows 11 style.
   - **Glass**: shiny blue buttons with a highlight.
   - **Terminal**: black background, phosphor-green text, inverted when pressed.
   - **Metal**: brushed aluminium with a slight bevel.
-  - **Resize keeping the proportions** (since 1.58, at the bottom of the menu, unticked at first): the window keeps the **width / height ratio of the screen** when you drag an edge or a corner, and **all its content follows its size**: text, buttons, lists, spacing and the WebSDR page. You get the full-screen view, only smaller, with the rows of buttons wrapped at the same places. In full screen, everything is back to 100%. The window does not go below 30% of the screen. The option only works in the normal view (not reduced, mini or PTT); "Text size…" and the zoom chosen for each WebSDR add to it. At about 50% of the screen or less, the text becomes very small (Windows button borders and check boxes do not shrink) and a row may wrap rather than be cut. Unticked: same behaviour as before.
+  - **Resize keeping the proportions** (since 1.58, at the bottom of the menu; ticked at first since 1.83): the window keeps the **width / height ratio of the screen** when you drag an edge or a corner, and **all its content follows its size**: text, buttons, lists, spacing and the WebSDR page. You get the full-screen view, only smaller, with the rows of buttons wrapped at the same places. In full screen, everything is back to 100%. The window does not go below 30% of the screen. The option only works in the normal view (not reduced, mini or PTT); "Text size…" and the zoom chosen for each WebSDR add to it. At about 50% of the screen or less, the text becomes very small (Windows button borders and check boxes do not shrink) and a row may wrap rather than be cut. Unticked: same behaviour as before.
   - **Prevent the computer screen from going to sleep** (since 1.66, below the previous line, unticked at first): while SDRLink is open, Windows no longer turns the screen off, no longer puts the computer to sleep and no longer starts the screen saver (turned off for the session only, no Windows setting is changed). Unticked, or SDRLink closed: sleep comes back exactly as before ticking. The choice is kept at the next start.
   - Meaningful colours stay visible in every look (PTT while transmitting, active mode, Scan, REC, colours chosen by right-click); the look follows dark or light mode and the palette. The choice is kept at the next start and is included in the settings export.
 - **Control panel** (since 1.35), right after Look: each click moves the **control panel** (from the "Interface:" row down to and including the Mute row) from the **top of the window** to **below the WebSDR page**, and back. The button always keeps the same name. The **status bar stays at the very bottom**. The page is not reloaded (the audio goes on). The reduced and mini views also work with the panel at the bottom (reduced: the page at the top, then Sync, PTT and WebSDR/Mute). The position is kept at the next start and is included in the settings export.
@@ -547,6 +571,7 @@ Right-clicking most buttons offers their **background colour**. If the button al
 ## Language
 
 The **Language** menu, on the 2nd row, changes the language of the whole interface, immediately and without restarting. The choice is kept.
+- **At the first start** (since 1.83), the language is taken from the **country** chosen in the position window (otherwise the Windows language): see **Starting > First start**.
 - Languages: French, English, German, Spanish, Italian, Dutch, Portuguese, Polish, Czech, Slovak, Slovenian, Croatian, Hungarian, Romanian, Bulgarian, Greek, Swedish, Danish, Norwegian, Finnish, Estonian, Latvian and Lithuanian.
 - Languages other than French and English are translated from English. Any missing text is shown in English.
 - The diagnostic log stays in French.
@@ -1142,12 +1167,12 @@ No power command driven by SDRLink (the power is set by hand):
 ## Resetting the program
 
 **Right-click Import/Export > Reset the program…** (since 1.22): to start again from scratch, fully or partly, for example if the WebSDR pages stay empty (white window, as without Internet) although Internet works.
-- **Full reset (all settings, memories and colours are lost)**: SDRLink becomes as at its first installation (starting WebSDR favorites, no memories, no scan, original colours, browser data deleted).
+- **Full reset (all settings, memories and colours are lost)**: SDRLink becomes as at its first installation (starting HF list, new WebSDR search and position asked again if Windows does not give it, no memories, no scan, original colours, browser data deleted).
 - **Partial reset** (default choice), one box per part, one or several:
   - **Frequency memories**;
   - **Scan** (setting, skipped ranges and scan profiles);
   - **Colours** (buttons, REC, palette);
-  - **WebSDR** (favorites and favorite lists, back to the starting ones);
+  - **WebSDR** (favorites and favorite lists, back to the starting ones: HF list, then a new search for WebSDRs within 2000 km in "To sort");
   - **Configuration** (rig, interface, sync, audio, display, language, name…: everything else);
   - **Built-in browser data** (cache, cookies, settings kept by the WebSDR sites): **try this first if the WebSDR pages no longer show**. SDRLink's settings are not touched.
 - **Reset** stays greyed out until something is chosen; **Cancel** is the default button. A confirmation is asked ("No" by default), then SDRLink **restarts** and does the reset at startup.
@@ -1188,6 +1213,10 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.83**
+  - **Ready-made first start**: dark mode, black background and AI Neon buttons, proportions kept; **HF** list of 20 tried HF WebSDRs, with their volume; search for WebSDRs **within 2000 km** (instead of 1500) put in "To sort"; "Creating the WebSDR list, please wait…" panel during the search; the first WebSDR of HF opens once the list is created.
+  - **Position window** in French and English, **blocking** (on top, in the middle of SDRLink, sound and flashing if you click in SDRLink; only SDRLink's close cross closes it, and the position is asked again at the next start), with a **country choice** in addition (the Windows one already chosen).
+  - **Language from the country** at the first start (France: French, Germany: German…, otherwise English).
 - **1.82**
   - **WebSDR volume linked to the WebSDR page volume** (websdr.org, KiwiSDR, OpenWebRX, UberSDR, PhantomSDR): both sliders move together, 100 % = top of the page scale. Right-click the WebSDR volume slider to turn it off.
   - **Lossless sound on UberSDR**: right-click Mute WebSDR, kept after a restart.

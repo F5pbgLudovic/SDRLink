@@ -405,6 +405,7 @@ ExpertSDR volume:	Glasnoća ExpertSDR-a:
 ExpertSDR TCI port	TCI priključak ExpertSDR-a
 TCI server port (ExpertSDR, Options > TCI):	Priključak TCI poslužitelja (ExpertSDR, Options > TCI):
 First start: looking for the computer's position…	Prvo pokretanje: traži se položaj računala…
+Creating the WebSDR list, please wait…	Izrada popisa WebSDR-a, molimo pričekajte…
 First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Prvo pokretanje: imenici WebSDR-a nisu dostupni, pretraga će se ponoviti pri sljedećem pokretanju.
 To sort	Za razvrstavanje
 Add memory	Dodaj memoriju
@@ -1201,12 +1202,8 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Pretraživanje imen
 Please select a receiver in the list first.	Najprije odaberite prijemnik na popisu.
 Please check the receivers to add first.	Najprije označite prijamnike koje želite dodati.
 Add to favorites	Dodaj u favorite
-SDRLink: your position	SDRLink: vaš položaj
-First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Prvo pokretanje: SDRLink će potražiti WebSDR-e u vašoj blizini (do 1500 km) i spremiti ih na popis favorita „Za razvrstavanje”.\n\nPoložaj računala nije poznat (lokacija u Windowsima je isključena). Upišite svoj lokator (na primjer JN18du) ili koordinate (na primjer 48.85, 2.35).
-Not recognised: type a locator (JN18du) or "latitude, longitude"	Nije prepoznato: upišite lokator (JN18du) ili „širina, dužina”
 typed position: {0}	upisani položaj: {0}
 computer: {0}	računalo: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Prikazani prijemnici: {0}, označeni: {1}, skriveni (već u favoritima): {2}   —   izvori: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Dodani favoriti: {0} (popis „{1}”). Možete ih preimenovati u „Upravljaj favoritima…”.
-Recognised: {0}	Prepoznato: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nema wfviewa na {0}:{1} (u wfviewu: Settings > External Control, označite „Enable RigCtld“, port {1}).

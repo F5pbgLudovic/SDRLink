@@ -405,6 +405,7 @@ ExpertSDR volume:	ExpertSDR garsumas:
 ExpertSDR TCI port	ExpertSDR TCI prievadas
 TCI server port (ExpertSDR, Options > TCI):	TCI serverio prievadas (ExpertSDR, Options > TCI):
 First start: looking for the computer's position…	Pirmasis paleidimas: ieškoma kompiuterio vietos…
+Creating the WebSDR list, please wait…	Kuriamas WebSDR sąrašas, palaukite…
 First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Pirmasis paleidimas: WebSDR katalogai nepasiekiami, paieška bus pakartota kito paleidimo metu.
 To sort	Rūšiuoti
 Add memory	Pridėti atmintį
@@ -1201,12 +1202,8 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Ieškoma kataloguos
 Please select a receiver in the list first.	Pirmiausia sąraše pasirinkite imtuvą.
 Please check the receivers to add first.	Pirmiausia pažymėkite norimus įtraukti imtuvus.
 Add to favorites	Įtraukti į parankinius
-SDRLink: your position	SDRLink: jūsų vieta
-First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Pirmasis paleidimas: SDRLink suras netoli jūsų esančius WebSDR (iki 1500 km) ir įrašys juos į mėgstamųjų sąrašą „Rūšiuoti“.\n\nKompiuterio vieta nežinoma (Windows vietos nustatymas išjungtas). Įveskite savo lokatorių (pavyzdžiui, JN18du) arba koordinates (pavyzdžiui, 48.85, 2.35).
-Not recognised: type a locator (JN18du) or "latitude, longitude"	Neatpažinta: įveskite lokatorių (JN18du) arba „platuma, ilguma“
 typed position: {0}	įvesta vieta: {0}
 computer: {0}	kompiuteris: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	Rodoma imtuvų: {0}, pažymėta: {1}, paslėpta (jau parankiniuose) – {2}   —   šaltiniai: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	Į sąrašą „{1}“ įtraukta parankinių: {0}. Juos galite pervardyti lange „Tvarkyti parankinius…“.
-Recognised: {0}	Atpažinta: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Nėra wfview adresu {0}:{1} (wfview: Settings > External Control, pažymėkite „Enable RigCtld“, prievadas {1}).

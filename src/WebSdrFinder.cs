@@ -624,62 +624,241 @@ namespace SDRLink
                                          "{0} favorite(s) added to \"{1}\". You can rename them in \"Manage favorites…\".", n, FavoritesDialog.ListLabel(listNames, list)), "SDRLink");
         }
     }
-    // Premier démarrage (1.73), position de l'ordinateur inconnue : locator ou coordonnées demandés. Pas de bouton
-    // Annuler ni de croix : on ne peut que donner une position reconnue (ou quitter SDRLink, qui redemandera).
+    // Premier démarrage (1.73), position de l'ordinateur inconnue : locator ou coordonnées demandés, ou (1.83) pays choisi
+    // dans la liste (présélectionné d'après la région de Windows). Pas de bouton Annuler ni de croix : on ne peut que donner
+    // une position reconnue (ou quitter SDRLink, qui redemandera).
     public class FirstRunPositionDialog : Form
     {
         readonly TextBox txt = new TextBox();
+        readonly ComboBox cbCountry = new ComboBox();
         readonly Label lblCheck = new Label();
         readonly Button ok = new Button();
         bool accepted;
+        string result = "";
 
-        // Position tapée, ou null si SDRLink se ferme pendant la question.
-        public static string Ask(IWin32Window owner)
+        // Pays : code ISO, nom français, nom anglais, latitude, longitude (centre habité approximatif).
+        static readonly object[][] CountryTable =
         {
-            using (FirstRunPositionDialog d = new FirstRunPositionDialog())
+            new object[] { "FR", "France", "France", 46.6, 2.4 },
+            new object[] { "BE", "Belgique", "Belgium", 50.6, 4.6 },
+            new object[] { "CH", "Suisse", "Switzerland", 46.9, 7.9 },
+            new object[] { "LU", "Luxembourg", "Luxembourg", 49.7, 6.1 },
+            new object[] { "MC", "Monaco", "Monaco", 43.7, 7.4 },
+            new object[] { "AD", "Andorre", "Andorra", 42.5, 1.5 },
+            new object[] { "DE", "Allemagne", "Germany", 51.0, 10.0 },
+            new object[] { "AT", "Autriche", "Austria", 47.6, 14.1 },
+            new object[] { "IT", "Italie", "Italy", 42.8, 12.5 },
+            new object[] { "ES", "Espagne", "Spain", 40.2, -3.7 },
+            new object[] { "PT", "Portugal", "Portugal", 39.6, -8.2 },
+            new object[] { "GB", "Royaume-Uni", "United Kingdom", 52.8, -1.6 },
+            new object[] { "IE", "Irlande", "Ireland", 53.2, -7.7 },
+            new object[] { "NL", "Pays-Bas", "Netherlands", 52.2, 5.3 },
+            new object[] { "DK", "Danemark", "Denmark", 55.9, 10.0 },
+            new object[] { "NO", "Norvège", "Norway", 60.5, 9.0 },
+            new object[] { "SE", "Suède", "Sweden", 59.5, 16.0 },
+            new object[] { "FI", "Finlande", "Finland", 61.9, 25.0 },
+            new object[] { "IS", "Islande", "Iceland", 64.5, -21.0 },
+            new object[] { "EE", "Estonie", "Estonia", 58.7, 25.0 },
+            new object[] { "LV", "Lettonie", "Latvia", 56.9, 24.6 },
+            new object[] { "LT", "Lituanie", "Lithuania", 55.3, 23.9 },
+            new object[] { "PL", "Pologne", "Poland", 52.1, 19.4 },
+            new object[] { "CZ", "Tchéquie", "Czechia", 49.8, 15.5 },
+            new object[] { "SK", "Slovaquie", "Slovakia", 48.7, 19.7 },
+            new object[] { "HU", "Hongrie", "Hungary", 47.2, 19.4 },
+            new object[] { "SI", "Slovénie", "Slovenia", 46.1, 14.8 },
+            new object[] { "HR", "Croatie", "Croatia", 45.3, 15.9 },
+            new object[] { "BA", "Bosnie-Herzégovine", "Bosnia and Herzegovina", 44.0, 17.8 },
+            new object[] { "RS", "Serbie", "Serbia", 44.0, 20.9 },
+            new object[] { "ME", "Monténégro", "Montenegro", 42.7, 19.4 },
+            new object[] { "MK", "Macédoine du Nord", "North Macedonia", 41.6, 21.7 },
+            new object[] { "AL", "Albanie", "Albania", 41.2, 20.0 },
+            new object[] { "GR", "Grèce", "Greece", 39.0, 22.9 },
+            new object[] { "BG", "Bulgarie", "Bulgaria", 42.7, 25.3 },
+            new object[] { "RO", "Roumanie", "Romania", 45.9, 24.9 },
+            new object[] { "MD", "Moldavie", "Moldova", 47.2, 28.5 },
+            new object[] { "UA", "Ukraine", "Ukraine", 49.0, 31.3 },
+            new object[] { "BY", "Biélorussie", "Belarus", 53.7, 27.9 },
+            new object[] { "RU", "Russie", "Russia", 55.8, 37.6 },
+            new object[] { "TR", "Turquie", "Turkey", 39.0, 32.0 },
+            new object[] { "CY", "Chypre", "Cyprus", 35.1, 33.4 },
+            new object[] { "MT", "Malte", "Malta", 35.9, 14.4 },
+            new object[] { "IL", "Israël", "Israel", 31.8, 35.0 },
+            new object[] { "MA", "Maroc", "Morocco", 32.0, -6.8 },
+            new object[] { "DZ", "Algérie", "Algeria", 35.5, 3.0 },
+            new object[] { "TN", "Tunisie", "Tunisia", 35.5, 9.9 },
+            new object[] { "EG", "Égypte", "Egypt", 30.0, 31.2 },
+            new object[] { "SN", "Sénégal", "Senegal", 14.5, -14.5 },
+            new object[] { "CI", "Côte d'Ivoire", "Ivory Coast", 7.5, -5.5 },
+            new object[] { "ZA", "Afrique du Sud", "South Africa", -28.5, 25.0 },
+            new object[] { "RE", "La Réunion", "Réunion", -21.1, 55.5 },
+            new object[] { "CA", "Canada", "Canada", 45.5, -75.0 },
+            new object[] { "US", "États-Unis", "United States", 39.8, -95.0 },
+            new object[] { "MX", "Mexique", "Mexico", 21.0, -100.0 },
+            new object[] { "BR", "Brésil", "Brazil", -20.0, -46.0 },
+            new object[] { "AR", "Argentine", "Argentina", -34.6, -60.0 },
+            new object[] { "CL", "Chili", "Chile", -33.5, -70.7 },
+            new object[] { "GP", "Guadeloupe", "Guadeloupe", 16.2, -61.5 },
+            new object[] { "MQ", "Martinique", "Martinique", 14.6, -61.0 },
+            new object[] { "GF", "Guyane", "French Guiana", 4.9, -52.3 },
+            new object[] { "PF", "Polynésie française", "French Polynesia", -17.6, -149.5 },
+            new object[] { "NC", "Nouvelle-Calédonie", "New Caledonia", -22.3, 166.5 },
+            new object[] { "IN", "Inde", "India", 22.0, 79.0 },
+            new object[] { "CN", "Chine", "China", 32.0, 112.0 },
+            new object[] { "JP", "Japon", "Japan", 36.0, 138.5 },
+            new object[] { "KR", "Corée du Sud", "South Korea", 36.5, 127.8 },
+            new object[] { "TH", "Thaïlande", "Thailand", 15.0, 101.0 },
+            new object[] { "AU", "Australie", "Australia", -33.0, 148.0 },
+            new object[] { "NZ", "Nouvelle-Zélande", "New Zealand", -40.0, 175.0 },
+        };
+
+        sealed class CountryItem
+        {
+            public string Code, Name; public double Lat, Lon;
+            public override string ToString() { return Name; }
+        }
+
+        // Langue de SDRLink d'après le pays (1.83) ; pays sans langue traduite : anglais.
+        public static string LanguageOf(string country)
+        {
+            switch ((country ?? "").ToUpperInvariant())
             {
-                d.ShowDialog(owner);
-                return d.accepted ? d.txt.Text.Trim() : null;
+                case "FR": case "BE": case "CH": case "LU": case "MC": case "AD": case "MA": case "DZ": case "TN": case "SN": case "CI":
+                case "RE": case "GP": case "MQ": case "GF": case "PF": case "NC": return "fr";
+                case "DE": case "AT": return "de";
+                case "ES": case "MX": case "AR": case "CL": return "es";
+                case "IT": return "it";
+                case "NL": return "nl";
+                case "PT": case "BR": return "pt";
+                case "PL": return "pl";
+                case "CZ": return "cs";
+                case "SK": return "sk";
+                case "SI": return "sl";
+                case "HR": case "BA": return "hr";
+                case "HU": return "hu";
+                case "RO": case "MD": return "ro";
+                case "BG": return "bg";
+                case "GR": case "CY": return "el";
+                case "SE": return "sv";
+                case "DK": return "da";
+                case "NO": return "nb";
+                case "FI": return "fi";
+                case "EE": return "et";
+                case "LV": return "lv";
+                case "LT": return "lt";
             }
+            return "en";
+        }
+
+        // Langue de Windows si SDRLink la connaît, sinon anglais (locator tapé sans pays choisi).
+        static string WindowsLanguage()
+        {
+            string l = "en";
+            try { l = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant(); } catch { }
+            if (l == "no" || l == "nn") l = "nb";
+            return Array.IndexOf(Lang.Codes, l) >= 0 ? l : "en";
+        }
+
+        // Fenêtre ouverte sans bloquer le fil de l'interface (la fenêtre principale garde sa croix pour quitter) ;
+        // done(position « latitude, longitude » ou locator, code de langue) appelé au clic sur OK seulement.
+        // Textes en français ET en anglais : la langue de la personne n'est pas encore connue.
+        public static FirstRunPositionDialog Open(Form owner, Action<string, string> done)
+        {
+            FirstRunPositionDialog d = new FirstRunPositionDialog();
+            d.done = done;
+            d.owner = owner;
+            d.Show(owner);
+            d.CenterOnOwner();
+            d.Activate();
+            // Toujours au milieu de SDRLink, même si on déplace ou agrandit la fenêtre principale.
+            EventHandler follow = delegate { d.CenterOnOwner(); };
+            owner.Move += follow;
+            owner.Resize += follow;
+            d.SizeChanged += follow;
+            d.FormClosed += delegate { owner.Move -= follow; owner.Resize -= follow; };
+            return d;
+        }
+
+        Action<string, string> done;
+        Form owner;
+        string language = "en";
+
+        // Centrée sur la fenêtre de SDRLink (Show non modal ignore CenterParent), sans sortir de l'écran.
+        void CenterOnOwner()
+        {
+            if (IsDisposed || owner == null || owner.WindowState == FormWindowState.Minimized) return;
+            Rectangle o = owner.Bounds;
+            Rectangle wa = Screen.FromControl(owner).WorkingArea;
+            int x = o.Left + (o.Width - Width) / 2, y = o.Top + (o.Height - Height) / 2;
+            x = Math.Max(wa.Left, Math.Min(x, wa.Right - Width));
+            y = Math.Max(wa.Top, Math.Min(y, wa.Bottom - Height));
+            Location = new Point(x, y);
         }
 
         FirstRunPositionDialog()
         {
-            Text = Lang.T("SDRLink : votre position", "SDRLink: your position");
+            Text = "SDRLink : votre position / your position";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             ControlBox = false;
             MinimizeBox = MaximizeBox = false;
             ShowInTaskbar = false;
-            StartPosition = FormStartPosition.CenterParent;
+            TopMost = true;   // jamais masquée par une autre fenêtre
+            StartPosition = FormStartPosition.Manual;   // placée par CenterOnOwner
             Font = new Font("Segoe UI", 9.5f);
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Padding = new Padding(14);
 
             FlowLayoutPanel p = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false };
-            Label head = new Label { AutoSize = true, MaximumSize = new Size(460, 0), Margin = new Padding(0, 0, 0, 10),
-                Text = Lang.T("Premier démarrage : SDRLink va chercher les WebSDR proches de chez vous (moins de 1500 km) et les ranger dans la liste de favoris « À trier ».\n\nLa position de l'ordinateur n'est pas connue (localisation de Windows désactivée). Tapez votre locator (par exemple JN18du) ou vos coordonnées (par exemple 48.85, 2.35).",
-                              "First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the \"To sort\" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).") };
+            Label head = new Label { AutoSize = true, MaximumSize = new Size(500, 0), Margin = new Padding(0, 0, 0, 10),
+                Text = "Premier démarrage : SDRLink va chercher les WebSDR proches de chez vous (moins de 2000 km) et les ranger dans la liste de favoris « À trier ». La position de l'ordinateur n'est pas connue : tapez votre locator (par exemple JN18du) ou vos coordonnées (par exemple 48.85, 2.35), ou choisissez votre pays. La langue de SDRLink suivra votre pays.\n\n"
+                     + "First start: SDRLink will look for the WebSDRs near you (within 2000 km) and put them in the \"To sort\" favorites list. The computer's position is not known: type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35), or choose your country. SDRLink's language will follow your country." };
             p.Controls.Add(head);
-            p.Controls.Add(new Label { AutoSize = true, Text = Lang.T("Position (Grid locator) :", "Position (Grid locator):") });
+            p.Controls.Add(new Label { AutoSize = true, Text = "Position (Grid locator) :" });
             txt.Width = 200;
             p.Controls.Add(txt);
+            p.Controls.Add(new Label { AutoSize = true, Margin = new Padding(3, 10, 3, 0), Text = "Pays / Country :" });
+            cbCountry.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbCountry.Width = 300;
+            cbCountry.MaxDropDownItems = 20;
+            List<CountryItem> items = new List<CountryItem>();
+            foreach (object[] c in CountryTable)
+            {
+                string fr = (string)c[1], en = (string)c[2];
+                items.Add(new CountryItem { Code = (string)c[0], Name = fr == en ? en : en + " / " + fr, Lat = (double)c[3], Lon = (double)c[4] });
+            }
+            items.Sort(delegate(CountryItem a, CountryItem b) { return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase); });
+            cbCountry.Items.Add(new CountryItem { Code = "", Name = "(choisir / choose)" });
+            foreach (CountryItem c in items) cbCountry.Items.Add(c);
+            cbCountry.SelectedIndex = 0;
+            // Pays supposé d'après la région de Windows.
+            string region = "";
+            try { region = RegionInfo.CurrentRegion.TwoLetterISORegionName; } catch { }
+            for (int i = 1; i < cbCountry.Items.Count; i++)
+                if (string.Equals(((CountryItem)cbCountry.Items[i]).Code, region, StringComparison.OrdinalIgnoreCase)) { cbCountry.SelectedIndex = i; break; }
+            p.Controls.Add(cbCountry);
             lblCheck.AutoSize = true;
-            lblCheck.MaximumSize = new Size(460, 0);
-            lblCheck.Margin = new Padding(3, 4, 3, 10);
+            lblCheck.MaximumSize = new Size(500, 0);
+            lblCheck.Margin = new Padding(3, 8, 3, 10);
             p.Controls.Add(lblCheck);
             ok.Text = "OK";
             ok.AutoSize = true;
             ok.MinimumSize = new Size(90, 30);
             ok.Enabled = false;
-            ok.Click += delegate { accepted = true; Close(); };
+            ok.Click += delegate
+            {
+                if (!Check()) return;
+                accepted = true;
+                Close();
+                if (done != null) done(result, language);
+            };
             p.Controls.Add(ok);
             Controls.Add(p);
             AcceptButton = ok;
             txt.TextChanged += delegate { Check(); };
+            cbCountry.SelectedIndexChanged += delegate { Check(); };
             FormClosing += delegate(object s, FormClosingEventArgs e)
             {
-                // Seule la fermeture de Windows ou de SDRLink passe sans position.
+                // Seule la fermeture de Windows ou de SDRLink (croix de la fenêtre principale) passe sans position.
                 if (!accepted && e.CloseReason != CloseReason.WindowsShutDown && e.CloseReason != CloseReason.ApplicationExitCall
                     && e.CloseReason != CloseReason.FormOwnerClosing) e.Cancel = true;
             };
@@ -687,15 +866,60 @@ namespace SDRLink
             Check();
         }
 
-        void Check()
+        // Essais seulement (SDRLINK_TEST_POS) : position tapée puis OK.
+        public void TestAccept(string pos)
+        {
+            if (pos.Length == 2)   // code de pays : pays choisi dans la liste
+            {
+                txt.Text = "";
+                for (int i = 1; i < cbCountry.Items.Count; i++)
+                    if (((CountryItem)cbCountry.Items[i]).Code == pos.ToUpperInvariant()) cbCountry.SelectedIndex = i;
+            }
+            else txt.Text = pos;
+            ok.PerformClick();
+        }
+
+        // Rappel visible (clic ailleurs dans SDRLink) : la fenêtre revient devant et clignote.
+        public void Attention()
+        {
+            if (IsDisposed) return;
+            CenterOnOwner();
+            TopMost = true;
+            Activate();
+            FLASHWINFO f = new FLASHWINFO { hwnd = Handle, dwFlags = 3, uCount = 5, dwTimeout = 0 };   // FLASHW_ALL
+            f.cbSize = (uint)System.Runtime.InteropServices.Marshal.SizeOf(f);
+            FlashWindowEx(ref f);
+        }
+
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct FLASHWINFO { public uint cbSize; public IntPtr hwnd; public uint dwFlags; public uint uCount; public uint dwTimeout; }
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern bool FlashWindowEx(ref FLASHWINFO f);
+
+        // Le locator ou les coordonnées tapés passent avant le pays choisi ; langue = celle du pays choisi, sinon de Windows.
+        bool Check()
         {
             double lat, lon;
-            bool good = GeoPosition.Parse(txt.Text, out lat, out lon);
+            string typed = txt.Text.Trim();
+            CountryItem c = cbCountry.SelectedItem as CountryItem;
+            bool hasCountry = c != null && c.Code != "";
+            bool good = GeoPosition.Parse(typed, out lat, out lon);
+            if (good) result = typed;
+            else if (typed == "" && hasCountry)
+            {
+                good = true;
+                lat = c.Lat; lon = c.Lon;
+                result = lat.ToString("0.##", CultureInfo.InvariantCulture) + ", " + lon.ToString("0.##", CultureInfo.InvariantCulture);
+            }
+            language = hasCountry ? LanguageOf(c.Code) : WindowsLanguage();
             ok.Enabled = good;
-            if (txt.Text.Trim() == "") { lblCheck.Text = " "; return; }
-            lblCheck.Text = good ? Lang.F("Reconnu : {0}", "Recognised: {0}", GeoPosition.ToLocator(lat, lon))
-                                 : Lang.T("Non reconnu : tapez un locator (JN18du) ou « latitude, longitude »", "Not recognised: type a locator (JN18du) or \"latitude, longitude\"");
             lblCheck.ForeColor = good ? Theme.Fore : Theme.TxFreq;
+            string langName = Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, language))];
+            if (good) lblCheck.Text = (typed != "" ? "Reconnu / Recognised : " : "Pays / Country : " + c.Name + " ")
+                                      + GeoPosition.ToLocator(lat, lon) + "\nLangue / Language : " + langName;
+            else if (typed != "") lblCheck.Text = "Non reconnu : tapez un locator (JN18du) ou « latitude, longitude »\nNot recognised: type a locator (JN18du) or \"latitude, longitude\"";
+            else lblCheck.Text = " ";
+            return good;
         }
     }
 }

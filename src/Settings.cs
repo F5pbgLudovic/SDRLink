@@ -94,7 +94,7 @@ namespace SDRLink
         public int Direction;
         public bool SyncMode = true;
         public long OffsetHz;
-        public string LastUrl = "http://websdr.ewi.utwente.nl:8901/";
+        public string LastUrl = DefaultHfFavorites[0, 1];   // 1.83 : premier WebSDR de la liste HF
         public const string WessexUrl = "https://wessex.zapto.org/v2/";   // aussi au lancement sur « about:blank » (1.66)
         public string Language = "fr";
         // Listes de favoris : noms modifiables et liste affichée dans la barre WebSDR.
@@ -104,7 +104,7 @@ namespace SDRLink
         public MemoryBook Memories = new MemoryBook();   // mémoires de fréquences (bouton Mémoires)
         public List<MemHistEntry> MemHist = new List<MemHistEntry>();   // liste « Mem » du clavier de fréquence (20 au plus, la plus récente en tête)
         public int MemHistMin;                             // enregistrement automatique dans « Mem » après ce nombre de minutes sur la même fréquence (0 = jamais)
-        public bool KeepProportions;                       // Look > redimensionner en conservant les proportions (1.58)
+        public bool KeepProportions = true;                // Look > redimensionner en conservant les proportions (1.58 ; coché par défaut depuis la 1.83)
         public bool KeepAwake;                             // Look > empêcher l'écran de l'ordinateur de passer en veille (1.66)
         public bool RigMonitorMoniOff;                     // clic droit sur Mute TX (1.74) : MONI éteint pendant l'écoute du poste sur le PC
         public bool MoniRestore;                           // 1.74 : MONI éteint par SDRLink, à rallumer
@@ -121,6 +121,7 @@ namespace SDRLink
         {
             string[] n = new string[Favorite.MaxLists];
             for (int i = 0; i < n.Length; i++) n[i] = "Liste " + (i + 1);
+            n[0] = "HF";   // 1.83 : première liste = WebSDR HF de départ
             return n;
         }
         public int CurrentList;
@@ -177,9 +178,10 @@ namespace SDRLink
         public bool DigiDetached;          // fenêtre des modes numériques séparée de la page (déplaçable sur un autre écran)
         public bool DigiFull;              // fenêtre séparée en plein écran
         public Rectangle DigiWin = Rectangle.Empty;   // place de la fenêtre séparée (coordonnées de l'écran)
-        public bool DarkMode;
-        public string DarkBase = "", LightBase = "";   // couleurs de palette choisies (RRGGBB, vide = par défaut)
-        public int Look;                                   // allure des boutons (Looks.Classic, Win311...), depuis la 1.33
+        // 1.83 : à l'installation, mode sombre et allure de F5PBG (fond 0A0A0A, clair D4E4F5, allure n° 2).
+        public bool DarkMode = true;
+        public string DarkBase = "0A0A0A", LightBase = "D4E4F5";   // couleurs de palette choisies (RRGGBB, vide = par défaut)
+        public int Look = 2;                                 // allure des boutons (Looks.Classic, Win311...), depuis la 1.33
         public bool PanelBottom;                           // panneau de commande sous la page du WebSDR, depuis la 1.35
         // Position et taille de la fenêtre en affichage normal (0 = jamais enregistrées).
         public int WinX, WinY, WinW, WinH;
@@ -201,15 +203,40 @@ namespace SDRLink
         // Coupures laissées de côté par le bouton ⇄ (0 WebSDR, 1 TX, 2 ExpertSDR, 3 HDSDR), deux au plus.
         public List<int> SwapIgnore = new List<int>();
         public const int MaxSwapIgnore = 2;
-        public List<Favorite> Favorites = new List<Favorite>
+        // 1.83 : favoris de départ = liste « HF » (WebSDR choisis par F5PBG, avec leur volume) ; la recherche du premier
+        // démarrage remplit ensuite la dernière liste « À trier ». Colonnes : nom, adresse, volume (-1 = volume par défaut).
+        public static readonly string[,] DefaultHfFavorites =
         {
-            new Favorite("Liste des WebSDR (websdr.org)", "http://www.websdr.org/"),
-            new Favorite("Liste des KiwiSDR", "http://rx.linkfanel.net/"),
-            new Favorite("Liste des OpenWebRX (ReceiverBook)", "https://www.receiverbook.de/?type=openwebrx"),
-            new Favorite("Twente (NL) - websdr.org", "http://websdr.ewi.utwente.nl:8901/"),
-            new Favorite("Wessex (UK) - UberSDR", WessexUrl),
-            new Favorite("French Alps - PhantomSDR", "http://linkz.ddns.net:8088/"),
+            { "WESSEX UberSDR - 7.153 MHz LSB", "http://wessex.zapto.org/v2/", "15" },
+            { "KiwiSDR F5LFE", "http://www.f5lfe.fr:8073/", "27" },
+            { "P0HER UberSDR - 7.154 MHz LSB", "http://sdr.meucorp.net/v2/", "54" },
+            { "Plougastel", "http://21051.proxy2.kiwisdr.com:8073/", "48" },
+            { "F5LFE - North Burgundy KiwiSDR 0-30 MHZ / Marsangy (89), France", "http://82.66.244.238:8073/", "47" },
+            { "F1SYH (France)", "https://sdr.pulsraider.com/", "-1" },
+            { "WebSdr Bordeaux - Ham", "http://ham.websdrbordeaux.fr:8000/", "83" },
+            { "Hosted at F4GFZ ham shack", "http://linkz.ddns.net:8073/", "27" },
+            { "Hosted at F4GFZ ham shack", "http://linkz.ddns.net:8074/", "27" },
+            { "HF WebSDR at RAF Hack Green", "http://hackgreensdr.org:8901/", "27" },
+            { "KiwiSDR2 F1JEK/P", "http://f1jeksdr1.ddns.net:8073/", "27" },
+            { "KiwiSDR", "http://daviken.ddns.net:8073/", "27" },
+            { "KiwiSdr by W1NT", "http://w1nt.onthewifi.com:8073//", "27" },
+            { "9A7AOF PhantomSDR+", "http://9a7aof.ddns.net:8905/?frequency=7100000&modulation=LSB", "27" },
+            { "KiwiSDR", "http://87.104.90.69:8073/", "27" },
+            { "Récepteur KiwiSDR 1 de Trémolat", "http://sdr.autreradioautreculture.com:8073/", "27" },
+            { "KiwiSDR", "http://f1ubl.ddns.net:8072/", "67" },
+            { "Kiwi ENJOY", "http://f4joy.ddns.net:8073/", "27" },
+            { "OpenWebRX+ / F4KKF", "https://sdr.f4kkf.net/", "27" },
+            { "SV1BTL PhantomSDR+", "https://phantomsdr.no-ip.org/?frequency=7122000&modulation=LSB", "27" },
         };
+
+        static List<Favorite> DefaultFavorites()
+        {
+            List<Favorite> l = new List<Favorite>();
+            for (int i = 0; i < DefaultHfFavorites.GetLength(0); i++)
+                l.Add(new Favorite(DefaultHfFavorites[i, 0], DefaultHfFavorites[i, 1]) { Volume = int.Parse(DefaultHfFavorites[i, 2]), List = 0 });
+            return l;
+        }
+        public List<Favorite> Favorites = DefaultFavorites();
 
         public static string FilePath
         {

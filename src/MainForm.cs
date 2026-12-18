@@ -164,6 +164,7 @@ namespace SDRLink
             LoadSettingsIntoUi();
             Load += delegate
             {
+                firstRunHold = !settings.FirstSearchDone;   // 1.83 : page ouverte seulement après la création de la liste
                 InitWebView();
                 StartWindowGuard();   // 1.65 : fenêtres jamais bloquantes
                 ShareLink.Listen(delegate(string l)
@@ -3090,7 +3091,7 @@ namespace SDRLink
                 Program.PendingShare = null;
                 if (pend != null && OpenShareText(pend)) { }
                 else if (shareTune != null) OpenShare(shareTune);
-                else Navigate(settings.LastUrl);
+                else if (!firstRunHold) Navigate(settings.LastUrl);
                 StartReinitWatch();
             }
             catch (Exception ex)
@@ -4905,19 +4906,23 @@ namespace SDRLink
             settings.Save();
         }
 
-        // Premier démarrage (1.73) : étape obligatoire. Position de l'ordinateur (localisation de Windows), sinon locator ou
-        // coordonnées demandés sans possibilité de passer ; puis, sans autre question, les WebSDR à moins de 1500 km sont
-        // ajoutés à la dernière liste de favoris, renommée « À trier ». Sans Internet (ou si aucun annuaire ne répond),
-        // la recherche est refaite au démarrage suivant (la position tapée est gardée).
-        public const double FirstRunRadiusKm = 1500;
-        bool firstRunBusy;
+        // Premier démarrage (1.73) : étape obligatoire. Position de l'ordinateur (localisation de Windows), sinon locator,
+        // coordonnées ou pays demandés sans possibilité de passer ; puis, sans autre question, les WebSDR à moins de 2000 km
+        // (1500 avant la 1.83) sont ajoutés à la dernière liste de favoris, renommée « À trier ». Sans Internet (ou si aucun
+        // annuaire ne répond), la recherche est refaite au démarrage suivant (la position tapée est gardée).
+        // 1.83 : encart « Création de la liste des WebSDR » sur la page pendant ce temps ; aucune page ouverte avant la fin,
+        // puis SDRLink s'ouvre sur le premier WebSDR de la liste « HF » (première liste).
+        public const double FirstRunRadiusKm = 2000;
+        bool firstRunBusy, firstRunHold;
+        Label firstRunBanner;
         // Essais seulement : SDRLINK_TEST_NOGEO=1 fait comme si la position de l'ordinateur était inconnue.
         static readonly bool testNoGeo = Environment.GetEnvironmentVariable("SDRLINK_TEST_NOGEO") == "1";
 
         void FirstRunSearch()
         {
-            if (settings.FirstSearchDone || firstRunBusy) return;
+            if (settings.FirstSearchDone || firstRunBusy) { FirstRunFinish(); return; }
             firstRunBusy = true;
+            ShowFirstRunBanner();
             double plat, plon;
             bool typed = GeoPosition.Parse(settings.SearchPosition, out plat, out plon);
             if (!typed) ShowStatus(Lang.T("Premier démarrage : recherche de la position de l'ordinateur…", "First start: looking for the computer's position…"));
@@ -4934,14 +4939,102 @@ namespace SDRLink
 
         void FirstRunPosition(bool known, double lat, double lon, bool fromPc)
         {
-            if (!known)
+            if (!known) { FirstRunAskPosition(); return; }
+            // Position donnée par Windows : langue d'après la région de Windows (1.83).
+            if (fromPc)
             {
-                string pos = FirstRunPositionDialog.Ask(this);
-                if (pos == null) { firstRunBusy = false; return; }   // SDRLink se ferme
+                string region = "";
+                try { region = System.Globalization.RegionInfo.CurrentRegion.TwoLetterISORegionName; } catch { }
+                FirstRunLanguage(FirstRunPositionDialog.LanguageOf(region));
+            }
+            FirstRunStart(lat, lon, fromPc);
+        }
+
+        // 1.83 : fenêtre de position toujours devant (TopMost), non masquable ; SDRLink reste « bloqué » : tout clic ou touche
+        // dans la fenêtre principale fait un son et fait clignoter la question (FirstRunBlocker). Seule la croix de SDRLink
+        // (barre de titre, laissée libre) ferme le logiciel ; la position sera redemandée au prochain démarrage.
+        FirstRunPositionDialog firstRunDialog;
+        FirstRunBlocker firstRunBlocker;
+
+        void FirstRunAskPosition()
+        {
+            bool minBox = MinimizeBox;
+            MinimizeBox = false;   // SDRLink réduit cacherait la question
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            firstRunDialog = FirstRunPositionDialog.Open(this, delegate(string pos, string lang)
+            {
+                Application.RemoveMessageFilter(firstRunBlocker);
+                firstRunBlocker = null;
+                firstRunDialog = null;
+                MinimizeBox = minBox;
+                double lat, lon;
                 GeoPosition.Parse(pos, out lat, out lon);
                 settings.SearchPosition = pos;
+                FirstRunLanguage(lang);
                 settings.Save();
+                FirstRunStart(lat, lon, false);
+            });
+            firstRunBlocker = new FirstRunBlocker(this, firstRunDialog);
+            Application.AddMessageFilter(firstRunBlocker);
+            // Essais seulement : SDRLINK_TEST_POS=<locator ou « lat, lon »> remplit la fenêtre et la valide après 10 s.
+            string testPos = Environment.GetEnvironmentVariable("SDRLINK_TEST_POS");
+            if (!string.IsNullOrEmpty(testPos))
+            {
+                Timer tt = new Timer { Interval = 10000 };
+                tt.Tick += delegate { tt.Stop(); tt.Dispose(); if (firstRunDialog != null) firstRunDialog.TestAccept(testPos); };
+                tt.Start();
             }
+        }
+
+        // Langue de SDRLink choisie d'après le pays (premier démarrage seulement).
+        void FirstRunLanguage(string lang)
+        {
+            int i = Array.IndexOf(Lang.Codes, lang);
+            if (i < 0) return;
+            Log.Write("Premier démarrage : langue " + lang);
+            if (cbLang.SelectedIndex != i) cbLang.SelectedIndex = i;   // même chemin que le choix à la main (ApplyLanguage)
+            if (firstRunBanner != null) firstRunBanner.Text = Lang.T("Création de la liste des WebSDR, veuillez patienter…", "Creating the WebSDR list, please wait…");
+        }
+
+        sealed class FirstRunBlocker : IMessageFilter
+        {
+            readonly MainForm main;
+            readonly FirstRunPositionDialog dlg;
+            DateTime last;
+            public FirstRunBlocker(MainForm main, FirstRunPositionDialog dlg) { this.main = main; this.dlg = dlg; }
+
+            [System.Runtime.InteropServices.DllImport("user32.dll")]
+            static extern IntPtr GetAncestor(IntPtr h, uint flags);
+
+            public bool PreFilterMessage(ref Message m)
+            {
+                switch (m.Msg)
+                {
+                    case 0x0201: case 0x0203: case 0x0204: case 0x0206: case 0x0207: case 0x0209:   // boutons de souris (zone client)
+                    case 0x020A: case 0x020E:                                                     // molettes
+                    case 0x0100: case 0x0102:                                                     // touches, caractères
+                        break;
+                    default: return false;
+                }
+                if (main.IsDisposed || dlg.IsDisposed || !main.IsHandleCreated) return false;
+                if (GetAncestor(m.HWnd, 2) != main.Handle) return false;   // GA_ROOT : seulement la fenêtre principale
+                if (m.Msg != 0x0100 && m.Msg != 0x0102 || (DateTime.Now - last).TotalMilliseconds > 400)
+                {
+                    if (m.Msg == 0x0201 || m.Msg == 0x0204 || m.Msg == 0x0207 || m.Msg == 0x0100)
+                    {
+                        // Essais seulement : SDRLINK_TEST_NOBEEP=1, pas de son (rien vers les haut-parleurs).
+                        if (Environment.GetEnvironmentVariable("SDRLINK_TEST_NOBEEP") != "1") System.Media.SystemSounds.Beep.Play();
+                        dlg.Attention();
+                        last = DateTime.Now;
+                        Log.Write("Premier démarrage : action dans SDRLink bloquée (message 0x" + m.Msg.ToString("X") + "), question de position remise devant");
+                    }
+                }
+                return true;   // le message n'atteint pas SDRLink
+            }
+        }
+
+        void FirstRunStart(double lat, double lon, bool fromPc)
+        {
             string loc = GeoPosition.ToLocator(lat, lon);
             Log.Write("Premier démarrage : position " + loc + (fromPc ? " (ordinateur)" : " (tapée)"));
             ShowStatus(Lang.F("Premier démarrage : recherche des WebSDR à moins de {0} km de {1}…", "First start: looking for WebSDRs within {0} km of {1}…", FirstRunRadiusKm, loc));
@@ -4964,6 +5057,7 @@ namespace SDRLink
                 Log.Write("Premier démarrage : " + (found == null ? "pas de connexion Internet" : "aucun annuaire n'a répondu (" + string.Join(", ", report.ToArray()) + ")") + ", recherche des WebSDR reportée");
                 ShowStatus(Lang.T("Premier démarrage : pas de connexion aux annuaires de WebSDR, la recherche sera refaite au prochain démarrage.",
                                   "First start: the WebSDR directories cannot be reached, the search will be done again at the next start."));
+                FirstRunFinish();
                 return;
             }
             // Dernière liste existante ; si elle contient déjà des favoris (réinitialisation partielle), une nouvelle liste.
@@ -4982,14 +5076,58 @@ namespace SDRLink
                 n++;
             }
             settings.FirstSearchDone = true;
-            if (n > 0) settings.CurrentList = list;
             RefillUrlCombo();
-            if (web.CoreWebView2 != null) OnPageChanged(web.CoreWebView2.Source);
             SaveUiToSettings();
+            FirstRunFinish();
             settings.Save();
             Log.Write("Premier démarrage : " + n + " WebSDR à moins de " + FirstRunRadiusKm + " km de " + loc + " ajoutés à la liste " + (list + 1) + " (" + string.Join(", ", report.ToArray()) + ")");
             ShowStatus(Lang.F("{0} WebSDR à moins de {1} km ajoutés à la liste de favoris « {2} ».", "{0} WebSDRs within {1} km added to the \"{2}\" favorites list.",
                 n, FirstRunRadiusKm, FavoritesDialog.ListLabel(settings.ListNames, list)));
+        }
+
+        // Encart posé sur la page pendant la recherche de position et la création de la liste.
+        void ShowFirstRunBanner()
+        {
+            if (firstRunBanner != null || web == null || web.Parent == null) return;
+            // Langue pas encore connue : français et anglais.
+            firstRunBanner = new Label
+            {
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 16f, FontStyle.Bold),
+                BackColor = Theme.Back,
+                ForeColor = Theme.Fore,
+                Text = "Création de la liste des WebSDR, veuillez patienter…\n\nCreating the WebSDR list, please wait…",
+            };
+            web.Parent.Controls.Add(firstRunBanner);
+            firstRunBanner.BringToFront();
+        }
+
+        void HideFirstRunBanner()
+        {
+            if (firstRunBanner == null) return;
+            if (firstRunBanner.Parent != null) firstRunBanner.Parent.Controls.Remove(firstRunBanner);
+            firstRunBanner.Dispose();
+            firstRunBanner = null;
+        }
+
+        // Fin du premier démarrage (liste créée ou recherche reportée) : encart retiré, premier WebSDR de la liste HF ouvert.
+        void FirstRunFinish()
+        {
+            HideFirstRunBanner();
+            if (!firstRunHold) return;
+            firstRunHold = false;
+            Favorite first = settings.Favorites.Find(delegate(Favorite f) { return f.List == 0; });
+            if (first != null)
+            {
+                settings.CurrentList = 0;
+                settings.LastUrl = first.Url;
+                RefillUrlCombo();
+                cbUrl.Text = first.Url;
+                ApplyUrlMask();
+            }
+            Log.Write("Premier démarrage : ouverture de " + settings.LastUrl);
+            if (web.CoreWebView2 != null) Navigate(settings.LastUrl);   // sinon InitWebView l'ouvrira
         }
 
         static bool InternetAvailable()

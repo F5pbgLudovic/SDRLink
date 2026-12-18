@@ -405,6 +405,7 @@ ExpertSDR volume:	ExpertSDR-volum:
 ExpertSDR TCI port	TCI-port for ExpertSDR
 TCI server port (ExpertSDR, Options > TCI):	TCI-serverens port (ExpertSDR, Options > TCI):
 First start: looking for the computer's position…	Første oppstart: datamaskinens posisjon søkes…
+Creating the WebSDR list, please wait…	Lager listen over WebSDR, vennligst vent…
 First start: the WebSDR directories cannot be reached, the search will be done again at the next start.	Første oppstart: WebSDR-katalogene kan ikke nås, søket gjøres på nytt ved neste oppstart.
 To sort	Til sortering
 Add memory	Legg til minne
@@ -1201,12 +1202,8 @@ Searching directories (websdr.org, KiwiSDR, ReceiverBook)…	Søker i kataloger 
 Please select a receiver in the list first.	Velg først en mottaker i listen.
 Please check the receivers to add first.	Kryss først av mottakerne som skal legges til.
 Add to favorites	Legg til i favoritter
-SDRLink: your position	SDRLink: din posisjon
-First start: SDRLink will look for the WebSDRs near you (within 1500 km) and put them in the "To sort" favorites list.\n\nThe computer's position is not known (Windows location is turned off). Type your locator (for example JN18du) or your coordinates (for example 48.85, 2.35).	Første oppstart: SDRLink søker etter WebSDR nær deg (innenfor 1500 km) og legger dem i favorittlisten «Til sortering».\n\nDatamaskinens posisjon er ukjent (Windows-posisjon er slått av). Skriv inn lokatoren din (for eksempel JN18du) eller koordinatene dine (for eksempel 48.85, 2.35).
-Not recognised: type a locator (JN18du) or "latitude, longitude"	Ikke gjenkjent: skriv inn en lokator (JN18du) eller «breddegrad, lengdegrad»
 typed position: {0}	skrevet posisjon: {0}
 computer: {0}	datamaskin: {0}
 {0} receiver(s) shown, {1} checked, {2} already in favorites hidden   —   sources: 	{0} mottaker(e) vist, {1} avkrysset, {2} allerede i favoritter skjult   —   kilder: 
 {0} favorite(s) added to "{1}". You can rename them in "Manage favorites…".	{0} favoritt(er) lagt til i «{1}». Du kan gi dem nye navn i «Behandle favoritter…».
-Recognised: {0}	Gjenkjent: {0}
 No wfview at {0}:{1} (in wfview: Settings > External Control, tick "Enable RigCtld", port {1}).	Ingen wfview på {0}:{1} (i wfview: Settings > External Control, kryss av for «Enable RigCtld», port {1}).
