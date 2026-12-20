@@ -715,13 +715,22 @@ namespace SDRLink
             chkTop.CheckedChanged += delegate { TopMost = chkTop.Checked; };
             rowDisplay.Controls.Add(Lbl("kHz :", "kHz:"));
             rowDisplay.Controls.Add(cbFreq);
-            rowDisplay.Controls.Add(Colorable("Qsy", Btn("QSY", "QSY", delegate { TuneFromEntry(); })));
-            rowDisplay.Controls.Add(Colorable("Save", Btn("Save", "Save", delegate
+            Button btnQsy = Btn("QSY", "QSY", delegate { TuneFromEntry(); });
+            rowDisplay.Controls.Add(Colorable("Qsy", btnQsy));
+            Button btnSave = Btn("Save", "Save", delegate
             {
                 long f = CurrentFreq();
                 if (f > 0) AddToHistory(f);
                 else ShowStatus(Lang.T("Save : aucune fréquence connue (poste ou WebSDR)", "Save: no known frequency (rig or WebSDR)"));
-            })));
+            });
+            rowDisplay.Controls.Add(Colorable("Save", btnSave));
+            Tr(delegate
+            {
+                tips.SetToolTip(btnQsy, Lang.T("Accorde le poste et le WebSDR sur la fréquence tapée dans la case kHz (comme la touche Entrée), puis l'ajoute à la liste de la case (clic droit : couleur du bouton)",
+                                               "Tunes the rig and the WebSDR to the frequency typed in the kHz box (like the Enter key), then adds it to the box's list (right-click: button colour)"));
+                tips.SetToolTip(btnSave, Lang.T("Ajoute la fréquence actuelle (poste, sinon WebSDR) en tête de la liste de la case kHz, sans changer d'accord (clic droit : couleur du bouton)",
+                                                "Adds the current frequency (rig, otherwise WebSDR) at the top of the kHz box's list, without retuning (right-click: button colour)"));
+            });
             // Mémoires de fréquences : fenêtre de gestion, et menu des 20 dernières utilisées.
             Button btnMem = Btn("Mémoires", "Memories", delegate { ShowMemories(); });
             ContextMenuStrip memMenu = new ContextMenuStrip();
@@ -2494,8 +2503,14 @@ namespace SDRLink
             ApplyMute();
         }
 
+        // 1.85 : la coupure du haut-parleur de la page (IsMuted) ne suffit pas chez tous : le son du WebSDR est aussi mis à 0
+        // dans la page, comme avec « Mute WebSDR » (retour d'un utilisateur du FT-991A : Larsen en émission, Mute WebSDR efficace).
+        // N'agit qu'en passant par ApplyMute, donc seulement avec « Couper le son du WebSDR en émission » cochée.
+        bool txPageMuted;
+
         void SetMuted(bool muted)
         {
+            if (txPageMuted != muted) { txPageMuted = muted; ApplyVolume(false); }
             if (web.CoreWebView2 == null || web.CoreWebView2.IsMuted == muted) return;
             web.CoreWebView2.IsMuted = muted;
             Log.Write(muted ? "Son du WebSDR coupé (émission)" : "Son du WebSDR rétabli");
@@ -3686,7 +3701,7 @@ namespace SDRLink
             UpdateDiversityGains();
             if (web.CoreWebView2 == null) return;
             // Parole FreeDV jouée, diversité, scan avec détection sur la voix (1.74) : page muette.
-            double v = sdrMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
+            double v = sdrMuted || txPageMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
             web.CoreWebView2.ExecuteScriptAsync(string.Format(CultureInfo.InvariantCulture,
                 "if (window.__sdrlink) {{ __sdrlink.setVolCouple({0}); {1}__sdrlink.setVolume({2}); }}",
                 settings.VolumeCouple ? "true" : "false",

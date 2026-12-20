@@ -243,6 +243,9 @@ namespace SDRLink
             Theme.Apply(this);
             shown.BackColor = BackColor;
             Refresh2();
+            // 1.85, essai : copie isolée seulement, liste Mem ouverte d'office.
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_KEYPAD") == "mem")
+                Shown += delegate { BeginInvoke((MethodInvoker)ShowMemList); };
         }
 
         void ShowAuto() { btnAuto.Text = "Auto " + host.MemHistMinutes + " min"; }
@@ -261,25 +264,40 @@ namespace SDRLink
             m.Show(btnAuto, new Point(0, btnAuto.Height));
         }
 
+        // Liste « Mem » non bloquante (1.85) : le clavier reste utilisable, et Annuler, OK ou Échap du clavier la referment aussi.
+        MemHistForm memList;
+
         void ShowMemList()
         {
+            if (memList != null && !memList.IsDisposed) { memList.Close(); return; }   // Mem une 2e fois : referme la liste
             Rectangle wa = !WorkArea.IsEmpty ? WorkArea : Screen.FromControl(this).WorkingArea;
-            using (MemHistForm f = new MemHistForm(host, Font, wa))
+            MemHistForm f = new MemHistForm(host, Font, wa);
+            // À droite du clavier, sans le recouvrir ; à gauche s'il n'y a pas la place ; sinon du côté le plus large, dans l'écran.
+            int gap = 6, x = Right + gap;
+            if (x + f.Width > wa.Right)
             {
-                // À droite du clavier, sans le recouvrir ; à gauche s'il n'y a pas la place ; sinon du côté le plus large, dans l'écran.
-                int gap = 6, x = Right + gap;
-                if (x + f.Width > wa.Right)
-                {
-                    int left = Left - gap - f.Width;
-                    x = left >= wa.Left ? left : (wa.Right - Right >= Left - wa.Left ? wa.Right - f.Width : wa.Left);
-                }
-                f.Location = new Point(Math.Max(wa.Left, x), Math.Max(wa.Top, Math.Min(wa.Bottom - f.Height, Top)));
-                f.TopMost = TopMost;
-                if (f.ShowDialog(this) != DialogResult.OK || f.Chosen == null) return;
-                MemHistEntry e = f.Chosen;
-                DialogResult = DialogResult.Abort;     // la fenêtre principale fait le rappel une fois le clavier fermé
-                Recall = e;
+                int left = Left - gap - f.Width;
+                x = left >= wa.Left ? left : (wa.Right - Right >= Left - wa.Left ? wa.Right - f.Width : wa.Left);
             }
+            f.Location = new Point(Math.Max(wa.Left, x), Math.Max(wa.Top, Math.Min(wa.Bottom - f.Height, Top)));
+            f.TopMost = TopMost;
+            f.FormClosed += delegate
+            {
+                MemHistEntry e = f.DialogResult == DialogResult.OK ? f.Chosen : null;
+                if (memList == f) memList = null;
+                BeginInvoke((MethodInvoker)delegate { f.Dispose(); });
+                if (e == null || IsDisposed || !Visible) return;
+                Recall = e;
+                DialogResult = DialogResult.Abort;     // la fenêtre principale fait le rappel une fois le clavier fermé
+            };
+            memList = f;
+            f.Show(this);
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (memList != null && !memList.IsDisposed) { MemHistForm f = memList; memList = null; f.Close(); }
+            base.OnFormClosing(e);
         }
 
         public MemHistEntry Recall;
@@ -387,7 +405,7 @@ namespace SDRLink
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData == Keys.Escape) { DialogResult = DialogResult.Cancel; return true; }
+            if (keyData == Keys.Escape) { DialogResult = DialogResult.Cancel; Close(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -423,7 +441,7 @@ namespace SDRLink
                 MemHistEntry it = e;
                 RoundButton b = new RoundButton { Text = Line(e), Align = ContentAlignment.MiddleLeft };
                 b.SetBounds(0, y, w, rh);
-                b.Click += delegate { Chosen = it; DialogResult = DialogResult.OK; };
+                b.Click += delegate { Chosen = it; DialogResult = DialogResult.OK; Close(); };
                 ContextMenuStrip m = ItemMenu(it);
                 b.ContextMenuStrip = m;
                 b.LongPress += delegate { m.Show(Cursor.Position); };

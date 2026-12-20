@@ -284,6 +284,8 @@ Colour when the notch is off	Farve når notch er fra
 Colour when the notch is on	Farve når notch er til
 Restarts the current WebSDR (for example stopped after an idle time). Click: restart keeping its settings (frequency, mode, filter, zoom, volume). Right-click: automatic restart when the sound is lost (Auto) and its delay, full reset of the WebSDR, button colours	Genstarter den aktuelle WebSDR (for eksempel stoppet efter en periode uden aktivitet). Klik: genstart med indstillingerne bevaret (frekvens, mode, filter, zoom, lydstyrke). Højreklik: automatisk genstart når lyden forsvinder (Auto) og dens forsinkelse, fuld nulstilling af WebSDR, knappens farver
 Save: no known frequency (rig or WebSDR)	Save: ingen kendt frekvens (radio eller WebSDR)
+Tunes the rig and the WebSDR to the frequency typed in the kHz box (like the Enter key), then adds it to the box's list (right-click: button colour)	Indstiller radioen og WebSDR'en på den frekvens, der er skrevet i kHz-feltet (som Enter-tasten), og føjer den til feltets liste (højreklik: knappens farve)
+Adds the current frequency (rig, otherwise WebSDR) at the top of the kHz box's list, without retuning (right-click: button colour)	Føjer den aktuelle frekvens (radioens, ellers WebSDR'ens) øverst i kHz-feltets liste uden at ændre indstillingen (højreklik: knappens farve)
 Store the current frequency…	Gem den aktuelle frekvens…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: talen afkodes, så snart et FreeDV-signal modtages (klik: til / fra; højreklik: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Skift lyden til næste modtager (højreklik: modtager, der forbliver slået fra)

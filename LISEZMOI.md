@@ -625,7 +625,7 @@ Le bouton **TUNE**, au bout de la ligne du PTT (après les cases Avant plan / Af
 Coche **« Couper le son du WebSDR en émission »** (activée par défaut) : pendant que le poste émet, le son des réceptions est coupé pour ne pas s'entendre. L'indication **● TX** s'affiche alors en rouge à côté de « RADIO ». Décocher pour garder le son en émission.
 
 **Réceptions concernées** (depuis la 1.19) : **clic droit** sur la case pour cocher celles dont le son est coupé en émission. Toutes sont cochées au départ :
-- **WebSDR** : son de la page ;
+- **WebSDR** : son de la page. Depuis la 1.85, le son est coupé à la fois par le haut-parleur de la page et par le volume dans la page (comme **Mute WebSDR**) : chez certains, la seule coupure du haut-parleur laissait passer le son et faisait un Larsen. Rien ne change si la case est décochée ;
 - **Poste** : depuis la 1.74, plus dans la liste : le poste qui émet ne reçoit pas, sa BF n'est donc plus mise à zéro au passage en émission (la commande faisait commuter un relais pour rien)  ; son écoute sur le PC n'est pas coupée non plus (la coupure franche du souffle s'entendait comme un clic) : le poste se tait de lui-même pendant son émission ;
 - **ExpertSDR** : par le mélangeur de Windows, sinon par la liaison TCI (comme Mute ExpertSDR) ;
 - **HDSDR** : par le mélangeur de Windows (comme Mute HDSDR).
@@ -746,6 +746,7 @@ Le même clavier et la même liste « Mem » que dans PhoneSDRLink.
   - **Store** met tout de suite en tête de la liste Mem : la fréquence actuelle (celle du poste, sinon celle du WebSDR), le mode, et le mode numérique s'il est en marche (FT8, SSTV, CW…). FreeDV auto n'est pas retenu. Si la même ligne est déjà en tête, seule son heure est mise à jour ; un doublon plus bas est retiré.
   - **Auto** : enregistrement automatique dans la liste Mem après **0** (jamais, par défaut), **1, 2, 3, 5, 10, 15, 20 ou 30 minutes**. La fréquence n'est enregistrée que si la fréquence, le mode et le mode numérique n'ont pas changé pendant ce temps. Tout changement remet le compteur à zéro. Ensuite, elle est enregistrée de nouveau à chaque échéance (la ligne déjà en tête prend la nouvelle heure).
 - **Mem ▾** ouvre la liste **Mem**, à droite du clavier sans le recouvrir. S'il n'y a pas la place à droite, elle s'ouvre à gauche.
+  - Depuis la 1.85, le clavier reste utilisable pendant que la liste est ouverte : **Annuler**, **OK** ou **Échap** du clavier ferment aussi la liste ; un 2e clic sur **Mem ▾** ferme la liste seule.
   - Les **20 dernières** fréquences, la plus récente en haut, chacune dans une case arrondie : fréquence, mode, mode numérique, heure et date (`14074 kHz  USB  FT8  10:26 8/11/2026`).
   - Un **ascenseur** apparaît si la liste ne tient pas à l'écran ; la molette fait défiler.
   - **Clic sur une ligne** : la liste et le clavier se ferment. Le poste et le WebSDR vont sur la fréquence et le mode de la ligne, et le mode numérique de la ligne se met en marche.
@@ -1213,6 +1214,10 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.85**
+  - **Coupure du WebSDR en émission renforcée** : avec la case « Couper le son du WebSDR en émission » cochée, le son est aussi mis à zéro dans la page (comme **Mute WebSDR**), en plus du haut-parleur de la page. Retour d'un utilisateur (FT-991A par OmniRig) : le journal indiquait « Son du WebSDR coupé », mais le son continuait et faisait un Larsen. Rien ne change si la case est décochée.
+  - **Infobulles** sur **QSY** et **Save**.
+  - **Clavier de fréquence** : la liste **Mem** n'est plus bloquante ; **Annuler** du clavier la ferme aussi.
 - **1.84**
   - **Windows 11 refuse com0com** (mise à jour d'avril 2026, pilote à signature croisée, code d'erreur 52) : la fenêtre **Port COM virtuel…** le détecte, l'explique en rouge et propose **Autoriser com0com…** (retrait de la seule règle Windows qui bloque ces pilotes, par CiTool, puis redémarrage ; Secure Boot et intégrité de la mémoire gardés). Pas encore essayé sur un vrai Windows 11 qui bloque com0com.
 - **1.83**

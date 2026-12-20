@@ -284,6 +284,8 @@ Colour when the notch is off	Barva při vypnutém notchi
 Colour when the notch is on	Barva při zapnutém notchi
 Restarts the current WebSDR (for example stopped after an idle time). Click: restart keeping its settings (frequency, mode, filter, zoom, volume). Right-click: automatic restart when the sound is lost (Auto) and its delay, full reset of the WebSDR, button colours	Znovu spustí aktuální WebSDR (například zastavený po době nečinnosti). Klik: znovu spustit se zachováním nastavení (kmitočet, režim, filtr, zoom, hlasitost). Pravý klik: automatické znovuspuštění při ztrátě zvuku (Auto) a jeho prodleva, úplný reset WebSDR, barvy tlačítka
 Save: no known frequency (rig or WebSDR)	Uložit: neznámá frekvence (TRX ani WebSDR)
+Tunes the rig and the WebSDR to the frequency typed in the kHz box (like the Enter key), then adds it to the box's list (right-click: button colour)	Naladí transceiver a WebSDR na kmitočet zadaný v poli kHz (jako klávesa Enter) a přidá ho do seznamu pole (pravé tlačítko: barva tlačítka)
+Adds the current frequency (rig, otherwise WebSDR) at the top of the kHz box's list, without retuning (right-click: button colour)	Přidá aktuální kmitočet (transceiveru, jinak WebSDR) na začátek seznamu pole kHz, bez přeladění (pravé tlačítko: barva tlačítka)
 Store the current frequency…	Uložit aktuální kmitočet…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: řeč se dekóduje, jakmile je přijat signál FreeDV (klik: zapnout / vypnout; pravé tlačítko: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Přepnout zvuk na další přijímač (pravé tlačítko: přijímač, který zůstane ztlumený)

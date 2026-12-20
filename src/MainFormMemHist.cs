@@ -27,6 +27,29 @@ namespace SDRLink
             }
             memHistTimer.Tick += delegate { MemHistTick(); };
             memHistTimer.Start();
+            // 1.85, essai : copie isolée seulement, ouvre le clavier de fréquence (et la liste Mem si la valeur est « mem »).
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_KEYPAD") != null)
+                Shown += delegate { BeginInvoke((Action)delegate { ShowFreqKeypad(false); }); };
+            // 1.85, essai : copie isolée seulement, émission simulée de 3 s (sans poste) 25 s après l'ouverture ; volume de la page au journal.
+            if (Environment.GetEnvironmentVariable("SDRLINK_DATA") != null && Environment.GetEnvironmentVariable("SDRLINK_TEST_TX") != null)
+                Shown += delegate
+                {
+                    Action<string> vol = async delegate(string when)
+                    {
+                        string r = web.CoreWebView2 == null ? "?" : await web.CoreWebView2.ExecuteScriptAsync("window.__sdrlink ? String(__sdrlink.volume) : 'absent'");
+                        Log.Write("Essai émission " + when + " : volume dans la page = " + r + ", haut-parleur coupé = " + (web.CoreWebView2 != null && web.CoreWebView2.IsMuted));
+                    };
+                    Timer t = new Timer { Interval = 25000 };
+                    int step = 0;
+                    t.Tick += delegate
+                    {
+                        step++;
+                        if (step == 1) { vol("avant"); rigTx = true; ApplyMute(); vol("pendant"); t.Interval = 3000; }
+                        else if (step == 2) { rigTx = false; ApplyMute(); vol("fin"); t.Interval = (int)numUnmute.Value + 1500; }
+                        else { vol("après rétablissement"); t.Stop(); }
+                    };
+                    t.Start();
+                };
         }
 
         void ShowFreqKeypad(bool sdr)

@@ -284,6 +284,8 @@ Colour when the notch is off	Barva ob izklopljenem notchu
 Colour when the notch is on	Barva ob vklopljenem notchu
 Restarts the current WebSDR (for example stopped after an idle time). Click: restart keeping its settings (frequency, mode, filter, zoom, volume). Right-click: automatic restart when the sound is lost (Auto) and its delay, full reset of the WebSDR, button colours	Znova zažene trenutni WebSDR (na primer ustavljen po času nedejavnosti). Klik: ponovni zagon z ohranitvijo nastavitev (frekvenca, način, filter, povečava, glasnost). Desni klik: samodejni ponovni zagon ob izgubi zvoka (Auto) in njegova zakasnitev, popolna ponastavitev WebSDR, barve gumba
 Save: no known frequency (rig or WebSDR)	Shrani: frekvenca ni znana (TRX ali WebSDR)
+Tunes the rig and the WebSDR to the frequency typed in the kHz box (like the Enter key), then adds it to the box's list (right-click: button colour)	Uglasi radijsko postajo in WebSDR na frekvenco, vpisano v polje kHz (kot tipka Enter), nato jo doda na seznam polja (desni klik: barva gumba)
+Adds the current frequency (rig, otherwise WebSDR) at the top of the kHz box's list, without retuning (right-click: button colour)	Doda trenutno frekvenco (radijske postaje, sicer WebSDR) na vrh seznama polja kHz, brez ponovnega uglaševanja (desni klik: barva gumba)
 Store the current frequency…	Shrani trenutno frekvenco…
 FreeDV RADE: speech is decoded as soon as a FreeDV signal is received (click: on / off; right-click: RADE V1 / V2)	FreeDV RADE: govor se dekodira takoj, ko se sprejme signal FreeDV (klik: vklop / izklop; desni klik: RADE V1 / V2)
 Switch the audio to the next receiver (right-click: receiver to keep muted)	Preklopi zvok na naslednji sprejemnik (desni klik: sprejemnik, ki ostane utišan)

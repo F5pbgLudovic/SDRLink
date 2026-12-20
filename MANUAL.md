@@ -626,7 +626,7 @@ The **TUNE** button, at the end of the PTT row (after the Always on top / PTT vi
 Tick **"Mute WebSDR while transmitting"** (on by default): while the rig is transmitting, the receivers' audio is muted so you do not hear yourself. The **● TX** indicator is then shown in red next to "RIG". Untick it to keep the audio while transmitting.
 
 **Receivers concerned** (since 1.19): **right-click** the box to tick those muted while transmitting. All are ticked at the start:
-- **WebSDR**: audio of the page;
+- **WebSDR**: audio of the page. Since 1.85 the audio is muted both by the page's speaker and by the volume inside the page (like **Mute WebSDR**): for some users, muting the speaker alone let the audio through and caused feedback. Nothing changes when the box is unticked;
 - **Rig**: since 1.74, no longer in the list: the transmitting rig does not receive, so its AF is no longer set to zero when transmitting (the command switched a relay for nothing); its listening on the PC is not muted either (the abrupt cut of the hiss sounded like a click): the rig goes silent by itself while transmitting;
 - **ExpertSDR**: through the Windows volume mixer, otherwise through the TCI link (like Mute ExpertSDR);
 - **HDSDR**: through the Windows volume mixer (like Mute HDSDR).
@@ -747,6 +747,7 @@ The same keypad and "Mem" list as in PhoneSDRLink.
   - **Store** puts at the top of the Mem list right away: the current frequency (the rig's, otherwise the WebSDR's), the mode, and the digital mode if one is running (FT8, SSTV, CW…). FreeDV auto is not recorded. If the same line is already at the top, only its time is updated; a duplicate further down is removed.
   - **Auto**: automatic storing in the Mem list after **0** (never, the default), **1, 2, 3, 5, 10, 15, 20 or 30 minutes**. The frequency is stored only if the frequency, the mode and the digital mode have not changed during that time. Any change resets the countdown. After that, it is stored again at each interval (the line already at the top gets the new time).
 - **Mem ▾** opens the **Mem** list, to the right of the keypad without covering it. If there is no room on the right, it opens on the left.
+  - Since 1.85 the keypad stays usable while the list is open: the keypad's **Cancel**, **OK** or **Esc** also close the list; clicking **Mem ▾** again closes the list alone.
   - The **last 20** frequencies, the most recent at the top, each in a rounded box: frequency, mode, digital mode, time and date (`14074 kHz  USB  FT8  10:26 8/11/2026`).
   - A **scroll bar** appears if the list does not fit on the screen; the wheel scrolls it.
   - **Click a line**: the list and the keypad close. The rig and the WebSDR go to the frequency and mode of the line, and the line's digital mode starts.
@@ -1214,6 +1215,10 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.85**
+  - **Stronger WebSDR muting while transmitting**: with "Mute WebSDR while transmitting" ticked, the audio is also set to zero inside the page (like **Mute WebSDR**), on top of the page's speaker. User report (FT-991A through OmniRig): the log reported the WebSDR audio as muted, but the sound went on and caused feedback. Nothing changes when the box is unticked.
+  - **Tooltips** on **QSY** and **Save**.
+  - **Frequency keypad**: the **Mem** list no longer blocks the keypad; the keypad's **Cancel** also closes it.
 - **1.84**
   - **Windows 11 refuses com0com** (April 2026 update, cross-signed driver, error code 52): the **Virtual COM port…** window detects it, explains it in red and offers **Allow com0com…** (removal of the only Windows rule that blocks these drivers, through CiTool, then restart; Secure Boot and memory integrity kept). Not yet tried on a real Windows 11 that blocks com0com.
 - **1.83**
