@@ -592,7 +592,7 @@ TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
-wfview	wfview
+wfview Client	Πελάτης wfview
 MOX/TX/PTT buttons	Κουμπιά MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Κουμπιά MOX/VOX/TX/PTT
 Both ways	Αμφίδρομα
@@ -1008,6 +1008,21 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Το ζεύγος δηλώθηκε, αλλά τα Windows αρνούνται να φορτώσουν το πρόγραμμα οδήγησης com0com (κωδικός σφάλματος {0}). Κάντε κλικ στο «Να επιτραπεί το com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Κατάργηση του ζεύγους θυρών {0} ↔ {1};\n\nΈνα πρόγραμμα που χρησιμοποιεί τη {1} δεν θα μπορεί πλέον να την ανοίξει. Τα Windows ζητούν άδεια διαχειριστή.
 Rig sharing on {0}: at the next rig connection	Κοινή χρήση πομποδέκτη στο {0}: στην επόμενη σύνδεση του πομποδέκτη
+wfview is not running on this PC (no wfview.exe program running).	Το wfview δεν εκτελείται σε αυτόν τον υπολογιστή (κανένα πρόγραμμα wfview.exe σε εκτέλεση).
+SDRLink: no link with wfview Client	SDRLink: καμία σύνδεση με το wfview Client
+Reason found:	Αιτία που βρέθηκε:
+Things to check in wfview Client:	Τι να ελέγξετε στο wfview Client:
+1. wfview is running on this PC and linked to the rig (or to the wfview server at the rig) before you click “Connect”: it must show the rig frequency.	1. Το wfview εκτελείται σε αυτόν τον υπολογιστή και είναι συνδεδεμένο με τον πομποδέκτη (ή με τον διακομιστή wfview δίπλα στον πομποδέκτη) πριν πατήσετε «Σύνδεση»: πρέπει να δείχνει τη συχνότητα του πομποδέκτη.
+2. In wfview: Settings > External Control, tick “Enable RigCtld”; the port (4533 by default) must be the same as SDRLink's Port; leave the virtual serial port on “None”.	2. Στο wfview: Settings > External Control, επιλέξτε «Enable RigCtld»· η θύρα (προεπιλογή 4533) πρέπει να είναι ίδια με τη Θύρα του SDRLink· αφήστε την εικονική σειριακή θύρα στο «None».
+3. In SDRLink: Host 127.0.0.1 if wfview runs on this PC; otherwise the address of the wfview computer, whose firewall must let this port through.	3. Στο SDRLink: Κεντρικός υπολογιστής 127.0.0.1 αν το wfview εκτελείται σε αυτόν τον υπολογιστή· αλλιώς η διεύθυνση του υπολογιστή του wfview, το τείχος προστασίας του οποίου πρέπει να αφήνει αυτή τη θύρα.
+4. wfview as a client: the wfview server and the rig must be switched on, and the network link up. If the server is off, wfview Client cannot give the rig frequency.	4. wfview ως πελάτης: ο διακομιστής wfview και ο πομποδέκτης πρέπει να είναι αναμμένοι και η σύνδεση δικτύου ενεργή. Αν ο διακομιστής είναι σβηστός, το wfview Client δεν μπορεί να δώσει τη συχνότητα του πομποδέκτη.
+No answer from {0}:{1} within 2.5 s: wrong address, computer switched off, or port blocked by a firewall.	Καμία απάντηση από {0}:{1} μέσα σε 2,5 s: λάθος διεύθυνση, σβηστός υπολογιστής ή θύρα αποκλεισμένη από τείχος προστασίας.
+Port {1} of {0} refuses the connection: the wfview RigCtld server is not enabled, or it uses another port.	Η θύρα {1} του {0} αρνείται τη σύνδεση: ο διακομιστής RigCtld του wfview δεν είναι ενεργός ή χρησιμοποιεί άλλη θύρα.
+Unknown address: {0}.	Άγνωστη διεύθυνση: {0}.
+Port {1} of {0} not reachable ({2}).	Η θύρα {1} του {0} δεν είναι προσβάσιμη ({2}).
+wfview now answers with the frequency {0} kHz: the link works.	Το wfview απαντά τώρα με τη συχνότητα {0} kHz: η σύνδεση λειτουργεί.
+Port {1} of {0} is open, but wfview gives no frequency ({2}): it is not linked to the rig (rig or wfview server switched off, network link down).	Η θύρα {1} του {0} είναι ανοιχτή, αλλά το wfview δεν δίνει συχνότητα ({2}): δεν είναι συνδεδεμένο με τον πομποδέκτη (πομποδέκτης ή διακομιστής wfview σβηστός, σύνδεση δικτύου διακομμένη).
+SDRLink cannot talk to the rig through wfview ({0}:{1}).	Το SDRLink δεν μπορεί να επικοινωνήσει με τον πομποδέκτη μέσω του wfview ({0}:{1}).
 Mode:	Τρόπος:
 Preamp:	Προενισχυτής:
 (preamp unchanged)	(προενισχυτής αμετάβλητος)

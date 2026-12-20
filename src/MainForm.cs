@@ -136,7 +136,9 @@ namespace SDRLink
 
         public MainForm()
         {
+            StartLog.Mark("construction de la fenêtre");
             settings = Settings.Load();
+            StartLog.Mark("réglages lus");
             Lang.Code = settings.Language;
             Text = "SDRLink V" + Program.Version + " @F5PBG 2026 - WebSDR ⇄ Transceiver";
             // Icône « SDR / LINK » (barre des tâches, titre) : toutes les tailles de l'ico, chacune dessinée pour sa taille.
@@ -150,7 +152,10 @@ namespace SDRLink
             StartPosition = FormStartPosition.CenterScreen;
             RestoreWindowBounds();
             Font = new Font("Segoe UI", 9f);
-            BuildUi();
+            buildingUi = true;
+            try { BuildUi(); }
+            finally { buildingUi = false; }
+            StartLog.Mark("boutons et listes créés (BuildUi)");
             unmuteTimer.Tick += delegate
             {
                 unmuteTimer.Stop();
@@ -161,7 +166,16 @@ namespace SDRLink
             syncTimer.Tick += delegate { CheckSync(); CheckPttTimeout(); UpdateDisplays(); if (++esdrPoll % 3 == 0) { FindSoundPrograms(); CheckExpertSdr(); CheckHdsdr(); BwLinkTick(); } else RefreshExpertSdr(); };
             syncTimer.Start();
             scanTimer.Tick += delegate { ScanNext(); };
-            LoadSettingsIntoUi();
+            // 1.86 : mise en page suspendue dans toute la fenêtre pendant la pose des réglages, des textes et des couleurs,
+            // puis faite une seule fois (avant : chaque texte ou couleur relançait la mise en page de sa ligne, ~5 s au démarrage).
+            List<Control> held = SuspendAllLayouts(this);
+            try
+            {
+                foreach (Action a in translators) a();   // textes repoussés pendant BuildUi (Tr)
+                LoadSettingsIntoUi();
+            }
+            finally { ResumeAllLayouts(held); }
+            StartLog.Mark("réglages appliqués à la fenêtre (langue, couleurs)");
             Load += delegate
             {
                 firstRunHold = !settings.FirstSearchDone;   // 1.83 : page ouverte seulement après la création de la liste
@@ -182,6 +196,8 @@ namespace SDRLink
             };
             Shown += delegate
             {
+                StartLog.Mark("fenêtre affichée");
+                LogStartConfig();   // 1.86 : configuration au journal
                 ApplyView(); ApplyPageOnly(); InitProportions(); if (settings.KeepAwake) ApplyKeepAwake(true); UpdateMicRoute(); FirstRunSearch(); if (settings.CheckUpdates) CheckForUpdate(); UpdateFreeDv();
                 if (Program.JustUpdated)
                 {
@@ -292,8 +308,8 @@ namespace SDRLink
             FlowLayoutPanel row1 = rowConn = Row();
             // « HamRadioLink » (1.68) : même protocole que Ham Radio Deluxe (serveur de commande, port 7809) ; nommé à part
             // pour que chacun sache quoi choisir. Dans la liste, il est 5e : IfaceSel ramène les places au numéro d'interface.
-            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview" },
-                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview" });
+            cbInterface = Combo(170, new[] { "Port COM (CAT direct)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview Client" },
+                                     new[] { "COM port (direct CAT)", "OmniRig", "TCI", "Ham Radio Deluxe", "HamRadioLink", "Hamlib (rigctld)", "wfview Client" });
             cbInterface.SelectedIndexChanged += delegate { UpdateInterfacePanels(); };
             row1.Controls.Add(Lbl("Interface :", "Interface:"));
             row1.Controls.Add(cbInterface);
@@ -1411,10 +1427,14 @@ namespace SDRLink
 
         // ---------------------------------------------------------------- Fabrication des contrôles (textes bilingues)
 
+        // 1.86 : pendant BuildUi, la traduction est seulement enregistrée ; LoadSettingsIntoUi (ApplyLanguage) les passe
+        // toutes une fois, mise en page suspendue (avant : chaque texte posé deux fois au démarrage).
+        bool buildingUi;
+
         void Tr(Action apply)
         {
             translators.Add(apply);
-            apply();
+            if (!buildingUi) apply();
         }
 
         static FlowLayoutPanel Row()
@@ -1717,6 +1737,30 @@ namespace SDRLink
         {
             int n;
             return int.TryParse(p.Replace("COM", ""), out n) ? n : 9999;
+        }
+
+        static List<Control> SuspendAllLayouts(Control root)
+        {
+            List<Control> l = new List<Control>();
+            Stack<Control> st = new Stack<Control>();
+            st.Push(root);
+            while (st.Count > 0)
+            {
+                Control c = st.Pop();
+                if (c.Controls.Count == 0) continue;   // seuls les conteneurs placent des contrôles
+                c.SuspendLayout();
+                l.Add(c);
+                foreach (Control k in c.Controls) st.Push(k);
+            }
+            return l;
+        }
+
+        // Ordre inverse : les panneaux intérieurs d'abord, la fenêtre en dernier (une seule mise en page complète).
+        static void ResumeAllLayouts(List<Control> l)
+        {
+            for (int i = l.Count - 1; i >= 1; i--) l[i].ResumeLayout(false);
+            if (l.Count > 0) l[0].ResumeLayout(true);
+            foreach (Control c in l) c.PerformLayout();
         }
 
         void LoadSettingsIntoUi()
@@ -2811,6 +2855,7 @@ namespace SDRLink
             if (first)
             {
                 Log.Write("WebSDR détecté : " + kind + " " + f + " Hz " + m);
+                StartLog.Mark("WebSDR prêt");
                 ApplyVolume();
                 if (tapShown) SetPageTap(true);
                 SetPageNotch();
@@ -3069,8 +3114,10 @@ namespace SDRLink
             {
                 string dataDir = Settings.WebViewDataDir;
                 CoreWebView2EnvironmentOptions opts = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required");
+                StartLog.Mark("création du moteur web");
                 CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, dataDir, opts);
                 await web.EnsureCoreWebView2Async(env);
+                StartLog.Mark("moteur web prêt, WebView2 " + env.BrowserVersionString);
                 CoreWebView2 core = web.CoreWebView2;
                 StartMixerAnchor();                                // 1.80 : curseur SDRLink toujours présent dans le mélangeur de volume
                 StartMixerGrouping((int)core.BrowserProcessId);   // 1.80 : un seul curseur SDRLink dans le mélangeur de volume
@@ -3107,6 +3154,8 @@ namespace SDRLink
                 if (pend != null && OpenShareText(pend)) { }
                 else if (shareTune != null) OpenShare(shareTune);
                 else if (!firstRunHold) Navigate(settings.LastUrl);
+                StartLog.Mark("ouverture de la page du WebSDR demandée");
+                core.NavigationCompleted += delegate { StartLog.Mark("première page chargée"); };
                 StartReinitWatch();
             }
             catch (Exception ex)

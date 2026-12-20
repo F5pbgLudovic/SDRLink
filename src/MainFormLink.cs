@@ -29,6 +29,7 @@ namespace SDRLink
                 linkTimer.Tick += delegate { CheckLink(); };
             }
             omniHelpShown = false;
+            wfviewHelpShown = false;
             lastRigMsg = null;
             linkTimer.Stop();
             linkTimer.Interval = LinkFirstCheckMs;
@@ -58,6 +59,7 @@ namespace SDRLink
                 Log.Write("Démarrage : le poste ne répond pas" + (why != null ? " (" + why + ")" : "") + ", SDRLink passe en déconnecté pour cette session");
                 Disconnect();
                 if (settings.Interface == 1) { ShowOmniRigHelp(true); return; }
+                if (settings.Interface == 5) { ShowWfviewHelp(true); return; }   // 1.86 : aide wfview Client avec la raison
                 Notice(Lang.T("Le poste ne répond pas : SDRLink passe en « déconnecté » pour cette session (le WebSDR reste utilisable seul).", "The rig is not answering: SDRLink switches to “disconnected” for this session (the WebSDR can still be used on its own).") +
                     (why != null ? "\r\n\r\n" + Lang.T("Dernier message : ", "Last message: ") + why : "") + "\r\n\r\n" +
                     Lang.T("Vérifiez que le poste est allumé et le réglage de la liaison, puis cliquez sur « Connecter ». Au prochain démarrage, la case « Connexion auto au démarrage » relancera la connexion.",
@@ -83,6 +85,7 @@ namespace SDRLink
                     (lastRigMsg != null ? " (" + lastRigMsg + ")" : ""));
             }
             if (settings.Interface == 1 && !omniHelpShown) ShowOmniRigHelp(false);
+            if (settings.Interface == 5 && !wfviewHelpShown) ShowWfviewHelp(false);
         }
 
         static bool RunningAsAdmin()

@@ -42,7 +42,7 @@ namespace SDRLink
         {
             get
             {
-                try { using (Graphics g = CreateGraphics()) return CheckBoxRenderer.GetGlyphSize(g, CheckBoxState.UncheckedNormal); }
+                try { using (Graphics g = IsHandleCreated ? CreateGraphics() : Graphics.FromHwnd(IntPtr.Zero)) return CheckBoxRenderer.GetGlyphSize(g, CheckBoxState.UncheckedNormal); }
                 catch { return new Size(13, 13); }
             }
         }

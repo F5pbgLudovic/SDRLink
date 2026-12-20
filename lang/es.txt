@@ -592,7 +592,7 @@ TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
-wfview	wfview
+wfview Client	Cliente wfview
 MOX/TX/PTT buttons	Botones MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Botones MOX/VOX/TX/PTT
 Both ways	Bidireccional
@@ -1008,6 +1008,21 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	El par está declarado, pero Windows se niega a cargar el controlador com0com (código de error {0}). Haga clic en «Permitir com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	¿Quitar el par de puertos {0} ↔ {1}?\n\nUn programa que use {1} ya no podrá abrirlo. Windows pide permiso de administrador.
 Rig sharing on {0}: at the next rig connection	Uso compartido del equipo en {0}: en la próxima conexión con el equipo
+wfview is not running on this PC (no wfview.exe program running).	wfview no está en marcha en este PC (ningún programa wfview.exe en ejecución).
+SDRLink: no link with wfview Client	SDRLink: sin enlace con wfview Client
+Reason found:	Causa encontrada:
+Things to check in wfview Client:	Qué comprobar en wfview Client:
+1. wfview is running on this PC and linked to the rig (or to the wfview server at the rig) before you click “Connect”: it must show the rig frequency.	1. wfview está en marcha en este PC y enlazado con el equipo (o con el servidor wfview del equipo) antes de hacer clic en «Conectar»: debe mostrar la frecuencia del equipo.
+2. In wfview: Settings > External Control, tick “Enable RigCtld”; the port (4533 by default) must be the same as SDRLink's Port; leave the virtual serial port on “None”.	2. En wfview: Settings > External Control, marque «Enable RigCtld»; el puerto (4533 por defecto) debe ser el mismo que el Puerto de SDRLink; deje el puerto serie virtual en «None».
+3. In SDRLink: Host 127.0.0.1 if wfview runs on this PC; otherwise the address of the wfview computer, whose firewall must let this port through.	3. En SDRLink: Host 127.0.0.1 si wfview funciona en este PC; si no, la dirección del PC de wfview, cuyo cortafuegos debe dejar pasar este puerto.
+4. wfview as a client: the wfview server and the rig must be switched on, and the network link up. If the server is off, wfview Client cannot give the rig frequency.	4. wfview como cliente: el servidor wfview y el equipo deben estar encendidos y el enlace de red establecido. Si el servidor está apagado, wfview Client no puede dar la frecuencia del equipo.
+No answer from {0}:{1} within 2.5 s: wrong address, computer switched off, or port blocked by a firewall.	Ninguna respuesta de {0}:{1} en 2,5 s: dirección errónea, ordenador apagado o puerto bloqueado por un cortafuegos.
+Port {1} of {0} refuses the connection: the wfview RigCtld server is not enabled, or it uses another port.	El puerto {1} de {0} rechaza la conexión: el servidor RigCtld de wfview no está activado o usa otro puerto.
+Unknown address: {0}.	Dirección desconocida: {0}.
+Port {1} of {0} not reachable ({2}).	Puerto {1} de {0} inaccesible ({2}).
+wfview now answers with the frequency {0} kHz: the link works.	wfview responde ahora con la frecuencia {0} kHz: el enlace funciona.
+Port {1} of {0} is open, but wfview gives no frequency ({2}): it is not linked to the rig (rig or wfview server switched off, network link down).	El puerto {1} de {0} está abierto, pero wfview no da ninguna frecuencia ({2}): no está enlazado con el equipo (equipo o servidor wfview apagado, enlace de red cortado).
+SDRLink cannot talk to the rig through wfview ({0}:{1}).	SDRLink no consigue comunicarse con el equipo a través de wfview ({0}:{1}).
 Mode:	Modo:
 Preamp:	Preamplificador:
 (preamp unchanged)	(preamplificador sin cambios)

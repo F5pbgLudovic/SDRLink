@@ -592,7 +592,7 @@ TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
-wfview	wfview
+wfview Client	wfview-klient
 MOX/TX/PTT buttons	MOX/TX/PTT-knappar
 MOX/VOX/TX/PTT buttons	MOX/VOX/TX/PTT-knappar
 Both ways	Båda hållen
@@ -1008,6 +1008,21 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Paret är skapat, men Windows vägrar läsa in com0com-drivrutinen (felkod {0}). Klicka på ”Tillåt com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Ta bort portparet {0} ↔ {1}?\n\nEtt program som använder {1} kan inte längre öppna den. Windows ber om administratörsbehörighet.
 Rig sharing on {0}: at the next rig connection	Radiodelning på {0}: vid nästa radioanslutning
+wfview is not running on this PC (no wfview.exe program running).	wfview körs inte på den här datorn (inget wfview.exe-program körs).
+SDRLink: no link with wfview Client	SDRLink: ingen förbindelse med wfview Client
+Reason found:	Funnen orsak:
+Things to check in wfview Client:	Kontrollera i wfview Client:
+1. wfview is running on this PC and linked to the rig (or to the wfview server at the rig) before you click “Connect”: it must show the rig frequency.	1. wfview körs på den här datorn och är anslutet till radion (eller till wfview-servern vid radion) innan du klickar på ”Anslut”: det måste visa radions frekvens.
+2. In wfview: Settings > External Control, tick “Enable RigCtld”; the port (4533 by default) must be the same as SDRLink's Port; leave the virtual serial port on “None”.	2. I wfview: Settings > External Control, kryssa i ”Enable RigCtld”; porten (4533 som standard) måste vara samma som SDRLinks Port; låt den virtuella serieporten stå på ”None”.
+3. In SDRLink: Host 127.0.0.1 if wfview runs on this PC; otherwise the address of the wfview computer, whose firewall must let this port through.	3. I SDRLink: Värd 127.0.0.1 om wfview körs på den här datorn; annars adressen till wfview-datorn, vars brandvägg måste släppa igenom den här porten.
+4. wfview as a client: the wfview server and the rig must be switched on, and the network link up. If the server is off, wfview Client cannot give the rig frequency.	4. wfview som klient: wfview-servern och radion måste vara påslagna och nätverksförbindelsen upprättad. Om servern är avstängd kan wfview Client inte ge radions frekvens.
+No answer from {0}:{1} within 2.5 s: wrong address, computer switched off, or port blocked by a firewall.	Inget svar från {0}:{1} inom 2,5 s: fel adress, datorn avstängd eller porten blockerad av en brandvägg.
+Port {1} of {0} refuses the connection: the wfview RigCtld server is not enabled, or it uses another port.	Port {1} på {0} vägrar anslutningen: wfviews RigCtld-server är inte aktiverad, eller så använder den en annan port.
+Unknown address: {0}.	Okänd adress: {0}.
+Port {1} of {0} not reachable ({2}).	Port {1} på {0} kan inte nås ({2}).
+wfview now answers with the frequency {0} kHz: the link works.	wfview svarar nu med frekvensen {0} kHz: förbindelsen fungerar.
+Port {1} of {0} is open, but wfview gives no frequency ({2}): it is not linked to the rig (rig or wfview server switched off, network link down).	Port {1} på {0} är öppen, men wfview ger ingen frekvens ({2}): det är inte anslutet till radion (radion eller wfview-servern avstängd, nätverksförbindelsen bruten).
+SDRLink cannot talk to the rig through wfview ({0}:{1}).	SDRLink kan inte kommunicera med radion via wfview ({0}:{1}).
 Mode:	Trafiksätt:
 Preamp:	Förförstärkare:
 (preamp unchanged)	(förförstärkare oförändrad)

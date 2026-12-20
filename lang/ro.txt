@@ -592,7 +592,7 @@ TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
-wfview	wfview
+wfview Client	Client wfview
 MOX/TX/PTT buttons	Butoane MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Butoane MOX/VOX/TX/PTT
 Both ways	Bidirecțional
@@ -1008,6 +1008,21 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Perechea este declarată, dar Windows refuză să încarce driverul com0com (cod de eroare {0}). Faceți clic pe „Permite com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eliminați perechea de porturi {0} ↔ {1}?\n\nUn program care folosește {1} nu îl va mai putea deschide. Windows cere permisiunea administratorului.
 Rig sharing on {0}: at the next rig connection	Partajarea stației pe {0}: la următoarea conectare a stației
+wfview is not running on this PC (no wfview.exe program running).	wfview nu rulează pe acest PC (niciun program wfview.exe în execuție).
+SDRLink: no link with wfview Client	SDRLink: nicio legătură cu wfview Client
+Reason found:	Cauza găsită:
+Things to check in wfview Client:	De verificat în wfview Client:
+1. wfview is running on this PC and linked to the rig (or to the wfview server at the rig) before you click “Connect”: it must show the rig frequency.	1. wfview rulează pe acest PC și este legat de stație (sau de serverul wfview de lângă stație) înainte să faceți clic pe „Conectare”: trebuie să afișeze frecvența stației.
+2. In wfview: Settings > External Control, tick “Enable RigCtld”; the port (4533 by default) must be the same as SDRLink's Port; leave the virtual serial port on “None”.	2. În wfview: Settings > External Control, bifați „Enable RigCtld”; portul (implicit 4533) trebuie să fie același cu Portul din SDRLink; lăsați portul serial virtual pe „None”.
+3. In SDRLink: Host 127.0.0.1 if wfview runs on this PC; otherwise the address of the wfview computer, whose firewall must let this port through.	3. În SDRLink: Gazdă 127.0.0.1 dacă wfview rulează pe acest PC; altfel adresa PC-ului cu wfview, al cărui firewall trebuie să lase să treacă acest port.
+4. wfview as a client: the wfview server and the rig must be switched on, and the network link up. If the server is off, wfview Client cannot give the rig frequency.	4. wfview ca client: serverul wfview și stația trebuie să fie pornite, iar legătura de rețea stabilită. Dacă serverul este oprit, wfview Client nu poate da frecvența stației.
+No answer from {0}:{1} within 2.5 s: wrong address, computer switched off, or port blocked by a firewall.	Niciun răspuns de la {0}:{1} în 2,5 s: adresă greșită, calculator oprit sau port blocat de un firewall.
+Port {1} of {0} refuses the connection: the wfview RigCtld server is not enabled, or it uses another port.	Portul {1} de la {0} refuză conexiunea: serverul RigCtld din wfview nu este activat sau folosește alt port.
+Unknown address: {0}.	Adresă necunoscută: {0}.
+Port {1} of {0} not reachable ({2}).	Portul {1} de la {0} este inaccesibil ({2}).
+wfview now answers with the frequency {0} kHz: the link works.	wfview răspunde acum cu frecvența {0} kHz: legătura funcționează.
+Port {1} of {0} is open, but wfview gives no frequency ({2}): it is not linked to the rig (rig or wfview server switched off, network link down).	Portul {1} de la {0} este deschis, dar wfview nu dă nicio frecvență ({2}): nu este legat de stație (stația sau serverul wfview oprite, legătura de rețea întreruptă).
+SDRLink cannot talk to the rig through wfview ({0}:{1}).	SDRLink nu poate comunica cu stația prin wfview ({0}:{1}).
 Mode:	Mod:
 Preamp:	Preamplificator:
 (preamp unchanged)	(preamplificator nemodificat)

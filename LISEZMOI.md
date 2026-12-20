@@ -79,7 +79,7 @@ Sans l'étape 3, la zone du WebSDR reste vide (WebView2 utilise DirectCompositio
 
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
 
-1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Serveur TCI…** (depuis la 1.71), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
+1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Serveur TCI…** (depuis la 1.71), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
 2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR** ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38 ; envoyée aussi au poste, à ExpertSDR et à ColibrinanoLink depuis la 1.72, clic droit pour choisir), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
@@ -154,7 +154,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Ham Radio Deluxe | Hôte / port (7809 par défaut) | Activer le serveur IP dans HRD Rig Control |
 | HamRadioLink (depuis la 1.68) | Hôte / port (7809 par défaut) | Bouton **Serveur** de HamRadioLink ; même liaison que Ham Radio Deluxe, nommée à part pour savoir quoi choisir |
 | Hamlib (rigctld) | Hôte / port (4532 par défaut), « Lancer rigctld », n° de modèle Hamlib | Voir ci-dessous |
-| wfview | Hôte / port (4533 par défaut) | Activer rigctld dans wfview ; voir ci-dessous (depuis la 1.61) |
+| wfview Client | Hôte / port (4533 par défaut) | Activer rigctld dans wfview ; voir ci-dessous (depuis la 1.61) |
 
 ### Bouton Connecter et contrôle de la liaison (depuis la 1.34)
 
@@ -194,7 +194,7 @@ Le bouton **Serveur TCI…** (1re ligne, après « Port COM virtuel… ») trans
 - **Désactivé par défaut.** Dans la fenêtre : case **Activer le serveur TCI**, **port** (41001 au départ), case **Accepter les autres ordinateurs du réseau local** (décochée : seul ce PC peut se connecter, aucune question du pare-feu).
 - Dans l'autre logiciel : TCI, adresse **127.0.0.1** (ou l'adresse de ce PC sur le réseau local) et le même port.
 - **Port pas encore libre au démarrage** (depuis la 1.78) : SDRLink réessaie toutes les 2 s pendant 30 s avant d'afficher « le port est déjà pris ». Jusqu'à la 1.77, après une **mise à jour automatique**, la nouvelle version gardait par erreur le port de l'ancienne et le serveur TCI ne démarrait qu'après avoir relancé SDRLink ; corrigé, et la 1.78 ferme d'elle-même ce port hérité.
-- **Fonctionne avec toutes les interfaces** (CAT direct, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), en même temps que le port COM virtuel.
+- **Fonctionne avec toutes les interfaces** (CAT direct, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), en même temps que le port COM virtuel.
 - **Ce que les logiciels connectés peuvent faire** (une case pour chaque) :
   - **changer la fréquence et le mode** (coché au départ) : le WebSDR suit comme si le VFO du poste avait été tourné ;
   - **passer en émission (PTT, Tune)** (coché au départ) : même chose que le bouton PTT de SDRLink (coupure du son du WebSDR, délai maximal d'émission) ; un logiciel qui se déconnecte pendant l'émission remet le poste en réception ;
@@ -468,7 +468,8 @@ Tous les volumes gardés par SDRLink font partie de l'export et de l'import des 
 
 wfview est le logiciel libre de télécommande des postes Icom (et de quelques Kenwood et Yaesu), branchés en USB ou à distance par le réseau. SDRLink pilote le poste à travers wfview, qui doit être lancé et relié au poste.
 - **Dans wfview** : Settings > External Control, cocher **Enable RigCtld** (port **4533** par défaut) ; laisser le port série virtuel sur « None ».
-- **Dans SDRLink** : Interface **wfview**, **Hôte** 127.0.0.1 (ou l'adresse du PC où tourne wfview), **Port** 4533 (le même que dans wfview), puis **Connecter**. Sans réponse, la barre d'état rappelle le réglage à faire dans wfview.
+- **Dans SDRLink** : Interface **wfview Client** (nom depuis la 1.86), **Hôte** 127.0.0.1 si wfview tourne sur le même PC que SDRLink, même s'il est lui-même client d'un serveur wfview distant (sinon l'adresse du PC où tourne wfview), **Port** 4533 (le même que dans wfview), puis **Connecter**.
+- **Sans liaison** (depuis la 1.86) : 15 s après « Connecter » (ou au démarrage avec la connexion auto), une fenêtre d'aide s'ouvre. En tête, la **raison trouvée** par SDRLink : wfview pas lancé sur ce PC, port qui refuse la connexion (RigCtld pas activé ou autre port), aucune réponse (adresse, PC éteint, pare-feu), ou port ouvert mais **pas de fréquence** (wfview pas relié au poste : serveur wfview ou poste éteint, réseau coupé). Puis les points à vérifier dans wfview Client. Le diagnostic est aussi noté dans le journal.
 - Fonctions : fréquence, mode, PTT, état émission, VFO B, préampli et puissance (si wfview les gère pour ce poste), comme avec Hamlib.
 - **Mute TX et Volume TX** règlent le volume de **wfview dans le mélangeur de volume de Windows** (comme pour ColibrinanoLink), et non le gain AF du poste, qui ne change pas le son que wfview reçoit. Ils sont disponibles dès que wfview joue du son ; le volume est rendu à la déconnexion.
 - **Son** : wfview joue le son du poste sur la sortie choisie dans ses réglages audio (par exemple les haut-parleurs du PC) et prend le son d'émission sur l'entrée choisie. Pour utiliser le son du poste dans SDRLink (REC, FreeDV auto, modes numériques, « Écouter aussi le poste sur le PC »), régler la sortie de wfview sur un **câble audio virtuel** et choisir ce câble comme **carte son du poste**. Pour TUNE ou « Micro du PC vers le poste », régler l'entrée de wfview sur un autre câble virtuel et le choisir comme **carte son d'émission du poste**.
@@ -1202,7 +1203,7 @@ Les réglages ne bougent pas (ils sont dans `%APPDATA%\SDRLink`). Si quelque cho
 
 **OmniRig ne fonctionne pas** (pas de fréquence, erreur à la connexion) : utiliser **OmniRig version 1** (pas la 2), lancé **en mode administrateur** (clic droit sur OmniRig > Exécuter en tant qu'administrateur), et **SDRLink aussi en mode administrateur**. Depuis la 1.34, SDRLink ouvre lui-même une fenêtre d'aide avec ces conseils quand OmniRig ne répond pas.
 
-Réglages : `%APPDATA%\SDRLink\settings.ini`. Journal : `%APPDATA%\SDRLink\sdrlink.log`. Le journal est remis à zéro à chaque lancement et contient l'état de la connexion et, pour HRD, la liste des modes reçue.
+Réglages : `%APPDATA%\SDRLink\settings.ini`. Journal : `%APPDATA%\SDRLink\sdrlink.log`. Le journal est remis à zéro à chaque lancement et contient l'état de la connexion et, pour HRD, la liste des modes reçue. **Depuis la 1.86**, il commence par l'ordinateur (Windows, .NET, WebView2, processeur, mémoire libre, écrans), la **configuration** (interface et liaison, synchro, coupure en émission, sorties son, traitements…) et la **durée de chaque étape du démarrage**. Rien de personnel n'y est écrit (ni indicatif, ni position, ni clé). En cas de problème, envoyez ce fichier.
 
 **Antivirus qui signale SDRLink** (par exemple Norton « IDP.Generic », protection comportementale) : c'est une **fausse alerte**. SDRLink n'est pas signé numériquement et peu répandu, et il fait des choses qu'un antivirus surveille : il place ses décodeurs (FreeDV, modes numériques, chargeur WebView2) dans `%LOCALAPPDATA%\SDRLink\runtime` puis les charge, il se met à jour lui-même et peut télécharger WebView2 / .NET. Que faire : restaurer le fichier, ajouter une exclusion pour le dossier de SDRLink et pour `%LOCALAPPDATA%\SDRLink` (Norton : Paramètres > Antivirus > Analyses et risques > Éléments à exclure), et si possible signaler la fausse alerte à l'éditeur (Norton : https://submit.norton.com). Ne télécharger SDRLink que depuis la page GitHub officielle ; le code source complet y est disponible.
 
@@ -1214,6 +1215,10 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.86**
+  - **Démarrage plus rapide** : la fenêtre était créée trop tôt, et chaque texte et chaque couleur relançaient la mise en page. Mesuré : fenêtre affichée en 5,5 s au lieu de 9,9 s, réglages de la fenêtre en 1 s au lieu de 5 s. Aspect inchangé (comparé au pixel près).
+  - **Journal** : au démarrage, l'ordinateur, la configuration et la durée de chaque étape (rien de personnel).
+  - **wfview Client** : nouveau nom de l'interface wfview ; sans liaison, **fenêtre d'aide** avec la **raison trouvée** (wfview pas lancé, port refusé, aucune réponse, pas de fréquence) puis les points à vérifier. Jamais essayé avec un vrai wfview relié à un poste.
 - **1.85**
   - **Coupure du WebSDR en émission renforcée** : avec la case « Couper le son du WebSDR en émission » cochée, le son est aussi mis à zéro dans la page (comme **Mute WebSDR**), en plus du haut-parleur de la page. Retour d'un utilisateur (FT-991A par OmniRig) : le journal indiquait « Son du WebSDR coupé », mais le son continuait et faisait un Larsen. Rien ne change si la case est décochée.
   - **Infobulles** sur **QSY** et **Save**.

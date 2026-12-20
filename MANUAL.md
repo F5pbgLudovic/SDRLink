@@ -80,7 +80,7 @@ Without step 3, the WebSDR area stays empty (WebView2 uses DirectComposition, wh
 
 Overview; each feature is detailed further down in its own section.
 
-1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Virtual COM port…** (rig sharing, since 1.49; on the 1st row since 1.70), **TCI server…** (since 1.71), **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
+1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Virtual COM port…** (rig sharing, since 1.49; on the 1st row since 1.70), **TCI server…** (since 1.71), **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
 2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**; or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38; also sent to the rig, ExpertSDR and ColibrinanoLink since 1.72, right-click to choose), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
@@ -155,7 +155,7 @@ Overview; each feature is detailed further down in its own section.
 | Ham Radio Deluxe | Host / port (7809 by default) | Enable the IP server in HRD Rig Control |
 | HamRadioLink (since 1.68) | Host / port (7809 by default) | **Serveur** button in HamRadioLink; same link as Ham Radio Deluxe, named separately so you know what to choose |
 | Hamlib (rigctld) | Host / port (4532 by default), "Start rigctld", Hamlib model no. | See below |
-| wfview | Host / port (4533 by default) | Enable rigctld in wfview; see below (since 1.61) |
+| wfview Client | Host / port (4533 by default) | Enable rigctld in wfview; see below (since 1.61) |
 
 ### Connect button and link check (since 1.34)
 
@@ -195,7 +195,7 @@ The **TCI server…** button (1st row, after "Virtual COM port…") turns SDRLin
 - **Off by default.** In the window: **Turn on the TCI server** box, **port** (41001 at first), **Accept other computers on the local network** box (unticked: only this PC can connect, no firewall question).
 - In the other program: TCI, address **127.0.0.1** (or this PC's address on the local network) and the same port.
 - **Port not free yet at startup** (since 1.78): SDRLink tries again every 2 s for 30 s before showing "the port is already in use". Up to 1.77, after an **automatic update**, the new version wrongly kept the old one's port and the TCI server only started after restarting SDRLink; fixed, and 1.78 closes that inherited port by itself.
-- **Works with every interface** (direct CAT, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview), at the same time as the virtual COM port.
+- **Works with every interface** (direct CAT, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), at the same time as the virtual COM port.
 - **What connected programs may do** (one box each):
   - **change the frequency and mode** (ticked at first): the WebSDR follows as if the rig's VFO had been turned;
   - **transmit (PTT, Tune)** (ticked at first): same as SDRLink's PTT button (WebSDR audio muted, transmit time limit); a program that disconnects while transmitting puts the rig back on receive;
@@ -469,7 +469,8 @@ All the volumes kept by SDRLink are part of settings export and import.
 
 wfview is the free remote control software for Icom rigs (and a few Kenwood and Yaesu rigs), connected by USB or remotely over the network. SDRLink drives the rig through wfview, which must be running and connected to the rig.
 - **In wfview**: Settings > External Control, tick **Enable RigCtld** (port **4533** by default); leave the virtual serial port on "None".
-- **In SDRLink**: Interface **wfview**, **Host** 127.0.0.1 (or the address of the PC running wfview), **Port** 4533 (the same as in wfview), then **Connect**. Without an answer, the status bar recalls the setting to make in wfview.
+- **In SDRLink**: Interface **wfview Client** (name since 1.86), **Host** 127.0.0.1 if wfview runs on the same PC as SDRLink, even when it is itself a client of a remote wfview server (otherwise the address of the PC running wfview), **Port** 4533 (the same as in wfview), then **Connect**.
+- **Without a link** (since 1.86): 15 s after "Connect" (or at start with auto-connect), a help window opens. At the top, the **reason found** by SDRLink: wfview not running on this PC, port refusing the connection (RigCtld not enabled or another port), no answer (address, PC switched off, firewall), or port open but **no frequency** (wfview not linked to the rig: wfview server or rig switched off, network down). Then the things to check in wfview Client. The diagnosis is also written to the log.
 - Functions: frequency, mode, PTT, transmit state, VFO B, preamp and power (if wfview handles them for this rig), as with Hamlib.
 - **Mute TRX and TRX volume** set the volume of **wfview in the Windows volume mixer** (as for ColibrinanoLink), not the rig's AF gain, which does not change the audio wfview receives. They are available as soon as wfview plays audio; the volume is restored on disconnection.
 - **Audio**: wfview plays the rig audio on the output chosen in its audio settings (for example the PC speakers) and takes the transmit audio from the chosen input. To use the rig audio in SDRLink (REC, FreeDV auto, digital modes, "Also listen to the rig on the PC"), set wfview's output to a **virtual audio cable** and choose that cable as the **rig sound card**. For TUNE or "PC microphone to the rig", set wfview's input to another virtual cable and choose it as the **rig transmit sound card**.
@@ -1203,7 +1204,7 @@ The settings do not move (they are in `%APPDATA%\SDRLink`). If something fails (
 
 **OmniRig does not work** (no frequency, error on connection): use **OmniRig version 1** (not version 2), run **as administrator** (right-click OmniRig > Run as administrator), and **SDRLink as administrator too**. Since 1.34, SDRLink opens a help window with this advice by itself when OmniRig does not answer.
 
-Settings: `%APPDATA%\SDRLink\settings.ini`. Log: `%APPDATA%\SDRLink\sdrlink.log`. The log is cleared at each launch and contains the connection status and, for HRD, the list of modes received.
+Settings: `%APPDATA%\SDRLink\settings.ini`. Log: `%APPDATA%\SDRLink\sdrlink.log`. The log is cleared at each launch and contains the connection status and, for HRD, the list of modes received. **Since 1.86** it starts with the computer (Windows, .NET, WebView2, processor, free memory, screens), the **configuration** (interface and link, sync, muting while transmitting, audio outputs, processing…) and the **duration of each start step**. Nothing personal is written (no callsign, position or key). If something goes wrong, send this file.
 
 **Antivirus flagging SDRLink** (for example Norton "IDP.Generic", behavioral protection): this is a **false alarm**. SDRLink is not digitally signed and not widespread, and it does things an antivirus watches: it places its decoders (FreeDV, digital modes, WebView2 loader) in `%LOCALAPPDATA%\SDRLink\runtime` and loads them, it updates itself and may download WebView2 / .NET. What to do: restore the file, add an exclusion for the SDRLink folder and for `%LOCALAPPDATA%\SDRLink` (Norton: Settings > Antivirus > Scans and Risks > Items to Exclude), and if possible report the false positive to the vendor (Norton: https://submit.norton.com). Only download SDRLink from the official GitHub page; the full source code is available there.
 
@@ -1215,6 +1216,10 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.86**
+  - **Faster start**: the window was created too early, and each text and colour started the layout again. Measured: window shown in 5.5 s instead of 9.9 s, window settings in 1 s instead of 5 s. Same look (compared pixel by pixel).
+  - **Log**: at start, the computer, the configuration and the duration of each start step (nothing personal).
+  - **wfview Client**: new name of the wfview interface; without a link, a **help window** with the **reason found** (wfview not running, port refused, no answer, no frequency) then the things to check. Never tried with a real wfview linked to a rig.
 - **1.85**
   - **Stronger WebSDR muting while transmitting**: with "Mute WebSDR while transmitting" ticked, the audio is also set to zero inside the page (like **Mute WebSDR**), on top of the page's speaker. User report (FT-991A through OmniRig): the log reported the WebSDR audio as muted, but the sound went on and caused feedback. Nothing changes when the box is unticked.
   - **Tooltips** on **QSY** and **Save**.

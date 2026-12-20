@@ -592,7 +592,7 @@ TCI	TCI
 Ham Radio Deluxe	Ham Radio Deluxe
 HamRadioLink	HamRadioLink
 Hamlib (rigctld)	Hamlib (rigctld)
-wfview	wfview
+wfview Client	Klient wfview
 MOX/TX/PTT buttons	Tlačidlá MOX/TX/PTT
 MOX/VOX/TX/PTT buttons	Tlačidlá MOX/VOX/TX/PTT
 Both ways	Obojsmerne
@@ -1008,6 +1008,21 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pár je vytvorený, ale Windows odmieta načítať ovládač com0com (kód chyby {0}). Kliknite na „Povoliť com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstrániť dvojicu portov {0} ↔ {1}?\n\nProgram používajúci {1} ho už nebude môcť otvoriť. Windows požiada o povolenie správcu.
 Rig sharing on {0}: at the next rig connection	Zdieľanie rádia na {0}: pri ďalšom pripojení rádia
+wfview is not running on this PC (no wfview.exe program running).	wfview na tomto PC nebeží (žiadny spustený program wfview.exe).
+SDRLink: no link with wfview Client	SDRLink: žiadne spojenie s wfview Client
+Reason found:	Zistená príčina:
+Things to check in wfview Client:	Čo skontrolovať vo wfview Client:
+1. wfview is running on this PC and linked to the rig (or to the wfview server at the rig) before you click “Connect”: it must show the rig frequency.	1. wfview beží na tomto PC a je spojený s transceiverom (alebo so serverom wfview pri transceiveri) skôr, než kliknete na „Pripojiť“: musí zobrazovať frekvenciu transceivera.
+2. In wfview: Settings > External Control, tick “Enable RigCtld”; the port (4533 by default) must be the same as SDRLink's Port; leave the virtual serial port on “None”.	2. Vo wfview: Settings > External Control, začiarknite „Enable RigCtld“; port (predvolene 4533) musí byť rovnaký ako Port v SDRLink; virtuálny sériový port nechajte na „None“.
+3. In SDRLink: Host 127.0.0.1 if wfview runs on this PC; otherwise the address of the wfview computer, whose firewall must let this port through.	3. V SDRLink: Hostiteľ 127.0.0.1, ak wfview beží na tomto PC; inak adresa PC s wfview, ktorého brána firewall musí tento port prepúšťať.
+4. wfview as a client: the wfview server and the rig must be switched on, and the network link up. If the server is off, wfview Client cannot give the rig frequency.	4. wfview ako klient: server wfview a transceiver musia byť zapnuté a sieťové spojenie nadviazané. Ak je server vypnutý, wfview Client nemôže poskytnúť frekvenciu transceivera.
+No answer from {0}:{1} within 2.5 s: wrong address, computer switched off, or port blocked by a firewall.	Žiadna odpoveď od {0}:{1} do 2,5 s: chybná adresa, vypnutý počítač alebo port blokovaný bránou firewall.
+Port {1} of {0} refuses the connection: the wfview RigCtld server is not enabled, or it uses another port.	Port {1} na {0} odmieta spojenie: server RigCtld vo wfview nie je zapnutý alebo používa iný port.
+Unknown address: {0}.	Neznáma adresa: {0}.
+Port {1} of {0} not reachable ({2}).	Port {1} na {0} je nedostupný ({2}).
+wfview now answers with the frequency {0} kHz: the link works.	wfview teraz odpovedá frekvenciou {0} kHz: spojenie funguje.
+Port {1} of {0} is open, but wfview gives no frequency ({2}): it is not linked to the rig (rig or wfview server switched off, network link down).	Port {1} na {0} je otvorený, ale wfview nedáva žiadnu frekvenciu ({2}): nie je spojený s transceiverom (transceiver alebo server wfview vypnutý, sieťové spojenie prerušené).
+SDRLink cannot talk to the rig through wfview ({0}:{1}).	SDRLink sa nedokáže dorozumieť s transceiverom cez wfview ({0}:{1}).
 Mode:	Druh prevádzky:
 Preamp:	Predzosilňovač:
 (preamp unchanged)	(predzosilňovač bez zmeny)

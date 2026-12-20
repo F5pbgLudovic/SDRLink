@@ -66,7 +66,7 @@ namespace SDRLink
         {
             if (pageHost == null || btnShare == null) return;
             float k;
-            using (Graphics g = CreateGraphics()) k = g.DpiX / 96f;
+            using (Graphics g = IsHandleCreated ? CreateGraphics() : Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;   // 1.86 : sans créer la fenêtre trop tôt (démarrage lent)
             int d = (int)Math.Round(38 * k), gap = (int)Math.Round(6 * k), m = (int)Math.Round(10 * k);
             int pos = settings.PageBtnPos, place = pos & 7;
             bool horiz = (pos & PageBtnHorizontal) != 0;

@@ -7,7 +7,7 @@ namespace SDRLink
     static class Program
     {
         // Version affichée dans le titre ; à garder identique à AssemblyInfo.cs.
-        public const string Version = "1.85";
+        public const string Version = "1.86";
 
         // Vrai quand cette version vient d'être installée par la mise à jour automatique.
         public static bool JustUpdated;
@@ -71,6 +71,7 @@ namespace SDRLink
         {
             if (!Prerequisites.CheckWebView2()) return;
             Log.Reset();
+            StartLog.Header();   // 1.86 : ordinateur et heure de lancement
             // Erreur imprévue dans la fenêtre : notée en entier dans le journal et signalée dans la barre d'état,
             // au lieu de la boîte « Unhandled exception » de .NET.
             MainForm form = null;
