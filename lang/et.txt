@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Häältuvastus: ükski tuvastaja pole
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Kas laadida Whisperi mudel „base“ (142 MB, ainult üks kord) saidilt huggingface.co?\n\nSee salvestatakse kausta:\n{0}
 Whisper model: {0} / 142 MB	Whisperi mudel: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisperi mudelit ei laaditud alla: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	SDRLinki käskude loend, et neile kiirklahv määrata või nende nupp peita (paremklõps: nupu värv)
+Keyboard shortcuts on	Kiirklahvid sees
+Keyboard shortcuts off	Kiirklahvid väljas
+Virtual COM port…	Virtuaalne COM-port…
+TCI server…	TCI-server…
+Colour palette	Värvipalett
+Shortcuts	Kiirklahvid
+Mode	Režiim
+Frequency: one step up	Sagedus: üks samm üles
+Frequency: one step down	Sagedus: üks samm alla
+Next step (larger)	Järgmine samm (suurem)
+Previous step (smaller)	Eelmine samm (väiksem)
+Go to the kHz box	Mine kHz-väljale
+Go to the WebSDR address bar	Mine WebSDR-i aadressiribale
+Digital modes	Digitaalsed režiimid
+WebSDR volume: louder	WebSDR-i helitugevus: valjemaks
+WebSDR volume: quieter	WebSDR-i helitugevus: vaiksemaks
+Page zoom: larger	Lehe suum: suuremaks
+Page zoom: smaller	Lehe suum: väiksemaks
+Share the frequency	Jaga sagedust
+Interface row	Rida Liides
+Language row	Rida Keel
+Sync row	Rida Sünkr.
+PTT and frequency row	Rida PTT ja sagedus
+WebSDR row	Rida WebSDR
+Audio row	Helirida
+WebSDR page	WebSDR-i leht
+Shift	Shift
+copy, paste, undo, typing in boxes	kopeeri, kleebi, võta tagasi, väljadele kirjutamine
+switch between windows	akende vahel liikumine
+help	abi
+window menu	aknamenüü
+screenshot	kuvatõmmis
+close the window	akna sulgemine
+Start menu	Start-menüü
+Task Manager	Tegumihaldur
+Windows security screen	Windowsi turvakuva
+properties, full screen	atribuudid, täisekraan
+screen rotation	ekraani pööramine
+A key is missing besides Ctrl, Alt or Shift.	Lisaks Ctrl-, Alt- või Shift-klahvile puudub üks klahv.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: kiirklahvid ja kuvatavad nupud
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Topeltklõpsake käsul (või „Määra kiirklahv“) ja vajutage soovitud klahve, näiteks Ctrl+Alt+P või F5. Märgitud ruut käsu ees: selle nupp on SDRLinkis peidetud; käsku saab endiselt kasutada kiirklahviga. Olulised käsud on alati nähtaval.
+Command (box ticked = button hidden)	Käsk (märgitud ruut = nupp peidetud)
+Shortcut	Kiirklahv
+Button	Nupp
+Set shortcut…	Määra kiirklahv…
+Clear shortcut	Kustuta kiirklahv
+Reset the display	Lähtesta kuva
+Shows all hidden buttons again; the shortcuts are kept	Näitab uuesti kõiki peidetud nuppe; kiirklahvid säilivad
+(menu: no shortcut)	(menüü: kiirklahvi pole)
+no button	nuppu pole
+always shown	alati nähtav
+hidden	peidetud
+shown	nähtav
+First choose a command in the list.	Valige esmalt loendist käsk.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	See nupp avab menüü oma kohal: selle saab peita, kuid sellele ei saa kiirklahvi määrata.
+Learning cancelled.	Klahvide salvestamine katkestatud.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Windowsi klahviga kiirklahvid on reserveeritud Windowsile: valige muu.
+(Esc: cancel)	(Esc: loobu)
+Shortcut not changed.	Kiirklahvi ei muudetud.
+Shortcuts are off: tick the box below so that they work.	Kiirklahvid on väljas: märkige allolev ruut, et need toimiksid.
+This command has no button to hide.	Sellel käsul pole peidetavat nuppu.
+Important command: its button is always shown.	Oluline käsk: selle nupp on alati nähtav.
+All buttons are shown again; the shortcuts are kept.	Kõik nupud on jälle nähtaval; kiirklahvid säilisid.
+Choose a command, then “Set shortcut”.	Valige käsk, seejärel „Määra kiirklahv“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: klahvi üksi või koos Shiftiga kasutatakse väljadele kirjutamiseks (kHz, aadress…). Lisage Ctrl või Alt või kasutage klahvi F2 kuni F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} on Windowsi kiirklahv ({1}): valige muu.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} kirjutab sellel klaviatuuril „{1}“ (nagu AltGr): valige muu.
+{0} is already taken by Windows or by another open program: choose another one.	{0} on juba Windowsi või mõne muu avatud programmi kasutuses: valige muu.
+Shortcut {0}: "{1}" cannot be used now	Kiirklahv {0}: „{1}“ ei saa praegu kasutada
+Now type the shortcut keys for "{0}" (Esc: cancel).	Vajutage nüüd kiirklahvi klahve käsule „{0}“ (Esc: loobu).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} on juba käsu „{1}“ kiirklahv. Kas anda see hoopis käsule „{2}“?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Nupp „{0}“ peidetud.
+Button "{0}" shown.	Nupp „{0}“ nähtav.
+"{0}" has no shortcut any more.	Käsul „{0}“ pole enam kiirklahvi.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Paremklõps: WebSDR-i mürasulg FM-is (lõikab saadete vahelise müra)
 0: open (squelch off)	0: avatud (mürasulg väljas)
 10: the most demanding	10: kõige rangem
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	tase {0}
 FM squelch: level {0}	FM-mürasulg: tase {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: teised programmid (logiraamat, JTDX, MSHV…) juhivad raadiojaama SDRLinki kaudu nagu ExpertSDR-i või Thetisega: sagedus, töörežiim, PTT, heli. Vaikimisi välja lülitatud (paremklõps: nupu värvid)
-TCI server…	TCI-server…
 TCI server: command received, but the rig is not connected	TCI-server: käsk vastu võetud, kuid raadiojaam pole ühendatud
 TCI server: power cannot be set on this rig / interface	TCI-server: võimsust ei saa selles raadiojaamas / liideses seada
 TCI server	TCI-server
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port SDRLinkile:
 Port for the other program:	Port teisele programmile:
 Create	Loo
 Choose two different ports.	Valige kaks erinevat porti.
-Virtual COM port…	Virtuaalne COM-port…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 keeldub com0com draiverist (vana tüüpi allkiri), mida on vaja virtuaalsete COM-portide jaoks.\n\nSDRLink saab seda tüüpi draiverid lubada, eemaldades AINULT Windowsi reegli, mis neid blokeerib. Secure Boot ja mälu terviklikkus jäävad sisse. Windows küsib administraatori luba, seejärel tuleb arvuti taaskäivitada.\n\nKas lubada kohe?
 The permission could not be given: 	Luba ei õnnestunud anda: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Luba antud. Kas taaskäivitada arvuti kohe?\n\nPärast taaskäivitust avage SDRLink uuesti: virtuaalsete COM-portide paarid töötavad.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Ükski mälu ei saada 
 Edit…	Muuda…
 Digital mode whose usual frequencies are shown	Digitaalne režiim, mille tavalisi sagedusi näidatakse
 Frequency (kHz)	Sagedus (kHz)
-Mode	Režiim
 Preamp	Eelvõimendi
 Power	Võimsus
-Digital modes	Digitaalsed režiimid
 Copy…	Kopeeri…
 Select a memory first.	Valige esmalt mälu.
 Edit memory	Muuda mälu

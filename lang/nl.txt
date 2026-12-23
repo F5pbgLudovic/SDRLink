@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Stemdetectie: geen herkenner beschikb
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Het Whisper-model "base" (142 MB, eenmalig) downloaden van huggingface.co?\n\nHet wordt opgeslagen in:\n{0}
 Whisper model: {0} / 142 MB	Whisper-model: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisper-model niet gedownload: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Lijst van de SDRLink-opdrachten, om ze een sneltoets te geven of hun knop te verbergen (rechtsklik: knopkleur)
+Keyboard shortcuts on	Sneltoetsen aan
+Keyboard shortcuts off	Sneltoetsen uit
+Virtual COM port…	Virtuele COM-poort…
+TCI server…	TCI-server…
+Colour palette	Kleurenpalet
+Shortcuts	Sneltoetsen
+Mode	Mode
+Frequency: one step up	Frequentie: één stap omhoog
+Frequency: one step down	Frequentie: één stap omlaag
+Next step (larger)	Volgende stap (groter)
+Previous step (smaller)	Vorige stap (kleiner)
+Go to the kHz box	Naar het kHz-vak gaan
+Go to the WebSDR address bar	Naar de adresbalk van de WebSDR gaan
+Digital modes	Digitale modes
+WebSDR volume: louder	WebSDR-volume: harder
+WebSDR volume: quieter	WebSDR-volume: zachter
+Page zoom: larger	Paginazoom: groter
+Page zoom: smaller	Paginazoom: kleiner
+Share the frequency	Frequentie delen
+Interface row	Rij Interface
+Language row	Rij Taal
+Sync row	Rij Sync
+PTT and frequency row	Rij PTT en frequentie
+WebSDR row	Rij WebSDR
+Audio row	Rij Geluid
+WebSDR page	WebSDR-pagina
+Shift	Shift
+copy, paste, undo, typing in boxes	kopiëren, plakken, ongedaan maken, typen in vakken
+switch between windows	wisselen tussen vensters
+help	help
+window menu	venstermenu
+screenshot	schermafbeelding
+close the window	het venster sluiten
+Start menu	menu Start
+Task Manager	Taakbeheer
+Windows security screen	Windows-beveiligingsscherm
+properties, full screen	eigenschappen, volledig scherm
+screen rotation	schermrotatie
+A key is missing besides Ctrl, Alt or Shift.	Er ontbreekt een toets naast Ctrl, Alt of Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: sneltoetsen en getoonde knoppen
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dubbelklik op een opdracht (of "Sneltoets instellen") en typ dan de gewenste toetsen, bijvoorbeeld Ctrl+Alt+P of F5. Vakje aangevinkt vóór een opdracht: de knop ervan is verborgen in SDRLink; de opdracht blijft bruikbaar met de sneltoets. Belangrijke opdrachten worden altijd getoond.
+Command (box ticked = button hidden)	Opdracht (vakje aangevinkt = knop verborgen)
+Shortcut	Sneltoets
+Button	Knop
+Set shortcut…	Sneltoets instellen…
+Clear shortcut	Sneltoets wissen
+Reset the display	Weergave herstellen
+Shows all hidden buttons again; the shortcuts are kept	Toont alle verborgen knoppen weer; de sneltoetsen blijven behouden
+(menu: no shortcut)	(menu: geen sneltoets)
+no button	geen knop
+always shown	altijd getoond
+hidden	verborgen
+shown	getoond
+First choose a command in the list.	Kies eerst een opdracht in de lijst.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Deze knop opent een menu op zijn plaats: hij kan verborgen worden, maar kan geen sneltoets krijgen.
+Learning cancelled.	Leren geannuleerd.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Sneltoetsen met de Windows-toets zijn voorbehouden aan Windows: kies een andere.
+(Esc: cancel)	(Esc: annuleren)
+Shortcut not changed.	Sneltoets niet gewijzigd.
+Shortcuts are off: tick the box below so that they work.	Sneltoetsen staan uit: vink het vakje hieronder aan zodat ze werken.
+This command has no button to hide.	Deze opdracht heeft geen knop om te verbergen.
+Important command: its button is always shown.	Belangrijke opdracht: de knop ervan wordt altijd getoond.
+All buttons are shown again; the shortcuts are kept.	Alle knoppen worden weer getoond; de sneltoetsen blijven behouden.
+Choose a command, then “Set shortcut”.	Kies een opdracht en daarna "Sneltoets instellen".
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: een toets alleen of met Shift dient om in vakken te typen (kHz, adres…). Voeg Ctrl of Alt toe, of gebruik een toets F2 tot F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} is een sneltoets van Windows ({1}): kies een andere.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} typt "{1}" op dit toetsenbord (zoals AltGr): kies een andere.
+{0} is already taken by Windows or by another open program: choose another one.	{0} is al in gebruik door Windows of door een ander geopend programma: kies een andere.
+Shortcut {0}: "{1}" cannot be used now	Sneltoets {0}: "{1}" kan nu niet worden gebruikt
+Now type the shortcut keys for "{0}" (Esc: cancel).	Typ nu de toetsen van de sneltoets voor "{0}" (Esc: annuleren).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} is al de sneltoets van "{1}". In plaats daarvan aan "{2}" geven?
+{0}: "{1}".	{0}: "{1}".
+Button "{0}" hidden.	Knop "{0}" verborgen.
+Button "{0}" shown.	Knop "{0}" getoond.
+"{0}" has no shortcut any more.	"{0}" heeft geen sneltoets meer.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Rechtsklik: squelch van de WebSDR in FM (onderdrukt de ruis tussen de uitzendingen)
 0: open (squelch off)	0: open (squelch uit)
 10: the most demanding	10: het strengst
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	niveau {0}
 FM squelch: level {0}	FM-squelch: niveau {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: andere programma's (logboek, JTDX, MSHV…) bedienen de transceiver via SDRLink zoals met ExpertSDR of Thetis: frequentie, mode, PTT, geluid. Standaard uit (rechtsklik: kleuren van de knop)
-TCI server…	TCI-server…
 TCI server: command received, but the rig is not connected	TCI-server: opdracht ontvangen, maar de transceiver is niet verbonden
 TCI server: power cannot be set on this rig / interface	TCI-server: vermogen niet instelbaar op deze transceiver / deze interface
 TCI server	TCI-server
@@ -975,7 +1050,6 @@ Port for SDRLink:	Poort voor SDRLink:
 Port for the other program:	Poort voor het andere programma:
 Create	Maken
 Choose two different ports.	Kies twee verschillende poorten.
-Virtual COM port…	Virtuele COM-poort…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 weigert het com0com-stuurprogramma (oude handtekening), nodig voor de virtuele COM-poorten.\n\nSDRLink kan dit soort stuurprogramma toestaan door ALLEEN de Windows-regel te verwijderen die ze blokkeert. Secure Boot en geheugenintegriteit blijven aan. Windows vraagt om beheerderstoestemming, daarna moet de computer opnieuw worden opgestart.\n\nNu toestaan?
 The permission could not be given: 	De toestemming kon niet worden gegeven: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Toestemming gegeven. De computer nu opnieuw opstarten?\n\nStart SDRLink na het opnieuw opstarten weer: de virtuele COM-poortparen werken dan.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Geen enkel geheugen st
 Edit…	Wijzigen…
 Digital mode whose usual frequencies are shown	Digitale mode waarvan de gebruikelijke frequenties worden getoond
 Frequency (kHz)	Frequentie (kHz)
-Mode	Mode
 Preamp	Voorversterker
 Power	Vermogen
-Digital modes	Digitale modes
 Copy…	Kopiëren…
 Select a memory first.	Kies eerst een geheugen.
 Edit memory	Geheugen wijzigen

@@ -536,6 +536,7 @@ namespace SDRLink
             btnCable.ContextMenuStrip = BuildCableMenu();
             btnCable.Click += delegate { btnCable.ContextMenuStrip.Show(btnCable, new Point(0, btnCable.Height)); };
             row2.Controls.Add(btnCable);
+            BuildShortcutsButton(row2);   // 1.87 : raccourcis clavier et boutons masqués
 
             // Ligne 3 : synchronisation
             FlowLayoutPanel row3 = rowSync = Row();
@@ -1124,6 +1125,8 @@ namespace SDRLink
             AddColorMenu(btnMuteRig, Slot("MuteRigCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteRigOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
             AddColorMenu(btnMuteEsdr, Slot("MuteEsdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteEsdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
             AddColorMenu(btnMuteHdsdr, Slot("MuteHdsdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteHdsdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
+
+            InitShortcuts();   // 1.87 : tous les boutons existent
 
             Controls.Add(table);
             Controls.Add(strip);

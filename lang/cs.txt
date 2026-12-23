@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Rozpoznání hlasu: žádný rozpozn�
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Stáhnout model Whisper „base“ (142 MB, jen jednou) z huggingface.co?\n\nUloží se do:\n{0}
 Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Model Whisper nestažen: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Seznam příkazů SDRLink, abyste jim přiřadili klávesovou zkratku nebo skryli jejich tlačítko (pravé tlačítko: barva tlačítka)
+Keyboard shortcuts on	Klávesové zkratky zapnuty
+Keyboard shortcuts off	Klávesové zkratky vypnuty
+Virtual COM port…	Virtuální port COM…
+TCI server…	Server TCI…
+Colour palette	Paleta barev
+Shortcuts	Zkratky
+Mode	Druh provozu
+Frequency: one step up	Frekvence: o krok výš
+Frequency: one step down	Frekvence: o krok níž
+Next step (larger)	Další krok (větší)
+Previous step (smaller)	Předchozí krok (menší)
+Go to the kHz box	Přejít do políčka kHz
+Go to the WebSDR address bar	Přejít do adresního řádku WebSDR
+Digital modes	Digitální druhy provozu
+WebSDR volume: louder	Hlasitost WebSDR: hlasitěji
+WebSDR volume: quieter	Hlasitost WebSDR: tišeji
+Page zoom: larger	Zvětšení stránky: větší
+Page zoom: smaller	Zvětšení stránky: menší
+Share the frequency	Sdílet frekvenci
+Interface row	Řádek Rozhraní
+Language row	Řádek Jazyk
+Sync row	Řádek Synchr.
+PTT and frequency row	Řádek PTT a frekvence
+WebSDR row	Řádek WebSDR
+Audio row	Řádek Zvuk
+WebSDR page	Stránka WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	kopírovat, vložit, zpět, psaní do políček
+switch between windows	přepínání mezi okny
+help	nápověda
+window menu	nabídka okna
+screenshot	snímek obrazovky
+close the window	zavřít okno
+Start menu	nabídka Start
+Task Manager	Správce úloh
+Windows security screen	Obrazovka zabezpečení Windows
+properties, full screen	vlastnosti, celá obrazovka
+screen rotation	otočení obrazovky
+A key is missing besides Ctrl, Alt or Shift.	Kromě Ctrl, Alt nebo Shift chybí další klávesa.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: klávesové zkratky a zobrazená tlačítka
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Poklepejte na příkaz (nebo „Nastavit zkratku“) a stiskněte požadované klávesy, například Ctrl+Alt+P nebo F5. Zaškrtnuté políčko před příkazem: jeho tlačítko je v SDRLink skryté; příkaz lze dál používat jeho zkratkou. Důležité příkazy jsou vždy zobrazeny.
+Command (box ticked = button hidden)	Příkaz (zaškrtnuto = tlačítko skryté)
+Shortcut	Zkratka
+Button	Tlačítko
+Set shortcut…	Nastavit zkratku…
+Clear shortcut	Smazat zkratku
+Reset the display	Obnovit zobrazení
+Shows all hidden buttons again; the shortcuts are kept	Znovu zobrazí všechna skrytá tlačítka; zkratky zůstanou zachovány
+(menu: no shortcut)	(nabídka: bez zkratky)
+no button	bez tlačítka
+always shown	vždy zobrazeno
+hidden	skryté
+shown	zobrazené
+First choose a command in the list.	Nejprve vyberte příkaz v seznamu.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Toto tlačítko otevírá nabídku na svém místě: lze je skrýt, ale nemůže dostat zkratku.
+Learning cancelled.	Snímání kláves zrušeno.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Zkratky s klávesou Windows jsou vyhrazeny pro Windows: zvolte jinou.
+(Esc: cancel)	(Esc: zrušit)
+Shortcut not changed.	Zkratka nezměněna.
+Shortcuts are off: tick the box below so that they work.	Zkratky jsou vypnuté: zaškrtněte políčko níže, aby fungovaly.
+This command has no button to hide.	Tento příkaz nemá tlačítko ke skrytí.
+Important command: its button is always shown.	Důležitý příkaz: jeho tlačítko je vždy zobrazeno.
+All buttons are shown again; the shortcuts are kept.	Všechna tlačítka jsou znovu zobrazena; zkratky zůstaly zachovány.
+Choose a command, then “Set shortcut”.	Vyberte příkaz a pak „Nastavit zkratku“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: klávesa samotná nebo se Shift slouží k psaní do políček (kHz, adresa…). Přidejte Ctrl nebo Alt, nebo použijte klávesu F2 až F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} je zkratka Windows ({1}): zvolte jinou.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} píše na této klávesnici „{1}“ (jako AltGr): zvolte jinou.
+{0} is already taken by Windows or by another open program: choose another one.	{0} už používá Windows nebo jiný otevřený program: zvolte jinou.
+Shortcut {0}: "{1}" cannot be used now	Zkratka {0}: „{1}“ teď nelze použít
+Now type the shortcut keys for "{0}" (Esc: cancel).	Nyní stiskněte klávesy zkratky pro „{0}“ (Esc: zrušit).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} je už zkratkou příkazu „{1}“. Přiřadit ji místo toho příkazu „{2}“?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Tlačítko „{0}“ skryto.
+Button "{0}" shown.	Tlačítko „{0}“ zobrazeno.
+"{0}" has no shortcut any more.	„{0}“ už nemá zkratku.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Pravé tlačítko: squelch WebSDR v FM (potlačí šum mezi relacemi)
 0: open (squelch off)	0: otevřený (squelch vypnutý)
 10: the most demanding	10: nejpřísnější
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	úroveň {0}
 FM squelch: level {0}	Squelch FM: úroveň {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Server TCI: jiné programy (deník, JTDX, MSHV…) ovládají transceiver přes SDRLink jako s ExpertSDR nebo Thetis: kmitočet, druh provozu, PTT, zvuk. Ve výchozím stavu vypnuto (pravé tlačítko: barvy tlačítka)
-TCI server…	Server TCI…
 TCI server: command received, but the rig is not connected	Server TCI: příkaz přijat, ale transceiver není připojen
 TCI server: power cannot be set on this rig / interface	Server TCI: výkon nelze nastavit u tohoto transceiveru / rozhraní
 TCI server	Server TCI
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port pro SDRLink:
 Port for the other program:	Port pro druhý program:
 Create	Vytvořit
 Choose two different ports.	Zvolte dva různé porty.
-Virtual COM port…	Virtuální port COM…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 odmítá ovladač com0com (starý typ podpisu), potřebný pro virtuální porty COM.\n\nSDRLink může tento druh ovladačů povolit tím, že odstraní POUZE pravidlo Windows, které je blokuje. Secure Boot a integrita paměti zůstanou zapnuté. Windows požádá o oprávnění správce, poté je nutné restartovat počítač.\n\nPovolit nyní?
 The permission could not be given: 	Povolení se nepodařilo udělit: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Povolení uděleno. Restartovat počítač nyní?\n\nPo restartu znovu spusťte SDRLink: páry virtuálních portů COM budou fungovat.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Žádná paměť neode
 Edit…	Upravit…
 Digital mode whose usual frequencies are shown	Digitální druh provozu, jehož obvyklé kmitočty se zobrazují
 Frequency (kHz)	Kmitočet (kHz)
-Mode	Druh provozu
 Preamp	Předzesilovač
 Power	Výkon
-Digital modes	Digitální druhy provozu
 Copy…	Kopírovat…
 Select a memory first.	Nejprve vyberte paměť.
 Edit memory	Upravit paměť

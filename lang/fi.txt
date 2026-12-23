@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Puheentunnistus: yhtään tunnistinta
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Ladataanko Whisper-malli ”base” (142 Mt, vain kerran) osoitteesta huggingface.co?\n\nSe tallennetaan kansioon:\n{0}
 Whisper model: {0} / 142 MB	Whisper-malli: {0} / 142 Mt
 Whisper model not downloaded: {0}	Whisper-mallia ei ladattu: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	SDRLinkin komentojen luettelo, jotta niille voi antaa pikanäppäimen tai piilottaa niiden painikkeen (hiiren oikea: painikkeen väri)
+Keyboard shortcuts on	Pikanäppäimet käytössä
+Keyboard shortcuts off	Pikanäppäimet pois käytöstä
+Virtual COM port…	Virtuaalinen COM-portti…
+TCI server…	TCI-palvelin…
+Colour palette	Väripaletti
+Shortcuts	Pikanäppäimet
+Mode	Lähetelaji
+Frequency: one step up	Taajuus: yksi askel ylöspäin
+Frequency: one step down	Taajuus: yksi askel alaspäin
+Next step (larger)	Seuraava askel (suurempi)
+Previous step (smaller)	Edellinen askel (pienempi)
+Go to the kHz box	Siirry kHz-kenttään
+Go to the WebSDR address bar	Siirry WebSDR:n osoiteriville
+Digital modes	Digitaaliset lähetelajit
+WebSDR volume: louder	WebSDR:n äänenvoimakkuus: kovemmalle
+WebSDR volume: quieter	WebSDR:n äänenvoimakkuus: hiljemmalle
+Page zoom: larger	Sivun zoomaus: suuremmaksi
+Page zoom: smaller	Sivun zoomaus: pienemmäksi
+Share the frequency	Jaa taajuus
+Interface row	Liitäntärivi
+Language row	Kielirivi
+Sync row	Synkronointirivi
+PTT and frequency row	PTT- ja taajuusrivi
+WebSDR row	WebSDR-rivi
+Audio row	Äänirivi
+WebSDR page	WebSDR-sivu
+Shift	Vaihto
+copy, paste, undo, typing in boxes	kopioi, liitä, kumoa, kirjoittaminen kenttiin
+switch between windows	vaihto ikkunasta toiseen
+help	ohje
+window menu	ikkunavalikko
+screenshot	kuvakaappaus
+close the window	sulje ikkuna
+Start menu	Käynnistä-valikko
+Task Manager	Tehtävienhallinta
+Windows security screen	Windowsin suojausnäyttö
+properties, full screen	ominaisuudet, koko näyttö
+screen rotation	näytön kierto
+A key is missing besides Ctrl, Alt or Shift.	Ctrl-, Alt- tai Vaihto-näppäimen lisäksi puuttuu näppäin.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: pikanäppäimet ja näytettävät painikkeet
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Kaksoisnapsauta komentoa (tai ”Aseta pikanäppäin”) ja paina sitten haluamasi näppäimet, esimerkiksi Ctrl+Alt+P tai F5. Komennon edessä oleva ruutu valittuna: sen painike on piilotettu SDRLinkissä; komentoa voi silti käyttää pikanäppäimellä. Tärkeät komennot näytetään aina.
+Command (box ticked = button hidden)	Komento (ruutu valittuna = painike piilotettu)
+Shortcut	Pikanäppäin
+Button	Painike
+Set shortcut…	Aseta pikanäppäin…
+Clear shortcut	Poista pikanäppäin
+Reset the display	Palauta näkymä
+Shows all hidden buttons again; the shortcuts are kept	Näyttää taas kaikki piilotetut painikkeet; pikanäppäimet säilyvät
+(menu: no shortcut)	(valikko: ei pikanäppäintä)
+no button	ei painiketta
+always shown	näytetään aina
+hidden	piilotettu
+shown	näkyvissä
+First choose a command in the list.	Valitse ensin komento luettelosta.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Tämä painike avaa valikon omalle paikalleen: sen voi piilottaa, mutta sille ei voi antaa pikanäppäintä.
+Learning cancelled.	Opettelu peruttu.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Windows-näppäintä käyttävät pikanäppäimet on varattu Windowsille: valitse toinen.
+(Esc: cancel)	(Esc: peruuta)
+Shortcut not changed.	Pikanäppäintä ei muutettu.
+Shortcuts are off: tick the box below so that they work.	Pikanäppäimet ovat pois käytöstä: valitse alla oleva ruutu, jotta ne toimivat.
+This command has no button to hide.	Tällä komennolla ei ole piilotettavaa painiketta.
+Important command: its button is always shown.	Tärkeä komento: sen painike näytetään aina.
+All buttons are shown again; the shortcuts are kept.	Kaikki painikkeet näytetään taas; pikanäppäimet säilyvät.
+Choose a command, then “Set shortcut”.	Valitse komento ja sitten ”Aseta pikanäppäin”.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: yksittäistä näppäintä tai näppäintä yhdessä Vaihto-näppäimen kanssa käytetään kenttiin kirjoittamiseen (kHz, osoite…). Lisää Ctrl tai Alt, tai käytä näppäintä F2–F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} on Windowsin pikanäppäin ({1}): valitse toinen.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} kirjoittaa tällä näppäimistöllä ”{1}” (kuten AltGr): valitse toinen.
+{0} is already taken by Windows or by another open program: choose another one.	{0} on jo Windowsin tai toisen avoimen ohjelman käytössä: valitse toinen.
+Shortcut {0}: "{1}" cannot be used now	Pikanäppäin {0}: ”{1}” ei ole nyt käytettävissä
+Now type the shortcut keys for "{0}" (Esc: cancel).	Paina nyt pikanäppäimen näppäimet komennolle ”{0}” (Esc: peruuta).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} on jo komennon ”{1}” pikanäppäin. Annetaanko se sen sijaan komennolle ”{2}”?
+{0}: "{1}".	{0}: ”{1}”.
+Button "{0}" hidden.	Painike ”{0}” piilotettu.
+Button "{0}" shown.	Painike ”{0}” näkyvissä.
+"{0}" has no shortcut any more.	Komennolla ”{0}” ei ole enää pikanäppäintä.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Oikea napsautus: WebSDR:n kohinasalpa FM:ssä (leikkaa kohinan lähetysten välillä)
 0: open (squelch off)	0: auki (kohinasalpa pois)
 10: the most demanding	10: tiukin
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	taso {0}
 FM squelch: level {0}	FM-kohinasalpa: taso {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-palvelin: muut ohjelmat (lokikirja, JTDX, MSHV…) ohjaavat radiota SDRLinkin kautta kuten ExpertSDR:llä tai Thetisillä: taajuus, lähetelaji, PTT, ääni. Oletuksena pois päältä (hiiren oikea: painikkeen värit)
-TCI server…	TCI-palvelin…
 TCI server: command received, but the rig is not connected	TCI-palvelin: komento vastaanotettu, mutta radiota ei ole yhdistetty
 TCI server: power cannot be set on this rig / interface	TCI-palvelin: tehoa ei voi säätää tässä radiossa / tässä liitännässä
 TCI server	TCI-palvelin
@@ -975,7 +1050,6 @@ Port for SDRLink:	Portti SDRLinkille:
 Port for the other program:	Portti toiselle ohjelmalle:
 Create	Luo
 Choose two different ports.	Valitse kaksi eri porttia.
-Virtual COM port…	Virtuaalinen COM-portti…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 hylkää com0com-ajurin (vanhan tyypin allekirjoitus), jota virtuaaliset COM-portit tarvitsevat.\n\nSDRLink voi sallia tämän tyyppiset ajurit poistamalla VAIN sen Windows-säännön, joka estää ne. Secure Boot ja muistin eheys pysyvät käytössä. Windows pyytää järjestelmänvalvojan lupaa, minkä jälkeen tietokone on käynnistettävä uudelleen.\n\nSallitaanko nyt?
 The permission could not be given: 	Lupaa ei voitu antaa: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Lupa annettu. Käynnistetäänkö tietokone uudelleen nyt?\n\nKäynnistä SDRLink uudelleenkäynnistyksen jälkeen: virtuaaliset COM-porttiparit toimivat.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Mikään muisti ei lä
 Edit…	Muokkaa…
 Digital mode whose usual frequencies are shown	Digitaalinen lähetelaji, jonka tavalliset taajuudet näytetään
 Frequency (kHz)	Taajuus (kHz)
-Mode	Lähetelaji
 Preamp	Esivahvistin
 Power	Teho
-Digital modes	Digitaaliset lähetelajit
 Copy…	Kopioi…
 Select a memory first.	Valitse ensin muisti.
 Edit memory	Muokkaa muistia

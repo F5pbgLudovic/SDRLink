@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Balss noteikšana: neviens atpazinēj
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Vai lejupielādēt Whisper modeli “base” (142 MB, tikai vienreiz) no huggingface.co?\n\nTas tiks saglabāts:\n{0}
 Whisper model: {0} / 142 MB	Whisper modelis: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisper modelis nav lejupielādēts: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	SDRLink komandu saraksts, lai piešķirtu tām īsinājumtaustiņu vai paslēptu to pogu (labais klikšķis: pogas krāsa)
+Keyboard shortcuts on	Īsinājumtaustiņi ieslēgti
+Keyboard shortcuts off	Īsinājumtaustiņi izslēgti
+Virtual COM port…	Virtuālais COM ports…
+TCI server…	TCI serveris…
+Colour palette	Krāsu palete
+Shortcuts	Īsinājumtaustiņi
+Mode	Režīms
+Frequency: one step up	Frekvence: vienu soli augstāk
+Frequency: one step down	Frekvence: vienu soli zemāk
+Next step (larger)	Nākamais solis (lielāks)
+Previous step (smaller)	Iepriekšējais solis (mazāks)
+Go to the kHz box	Pāriet uz kHz lodziņu
+Go to the WebSDR address bar	Pāriet uz WebSDR adreses joslu
+Digital modes	Digitālie darba veidi
+WebSDR volume: louder	WebSDR skaļums: skaļāk
+WebSDR volume: quieter	WebSDR skaļums: klusāk
+Page zoom: larger	Lapas tālummaiņa: palielināt
+Page zoom: smaller	Lapas tālummaiņa: samazināt
+Share the frequency	Kopīgot frekvenci
+Interface row	Saskarnes rinda
+Language row	Valodas rinda
+Sync row	Sinhronizācijas rinda
+PTT and frequency row	PTT un frekvences rinda
+WebSDR row	WebSDR rinda
+Audio row	Skaņas rinda
+WebSDR page	WebSDR lapa
+Shift	Shift
+copy, paste, undo, typing in boxes	kopēt, ielīmēt, atsaukt, rakstīt lodziņos
+switch between windows	pārslēgties starp logiem
+help	palīdzība
+window menu	loga izvēlne
+screenshot	ekrānuzņēmums
+close the window	aizvērt logu
+Start menu	izvēlne Sākt
+Task Manager	Uzdevumu pārvaldnieks
+Windows security screen	Windows drošības ekrāns
+properties, full screen	rekvizīti, pilnekrāns
+screen rotation	ekrāna pagriešana
+A key is missing besides Ctrl, Alt or Shift.	Bez Ctrl, Alt vai Shift trūkst vēl viena taustiņa.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: īsinājumtaustiņi un redzamās pogas
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Veiciet dubultklikšķi uz komandas (vai „Iestatīt īsinājumtaustiņu“), tad nospiediet vēlamos taustiņus, piemēram, Ctrl+Alt+P vai F5. Atzīmēta rūtiņa pirms komandas: tās poga SDRLink ir paslēpta; komandu joprojām var lietot ar tās īsinājumtaustiņu. Svarīgās komandas vienmēr ir redzamas.
+Command (box ticked = button hidden)	Komanda (atzīmēta rūtiņa = poga paslēpta)
+Shortcut	Īsinājumtaustiņš
+Button	Poga
+Set shortcut…	Iestatīt īsinājumtaustiņu…
+Clear shortcut	Notīrīt īsinājumtaustiņu
+Reset the display	Atiestatīt attēlojumu
+Shows all hidden buttons again; the shortcuts are kept	Atkal parāda visas paslēptās pogas; īsinājumtaustiņi tiek saglabāti
+(menu: no shortcut)	(izvēlne: nav īsinājumtaustiņa)
+no button	nav pogas
+always shown	vienmēr redzama
+hidden	paslēpta
+shown	redzama
+First choose a command in the list.	Vispirms izvēlieties komandu sarakstā.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Šī poga atver izvēlni savā vietā: to var paslēpt, bet tai nevar piešķirt īsinājumtaustiņu.
+Learning cancelled.	Apgūšana atcelta.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Īsinājumtaustiņi ar Windows taustiņu ir rezervēti Windows: izvēlieties citu.
+(Esc: cancel)	(Esc: atcelt)
+Shortcut not changed.	Īsinājumtaustiņš nav mainīts.
+Shortcuts are off: tick the box below so that they work.	Īsinājumtaustiņi ir izslēgti: atzīmējiet rūtiņu zemāk, lai tie darbotos.
+This command has no button to hide.	Šai komandai nav pogas, ko paslēpt.
+Important command: its button is always shown.	Svarīga komanda: tās poga vienmēr ir redzama.
+All buttons are shown again; the shortcuts are kept.	Visas pogas atkal ir redzamas; īsinājumtaustiņi saglabāti.
+Choose a command, then “Set shortcut”.	Izvēlieties komandu, tad „Iestatīt īsinājumtaustiņu“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: viens taustiņš vai taustiņš kopā ar Shift tiek izmantots rakstīšanai lodziņos (kHz, adrese…). Pievienojiet Ctrl vai Alt vai izmantojiet taustiņu no F2 līdz F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} ir Windows īsinājumtaustiņš ({1}): izvēlieties citu.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} šajā tastatūrā ieraksta „{1}“ (kā AltGr): izvēlieties citu.
+{0} is already taken by Windows or by another open program: choose another one.	{0} jau aizņem Windows vai cita atvērta programma: izvēlieties citu.
+Shortcut {0}: "{1}" cannot be used now	Īsinājumtaustiņš {0}: „{1}“ pašlaik nevar izmantot
+Now type the shortcut keys for "{0}" (Esc: cancel).	Tagad nospiediet īsinājumtaustiņa taustiņus komandai „{0}“ (Esc: atcelt).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} jau ir komandas „{1}“ īsinājumtaustiņš. Piešķirt to komandai „{2}“?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Poga „{0}“ paslēpta.
+Button "{0}" shown.	Poga „{0}“ redzama.
+"{0}" has no shortcut any more.	„{0}“ vairs nav īsinājumtaustiņa.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Labais klikšķis: WebSDR trokšņu slāpētājs FM režīmā (nogriež troksni starp raidījumiem)
 0: open (squelch off)	0: atvērts (slāpētājs izslēgts)
 10: the most demanding	10: visstingrākais
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	līmenis {0}
 FM squelch: level {0}	FM trokšņu slāpētājs: līmenis {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI serveris: citas programmas (žurnāls, JTDX, MSHV…) vada raidītāju caur SDRLink kā ar ExpertSDR vai Thetis: frekvence, darba veids, PTT, skaņa. Pēc noklusējuma izslēgts (labais klikšķis: pogas krāsas)
-TCI server…	TCI serveris…
 TCI server: command received, but the rig is not connected	TCI serveris: komanda saņemta, bet raidītājs nav pievienots
 TCI server: power cannot be set on this rig / interface	TCI serveris: jaudu nevar iestatīt šim raidītājam / saskarnei
 TCI server	TCI serveris
@@ -975,7 +1050,6 @@ Port for SDRLink:	Ports SDRLink:
 Port for the other program:	Ports otrai programmai:
 Create	Izveidot
 Choose two different ports.	Izvēlieties divus dažādus portus.
-Virtual COM port…	Virtuālais COM ports…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 noraida com0com draiveri (veca tipa paraksts), kas vajadzīgs virtuālajiem COM portiem.\n\nSDRLink var atļaut šāda veida draiverus, noņemot TIKAI to Windows noteikumu, kas tos bloķē. Secure Boot un atmiņas integritāte paliek ieslēgti. Windows prasīs administratora atļauju, pēc tam dators jārestartē.\n\nAtļaut tagad?
 The permission could not be given: 	Atļauju neizdevās piešķirt: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Atļauja piešķirta. Restartēt datoru tagad?\n\nPēc restartēšanas atkal atveriet SDRLink: virtuālo COM portu pāri darbosies.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Neviena atmiņa nenos�
 Edit…	Rediģēt…
 Digital mode whose usual frequencies are shown	Digitālais darba veids, kura parastās frekvences tiek rādītas
 Frequency (kHz)	Frekvence (kHz)
-Mode	Režīms
 Preamp	Pirmspastiprinātājs
 Power	Jauda
-Digital modes	Digitālie darba veidi
 Copy…	Kopēt…
 Select a memory first.	Vispirms izvēlieties atmiņu.
 Edit memory	Rediģēt atmiņu

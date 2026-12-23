@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Deteção pela voz: nenhum motor disp
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Transferir o modelo Whisper «base» (142 MB, uma só vez) de huggingface.co?\n\nSerá guardado em:\n{0}
 Whisper model: {0} / 142 MB	Modelo Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Modelo Whisper não transferido: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Lista dos comandos do SDRLink, para lhes dar um atalho de teclado ou ocultar o seu botão (clique direito: cor do botão)
+Keyboard shortcuts on	Atalhos de teclado ligados
+Keyboard shortcuts off	Atalhos de teclado desligados
+Virtual COM port…	Porta COM virtual…
+TCI server…	Servidor TCI…
+Colour palette	Paleta de cores
+Shortcuts	Atalhos
+Mode	Modo
+Frequency: one step up	Frequência: um passo acima
+Frequency: one step down	Frequência: um passo abaixo
+Next step (larger)	Passo seguinte (maior)
+Previous step (smaller)	Passo anterior (menor)
+Go to the kHz box	Ir para a caixa kHz
+Go to the WebSDR address bar	Ir para a barra de endereço do WebSDR
+Digital modes	Modos digitais
+WebSDR volume: louder	Volume do WebSDR: mais alto
+WebSDR volume: quieter	Volume do WebSDR: mais baixo
+Page zoom: larger	Zoom da página: aumentar
+Page zoom: smaller	Zoom da página: reduzir
+Share the frequency	Partilhar a frequência
+Interface row	Linha Interface
+Language row	Linha Idioma
+Sync row	Linha Sincr.
+PTT and frequency row	Linha PTT e frequência
+WebSDR row	Linha WebSDR
+Audio row	Linha do áudio
+WebSDR page	Página do WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	copiar, colar, anular, escrever nas caixas
+switch between windows	alternar entre janelas
+help	ajuda
+window menu	menu da janela
+screenshot	captura de ecrã
+close the window	fechar a janela
+Start menu	menu Iniciar
+Task Manager	Gestor de Tarefas
+Windows security screen	ecrã de segurança do Windows
+properties, full screen	propriedades, ecrã inteiro
+screen rotation	rotação do ecrã
+A key is missing besides Ctrl, Alt or Shift.	Falta uma tecla além de Ctrl, Alt ou Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: atalhos de teclado e botões mostrados
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Faça duplo clique num comando (ou «Definir atalho») e depois prima as teclas pretendidas, por exemplo Ctrl+Alt+P ou F5. Caixa marcada à frente de um comando: o seu botão fica oculto no SDRLink; o comando continua utilizável pelo seu atalho. Os comandos importantes são sempre mostrados.
+Command (box ticked = button hidden)	Comando (caixa marcada = botão oculto)
+Shortcut	Atalho
+Button	Botão
+Set shortcut…	Definir atalho…
+Clear shortcut	Apagar atalho
+Reset the display	Repor a apresentação
+Shows all hidden buttons again; the shortcuts are kept	Volta a mostrar todos os botões ocultos; os atalhos são mantidos
+(menu: no shortcut)	(menu: sem atalho)
+no button	sem botão
+always shown	sempre mostrado
+hidden	oculto
+shown	mostrado
+First choose a command in the list.	Escolha primeiro um comando na lista.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Este botão abre um menu no seu lugar: pode ser ocultado, mas não pode receber um atalho.
+Learning cancelled.	Aprendizagem cancelada.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Os atalhos com a tecla Windows estão reservados ao Windows: escolha outro.
+(Esc: cancel)	(Esc: cancelar)
+Shortcut not changed.	Atalho não alterado.
+Shortcuts are off: tick the box below so that they work.	Os atalhos estão desligados: marque a caixa abaixo para que funcionem.
+This command has no button to hide.	Este comando não tem botão para ocultar.
+Important command: its button is always shown.	Comando importante: o seu botão é sempre mostrado.
+All buttons are shown again; the shortcuts are kept.	Todos os botões são de novo mostrados; os atalhos são mantidos.
+Choose a command, then “Set shortcut”.	Escolha um comando e depois «Definir atalho».
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: uma tecla sozinha ou com Shift serve para escrever nas caixas (kHz, endereço…). Acrescente Ctrl ou Alt, ou use uma tecla de F2 a F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} é um atalho do Windows ({1}): escolha outro.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} escreve «{1}» neste teclado (como AltGr): escolha outro.
+{0} is already taken by Windows or by another open program: choose another one.	{0} já está ocupado pelo Windows ou por outro programa aberto: escolha outro.
+Shortcut {0}: "{1}" cannot be used now	Atalho {0}: «{1}» não pode ser usado agora
+Now type the shortcut keys for "{0}" (Esc: cancel).	Prima agora as teclas do atalho para «{0}» (Esc: cancelar).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} já é o atalho de «{1}». Dá-lo antes a «{2}»?
+{0}: "{1}".	{0}: «{1}».
+Button "{0}" hidden.	Botão «{0}» ocultado.
+Button "{0}" shown.	Botão «{0}» mostrado.
+"{0}" has no shortcut any more.	«{0}» já não tem atalho.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clique direito: squelch do WebSDR em FM (corta o ruído entre passagens)
 0: open (squelch off)	0: aberto (squelch desligado)
 10: the most demanding	10: o mais exigente
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	nível {0}
 FM squelch: level {0}	Squelch FM: nível {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Servidor TCI: outros programas (logbook, JTDX, MSHV…) controlam o rádio através do SDRLink como com o ExpertSDR ou o Thetis: frequência, modo, PTT, áudio. Desativado por predefinição (clique direito: cores do botão)
-TCI server…	Servidor TCI…
 TCI server: command received, but the rig is not connected	Servidor TCI: comando recebido, mas o rádio não está ligado
 TCI server: power cannot be set on this rig / interface	Servidor TCI: a potência não pode ser ajustada neste rádio / nesta interface
 TCI server	Servidor TCI
@@ -975,7 +1050,6 @@ Port for SDRLink:	Porta para o SDRLink:
 Port for the other program:	Porta para o outro programa:
 Create	Criar
 Choose two different ports.	Escolha duas portas diferentes.
-Virtual COM port…	Porta COM virtual…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	O Windows 11 recusa o controlador com0com (assinatura antiga), necessário às portas COM virtuais.\n\nO SDRLink pode permitir este tipo de controlador retirando APENAS a regra do Windows que os bloqueia. O Secure Boot e a integridade da memória continuam ativos. O Windows pede permissão de administrador e depois é preciso reiniciar o computador.\n\nPermitir agora?
 The permission could not be given: 	Não foi possível dar a permissão: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Permissão dada. Reiniciar o computador agora?\n\nDepois do reinício, abra de novo o SDRLink: os pares de portas COM virtuais vão funcionar.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Nenhuma memória envia
 Edit…	Modificar…
 Digital mode whose usual frequencies are shown	Modo digital cujas frequências habituais são mostradas
 Frequency (kHz)	Frequência (kHz)
-Mode	Modo
 Preamp	Pré-amplificador
 Power	Potência
-Digital modes	Modos digitais
 Copy…	Copiar…
 Select a memory first.	Selecione primeiro uma memória.
 Edit memory	Modificar a memória

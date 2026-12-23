@@ -80,7 +80,7 @@ Sans l'étape 3, la zone du WebSDR reste vide (WebView2 utilise DirectCompositio
 Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section.
 
 1. **1re ligne (connexion et réglages généraux)** : **Interface** (port COM, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), **Marque** et **Modèle** (CAT direct), **Connecter / Connexion... / Déconnecter**, case **Connexion auto au démarrage**, **Port COM virtuel…** (partage du poste, depuis la 1.49 ; sur la 1re ligne depuis la 1.70), **Serveur TCI…** (depuis la 1.71), **Ouvrir le journal** (sdrlink.log dans le Bloc-notes), case **Mode sombre**, carré **Palette**, **Look ▾**, **Panneau de commande**, **Taille du texte…**, bouton **Vérifier les mises à jour** avec sa case, **Import/Export ▾**, **Pseudo/Call**.
-2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR** ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue** et **Câble SDRLINK ▾**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
+2. **2e ligne (paramètres de l'interface)** : selon l'interface, **Port** COM (avec ↻ pour relire la liste), **Vitesse**, **Bits de stop**, **Adresse CI-V** (Icom), **RTS** / **DTR** ; ou **Poste OmniRig** ; ou **Hôte** / **Port** (TCI, HRD, Hamlib, wfview) ; **Détection TX (HRD)**. Puis **Langue**, **Câble SDRLINK ▾** et **Raccourcis**. Avec Hamlib, une ligne en plus : **Lancer rigctld**, chemin de rigctld, **N° de modèle Hamlib**, **Télécharger Hamlib…**.
 3. **3e ligne (synchronisation)** : **Synchro** (Bidirectionnelle, Radio → WebSDR, WebSDR → Radio, Désactivée), **Synchroniser le mode**, **Décalage WebSDR (Hz)**, **Couper le son du WebSDR en émission** (clic droit : réceptions concernées) et **rétablir après (ms)**, **Notch auto (DNF)** (clic : marche / arrêt, bouton vert en marche ; clic droit : options, type d'origine, adaptatif ou spectral et son niveau, couleurs), **DNR** (réducteur de bruit, depuis la 1.46 ; clic : marche / arrêt, clic droit : type classique, amélioré ou IA et son niveau), **Conf scan**, **▶ Scan**.
 4. **4e ligne (affichage et accord)** : bouton **PTT**, fréquence et mode **RADIO**, fréquence et mode **WEBSDR** (clic sur l'une ou l'autre : **clavier de fréquence** et liste **Mem**, depuis la 1.26), boutons **USB, LSB, AM, FM, DIGI, CW**, saisie **kHz** (avec historique), **QSY**, **Save**, **Mémoires** et **▾** (20 dernières), **Pas** de la molette, **BP** (bande passante, depuis la 1.38 ; envoyée aussi au poste, à ExpertSDR et à ColibrinanoLink depuis la 1.72, clic droit pour choisir), cases **Affichage réduit**, **Affichage mini**, **Avant plan**, **Affichage ptt**, puis le bouton **TUNE** (depuis la 1.49), de même forme que PTT et aligné sur lui.
 5. **5e ligne (WebSDR)** : adresse **WebSDR** (liste des favoris, propositions pendant la frappe), **liste** de favoris affichée, **Aller**, **◀ Retour**, **Recharger**, **★ Ajouter aux favoris**, **Retirer des favoris**, **Gérer les favoris…**, **Rechercher des WebSDR…**, **FreeDV auto V1 / V2** (depuis la 1.24), bouton des **modes numériques** (SSTV, FT8, CW, WEFAX…, depuis la 1.25), **Mode ?** (recherche du mode écouté, depuis la 1.38), bouton **Traduction** (depuis la 1.62 ; sur cette ligne depuis la 1.67).
@@ -679,6 +679,30 @@ Le son du WebSDR est recopié **en permanence, dans tous les modes**, vers un c�
 - Ne jamais choisir la carte son d'**émission** d'une radio (par ex. « Emission FT2000 ») : le son du WebSDR serait émis.
 - Si la barre d'état indique « sortie déjà utilisée en mode exclusif », un autre logiciel s'est réservé le câble. Dans le panneau Son, ouvrir les propriétés du câble, onglet Avancé, et décocher « Autoriser les applications à prendre le contrôle exclusif ». Sinon, fermer ce logiciel.
 
+## Raccourcis clavier et boutons masqués (depuis la 1.87)
+
+Bouton **Raccourcis** (2ᵉ ligne, après **Câble SDRLINK ▾**) : il ouvre la fenêtre **Raccourcis** (non bloquante). La case **Raccourcis clavier en service**, en bas de la fenêtre, les met en service ou les arrête (cochée au départ).
+
+La fenêtre montre la liste des commandes de SDRLink, rangées par ligne de la fenêtre (Interface, Langue, Synchro, PTT et fréquences, WebSDR, son, page du WebSDR).
+
+Dans la fenêtre :
+- **Définir un raccourci** : double-clic sur la commande (ou Entrée, ou **Définir le raccourci…**), puis taper les touches ensemble, par exemple Ctrl+Alt+P, Ctrl+Maj+S ou F5. Échap annule ; Suppr ou **Effacer le raccourci** l'enlève. Si le raccourci appartient déjà à une autre commande, SDRLink demande s'il faut le lui reprendre.
+- **Raccourcis refusés** (la raison s'affiche en rouge) :
+  - une touche seule ou avec Maj, qui sert à écrire dans les cases kHz et adresse : il faut Ctrl ou Alt, ou une touche F2 à F24 ;
+  - les raccourcis de Windows : touche Windows, F1, F10, Alt+F4, Ctrl+F4, Alt+Tab, Alt+Échap, Ctrl+Échap, Ctrl+Maj+Échap, Ctrl+Alt+Suppr, Alt+Espace, Alt+Entrée, Impr. écran, Ctrl+Alt+flèches, et ceux du copier-coller et de l'écriture (Ctrl+A, C, V, X, Z, Y, Ctrl+Inser, Ctrl+Retour arrière, Ctrl+Suppr, Ctrl+flèche gauche ou droite, Ctrl+Début ou Fin) ;
+  - Ctrl+Alt+touche quand elle écrit un caractère sur le clavier en service (comme AltGr : €, @, #, ~…) ;
+  - un raccourci déjà pris par Windows ou par un autre logiciel ouvert (vérifié au moment de l'apprendre).
+- **Masquer un bouton** : cocher la case devant la commande. Le bouton disparaît aussitôt de la fenêtre principale ; la commande reste utilisable par son raccourci.
+  - Toujours affichées : Connecter, PTT, Raccourcis, Couper le son du WebSDR en émission, les Mute, Affichage réduit, mini et ptt, Avant plan.
+  - Les commandes sans bouton (synchro, fréquence d'un pas, pas suivant, volume, zoom de la page, aller dans la case kHz…) n'ont qu'un raccourci.
+  - Les boutons qui ouvrent un menu à leur place (Look, Import/Export, Câble SDRLINK, palette, dernières mémoires) peuvent être masqués, mais n'ont pas de raccourci.
+- **Réinitialiser l'affichage** : réaffiche tous les boutons masqués ; les raccourcis sont gardés.
+
+Bon à savoir :
+- les raccourcis agissent quand la fenêtre de SDRLink est au premier plan, page du WebSDR comprise ; pas dans les autres fenêtres (clavier de fréquence, Mémoires…) ni dans les autres logiciels ;
+- une touche maintenue ne répète que la fréquence, le pas, le volume et le zoom ; PTT, TUNE et les cases ne basculent qu'une fois ;
+- raccourcis et boutons masqués font partie des réglages (Import/Export compris).
+
 ## Notch automatique (DNF)
 
 Bouton **Notch auto (DNF)**, au bout de la ligne Synchro : comme le DNF du FT-2000, il supprime automatiquement les **porteuses et sifflements stables** du son du WebSDR.
@@ -1215,6 +1239,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.87**
+  - **Raccourcis** (bouton après **Câble SDRLINK ▾**) : liste des commandes de SDRLink ; raccourci appris en tapant les touches ; raccourcis de Windows, touches qui écrivent et raccourcis déjà pris refusés ; case pour **masquer le bouton** d'une commande (les commandes importantes restent affichées) ; **Réinitialiser l'affichage** réaffiche tout sans toucher aux raccourcis. Les raccourcis tapés dans la page du WebSDR n'ont pas été essayés au vrai clavier.
 - **1.86**
   - **Démarrage plus rapide** : la fenêtre était créée trop tôt, et chaque texte et chaque couleur relançaient la mise en page. Mesuré : fenêtre affichée en 5,5 s au lieu de 9,9 s, réglages de la fenêtre en 1 s au lieu de 5 s. Aspect inchangé (comparé au pixel près).
   - **Journal** : au démarrage, l'ordinateur, la configuration et la durée de chaque étape (rien de personnel).

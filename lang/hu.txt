@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Hangfelismerés: nincs elérhető fel
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Letölti a „base” Whisper modellt (142 MB, csak egyszer) a huggingface.co oldalról?\n\nIde kerül:\n{0}
 Whisper model: {0} / 142 MB	Whisper modell: {0} / 142 MB
 Whisper model not downloaded: {0}	A Whisper modell nincs letöltve: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Az SDRLink parancsainak listája, hogy billentyűparancsot adjon nekik, vagy elrejtse a gombjukat (jobb klikk: a gomb színe)
+Keyboard shortcuts on	Billentyűparancsok bekapcsolva
+Keyboard shortcuts off	Billentyűparancsok kikapcsolva
+Virtual COM port…	Virtuális COM port…
+TCI server…	TCI-kiszolgáló…
+Colour palette	Színpaletta
+Shortcuts	Billentyűparancsok
+Mode	Üzemmód
+Frequency: one step up	Frekvencia: egy lépéssel feljebb
+Frequency: one step down	Frekvencia: egy lépéssel lejjebb
+Next step (larger)	Következő lépésköz (nagyobb)
+Previous step (smaller)	Előző lépésköz (kisebb)
+Go to the kHz box	Ugrás a kHz mezőbe
+Go to the WebSDR address bar	Ugrás a WebSDR címsorába
+Digital modes	Digitális üzemmódok
+WebSDR volume: louder	WebSDR hangerő: hangosabb
+WebSDR volume: quieter	WebSDR hangerő: halkabb
+Page zoom: larger	Oldal nagyítása: nagyobb
+Page zoom: smaller	Oldal nagyítása: kisebb
+Share the frequency	Frekvencia megosztása
+Interface row	Interfész sor
+Language row	Nyelv sor
+Sync row	Szinkron sor
+PTT and frequency row	PTT és frekvencia sor
+WebSDR row	WebSDR sor
+Audio row	Hang sor
+WebSDR page	WebSDR-oldal
+Shift	Shift
+copy, paste, undo, typing in boxes	másolás, beillesztés, visszavonás, írás a mezőkbe
+switch between windows	váltás az ablakok között
+help	súgó
+window menu	ablakmenü
+screenshot	képernyőkép
+close the window	az ablak bezárása
+Start menu	Start menü
+Task Manager	Feladatkezelő
+Windows security screen	Windows biztonsági képernyő
+properties, full screen	tulajdonságok, teljes képernyő
+screen rotation	képernyő elforgatása
+A key is missing besides Ctrl, Alt or Shift.	A Ctrl, Alt vagy Shift mellé még egy billentyű hiányzik.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: billentyűparancsok és megjelenített gombok
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Kattintson duplán egy parancsra (vagy „Billentyűparancs megadása”), majd nyomja le a kívánt billentyűket, például Ctrl+Alt+P vagy F5. Bejelölt négyzet egy parancs előtt: a gombja rejtve van az SDRLinkben; a parancs továbbra is használható a billentyűparancsával. A fontos parancsok mindig láthatók.
+Command (box ticked = button hidden)	Parancs (bejelölt négyzet = rejtett gomb)
+Shortcut	Billentyűparancs
+Button	Gomb
+Set shortcut…	Billentyűparancs megadása…
+Clear shortcut	Billentyűparancs törlése
+Reset the display	Megjelenítés alaphelyzetbe
+Shows all hidden buttons again; the shortcuts are kept	Ismét megjeleníti az összes rejtett gombot; a billentyűparancsok megmaradnak
+(menu: no shortcut)	(menü: nincs billentyűparancs)
+no button	nincs gomb
+always shown	mindig látható
+hidden	rejtett
+shown	látható
+First choose a command in the list.	Először válasszon egy parancsot a listából.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Ez a gomb a helyén nyit meg egy menüt: elrejthető, de billentyűparancsot nem kaphat.
+Learning cancelled.	Tanulás megszakítva.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	A Windows billentyűt használó billentyűparancsok a Windows számára vannak fenntartva: válasszon másikat.
+(Esc: cancel)	(Esc: mégse)
+Shortcut not changed.	A billentyűparancs nem változott.
+Shortcuts are off: tick the box below so that they work.	A billentyűparancsok ki vannak kapcsolva: jelölje be az alábbi négyzetet, hogy működjenek.
+This command has no button to hide.	Ennek a parancsnak nincs elrejthető gombja.
+Important command: its button is always shown.	Fontos parancs: a gombja mindig látható.
+All buttons are shown again; the shortcuts are kept.	Ismét minden gomb látható; a billentyűparancsok megmaradtak.
+Choose a command, then “Set shortcut”.	Válasszon egy parancsot, majd „Billentyűparancs megadása”.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: az önmagában vagy Shifttel lenyomott billentyű a mezőkbe íráshoz kell (kHz, cím…). Adja hozzá a Ctrl vagy az Alt billentyűt, vagy használjon egy F2–F12 billentyűt.
+{0} is a Windows shortcut ({1}): choose another one.	{0} Windows-billentyűparancs ({1}): válasszon másikat.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} ezen a billentyűzeten „{1}” karaktert ír (mint az AltGr): válasszon másikat.
+{0} is already taken by Windows or by another open program: choose another one.	{0} már foglalt a Windows vagy egy másik megnyitott program által: válasszon másikat.
+Shortcut {0}: "{1}" cannot be used now	{0} billentyűparancs: „{1}” most nem használható
+Now type the shortcut keys for "{0}" (Esc: cancel).	Most nyomja le a billentyűparancs billentyűit ehhez: „{0}” (Esc: mégse).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} már a(z) „{1}” billentyűparancsa. Inkább a(z) „{2}” kapja meg?
+{0}: "{1}".	{0}: „{1}”.
+Button "{0}" hidden.	„{0}” gomb elrejtve.
+Button "{0}" shown.	„{0}” gomb megjelenítve.
+"{0}" has no shortcut any more.	„{0}” már nem rendelkezik billentyűparanccsal.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Jobb klikk: a WebSDR zajzára FM-ben (levágja a zajt az adások között)
 0: open (squelch off)	0: nyitva (zajzár ki)
 10: the most demanding	10: a legszigorúbb
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	{0}. szint
 FM squelch: level {0}	FM zajzár: {0}. szint
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-kiszolgáló: más programok (napló, JTDX, MSHV…) az SDRLinken keresztül vezérlik a rádiót, mint ExpertSDR vagy Thetis esetén: frekvencia, üzemmód, PTT, hang. Alapból kikapcsolva (jobb klikk: a gomb színei)
-TCI server…	TCI-kiszolgáló…
 TCI server: command received, but the rig is not connected	TCI-kiszolgáló: parancs érkezett, de a rádió nincs csatlakoztatva
 TCI server: power cannot be set on this rig / interface	TCI-kiszolgáló: a teljesítmény nem állítható ezen a rádión / interfészen
 TCI server	TCI-kiszolgáló
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port az SDRLink számára:
 Port for the other program:	Port a másik program számára:
 Create	Létrehozás
 Choose two different ports.	Válasszon két különböző portot.
-Virtual COM port…	Virtuális COM port…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	A Windows 11 elutasítja a com0com illesztőprogramot (régi típusú aláírás), amely a virtuális COM-portokhoz kell.\n\nAz SDRLink engedélyezheti az ilyen illesztőprogramokat úgy, hogy CSAK azt a Windows-szabályt távolítja el, amely blokkolja őket. A Secure Boot és a memóriaintegritás bekapcsolva marad. A Windows rendszergazdai engedélyt kér, utána újra kell indítani a számítógépet.\n\nEngedélyezi most?
 The permission could not be given: 	Az engedélyt nem sikerült megadni: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Engedély megadva. Újraindítja most a számítógépet?\n\nAz újraindítás után indítsa el újra az SDRLinket: a virtuális COM-portpárok működni fognak.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Egyik memória sem kü
 Edit…	Szerkesztés…
 Digital mode whose usual frequencies are shown	Digitális üzemmód, amelynek szokásos frekvenciái láthatók
 Frequency (kHz)	Frekvencia (kHz)
-Mode	Üzemmód
 Preamp	Előerősítő
 Power	Teljesítmény
-Digital modes	Digitális üzemmódok
 Copy…	Másolás…
 Select a memory first.	Először válasszon memóriát.
 Edit memory	Memória szerkesztése

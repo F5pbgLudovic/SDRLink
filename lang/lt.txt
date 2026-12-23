@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Balso atpažinimas: nėra prieinamo a
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Atsisiųsti Whisper modelį „base“ (142 MB, tik vieną kartą) iš huggingface.co?\n\nJis bus išsaugotas:\n{0}
 Whisper model: {0} / 142 MB	Whisper modelis: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisper modelis neatsisiųstas: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	SDRLink komandų sąrašas, kad joms priskirtumėte sparčiuosius klavišus arba paslėptumėte jų mygtukus (dešinysis spustelėjimas: mygtuko spalva)
+Keyboard shortcuts on	Spartieji klavišai įjungti
+Keyboard shortcuts off	Spartieji klavišai išjungti
+Virtual COM port…	Virtualus COM prievadas…
+TCI server…	TCI serveris…
+Colour palette	Spalvų paletė
+Shortcuts	Spartieji klavišai
+Mode	Režimas
+Frequency: one step up	Dažnis: vienu žingsniu aukščiau
+Frequency: one step down	Dažnis: vienu žingsniu žemiau
+Next step (larger)	Kitas žingsnis (didesnis)
+Previous step (smaller)	Ankstesnis žingsnis (mažesnis)
+Go to the kHz box	Pereiti į kHz laukelį
+Go to the WebSDR address bar	Pereiti į WebSDR adreso juostą
+Digital modes	Skaitmeninės darbo rūšys
+WebSDR volume: louder	WebSDR garsumas: garsiau
+WebSDR volume: quieter	WebSDR garsumas: tyliau
+Page zoom: larger	Puslapio mastelis: didinti
+Page zoom: smaller	Puslapio mastelis: mažinti
+Share the frequency	Bendrinti dažnį
+Interface row	Sąsajos eilutė
+Language row	Kalbos eilutė
+Sync row	Sinchronizacijos eilutė
+PTT and frequency row	PTT ir dažnio eilutė
+WebSDR row	WebSDR eilutė
+Audio row	Garso eilutė
+WebSDR page	WebSDR puslapis
+Shift	Shift
+copy, paste, undo, typing in boxes	kopijuoti, įklijuoti, anuliuoti, rašyti laukeliuose
+switch between windows	perjungti langus
+help	žinynas
+window menu	lango meniu
+screenshot	ekrano kopija
+close the window	uždaryti langą
+Start menu	meniu Pradžia
+Task Manager	Užduočių tvarkytuvas
+Windows security screen	Windows saugos ekranas
+properties, full screen	ypatybės, visas ekranas
+screen rotation	ekrano pasukimas
+A key is missing besides Ctrl, Alt or Shift.	Be Ctrl, Alt ar Shift trūksta dar vieno klavišo.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: spartieji klavišai ir rodomi mygtukai
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dukart spustelėkite komandą (arba „Nustatyti spartųjį klavišą“), tada paspauskite norimus klavišus, pavyzdžiui, Ctrl+Alt+P arba F5. Pažymėtas langelis prieš komandą: jos mygtukas SDRLink paslėptas; komandą vis tiek galima naudoti sparčiuoju klavišu. Svarbios komandos visada rodomos.
+Command (box ticked = button hidden)	Komanda (pažymėtas langelis = mygtukas paslėptas)
+Shortcut	Spartusis klavišas
+Button	Mygtukas
+Set shortcut…	Nustatyti spartųjį klavišą…
+Clear shortcut	Išvalyti spartųjį klavišą
+Reset the display	Atkurti rodinį
+Shows all hidden buttons again; the shortcuts are kept	Vėl parodo visus paslėptus mygtukus; spartieji klavišai išsaugomi
+(menu: no shortcut)	(meniu: be sparčiojo klavišo)
+no button	nėra mygtuko
+always shown	visada rodomas
+hidden	paslėptas
+shown	rodomas
+First choose a command in the list.	Pirmiausia pasirinkite komandą sąraše.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Šis mygtukas atidaro meniu savo vietoje: jį galima paslėpti, bet negalima priskirti sparčiojo klavišo.
+Learning cancelled.	Mokymasis atšauktas.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Spartieji klavišai su Windows klavišu skirti Windows: pasirinkite kitą.
+(Esc: cancel)	(Esc: atšaukti)
+Shortcut not changed.	Spartusis klavišas nepakeistas.
+Shortcuts are off: tick the box below so that they work.	Spartieji klavišai išjungti: pažymėkite toliau esantį langelį, kad jie veiktų.
+This command has no button to hide.	Ši komanda neturi mygtuko, kurį būtų galima paslėpti.
+Important command: its button is always shown.	Svarbi komanda: jos mygtukas visada rodomas.
+All buttons are shown again; the shortcuts are kept.	Visi mygtukai vėl rodomi; spartieji klavišai išsaugoti.
+Choose a command, then “Set shortcut”.	Pasirinkite komandą, tada „Nustatyti spartųjį klavišą“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: vienas klavišas arba klavišas su Shift naudojamas rašyti laukeliuose (kHz, adresas…). Pridėkite Ctrl arba Alt, arba naudokite klavišą nuo F2 iki F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} yra Windows spartusis klavišas ({1}): pasirinkite kitą.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} šioje klaviatūroje įveda „{1}“ (kaip AltGr): pasirinkite kitą.
+{0} is already taken by Windows or by another open program: choose another one.	{0} jau užimtas Windows arba kitos atidarytos programos: pasirinkite kitą.
+Shortcut {0}: "{1}" cannot be used now	Spartusis klavišas {0}: „{1}“ dabar negalima naudoti
+Now type the shortcut keys for "{0}" (Esc: cancel).	Dabar paspauskite sparčiojo klavišo klavišus komandai „{0}“ (Esc: atšaukti).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} jau yra komandos „{1}“ spartusis klavišas. Vietoj to priskirti jį komandai „{2}“?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Mygtukas „{0}“ paslėptas.
+Button "{0}" shown.	Mygtukas „{0}“ rodomas.
+"{0}" has no shortcut any more.	„{0}“ nebeturi sparčiojo klavišo.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Dešinysis spustelėjimas: WebSDR triukšmo slopintuvas FM režimu (nukerpa triukšmą tarp laidų)
 0: open (squelch off)	0: atidarytas (slopintuvas išjungtas)
 10: the most demanding	10: griežčiausias
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	lygis {0}
 FM squelch: level {0}	FM triukšmo slopintuvas: lygis {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI serveris: kitos programos (žurnalas, JTDX, MSHV…) valdo radijo stotį per SDRLink kaip su ExpertSDR ar Thetis: dažnis, darbo rūšis, PTT, garsas. Pagal numatytuosius nustatymus išjungtas (dešinysis spustelėjimas: mygtuko spalvos)
-TCI server…	TCI serveris…
 TCI server: command received, but the rig is not connected	TCI serveris: komanda gauta, bet radijo stotis neprijungta
 TCI server: power cannot be set on this rig / interface	TCI serveris: galios negalima nustatyti šiai radijo stočiai / sąsajai
 TCI server	TCI serveris
@@ -975,7 +1050,6 @@ Port for SDRLink:	Prievadas SDRLink:
 Port for the other program:	Prievadas kitai programai:
 Create	Sukurti
 Choose two different ports.	Pasirinkite du skirtingus prievadus.
-Virtual COM port…	Virtualus COM prievadas…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 atmeta com0com tvarkyklę (seno tipo parašas), reikalingą virtualiems COM prievadams.\n\nSDRLink gali leisti tokias tvarkykles, pašalindama TIK tą Windows taisyklę, kuri jas blokuoja. Secure Boot ir atminties vientisumas lieka įjungti. Windows paprašys administratoriaus leidimo, po to kompiuterį reikia paleisti iš naujo.\n\nLeisti dabar?
 The permission could not be given: 	Leidimo suteikti nepavyko: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Leidimas suteiktas. Paleisti kompiuterį iš naujo dabar?\n\nPo paleidimo iš naujo vėl atidarykite SDRLink: virtualių COM prievadų poros veiks.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Jokia atmintis nesiųs
 Edit…	Keisti…
 Digital mode whose usual frequencies are shown	Skaitmeninė darbo rūšis, kurios įprasti dažniai rodomi
 Frequency (kHz)	Dažnis (kHz)
-Mode	Režimas
 Preamp	Išankstinis stiprintuvas
 Power	Galia
-Digital modes	Skaitmeninės darbo rūšys
 Copy…	Kopijuoti…
 Select a memory first.	Pirmiausia pasirinkite atmintį.
 Edit memory	Keisti atmintį

@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Detecție după voce: niciun motor di
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Descărcați modelul Whisper „base” (142 MB, o singură dată) de pe huggingface.co?\n\nVa fi salvat în:\n{0}
 Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Model Whisper nedescărcat: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Lista comenzilor SDRLink, pentru a le atribui o comandă rapidă sau a le ascunde butonul (clic dreapta: culoarea butonului)
+Keyboard shortcuts on	Comenzi rapide de la tastatură active
+Keyboard shortcuts off	Comenzi rapide de la tastatură oprite
+Virtual COM port…	Port COM virtual…
+TCI server…	Server TCI…
+Colour palette	Paleta de culori
+Shortcuts	Comenzi rapide
+Mode	Mod
+Frequency: one step up	Frecvență: un pas mai sus
+Frequency: one step down	Frecvență: un pas mai jos
+Next step (larger)	Pasul următor (mai mare)
+Previous step (smaller)	Pasul anterior (mai mic)
+Go to the kHz box	Mergi în caseta kHz
+Go to the WebSDR address bar	Mergi în bara de adrese a WebSDR-ului
+Digital modes	Moduri digitale
+WebSDR volume: louder	Volum WebSDR: mai tare
+WebSDR volume: quieter	Volum WebSDR: mai încet
+Page zoom: larger	Zoom pagină: mărire
+Page zoom: smaller	Zoom pagină: micșorare
+Share the frequency	Partajează frecvența
+Interface row	Rândul Interfață
+Language row	Rândul Limbă
+Sync row	Rândul Sincr.
+PTT and frequency row	Rândul PTT și frecvență
+WebSDR row	Rândul WebSDR
+Audio row	Rândul sunetului
+WebSDR page	Pagina WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	copiere, lipire, anulare, scriere în casete
+switch between windows	trecere de la o fereastră la alta
+help	ajutor
+window menu	meniul ferestrei
+screenshot	captură de ecran
+close the window	închiderea ferestrei
+Start menu	meniul Start
+Task Manager	Manager de activități
+Windows security screen	ecranul de securitate Windows
+properties, full screen	proprietăți, ecran complet
+screen rotation	rotirea ecranului
+A key is missing besides Ctrl, Alt or Shift.	Lipsește o tastă în plus față de Ctrl, Alt sau Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: comenzi rapide de la tastatură și butoane afișate
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dublu clic pe o comandă (sau „Definire comandă rapidă”), apoi tastați tastele dorite, de exemplu Ctrl+Alt+P sau F5. Casetă bifată în dreptul unei comenzi: butonul ei este ascuns în SDRLink; comanda rămâne utilizabilă prin comanda rapidă. Comenzile importante sunt afișate întotdeauna.
+Command (box ticked = button hidden)	Comandă (casetă bifată = buton ascuns)
+Shortcut	Comandă rapidă
+Button	Buton
+Set shortcut…	Definire comandă rapidă…
+Clear shortcut	Ștergere comandă rapidă
+Reset the display	Resetare afișare
+Shows all hidden buttons again; the shortcuts are kept	Reafișează toate butoanele ascunse; comenzile rapide sunt păstrate
+(menu: no shortcut)	(meniu: fără comandă rapidă)
+no button	fără buton
+always shown	afișat întotdeauna
+hidden	ascuns
+shown	afișat
+First choose a command in the list.	Alegeți mai întâi o comandă din listă.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Acest buton deschide un meniu chiar în locul lui: poate fi ascuns, dar nu poate primi o comandă rapidă.
+Learning cancelled.	Învățare anulată.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Comenzile rapide cu tasta Windows sunt rezervate pentru Windows: alegeți alta.
+(Esc: cancel)	(Esc: anulare)
+Shortcut not changed.	Comanda rapidă nu a fost schimbată.
+Shortcuts are off: tick the box below so that they work.	Comenzile rapide sunt oprite: bifați caseta de mai jos ca să funcționeze.
+This command has no button to hide.	Această comandă nu are buton de ascuns.
+Important command: its button is always shown.	Comandă importantă: butonul ei este afișat întotdeauna.
+All buttons are shown again; the shortcuts are kept.	Toate butoanele sunt afișate din nou; comenzile rapide sunt păstrate.
+Choose a command, then “Set shortcut”.	Alegeți o comandă, apoi „Definire comandă rapidă”.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: o tastă singură sau cu Shift servește la scrierea în casete (kHz, adresă…). Adăugați Ctrl sau Alt, ori folosiți o tastă de la F2 la F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} este o comandă rapidă Windows ({1}): alegeți alta.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} scrie „{1}” pe această tastatură (ca AltGr): alegeți alta.
+{0} is already taken by Windows or by another open program: choose another one.	{0} este deja folosită de Windows sau de alt program deschis: alegeți alta.
+Shortcut {0}: "{1}" cannot be used now	Comanda rapidă {0}: „{1}” nu poate fi folosită acum
+Now type the shortcut keys for "{0}" (Esc: cancel).	Tastați acum tastele comenzii rapide pentru „{0}” (Esc: anulare).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} este deja comanda rapidă a „{1}”. O atribuiți în schimb lui „{2}”?
+{0}: "{1}".	{0}: „{1}”.
+Button "{0}" hidden.	Butonul „{0}” ascuns.
+Button "{0}" shown.	Butonul „{0}” afișat.
+"{0}" has no shortcut any more.	„{0}” nu mai are comandă rapidă.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Clic dreapta: squelch-ul WebSDR în FM (taie zgomotul dintre emisiuni)
 0: open (squelch off)	0: deschis (squelch oprit)
 10: the most demanding	10: cel mai exigent
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	nivel {0}
 FM squelch: level {0}	Squelch FM: nivel {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Server TCI: alte programe (log, JTDX, MSHV…) comandă stația prin SDRLink ca prin ExpertSDR sau Thetis: frecvență, mod, PTT, sunet. Dezactivat implicit (clic dreapta: culorile butonului)
-TCI server…	Server TCI…
 TCI server: command received, but the rig is not connected	Server TCI: comandă primită, dar stația nu este conectată
 TCI server: power cannot be set on this rig / interface	Server TCI: puterea nu poate fi reglată pe această stație / interfață
 TCI server	Server TCI
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port pentru SDRLink:
 Port for the other program:	Port pentru celălalt program:
 Create	Creează
 Choose two different ports.	Alegeți două porturi diferite.
-Virtual COM port…	Port COM virtual…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 refuză driverul com0com (semnătură de tip vechi), necesar porturilor COM virtuale.\n\nSDRLink poate permite acest tip de driver eliminând DOAR regula Windows care îi blochează. Secure Boot și integritatea memoriei rămân active. Windows cere permisiunea de administrator, apoi calculatorul trebuie repornit.\n\nPermiteți acum?
 The permission could not be given: 	Permisiunea nu a putut fi acordată: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Permisiune acordată. Reporniți calculatorul acum?\n\nDupă repornire, deschideți din nou SDRLink: perechile de porturi COM virtuale vor funcționa.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Nicio memorie nu va tr
 Edit…	Modifică…
 Digital mode whose usual frequencies are shown	Mod digital ale cărui frecvențe obișnuite sunt afișate
 Frequency (kHz)	Frecvență (kHz)
-Mode	Mod
 Preamp	Preamplificator
 Power	Putere
-Digital modes	Moduri digitale
 Copy…	Copiere…
 Select a memory first.	Selectați mai întâi o memorie.
 Edit memory	Modifică memoria

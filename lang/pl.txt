@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Wykrywanie głosu: żaden silnik nie 
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Pobrać model Whisper „base” (142 MB, tylko raz) z huggingface.co?\n\nZostanie zapisany w:\n{0}
 Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Model Whisper nie został pobrany: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Lista poleceń SDRLink, aby nadać im skrót klawiszowy lub ukryć ich przycisk (prawy klik: kolor przycisku)
+Keyboard shortcuts on	Skróty klawiszowe włączone
+Keyboard shortcuts off	Skróty klawiszowe wyłączone
+Virtual COM port…	Wirtualny port COM…
+TCI server…	Serwer TCI…
+Colour palette	Paleta kolorów
+Shortcuts	Skróty
+Mode	Emisja
+Frequency: one step up	Częstotliwość: jeden krok w górę
+Frequency: one step down	Częstotliwość: jeden krok w dół
+Next step (larger)	Następny krok (większy)
+Previous step (smaller)	Poprzedni krok (mniejszy)
+Go to the kHz box	Przejdź do pola kHz
+Go to the WebSDR address bar	Przejdź do paska adresu WebSDR
+Digital modes	Emisje cyfrowe
+WebSDR volume: louder	Głośność WebSDR: głośniej
+WebSDR volume: quieter	Głośność WebSDR: ciszej
+Page zoom: larger	Powiększenie strony: większe
+Page zoom: smaller	Powiększenie strony: mniejsze
+Share the frequency	Udostępnij częstotliwość
+Interface row	Wiersz Interfejs
+Language row	Wiersz Język
+Sync row	Wiersz Synchr.
+PTT and frequency row	Wiersz PTT i częstotliwości
+WebSDR row	Wiersz WebSDR
+Audio row	Wiersz dźwięku
+WebSDR page	Strona WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	kopiowanie, wklejanie, cofanie, pisanie w polach
+switch between windows	przełączanie między oknami
+help	pomoc
+window menu	menu okna
+screenshot	zrzut ekranu
+close the window	zamknięcie okna
+Start menu	menu Start
+Task Manager	Menedżer zadań
+Windows security screen	ekran zabezpieczeń Windows
+properties, full screen	właściwości, pełny ekran
+screen rotation	obrót ekranu
+A key is missing besides Ctrl, Alt or Shift.	Brakuje klawisza oprócz Ctrl, Alt lub Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: skróty klawiszowe i wyświetlane przyciski
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Kliknij dwukrotnie polecenie (lub „Ustaw skrót”), a następnie naciśnij wybrane klawisze, na przykład Ctrl+Alt+P lub F5. Pole zaznaczone przed poleceniem: jego przycisk jest ukryty w SDRLink; polecenia można nadal używać za pomocą skrótu. Ważne polecenia są zawsze wyświetlane.
+Command (box ticked = button hidden)	Polecenie (pole zaznaczone = przycisk ukryty)
+Shortcut	Skrót
+Button	Przycisk
+Set shortcut…	Ustaw skrót…
+Clear shortcut	Usuń skrót
+Reset the display	Przywróć wyświetlanie
+Shows all hidden buttons again; the shortcuts are kept	Ponownie wyświetla wszystkie ukryte przyciski; skróty zostają zachowane
+(menu: no shortcut)	(menu: brak skrótu)
+no button	brak przycisku
+always shown	zawsze wyświetlany
+hidden	ukryty
+shown	wyświetlany
+First choose a command in the list.	Najpierw wybierz polecenie z listy.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Ten przycisk otwiera menu w swoim miejscu: można go ukryć, ale nie można mu nadać skrótu.
+Learning cancelled.	Nauka anulowana.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Skróty z klawiszem Windows są zarezerwowane dla Windows: wybierz inny.
+(Esc: cancel)	(Esc: anuluj)
+Shortcut not changed.	Skrót nie został zmieniony.
+Shortcuts are off: tick the box below so that they work.	Skróty są wyłączone: zaznacz pole poniżej, aby działały.
+This command has no button to hide.	To polecenie nie ma przycisku do ukrycia.
+Important command: its button is always shown.	Ważne polecenie: jego przycisk jest zawsze wyświetlany.
+All buttons are shown again; the shortcuts are kept.	Wszystkie przyciski są znowu wyświetlane; skróty zostają zachowane.
+Choose a command, then “Set shortcut”.	Wybierz polecenie, a potem „Ustaw skrót”.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: sam klawisz lub z Shift służy do pisania w polach (kHz, adres…). Dodaj Ctrl lub Alt albo użyj klawisza od F2 do F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} jest skrótem Windows ({1}): wybierz inny.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} wpisuje „{1}” na tej klawiaturze (jak AltGr): wybierz inny.
+{0} is already taken by Windows or by another open program: choose another one.	{0} jest już zajęty przez Windows lub inny otwarty program: wybierz inny.
+Shortcut {0}: "{1}" cannot be used now	Skrót {0}: „{1}” nie może być teraz użyte
+Now type the shortcut keys for "{0}" (Esc: cancel).	Teraz naciśnij klawisze skrótu dla „{0}” (Esc: anuluj).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} jest już skrótem „{1}”. Przypisać go zamiast tego do „{2}”?
+{0}: "{1}".	{0}: „{1}”.
+Button "{0}" hidden.	Przycisk „{0}” ukryty.
+Button "{0}" shown.	Przycisk „{0}” wyświetlony.
+"{0}" has no shortcut any more.	„{0}” nie ma już skrótu.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Prawy klik: blokada szumów WebSDR w FM (wycina szum między relacjami)
 0: open (squelch off)	0: otwarta (blokada wyłączona)
 10: the most demanding	10: najbardziej wymagająca
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	poziom {0}
 FM squelch: level {0}	Blokada szumów FM: poziom {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Serwer TCI: inne programy (log, JTDX, MSHV…) sterują radiostacją przez SDRLink jak z ExpertSDR lub Thetis: częstotliwość, emisja, PTT, dźwięk. Domyślnie wyłączony (prawy klik: kolory przycisku)
-TCI server…	Serwer TCI…
 TCI server: command received, but the rig is not connected	Serwer TCI: odebrano polecenie, ale radiostacja nie jest połączona
 TCI server: power cannot be set on this rig / interface	Serwer TCI: mocy nie można ustawić w tej radiostacji / tym interfejsie
 TCI server	Serwer TCI
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port dla SDRLink:
 Port for the other program:	Port dla drugiego programu:
 Create	Utwórz
 Choose two different ports.	Wybierz dwa różne porty.
-Virtual COM port…	Wirtualny port COM…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 odrzuca sterownik com0com (podpis starego typu), potrzebny do wirtualnych portów COM.\n\nSDRLink może zezwolić na ten rodzaj sterowników, usuwając TYLKO regułę Windows, która je blokuje. Secure Boot i integralność pamięci pozostają włączone. Windows poprosi o uprawnienia administratora, potem trzeba ponownie uruchomić komputer.\n\nZezwolić teraz?
 The permission could not be given: 	Nie udało się nadać zezwolenia: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Zezwolenie nadane. Uruchomić ponownie komputer teraz?\n\nPo ponownym uruchomieniu otwórz znowu SDRLink: pary wirtualnych portów COM będą działać.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Żadna pamięć nie wy
 Edit…	Edytuj…
 Digital mode whose usual frequencies are shown	Emisja cyfrowa, której zwykłe częstotliwości są pokazane
 Frequency (kHz)	Częstotliwość (kHz)
-Mode	Emisja
 Preamp	Przedwzmacniacz
 Power	Moc
-Digital modes	Emisje cyfrowe
 Copy…	Kopiuj…
 Select a memory first.	Najpierw wybierz pamięć.
 Edit memory	Edytuj pamięć

@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Röstdetektering: ingen motor tillgä
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Ladda ned Whisper-modellen ”base” (142 MB, bara en gång) från huggingface.co?\n\nDen sparas i:\n{0}
 Whisper model: {0} / 142 MB	Whisper-modell: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisper-modellen inte nedladdad: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Lista över SDRLinks kommandon, för att ge dem ett kortkommando eller dölja deras knapp (högerklick: knappens färg)
+Keyboard shortcuts on	Kortkommandon på
+Keyboard shortcuts off	Kortkommandon av
+Virtual COM port…	Virtuell COM-port…
+TCI server…	TCI-server…
+Colour palette	Färgpalett
+Shortcuts	Kortkommandon
+Mode	Trafiksätt
+Frequency: one step up	Frekvens: ett steg upp
+Frequency: one step down	Frekvens: ett steg ner
+Next step (larger)	Nästa steg (större)
+Previous step (smaller)	Föregående steg (mindre)
+Go to the kHz box	Gå till kHz-rutan
+Go to the WebSDR address bar	Gå till WebSDR:ens adressfält
+Digital modes	Digitala trafiksätt
+WebSDR volume: louder	WebSDR-volym: högre
+WebSDR volume: quieter	WebSDR-volym: lägre
+Page zoom: larger	Sidzoom: större
+Page zoom: smaller	Sidzoom: mindre
+Share the frequency	Dela frekvensen
+Interface row	Raden Gränssnitt
+Language row	Raden Språk
+Sync row	Raden Synk
+PTT and frequency row	Raden PTT och frekvens
+WebSDR row	Raden WebSDR
+Audio row	Raden ljud
+WebSDR page	WebSDR-sida
+Shift	Skift
+copy, paste, undo, typing in boxes	kopiera, klistra in, ångra, skriva i rutor
+switch between windows	växla mellan fönster
+help	hjälp
+window menu	fönstermeny
+screenshot	skärmbild
+close the window	stäng fönstret
+Start menu	Start-menyn
+Task Manager	Aktivitetshanteraren
+Windows security screen	Windows säkerhetsskärm
+properties, full screen	egenskaper, helskärm
+screen rotation	skärmrotation
+A key is missing besides Ctrl, Alt or Shift.	Det saknas en tangent utöver Ctrl, Alt eller Skift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: kortkommandon och visade knappar
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dubbelklicka på ett kommando (eller ”Ange kortkommando”) och tryck sedan de tangenter du vill ha, till exempel Ctrl+Alt+P eller F5. Ruta ikryssad framför ett kommando: dess knapp döljs i SDRLink; kommandot kan fortfarande användas med sitt kortkommando. Viktiga kommandon visas alltid.
+Command (box ticked = button hidden)	Kommando (ruta ikryssad = knapp dold)
+Shortcut	Kortkommando
+Button	Knapp
+Set shortcut…	Ange kortkommando…
+Clear shortcut	Ta bort kortkommando
+Reset the display	Återställ visningen
+Shows all hidden buttons again; the shortcuts are kept	Visar alla dolda knappar igen; kortkommandona behålls
+(menu: no shortcut)	(meny: inget kortkommando)
+no button	ingen knapp
+always shown	visas alltid
+hidden	dold
+shown	visad
+First choose a command in the list.	Välj först ett kommando i listan.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Den här knappen öppnar en meny där den sitter: den kan döljas men kan inte få något kortkommando.
+Learning cancelled.	Inlärningen avbruten.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Kortkommandon med Windows-tangenten är reserverade för Windows: välj ett annat.
+(Esc: cancel)	(Esc: avbryt)
+Shortcut not changed.	Kortkommandot ändrades inte.
+Shortcuts are off: tick the box below so that they work.	Kortkommandona är av: kryssa i rutan nedan så att de fungerar.
+This command has no button to hide.	Det här kommandot har ingen knapp att dölja.
+Important command: its button is always shown.	Viktigt kommando: dess knapp visas alltid.
+All buttons are shown again; the shortcuts are kept.	Alla knappar visas igen; kortkommandona behålls.
+Choose a command, then “Set shortcut”.	Välj ett kommando och sedan ”Ange kortkommando”.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: en tangent ensam eller med Skift används för att skriva i rutor (kHz, adress…). Lägg till Ctrl eller Alt, eller använd en tangent F2 till F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} är ett kortkommando i Windows ({1}): välj ett annat.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} skriver ”{1}” på det här tangentbordet (som AltGr): välj ett annat.
+{0} is already taken by Windows or by another open program: choose another one.	{0} används redan av Windows eller av ett annat öppet program: välj ett annat.
+Shortcut {0}: "{1}" cannot be used now	Kortkommando {0}: ”{1}” kan inte användas nu
+Now type the shortcut keys for "{0}" (Esc: cancel).	Tryck nu tangenterna för kortkommandot för ”{0}” (Esc: avbryt).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} är redan kortkommandot för ”{1}”. Ge det till ”{2}” i stället?
+{0}: "{1}".	{0}: ”{1}”.
+Button "{0}" hidden.	Knappen ”{0}” dold.
+Button "{0}" shown.	Knappen ”{0}” visad.
+"{0}" has no shortcut any more.	”{0}” har inget kortkommando längre.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Högerklick: WebSDR:ns brusspärr i FM (tar bort bruset mellan sändningarna)
 0: open (squelch off)	0: öppen (brusspärr av)
 10: the most demanding	10: den strängaste
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	nivå {0}
 FM squelch: level {0}	FM-brusspärr: nivå {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: andra program (loggbok, JTDX, MSHV…) styr radion via SDRLink som med ExpertSDR eller Thetis: frekvens, trafiksätt, PTT, ljud. Avstängd som standard (högerklick: knappens färger)
-TCI server…	TCI-server…
 TCI server: command received, but the rig is not connected	TCI-server: kommando mottaget, men radion är inte ansluten
 TCI server: power cannot be set on this rig / interface	TCI-server: effekten kan inte ställas in på denna radio / detta gränssnitt
 TCI server	TCI-server
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port för SDRLink:
 Port for the other program:	Port för det andra programmet:
 Create	Skapa
 Choose two different ports.	Välj två olika portar.
-Virtual COM port…	Virtuell COM-port…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 avvisar com0com-drivrutinen (gammal signaturtyp), som behövs för de virtuella COM-portarna.\n\nSDRLink kan tillåta den här typen av drivrutiner genom att ta bort ENDAST den Windows-regel som blockerar dem. Secure Boot och minnesintegritet förblir på. Windows ber om administratörsbehörighet, sedan måste datorn startas om.\n\nTillåt nu?
 The permission could not be given: 	Behörigheten kunde inte ges: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Behörighet given. Starta om datorn nu?\n\nStarta SDRLink igen efter omstarten: de virtuella COM-portparen kommer att fungera.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Inget minne skickar me
 Edit…	Redigera…
 Digital mode whose usual frequencies are shown	Digitalt trafiksätt vars vanliga frekvenser visas
 Frequency (kHz)	Frekvens (kHz)
-Mode	Trafiksätt
 Preamp	Förförstärkare
 Power	Effekt
-Digital modes	Digitala trafiksätt
 Copy…	Kopiera…
 Select a memory first.	Välj först ett minne.
 Edit memory	Redigera minne

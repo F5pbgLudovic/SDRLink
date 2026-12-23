@@ -81,7 +81,7 @@ Without step 3, the WebSDR area stays empty (WebView2 uses DirectComposition, wh
 Overview; each feature is detailed further down in its own section.
 
 1. **1st row (connection and general settings)**: **Interface** (COM port, OmniRig, TCI, HRD, HamRadioLink, Hamlib, wfview Client), **Brand** and **Model** (direct CAT), **Connect / Connecting... / Disconnect**, **Auto-connect at startup** box, **Virtual COM port…** (rig sharing, since 1.49; on the 1st row since 1.70), **TCI server…** (since 1.71), **Open log** (sdrlink.log in Notepad), **Dark mode** box, **Palette** square, **Look ▾**, **Control panel**, **Text size…**, **Check for updates** button with its box, **Import/Export ▾**, **Pseudo/Call**.
-2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**; or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language** and **SDRLINK cable ▾**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
+2. **2nd row (interface settings)**: depending on the interface, COM **Port** (with ↻ to reread the list), **Baud rate**, **Stop bits**, **CI-V address** (Icom), **RTS** / **DTR**; or **OmniRig rig**; or **Host** / **Port** (TCI, HRD, Hamlib, wfview); **TX detection (HRD)**. Then **Language**, **SDRLINK cable ▾** and **Shortcuts**. With Hamlib, an extra row: **Start rigctld**, rigctld path, **Hamlib model no.**, **Download Hamlib…**.
 3. **3rd row (synchronisation)**: **Sync** (Both ways, Rig → WebSDR, WebSDR → Rig, Off), **Sync mode**, **WebSDR offset (Hz)**, **Mute WebSDR while transmitting** (right-click: receivers concerned) and **restore after (ms)**, **Auto notch (DNF)** (click: on / off, green button when on; right-click: options, original, adaptive or spectral type and its level, colours), **DNR** (noise reduction, since 1.46; click: on / off, right-click: classic, improved or AI type and its level), **Scan setup**, **▶ Scan**.
 4. **4th row (display and tuning)**: **PTT** button, **RIG** frequency and mode, **WEBSDR** frequency and mode (click either one: **frequency keypad** and **Mem** list, since 1.26), **USB, LSB, AM, FM, DIGI, CW** buttons, **kHz** entry (with history), **QSY**, **Save**, **Memories** and **▾** (last 20), wheel **Step**, **BW** (bandwidth, since 1.38; also sent to the rig, ExpertSDR and ColibrinanoLink since 1.72, right-click to choose), **Reduced view**, **Mini view**, **Always on top**, **PTT view** boxes, then the **TUNE** button (since 1.49), same shape as PTT and aligned with it.
 5. **5th row (WebSDR)**: **WebSDR** address (favorites list, suggestions while typing), favorites **list** shown, **Go**, **◀ Back**, **Reload**, **★ Add to favorites**, **Remove from favorites**, **Manage favorites…**, **Find WebSDRs…**, **FreeDV auto V1 / V2** (since 1.24), **digital modes** button (SSTV, FT8, CW, WEFAX…, since 1.25), **Mode?** (search for the mode being heard, since 1.38), **Translation** button (since 1.62; on this row since 1.67).
@@ -680,6 +680,30 @@ The WebSDR audio is copied **all the time, in every mode**, to a virtual audio c
 - Never choose a radio's **transmit** sound card (e.g. "Emission FT2000"): the WebSDR audio would be transmitted.
 - If the status bar says "output already used in exclusive mode", another program has reserved the cable. In the Sound panel, open the cable's properties, Advanced tab, and untick "Allow applications to take exclusive control of this device". Otherwise, close that program.
 
+## Keyboard shortcuts and hidden buttons (since 1.87)
+
+**Shortcuts** button (2nd row, after **SDRLINK cable ▾**): it opens the **Shortcuts** window (non-blocking). The **Keyboard shortcuts on** box, at the bottom of the window, turns them on or off (ticked at first).
+
+The window shows the list of SDRLink commands, sorted by row of the window (Interface, Language, Sync, PTT and frequencies, WebSDR, audio, WebSDR page).
+
+In the window:
+- **Set a shortcut**: double-click the command (or Enter, or **Set shortcut…**), then type the keys together, for example Ctrl+Alt+P, Ctrl+Shift+S or F5. Esc cancels; Del or **Clear shortcut** removes it. If the shortcut already belongs to another command, SDRLink asks whether to take it from that command.
+- **Refused shortcuts** (the reason is shown in red):
+  - a key alone or with Shift, which is used to type in the kHz and address boxes: Ctrl or Alt is needed, or a key F2 to F24;
+  - Windows shortcuts: Windows key, F1, F10, Alt+F4, Ctrl+F4, Alt+Tab, Alt+Esc, Ctrl+Esc, Ctrl+Shift+Esc, Ctrl+Alt+Del, Alt+Space, Alt+Enter, Print Screen, Ctrl+Alt+arrows, and the copy-paste and typing ones (Ctrl+A, C, V, X, Z, Y, Ctrl+Ins, Ctrl+Backspace, Ctrl+Del, Ctrl+left or right arrow, Ctrl+Home or End);
+  - Ctrl+Alt+key when it types a character on the keyboard in use (like AltGr: €, @, #, ~…);
+  - a shortcut already taken by Windows or by another open program (checked when it is learnt).
+- **Hide a button**: tick the box in front of the command. The button disappears at once from the main window; the command can still be used with its shortcut.
+  - Always shown: Connect, PTT, Shortcuts, Mute WebSDR while transmitting, the Mute buttons, Reduced, Mini and PTT view, Always on top.
+  - Commands without a button (sync, frequency one step, next step, volume, page zoom, go to the kHz box…) only have a shortcut.
+  - Buttons that open a menu where they stand (Look, Import/Export, SDRLINK cable, palette, last memories) can be hidden but have no shortcut.
+- **Reset the display**: shows all hidden buttons again; the shortcuts are kept.
+
+Good to know:
+- shortcuts work while the SDRLink window is in front, WebSDR page included; not in the other windows (frequency keypad, Memories…) nor in other programs;
+- a key held down repeats only the frequency, step, volume and zoom; PTT, TUNE and the boxes toggle only once;
+- shortcuts and hidden buttons are part of the settings (Import/Export included).
+
 ## Automatic notch (DNF)
 
 **Auto notch (DNF)** button, at the end of the Sync row : like the FT-2000's DNF, it automatically removes **steady carriers and whistles** from the WebSDR audio.
@@ -1216,6 +1240,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.87**
+  - **Shortcuts** (button after **SDRLINK cable ▾**): list of SDRLink commands; shortcut learnt by typing the keys; Windows shortcuts, typing keys and shortcuts already taken are refused; box to **hide the button** of a command (important commands stay shown); **Reset the display** shows everything again without touching the shortcuts. Shortcuts typed in the WebSDR page have not been tried with a real keyboard.
 - **1.86**
   - **Faster start**: the window was created too early, and each text and colour started the layout again. Measured: window shown in 5.5 s instead of 9.9 s, window settings in 1 s instead of 5 s. Same look (compared pixel by pixel).
   - **Log**: at start, the computer, the configuration and the duration of each start step (nothing personal).

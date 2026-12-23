@@ -193,6 +193,10 @@ namespace SDRLink
         public string WebOutId = "", WebOutName = "", RigOutId = "", RigOutName = "";
         public int WebBoost, RigBoost;
         public bool VolumeCouple = true;
+        // 1.87 : raccourcis clavier (commande -> touches, valeur de Keys) et boutons masqués (fenêtre « Raccourcis »)
+        public bool ShortcutsOn = true;
+        public Dictionary<string, int> Shortcuts = new Dictionary<string, int>();
+        public List<string> HiddenCmds = new List<string>();
         public bool WebLossless;   // 1.82 : son sans perte (lossless) sur UberSDR   // 1.82 : curseur Volume WebSDR couplé au volume de la page du WebSDR
         // Recherche des WebSDR lancée une seule fois, au premier démarrage (pas encore de fichier de réglages).
         public bool FirstSearchDone;
@@ -495,6 +499,15 @@ namespace SDRLink
                     case "WebBoost": s.WebBoost = Boost(Int(v, 0)); break;
                     case "VolumeCouple": s.VolumeCouple = v != "0"; break;
                     case "WebLossless": s.WebLossless = v == "1"; break;
+                    case "ShortcutsOn": s.ShortcutsOn = v != "0"; break;
+                    case "Shortcut":
+                    {
+                        int bar = v.IndexOf('|'), sk;
+                        if (bar > 0 && int.TryParse(v.Substring(bar + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out sk) && sk != 0)
+                            s.Shortcuts[v.Substring(0, bar)] = sk;
+                    }
+                    break;
+                    case "HiddenCmd": if (v != "" && !s.HiddenCmds.Contains(v)) s.HiddenCmds.Add(v); break;
                     case "RigBoost": s.RigBoost = Boost(Int(v, 0)); break;
                     case "FirstSearch": s.FirstSearchDone = v != "0"; break;
                     case "CheckUpdates": s.CheckUpdates = v != "0"; break;
@@ -739,6 +752,9 @@ namespace SDRLink
             Line(sb, "WebBoost", WebBoost);
             Line(sb, "VolumeCouple", VolumeCouple ? 1 : 0);
             Line(sb, "WebLossless", WebLossless ? 1 : 0);
+            Line(sb, "ShortcutsOn", ShortcutsOn ? 1 : 0);
+            foreach (KeyValuePair<string, int> p in Shortcuts) Line(sb, "Shortcut", p.Key + "|" + p.Value.ToString(CultureInfo.InvariantCulture));
+            foreach (string h in HiddenCmds) Line(sb, "HiddenCmd", h);
             Line(sb, "RigBoost", RigBoost);
             Line(sb, "FirstSearch", FirstSearchDone ? 1 : 0);
             Line(sb, "CheckUpdates", CheckUpdates ? 1 : 0);

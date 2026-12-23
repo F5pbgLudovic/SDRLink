@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Prepoznavanje glasa: nijedan prepozna
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Preuzeti model Whisper „base” (142 MB, samo jednom) s huggingface.co?\n\nBit će spremljen u:\n{0}
 Whisper model: {0} / 142 MB	Model Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Model Whisper nije preuzet: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Popis naredbi SDRLink-a, za dodjelu tipkovničkog prečaca ili skrivanje njihova gumba (desni klik: boja gumba)
+Keyboard shortcuts on	Tipkovnički prečaci uključeni
+Keyboard shortcuts off	Tipkovnički prečaci isključeni
+Virtual COM port…	Virtualni COM port…
+TCI server…	TCI poslužitelj…
+Colour palette	Paleta boja
+Shortcuts	Prečaci
+Mode	Način rada
+Frequency: one step up	Frekvencija: jedan korak više
+Frequency: one step down	Frekvencija: jedan korak niže
+Next step (larger)	Sljedeći korak (veći)
+Previous step (smaller)	Prethodni korak (manji)
+Go to the kHz box	Idi u polje kHz
+Go to the WebSDR address bar	Idi u adresnu traku WebSDR-a
+Digital modes	Digitalne vrste rada
+WebSDR volume: louder	Glasnoća WebSDR-a: glasnije
+WebSDR volume: quieter	Glasnoća WebSDR-a: tiše
+Page zoom: larger	Zum stranice: povećaj
+Page zoom: smaller	Zum stranice: smanji
+Share the frequency	Podijeli frekvenciju
+Interface row	Redak Sučelje
+Language row	Redak Jezik
+Sync row	Redak Sinkronizacija
+PTT and frequency row	Redak PTT i frekvencije
+WebSDR row	Redak WebSDR
+Audio row	Redak zvuka
+WebSDR page	Stranica WebSDR-a
+Shift	Shift
+copy, paste, undo, typing in boxes	kopiranje, lijepljenje, poništavanje, pisanje u poljima
+switch between windows	prebacivanje s jednog prozora na drugi
+help	pomoć
+window menu	izbornik prozora
+screenshot	snimka zaslona
+close the window	zatvaranje prozora
+Start menu	izbornik Start
+Task Manager	Upravitelj zadataka
+Windows security screen	sigurnosni zaslon sustava Windows
+properties, full screen	svojstva, cijeli zaslon
+screen rotation	rotacija zaslona
+A key is missing besides Ctrl, Alt or Shift.	Uz Ctrl, Alt ili Shift nedostaje još jedna tipka.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: tipkovnički prečaci i prikazani gumbi
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dvaput kliknite naredbu (ili „Postavi prečac“), zatim pritisnite željene tipke, na primjer Ctrl+Alt+P ili F5. Okvir označen ispred naredbe: njezin je gumb skriven u SDRLink-u; naredba se i dalje može koristiti svojim prečacem. Važne naredbe uvijek su prikazane.
+Command (box ticked = button hidden)	Naredba (okvir označen = gumb skriven)
+Shortcut	Prečac
+Button	Gumb
+Set shortcut…	Postavi prečac…
+Clear shortcut	Obriši prečac
+Reset the display	Vrati prikaz
+Shows all hidden buttons again; the shortcuts are kept	Ponovno prikazuje sve skrivene gumbe; prečaci se zadržavaju
+(menu: no shortcut)	(izbornik: nema prečaca)
+no button	nema gumba
+always shown	uvijek prikazano
+hidden	skriveno
+shown	prikazano
+First choose a command in the list.	Najprije odaberite naredbu na popisu.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Ovaj gumb otvara izbornik na svom mjestu: može se sakriti, ali ne može dobiti prečac.
+Learning cancelled.	Učenje otkazano.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Prečaci s tipkom Windows rezervirani su za Windows: odaberite drugi.
+(Esc: cancel)	(Esc: odustani)
+Shortcut not changed.	Prečac nije promijenjen.
+Shortcuts are off: tick the box below so that they work.	Prečaci su isključeni: označite okvir ispod kako bi radili.
+This command has no button to hide.	Ova naredba nema gumb za skrivanje.
+Important command: its button is always shown.	Važna naredba: njezin je gumb uvijek prikazan.
+All buttons are shown again; the shortcuts are kept.	Svi su gumbi ponovno prikazani; prečaci su zadržani.
+Choose a command, then “Set shortcut”.	Odaberite naredbu, zatim „Postavi prečac“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: tipka sama ili uz Shift služi za pisanje u poljima (kHz, adresa…). Dodajte Ctrl ili Alt ili upotrijebite tipku od F2 do F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} je prečac sustava Windows ({1}): odaberite drugi.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} na ovoj tipkovnici upisuje „{1}“ (kao AltGr): odaberite drugi.
+{0} is already taken by Windows or by another open program: choose another one.	{0} već zauzima Windows ili neki drugi otvoreni program: odaberite drugi.
+Shortcut {0}: "{1}" cannot be used now	Prečac {0}: „{1}“ trenutno se ne može koristiti
+Now type the shortcut keys for "{0}" (Esc: cancel).	Sada pritisnite tipke prečaca za „{0}“ (Esc: odustani).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} je već prečac za „{1}“. Dodijeliti ga umjesto toga za „{2}“?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Gumb „{0}“ skriven.
+Button "{0}" shown.	Gumb „{0}“ prikazan.
+"{0}" has no shortcut any more.	„{0}“ više nema prečac.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Desni klik: squelch WebSDR-a u FM-u (reže šum između javljanja)
 0: open (squelch off)	0: otvoren (squelch isključen)
 10: the most demanding	10: najstroži
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	razina {0}
 FM squelch: level {0}	Squelch FM: razina {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI poslužitelj: drugi programi (dnevnik, JTDX, MSHV…) upravljaju uređajem preko SDRLinka kao s ExpertSDR-om ili Thetisom: frekvencija, način rada, PTT, zvuk. Zadano isključeno (desni klik: boje gumba)
-TCI server…	TCI poslužitelj…
 TCI server: command received, but the rig is not connected	TCI poslužitelj: naredba primljena, ali uređaj nije spojen
 TCI server: power cannot be set on this rig / interface	TCI poslužitelj: snaga se ne može podesiti na ovom uređaju / sučelju
 TCI server	TCI poslužitelj
@@ -975,7 +1050,6 @@ Port for SDRLink:	Priključak za SDRLink:
 Port for the other program:	Priključak za drugi program:
 Create	Stvori
 Choose two different ports.	Odaberite dva različita priključka.
-Virtual COM port…	Virtualni COM port…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 odbija upravljački program com0com (potpis starog tipa), potreban za virtualne COM priključke.\n\nSDRLink može dopustiti ovu vrstu upravljačkih programa uklanjanjem SAMO pravila Windowsa koje ih blokira. Secure Boot i integritet memorije ostaju uključeni. Windows traži administratorsko dopuštenje, nakon toga treba ponovno pokrenuti računalo.\n\nDopustiti sada?
 The permission could not be given: 	Dopuštenje nije moglo biti dano: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Dopuštenje dano. Ponovno pokrenuti računalo sada?\n\nNakon ponovnog pokretanja ponovno otvorite SDRLink: parovi virtualnih COM priključaka će raditi.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Nijedna memorija neće
 Edit…	Uredi…
 Digital mode whose usual frequencies are shown	Digitalna vrsta rada čije se uobičajene frekvencije prikazuju
 Frequency (kHz)	Frekvencija (kHz)
-Mode	Način rada
 Preamp	Pretpojačalo
 Power	Snaga
-Digital modes	Digitalne vrste rada
 Copy…	Kopiraj…
 Select a memory first.	Najprije odaberite memoriju.
 Edit memory	Uredi memoriju

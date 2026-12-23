@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Stemmedetektering: ingen motor tilgæ
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Download Whisper-modellen "base" (142 MB, kun én gang) fra huggingface.co?\n\nDen gemmes i:\n{0}
 Whisper model: {0} / 142 MB	Whisper-model: {0} / 142 MB
 Whisper model not downloaded: {0}	Whisper-model ikke downloadet: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Liste over SDRLink-kommandoerne, så du kan give dem en tastaturgenvej eller skjule deres knap (højreklik: knappens farve)
+Keyboard shortcuts on	Tastaturgenveje slået til
+Keyboard shortcuts off	Tastaturgenveje slået fra
+Virtual COM port…	Virtuel COM-port…
+TCI server…	TCI-server…
+Colour palette	Farvepalet
+Shortcuts	Genveje
+Mode	Mode
+Frequency: one step up	Frekvens: ét trin op
+Frequency: one step down	Frekvens: ét trin ned
+Next step (larger)	Næste trin (større)
+Previous step (smaller)	Forrige trin (mindre)
+Go to the kHz box	Gå til kHz-feltet
+Go to the WebSDR address bar	Gå til WebSDR-adresselinjen
+Digital modes	Digitale modes
+WebSDR volume: louder	WebSDR-lydstyrke: højere
+WebSDR volume: quieter	WebSDR-lydstyrke: lavere
+Page zoom: larger	Sidezoom: større
+Page zoom: smaller	Sidezoom: mindre
+Share the frequency	Del frekvensen
+Interface row	Linjen Grænseflade
+Language row	Linjen Sprog
+Sync row	Linjen Synk
+PTT and frequency row	Linjen PTT og frekvens
+WebSDR row	Linjen WebSDR
+Audio row	Linjen Lyd
+WebSDR page	WebSDR-siden
+Shift	Skift
+copy, paste, undo, typing in boxes	kopiér, indsæt, fortryd, skrivning i felterne
+switch between windows	skift mellem vinduer
+help	hjælp
+window menu	vinduesmenu
+screenshot	skærmbillede
+close the window	luk vinduet
+Start menu	Startmenuen
+Task Manager	Jobliste
+Windows security screen	Windows-sikkerhedsskærmen
+properties, full screen	egenskaber, fuld skærm
+screen rotation	skærmrotation
+A key is missing besides Ctrl, Alt or Shift.	Der mangler en tast ud over Ctrl, Alt eller Skift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: tastaturgenveje og viste knapper
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Dobbeltklik på en kommando (eller »Angiv genvej«), og tryk derefter på de ønskede taster, f.eks. Ctrl+Alt+P eller F5. Feltet markeret foran en kommando: dens knap er skjult i SDRLink; kommandoen kan stadig bruges med sin genvej. Vigtige kommandoer vises altid.
+Command (box ticked = button hidden)	Kommando (feltet markeret = knappen skjult)
+Shortcut	Genvej
+Button	Knap
+Set shortcut…	Angiv genvej…
+Clear shortcut	Ryd genvej
+Reset the display	Nulstil visningen
+Shows all hidden buttons again; the shortcuts are kept	Viser alle skjulte knapper igen; genvejene bevares
+(menu: no shortcut)	(menu: ingen genvej)
+no button	ingen knap
+always shown	vises altid
+hidden	skjult
+shown	vist
+First choose a command in the list.	Vælg først en kommando på listen.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Denne knap åbner en menu, hvor den står: den kan skjules, men kan ikke få en genvej.
+Learning cancelled.	Indlæring annulleret.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Genveje med Windows-tasten er forbeholdt Windows: vælg en anden.
+(Esc: cancel)	(Esc: annuller)
+Shortcut not changed.	Genvejen er ikke ændret.
+Shortcuts are off: tick the box below so that they work.	Genvejene er slået fra: markér feltet nedenfor, så de virker.
+This command has no button to hide.	Denne kommando har ingen knap at skjule.
+Important command: its button is always shown.	Vigtig kommando: dens knap vises altid.
+All buttons are shown again; the shortcuts are kept.	Alle knapper vises igen; genvejene er bevaret.
+Choose a command, then “Set shortcut”.	Vælg en kommando, og derefter »Angiv genvej«.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: en tast alene eller med Skift bruges til at skrive i felterne (kHz, adresse…). Tilføj Ctrl eller Alt, eller brug en tast fra F2 til F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} er en Windows-genvej ({1}): vælg en anden.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} skriver »{1}« på dette tastatur (som AltGr): vælg en anden.
+{0} is already taken by Windows or by another open program: choose another one.	{0} er allerede optaget af Windows eller et andet åbent program: vælg en anden.
+Shortcut {0}: "{1}" cannot be used now	Genvej {0}: »{1}« kan ikke bruges nu
+Now type the shortcut keys for "{0}" (Esc: cancel).	Tryk nu på genvejstasterne til »{0}« (Esc: annuller).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} er allerede genvej til »{1}«. Skal den i stedet gives til »{2}«?
+{0}: "{1}".	{0}: »{1}«.
+Button "{0}" hidden.	Knappen »{0}« skjult.
+Button "{0}" shown.	Knappen »{0}« vist.
+"{0}" has no shortcut any more.	»{0}« har ikke længere en genvej.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Højreklik: WebSDR'ens squelch i FM (fjerner støjen mellem udsendelserne)
 0: open (squelch off)	0: åben (squelch slået fra)
 10: the most demanding	10: den strengeste
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	niveau {0}
 FM squelch: level {0}	FM-squelch: niveau {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI-server: andre programmer (logbog, JTDX, MSHV…) styrer radioen gennem SDRLink som med ExpertSDR eller Thetis: frekvens, mode, PTT, lyd. Slået fra som standard (højreklik: knappens farver)
-TCI server…	TCI-server…
 TCI server: command received, but the rig is not connected	TCI-server: kommando modtaget, men radioen er ikke forbundet
 TCI server: power cannot be set on this rig / interface	TCI-server: effekten kan ikke indstilles på denne radio / denne grænseflade
 TCI server	TCI-server
@@ -975,7 +1050,6 @@ Port for SDRLink:	Port til SDRLink:
 Port for the other program:	Port til det andet program:
 Create	Opret
 Choose two different ports.	Vælg to forskellige porte.
-Virtual COM port…	Virtuel COM-port…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 afviser com0com-driveren (gammel signaturtype), som er nødvendig for de virtuelle COM-porte.\n\nSDRLink kan tillade denne slags drivere ved KUN at fjerne den Windows-regel, der blokerer dem. Secure Boot og hukommelsesintegritet forbliver slået til. Windows beder om administratortilladelse, derefter skal computeren genstartes.\n\nTillad nu?
 The permission could not be given: 	Tilladelsen kunne ikke gives: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Tilladelse givet. Genstart computeren nu?\n\nStart SDRLink igen efter genstarten: de virtuelle COM-portpar vil virke.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Ingen hukommelse sende
 Edit…	Rediger…
 Digital mode whose usual frequencies are shown	Digital mode, hvis sædvanlige frekvenser vises
 Frequency (kHz)	Frekvens (kHz)
-Mode	Mode
 Preamp	Forforstærker
 Power	Effekt
-Digital modes	Digitale modes
 Copy…	Kopiér…
 Select a memory first.	Vælg først en hukommelse.
 Edit memory	Rediger hukommelse

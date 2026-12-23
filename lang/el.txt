@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Ανίχνευση φωνής: καμ
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Λήψη του μοντέλου Whisper «base» (142 MB, μόνο μία φορά) από το huggingface.co;\n\nΘα αποθηκευτεί στο:\n{0}
 Whisper model: {0} / 142 MB	Μοντέλο Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Το μοντέλο Whisper δεν ελήφθη: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Λίστα των εντολών του SDRLink, για να τους δώσετε συντόμευση πληκτρολογίου ή να κρύψετε το κουμπί τους (δεξί κλικ: χρώμα του κουμπιού)
+Keyboard shortcuts on	Συντομεύσεις πληκτρολογίου ενεργές
+Keyboard shortcuts off	Συντομεύσεις πληκτρολογίου ανενεργές
+Virtual COM port…	Εικονική θύρα COM…
+TCI server…	Διακομιστής TCI…
+Colour palette	Παλέτα χρωμάτων
+Shortcuts	Συντομεύσεις
+Mode	Τρόπος
+Frequency: one step up	Συχνότητα: ένα βήμα πάνω
+Frequency: one step down	Συχνότητα: ένα βήμα κάτω
+Next step (larger)	Επόμενο βήμα (μεγαλύτερο)
+Previous step (smaller)	Προηγούμενο βήμα (μικρότερο)
+Go to the kHz box	Μετάβαση στο πλαίσιο kHz
+Go to the WebSDR address bar	Μετάβαση στη γραμμή διευθύνσεων του WebSDR
+Digital modes	Ψηφιακοί τρόποι λειτουργίας
+WebSDR volume: louder	Ένταση WebSDR: δυνατότερα
+WebSDR volume: quieter	Ένταση WebSDR: χαμηλότερα
+Page zoom: larger	Ζουμ σελίδας: μεγαλύτερο
+Page zoom: smaller	Ζουμ σελίδας: μικρότερο
+Share the frequency	Κοινοποίηση συχνότητας
+Interface row	Γραμμή Διασύνδεση
+Language row	Γραμμή Γλώσσα
+Sync row	Γραμμή Συγχρ.
+PTT and frequency row	Γραμμή PTT και συχνότητα
+WebSDR row	Γραμμή WebSDR
+Audio row	Γραμμή Ήχος
+WebSDR page	Σελίδα του WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	αντιγραφή, επικόλληση, αναίρεση, πληκτρολόγηση στα πλαίσια
+switch between windows	εναλλαγή μεταξύ παραθύρων
+help	βοήθεια
+window menu	μενού παραθύρου
+screenshot	στιγμιότυπο οθόνης
+close the window	κλείσιμο του παραθύρου
+Start menu	Μενού Έναρξη
+Task Manager	Διαχείριση εργασιών
+Windows security screen	Οθόνη ασφαλείας των Windows
+properties, full screen	ιδιότητες, πλήρης οθόνη
+screen rotation	περιστροφή οθόνης
+A key is missing besides Ctrl, Alt or Shift.	Λείπει ένα πλήκτρο εκτός από Ctrl, Alt ή Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: συντομεύσεις πληκτρολογίου και εμφανιζόμενα κουμπιά
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Διπλό κλικ σε μια εντολή (ή «Ορισμός συντόμευσης») και μετά πατήστε τα πλήκτρα που θέλετε, για παράδειγμα Ctrl+Alt+P ή F5. Επιλεγμένο πλαίσιο μπροστά σε μια εντολή: το κουμπί της είναι κρυφό στο SDRLink· η εντολή μπορεί ακόμη να χρησιμοποιηθεί με τη συντόμευσή της. Οι σημαντικές εντολές εμφανίζονται πάντα.
+Command (box ticked = button hidden)	Εντολή (επιλεγμένο πλαίσιο = κρυφό κουμπί)
+Shortcut	Συντόμευση
+Button	Κουμπί
+Set shortcut…	Ορισμός συντόμευσης…
+Clear shortcut	Διαγραφή συντόμευσης
+Reset the display	Επαναφορά εμφάνισης
+Shows all hidden buttons again; the shortcuts are kept	Εμφανίζει ξανά όλα τα κρυφά κουμπιά· οι συντομεύσεις διατηρούνται
+(menu: no shortcut)	(μενού: χωρίς συντόμευση)
+no button	χωρίς κουμπί
+always shown	πάντα εμφανές
+hidden	κρυφό
+shown	εμφανές
+First choose a command in the list.	Επιλέξτε πρώτα μια εντολή από τη λίστα.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Αυτό το κουμπί ανοίγει ένα μενού στη θέση του: μπορεί να κρυφτεί, αλλά δεν μπορεί να πάρει συντόμευση.
+Learning cancelled.	Η καταγραφή ακυρώθηκε.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Οι συντομεύσεις με το πλήκτρο Windows προορίζονται για τα Windows: επιλέξτε άλλη.
+(Esc: cancel)	(Esc: ακύρωση)
+Shortcut not changed.	Η συντόμευση δεν άλλαξε.
+Shortcuts are off: tick the box below so that they work.	Οι συντομεύσεις είναι ανενεργές: επιλέξτε το πλαίσιο παρακάτω για να λειτουργούν.
+This command has no button to hide.	Αυτή η εντολή δεν έχει κουμπί για απόκρυψη.
+Important command: its button is always shown.	Σημαντική εντολή: το κουμπί της εμφανίζεται πάντα.
+All buttons are shown again; the shortcuts are kept.	Όλα τα κουμπιά εμφανίζονται ξανά· οι συντομεύσεις διατηρήθηκαν.
+Choose a command, then “Set shortcut”.	Επιλέξτε μια εντολή και μετά «Ορισμός συντόμευσης».
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: ένα πλήκτρο μόνο του ή με Shift χρησιμεύει για πληκτρολόγηση στα πλαίσια (kHz, διεύθυνση…). Προσθέστε Ctrl ή Alt ή χρησιμοποιήστε ένα πλήκτρο από F2 έως F12.
+{0} is a Windows shortcut ({1}): choose another one.	Το {0} είναι συντόμευση των Windows ({1}): επιλέξτε άλλη.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	Το {0} γράφει «{1}» σε αυτό το πληκτρολόγιο (όπως το AltGr): επιλέξτε άλλη.
+{0} is already taken by Windows or by another open program: choose another one.	Το {0} χρησιμοποιείται ήδη από τα Windows ή από άλλο ανοιχτό πρόγραμμα: επιλέξτε άλλη.
+Shortcut {0}: "{1}" cannot be used now	Συντόμευση {0}: το «{1}» δεν μπορεί να χρησιμοποιηθεί τώρα
+Now type the shortcut keys for "{0}" (Esc: cancel).	Πατήστε τώρα τα πλήκτρα της συντόμευσης για «{0}» (Esc: ακύρωση).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	Το {0} είναι ήδη η συντόμευση του «{1}». Να δοθεί στο «{2}» αντί αυτού;
+{0}: "{1}".	{0}: «{1}».
+Button "{0}" hidden.	Το κουμπί «{0}» κρύφτηκε.
+Button "{0}" shown.	Το κουμπί «{0}» εμφανίζεται.
+"{0}" has no shortcut any more.	Το «{0}» δεν έχει πλέον συντόμευση.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Δεξί κλικ: squelch του WebSDR σε FM (κόβει τον θόρυβο ανάμεσα στις εκπομπές)
 0: open (squelch off)	0: ανοιχτό (squelch κλειστό)
 10: the most demanding	10: το πιο αυστηρό
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	στάθμη {0}
 FM squelch: level {0}	Squelch FM: στάθμη {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	Διακομιστής TCI: άλλα προγράμματα (ημερολόγιο, JTDX, MSHV…) ελέγχουν τον πομποδέκτη μέσω του SDRLink όπως με το ExpertSDR ή το Thetis: συχνότητα, τρόπος λειτουργίας, PTT, ήχος. Απενεργοποιημένος από προεπιλογή (δεξί κλικ: χρώματα του κουμπιού)
-TCI server…	Διακομιστής TCI…
 TCI server: command received, but the rig is not connected	Διακομιστής TCI: ελήφθη εντολή, αλλά ο πομποδέκτης δεν είναι συνδεδεμένος
 TCI server: power cannot be set on this rig / interface	Διακομιστής TCI: η ισχύς δεν ρυθμίζεται σε αυτόν τον πομποδέκτη / αυτή τη διασύνδεση
 TCI server	Διακομιστής TCI
@@ -975,7 +1050,6 @@ Port for SDRLink:	Θύρα για το SDRLink:
 Port for the other program:	Θύρα για το άλλο πρόγραμμα:
 Create	Δημιουργία
 Choose two different ports.	Επιλέξτε δύο διαφορετικές θύρες.
-Virtual COM port…	Εικονική θύρα COM…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Τα Windows 11 απορρίπτουν το πρόγραμμα οδήγησης com0com (υπογραφή παλαιού τύπου), απαραίτητο για τις εικονικές θύρες COM.\n\nΤο SDRLink μπορεί να επιτρέψει αυτό το είδος προγραμμάτων οδήγησης αφαιρώντας ΜΟΝΟ τον κανόνα των Windows που τα μπλοκάρει. Το Secure Boot και η ακεραιότητα μνήμης παραμένουν ενεργά. Τα Windows ζητούν άδεια διαχειριστή και μετά χρειάζεται επανεκκίνηση του υπολογιστή.\n\nΝα επιτραπεί τώρα;
 The permission could not be given: 	Δεν ήταν δυνατό να δοθεί η άδεια: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Η άδεια δόθηκε. Επανεκκίνηση του υπολογιστή τώρα;\n\nΜετά την επανεκκίνηση, ανοίξτε ξανά το SDRLink: τα ζεύγη εικονικών θυρών COM θα λειτουργούν.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Καμία μνήμη 
 Edit…	Επεξεργασία…
 Digital mode whose usual frequencies are shown	Ψηφιακός τρόπος λειτουργίας του οποίου εμφανίζονται οι συνήθεις συχνότητες
 Frequency (kHz)	Συχνότητα (kHz)
-Mode	Τρόπος
 Preamp	Προενισχυτής
 Power	Ισχύς
-Digital modes	Ψηφιακοί τρόποι λειτουργίας
 Copy…	Αντιγραφή…
 Select a memory first.	Επιλέξτε πρώτα μια μνήμη.
 Edit memory	Επεξεργασία μνήμης

@@ -912,6 +912,82 @@ Voice detection: no engine available ({0})	Разпознаване на гла�
 Download the Whisper "base" model (142 MB, only once) from huggingface.co?\n\nIt will be stored in:\n{0}	Да се изтегли ли моделът Whisper „base“ (142 MB, само веднъж) от huggingface.co?\n\nЩе бъде записан в:\n{0}
 Whisper model: {0} / 142 MB	Модел Whisper: {0} / 142 MB
 Whisper model not downloaded: {0}	Моделът Whisper не е изтеглен: {0}
+List of SDRLink commands, to give them a keyboard shortcut or hide their button (right-click: button colour)	Списък с командите на SDRLink, за да им зададете бърз клавиш или да скриете бутона им (десен клик: цвят на бутона)
+Keyboard shortcuts on	Бързите клавиши са включени
+Keyboard shortcuts off	Бързите клавиши са изключени
+Virtual COM port…	Виртуален COM порт…
+TCI server…	TCI сървър…
+Colour palette	Цветова палитра
+Shortcuts	Бързи клавиши
+Mode	Режим
+Frequency: one step up	Честота: една стъпка нагоре
+Frequency: one step down	Честота: една стъпка надолу
+Next step (larger)	Следваща стъпка (по-голяма)
+Previous step (smaller)	Предишна стъпка (по-малка)
+Go to the kHz box	Към полето kHz
+Go to the WebSDR address bar	Към адресната лента на WebSDR
+Digital modes	Цифрови режими
+WebSDR volume: louder	Сила на звука на WebSDR: по-силно
+WebSDR volume: quieter	Сила на звука на WebSDR: по-тихо
+Page zoom: larger	Мащаб на страницата: по-голям
+Page zoom: smaller	Мащаб на страницата: по-малък
+Share the frequency	Споделяне на честотата
+Interface row	Ред Интерфейс
+Language row	Ред Език
+Sync row	Ред Синхр.
+PTT and frequency row	Ред PTT и честота
+WebSDR row	Ред WebSDR
+Audio row	Ред Звук
+WebSDR page	Страница на WebSDR
+Shift	Shift
+copy, paste, undo, typing in boxes	копиране, поставяне, отмяна, писане в полетата
+switch between windows	превключване между прозорците
+help	помощ
+window menu	меню на прозореца
+screenshot	снимка на екрана
+close the window	затваряне на прозореца
+Start menu	Меню „Старт“
+Task Manager	Диспечер на задачите
+Windows security screen	Екран за защита на Windows
+properties, full screen	свойства, цял екран
+screen rotation	завъртане на екрана
+A key is missing besides Ctrl, Alt or Shift.	Липсва клавиш освен Ctrl, Alt или Shift.
+SDRLink: keyboard shortcuts and shown buttons	SDRLink: бързи клавиши и показани бутони
+Double-click a command (or “Set shortcut”) then type the keys you want, for example Ctrl+Alt+P or F5. Box ticked in front of a command: its button is hidden in SDRLink; the command can still be used with its shortcut. Important commands are always shown.	Щракнете двукратно върху команда (или „Задай бърз клавиш“), след това натиснете желаните клавиши, например Ctrl+Alt+P или F5. Отметнато квадратче пред команда: бутонът ѝ е скрит в SDRLink; командата остава достъпна чрез бързия си клавиш. Важните команди винаги се показват.
+Command (box ticked = button hidden)	Команда (отметнато квадратче = скрит бутон)
+Shortcut	Бърз клавиш
+Button	Бутон
+Set shortcut…	Задай бърз клавиш…
+Clear shortcut	Изтрий бързия клавиш
+Reset the display	Нулиране на показването
+Shows all hidden buttons again; the shortcuts are kept	Показва отново всички скрити бутони; бързите клавиши се запазват
+(menu: no shortcut)	(меню: без бърз клавиш)
+no button	без бутон
+always shown	винаги показан
+hidden	скрит
+shown	показан
+First choose a command in the list.	Първо изберете команда от списъка.
+This button opens a menu where it stands: it can be hidden, but cannot get a shortcut.	Този бутон отваря меню на мястото си: може да бъде скрит, но не може да получи бърз клавиш.
+Learning cancelled.	Записването е отменено.
+Shortcuts with the Windows key are reserved for Windows: choose another one.	Бързите клавиши с клавиша Windows са запазени за Windows: изберете друг.
+(Esc: cancel)	(Esc: отказ)
+Shortcut not changed.	Бързият клавиш не е променен.
+Shortcuts are off: tick the box below so that they work.	Бързите клавиши са изключени: отметнете квадратчето по-долу, за да действат.
+This command has no button to hide.	Тази команда няма бутон за скриване.
+Important command: its button is always shown.	Важна команда: бутонът ѝ винаги се показва.
+All buttons are shown again; the shortcuts are kept.	Всички бутони отново са показани; бързите клавиши са запазени.
+Choose a command, then “Set shortcut”.	Изберете команда, след това „Задай бърз клавиш“.
+{0}: a key alone or with Shift is used to type in boxes (kHz, address…). Add Ctrl or Alt, or use a key F2 to F12.	{0}: клавиш самостоятелно или с Shift служи за писане в полетата (kHz, адрес…). Добавете Ctrl или Alt или използвайте клавиш от F2 до F12.
+{0} is a Windows shortcut ({1}): choose another one.	{0} е бърз клавиш на Windows ({1}): изберете друг.
+{0} types "{1}" on this keyboard (like AltGr): choose another one.	{0} изписва „{1}“ на тази клавиатура (като AltGr): изберете друг.
+{0} is already taken by Windows or by another open program: choose another one.	{0} вече е зает от Windows или от друга отворена програма: изберете друг.
+Shortcut {0}: "{1}" cannot be used now	Бърз клавиш {0}: „{1}“ не може да се използва сега
+Now type the shortcut keys for "{0}" (Esc: cancel).	Сега натиснете клавишите на бързия клавиш за „{0}“ (Esc: отказ).
+{0} is already the shortcut of "{1}". Give it to "{2}" instead?	{0} вече е бързият клавиш на „{1}“. Да се даде ли на „{2}“ вместо това?
+{0}: "{1}".	{0}: „{1}“.
+Button "{0}" hidden.	Бутонът „{0}“ е скрит.
+Button "{0}" shown.	Бутонът „{0}“ е показан.
+"{0}" has no shortcut any more.	„{0}“ вече няма бърз клавиш.
 FM. Right-click: WebSDR squelch in FM (cuts the noise between transmissions)	FM. Десен клик: шумоподтискане на WebSDR при FM (реже шума между предаванията)
 0: open (squelch off)	0: отворено (шумоподтискането е изключено)
 10: the most demanding	10: най-взискателно
@@ -922,7 +998,6 @@ The squelch mutes the speaker while the WebSDR only gives noise, and opens again
 level {0}	ниво {0}
 FM squelch: level {0}	Шумоподтискане FM: ниво {0}
 TCI server: other programs (logbook, JTDX, MSHV…) control the rig through SDRLink as with ExpertSDR or Thetis: frequency, mode, PTT, audio. Off by default (right-click: button colours)	TCI сървър: други програми (дневник, JTDX, MSHV…) управляват радиостанцията чрез SDRLink както с ExpertSDR или Thetis: честота, вид работа, PTT, звук. Изключен по подразбиране (десен бутон: цветове на бутона)
-TCI server…	TCI сървър…
 TCI server: command received, but the rig is not connected	TCI сървър: получена команда, но радиостанцията не е свързана
 TCI server: power cannot be set on this rig / interface	TCI сървър: мощността не може да се настрои за тази радиостанция / този интерфейс
 TCI server	TCI сървър
@@ -975,7 +1050,6 @@ Port for SDRLink:	Порт за SDRLink:
 Port for the other program:	Порт за другата програма:
 Create	Създай
 Choose two different ports.	Изберете два различни порта.
-Virtual COM port…	Виртуален COM порт…
 Windows 11 refuses the com0com driver (old-style signature), needed for the virtual COM ports.\n\nSDRLink can allow this kind of driver by removing ONLY the Windows rule that blocks them. Secure Boot and memory integrity stay on. Windows asks for administrator permission, then the computer must be restarted.\n\nAllow now?	Windows 11 отказва драйвера com0com (подпис от стар тип), нужен за виртуалните COM портове.\n\nSDRLink може да разреши този вид драйвери, като премахне САМО правилото на Windows, което ги блокира. Secure Boot и целостта на паметта остават включени. Windows ще поиска администраторско разрешение, след това компютърът трябва да се рестартира.\n\nДа се разреши ли сега?
 The permission could not be given: 	Разрешението не можа да бъде дадено: 
 Permission given. Restart the computer now?\n\nAfter the restart, start SDRLink again: the virtual COM port pairs will work.	Разрешението е дадено. Да се рестартира ли компютърът сега?\n\nСлед рестартирането отворете отново SDRLink: двойките виртуални COM портове ще работят.
@@ -1037,10 +1111,8 @@ No memory will send more than this ceiling (all memories)	Никоя памет 
 Edit…	Редактиране…
 Digital mode whose usual frequencies are shown	Цифров режим, чиито обичайни честоти се показват
 Frequency (kHz)	Честота (kHz)
-Mode	Режим
 Preamp	Предусилвател
 Power	Мощност
-Digital modes	Цифрови режими
 Copy…	Копиране…
 Select a memory first.	Първо изберете памет.
 Edit memory	Редактиране на паметта
