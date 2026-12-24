@@ -209,7 +209,7 @@ namespace SDRLink
                 }
             };
             Application.AddMessageFilter(new WheelFilter(this));
-            Resize += delegate { if (compactPending && WindowState != FormWindowState.Minimized) ApplyView(); };
+            Resize += delegate { PageSleep(); if (compactPending && WindowState != FormWindowState.Minimized) ApplyView(); };
             FormClosing += delegate
             {
                 syncTimer.Stop();   // plus de surveillance pendant et après la fermeture (contrôles en cours de destruction)
@@ -2119,6 +2119,20 @@ namespace SDRLink
         // Passe à l'affichage demandé. Normal : tout. Réduit : à partir de la ligne Synchro, page du WebSDR comprise
         // (la fenêtre perd la hauteur des lignes masquées). Mini : de Synchro à la ligne du volume, page masquée (le WebSDR
         // continue de jouer et de suivre le poste). Chaque affichage retrouve la taille qu'il avait en le quittant.
+        // 1.88 : fenêtre réduite dans la barre des tâches = page cachée au moteur web, comme en vue mini : il ne la dessine
+        // plus (moitié moins de calcul mesurée), le WebSDR continue de jouer et de suivre le poste.
+        bool pageAsleep;
+        void PageSleep()
+        {
+            bool sleep = WindowState == FormWindowState.Minimized;
+            if (sleep == pageAsleep || web == null) return;
+            pageAsleep = sleep;
+            if (sleep) web.Visible = false;
+            else web.Visible = viewShown != 2;
+            Log.Write(sleep ? "Fenêtre réduite : page WebSDR cachée au moteur web (plus de dessin, le son continue)"
+                            : "Fenêtre rétablie : page WebSDR de nouveau dessinée");
+        }
+
         void ApplyView()
         {
             int want = WantedView;
@@ -3116,7 +3130,10 @@ namespace SDRLink
             try
             {
                 string dataDir = Settings.WebViewDataDir;
-                CoreWebView2EnvironmentOptions opts = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required");
+                // 1.88 : page cachée (fenêtre réduite, vue mini) = plus de dessin, mais ses minuteries gardent leur rythme
+                // (suivi de fréquence, squelch, notch, câble SDRLINK), même quand le WebSDR est silencieux.
+                CoreWebView2EnvironmentOptions opts = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"
+                    + " --disable-background-timer-throttling --disable-features=IntensiveWakeUpThrottling");
                 StartLog.Mark("création du moteur web");
                 CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, dataDir, opts);
                 await web.EnsureCoreWebView2Async(env);

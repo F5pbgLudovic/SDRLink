@@ -190,11 +190,10 @@ namespace SDRLink
                     try
                     {
                         HashSet<int> tree = ProcessTree(parent, browser);
-                        Predicate<int> children = delegate(int pid) { return pid != parent && tree.Contains(pid); };
-                        int n = AudioEndpoints.GroupSessions(tree.Contains, group, "SDRLink", icon, level / 100f, mute);
+                        int v; bool m;
+                        int n = AudioEndpoints.GroupAndRead(tree.Contains, parent, group, "SDRLink", icon, level / 100f, mute, out v, out m);   // 1.88 : un seul passage au lieu de trois
                         if (n > 0) Say(n + " session(s) audio rangée(s) sous « SDRLink », volume " + level + " %" + (mute ? ", coupé" : ""));
-                        int v = AudioEndpoints.ProcessVolume(children, null);
-                        if (v >= 0) { level = v; mute = AudioEndpoints.ProcessMute(children, null) == true; }
+                        if (v >= 0) { level = v; mute = m; }
                     }
                     catch (Exception ex) { if (!errorShown) { errorShown = true; Say(ex.Message); } }
                     for (int i = 0; i < 20 && !stop && !sdr.HasExited; i++) Thread.Sleep(100);

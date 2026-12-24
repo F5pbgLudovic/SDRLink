@@ -820,7 +820,7 @@ Hover the mouse over **RIG** or **WEBSDR** and turn the wheel. What moves depend
 ## Display
 
 - **Reduced view**: the window starts at the "Sync" row and keeps **everything below**, including the WebSDR page. The connection and interface settings rows are hidden; the window loses their height, the page keeps its size. The window can be resized.
-- **Mini view** (formerly "Reduced view"): the window only keeps the rows from "Sync" to "WebSDR volume" (PTT, frequencies, modes, WebSDR bar, volumes), at a fixed height. The WebSDR page is hidden, but the WebSDR keeps playing and following the rig.
+- **Mini view** (formerly "Reduced view"): the window only keeps the rows from "Sync" to "WebSDR volume" (PTT, frequencies, modes, WebSDR bar, volumes), at a fixed height. The WebSDR page is hidden, but the WebSDR keeps playing and following the rig. Since 1.88, the page is not drawn either while the SDRLink window is **minimized to the taskbar** (less work for the processor and the graphics card); sound, sync and decoders go on.
 - In reduced and mini views, the PTT / frequencies / modes / boxes row stays **on a single line**: the window cannot become narrower than it (unless the screen is too small), only the height can be adjusted. The window is also kept entirely on screen (bottom visible, above the taskbar); when maximised, reduced view stays maximised (the whole WebSDR page is visible), and so does the return to normal view; mini view, however, is always a small window.
 - Only one of the two boxes at a time. **Unticking** the ticked box always returns to normal view (both boxes unticked), even if you had switched from reduced to mini or from mini to reduced.
 - Each view gets back the size it had when you left it (normal and reduced), including from one session to the next: sizes are saved on closing, together with the current view. If the window was maximised in normal view, it returns to that.
@@ -1240,6 +1240,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.88**
+  - **Fewer resources**: SDRLink window minimized to the taskbar = WebSDR page no longer drawn (measured: 1.8 % of the processor instead of 2.9 %, graphics card almost at zero); sound, sync and decoders go on, also in mini view. Grouping the sound in the Windows volume mixer takes half the work. Tried on a test copy, not yet with the rig while the window is minimized.
 - **1.87**
   - **Shortcuts** (button after **SDRLINK cable ▾**): list of SDRLink commands; shortcut learnt by typing the keys; Windows shortcuts, typing keys and shortcuts already taken are refused; box to **hide the button** of a command (important commands stay shown); **Reset the display** shows everything again without touching the shortcuts. Shortcuts typed in the WebSDR page have not been tried with a real keyboard.
 - **1.86**

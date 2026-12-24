@@ -215,7 +215,7 @@ namespace SDRLink
         static Guid keptGroup;
         static IntPtr keptGroupPtr, keptName, keptIcon;
 
-        public static int GroupSessions(Predicate<int> isProcess, Guid group, string name, string icon, float level, bool mute)
+        static void KeepGroup(Guid group, string name, string icon)
         {
             if (keptGroupPtr == IntPtr.Zero || keptGroup != group)
             {
@@ -225,6 +225,11 @@ namespace SDRLink
                 if (keptName == IntPtr.Zero) keptName = Marshal.StringToCoTaskMemUni(name);
                 if (keptIcon == IntPtr.Zero) keptIcon = Marshal.StringToCoTaskMemUni(icon);
             }
+        }
+
+        public static int GroupSessions(Predicate<int> isProcess, Guid group, string name, string icon, float level, bool mute)
+        {
+            KeepGroup(group, name, icon);
             int done = 0;
             ForEachSession(isProcess, delegate(object session, IAudioSessionControl2 ctl)
             {
@@ -237,6 +242,39 @@ namespace SDRLink
                 vol.SetMute(mute ? 1 : 0, IntPtr.Zero);
                 if (ctl.SetGroupingParam(keptGroupPtr, IntPtr.Zero) == 0) done++;
             });
+            return done;
+        }
+
+        // 1.88 : GroupSessions puis ProcessVolume et ProcessMute sur les seuls enfants (pid différent de exclude), en un seul
+        // passage sur les sorties au lieu de trois (aide du mélangeur, toutes les 2 s). volume = -1 si aucun enfant n'a de session.
+        public static int GroupAndRead(Predicate<int> isProcess, int exclude, Guid group, string name, string icon, float level, bool mute,
+            out int volume, out bool muted)
+        {
+            KeepGroup(group, name, icon);
+            int done = 0; float max = -1; bool allMuted = true, anyChild = false;
+            ForEachSession(isProcess, delegate(object session, IAudioSessionControl2 ctl)
+            {
+                ISimpleAudioVolume vol = (ISimpleAudioVolume)session;
+                Guid g;
+                if (!(ctl.GetGroupingParam(out g) == 0 && g == group))
+                {
+                    ctl.SetDisplayName(keptName, IntPtr.Zero);
+                    ctl.SetIconPath(keptIcon, IntPtr.Zero);
+                    vol.SetMasterVolume(Math.Max(0f, Math.Min(1f, level)), IntPtr.Zero);
+                    vol.SetMute(mute ? 1 : 0, IntPtr.Zero);
+                    if (ctl.SetGroupingParam(keptGroupPtr, IntPtr.Zero) == 0) done++;
+                }
+                int pid;
+                if (ctl.GetProcessId(out pid) != 0 || pid == exclude) return;
+                anyChild = true;
+                float l;
+                if (vol.GetMasterVolume(out l) == 0 && l > max) max = l;
+                int m;
+                vol.GetMute(out m);
+                if (m == 0) allMuted = false;
+            });
+            volume = max < 0 ? -1 : (int)Math.Round(max * 100);
+            muted = anyChild && allMuted;
             return done;
         }
 

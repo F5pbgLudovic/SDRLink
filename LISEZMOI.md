@@ -819,7 +819,7 @@ Liste **BP**, après « Pas » : largeur du filtre de réception du WebSDR, **re
 ## Affichage
 
 - **Affichage réduit** : la fenêtre commence à la ligne « Synchro » et garde **tout le bas**, page du WebSDR comprise. Les lignes de connexion et de réglage de l'interface sont masquées ; la fenêtre perd leur hauteur, la page garde sa taille. La fenêtre peut être redimensionnée.
-- **Affichage mini** (l'ancien « Affichage réduit ») : la fenêtre ne garde que les lignes « Synchro » à « Volume WebSDR » (PTT, fréquences, modes, barre WebSDR, volumes), à hauteur fixe. La page du WebSDR est masquée, mais le WebSDR continue de jouer et de suivre le poste.
+- **Affichage mini** (l'ancien « Affichage réduit ») : la fenêtre ne garde que les lignes « Synchro » à « Volume WebSDR » (PTT, fréquences, modes, barre WebSDR, volumes), à hauteur fixe. La page du WebSDR est masquée, mais le WebSDR continue de jouer et de suivre le poste. Depuis la 1.88, la page n'est plus dessinée non plus quand la fenêtre de SDRLink est **réduite dans la barre des tâches** (moins de calcul pour le processeur et la carte graphique) ; le son, la synchro et les décodeurs continuent.
 - En affichages réduit et mini, la ligne PTT / fréquences / modes / cases reste **sur une seule ligne** : la fenêtre ne peut pas devenir plus étroite qu'elle (sauf écran trop petit), seule la hauteur se règle. La fenêtre est aussi gardée entière dans l'écran (bas visible, au-dessus de la barre des tâches) ; en plein écran, l'affichage réduit reste en plein écran (toute la page du WebSDR est visible) et le retour à l'affichage normal aussi ; le mini, lui, est toujours une petite fenêtre.
 - Une seule des deux cases à la fois. **Décocher** la case cochée revient toujours à l'affichage normal (les deux cases décochées), même si l'on était passé du réduit au mini ou du mini au réduit.
 - Chaque affichage retrouve la taille qu'il avait quand on l'a quitté (normal et réduit), y compris d'une fois sur l'autre : les tailles sont mémorisées à la fermeture, avec l'affichage en cours. Si la fenêtre était en plein écran en affichage normal, elle y revient.
@@ -1239,6 +1239,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.88**
+  - **Moins de ressources** : fenêtre de SDRLink réduite dans la barre des tâches = page du WebSDR plus dessinée (mesuré : 1,8 % du processeur au lieu de 2,9 %, carte graphique presque à zéro) ; le son, la synchro et les décodeurs continuent, aussi en affichage mini. Le rangement du son dans le mélangeur de volume de Windows demande deux fois moins de calcul. Essayé sur une copie de test, pas encore avec le poste pendant que la fenêtre est réduite.
 - **1.87**
   - **Raccourcis** (bouton après **Câble SDRLINK ▾**) : liste des commandes de SDRLink ; raccourci appris en tapant les touches ; raccourcis de Windows, touches qui écrivent et raccourcis déjà pris refusés ; case pour **masquer le bouton** d'une commande (les commandes importantes restent affichées) ; **Réinitialiser l'affichage** réaffiche tout sans toucher aux raccourcis. Les raccourcis tapés dans la page du WebSDR n'ont pas été essayés au vrai clavier.
 - **1.86**
