@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Tecla PTT flotante cuando SDR
 Screen corner of the floating PTT key	Esquina de la pantalla de la tecla PTT flotante
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Tecla PTT flotante: aparece en una esquina de la pantalla en cuanto SDRLink deja de estar visible
 Floating PTT key turned off	Tecla PTT flotante desactivada
+Rig not connected	Equipo no conectado
 Scan of the extended 27 MHz band	Escaneo de la banda ampliada de 27 MHz
 Scan of the 70 cm band	Escaneo de la banda de 70 cm
 Resume the scan	Reanudar la exploración

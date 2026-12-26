@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Plavajoča tipka PTT, ko SDRL
 Screen corner of the floating PTT key	Kot zaslona za plavajočo tipko PTT
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Plavajoča tipka PTT: prikaže se v kotu zaslona, takoj ko SDRLink ni več viden
 Floating PTT key turned off	Plavajoča tipka PTT izklopljena
+Rig not connected	Postaja ni povezana
 Scan of the extended 27 MHz band	Skeniranje razširjenega pasu 27 MHz
 Scan of the 70 cm band	Skeniranje pasu 70 cm
 Resume the scan	Nadaljuj iskanje

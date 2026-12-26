@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Lebegő PTT gomb, amikor az S
 Screen corner of the floating PTT key	A lebegő PTT gomb képernyősarka
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Lebegő PTT gomb: a képernyő egyik sarkában jelenik meg, amint az SDRLink már nem látható
 Floating PTT key turned off	Lebegő PTT gomb kikapcsolva
+Rig not connected	A rádió nincs csatlakoztatva
 Scan of the extended 27 MHz band	A kiterjesztett 27 MHz-es sáv pásztázása
 Scan of the 70 cm band	A 70 cm-es sáv pásztázása
 Resume the scan	Pásztázás folytatása

@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Touche PTT flottante quand SD
 Screen corner of the floating PTT key	Coin de l'écran de la touche PTT flottante
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Touche PTT flottante : elle apparaît dans un coin de l'écran dès que SDRLink n'est plus visible
 Floating PTT key turned off	Touche PTT flottante désactivée
+Rig not connected	Poste non connecté
 Scan of the extended 27 MHz band	Scan de la bande étendue des 27 MHz
 Scan of the 70 cm band	Scan de la bande des 70 cm
 Resume the scan	Reprendre le scan

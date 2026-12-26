@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Pływający przycisk PTT, gdy
 Screen corner of the floating PTT key	Róg ekranu pływającego przycisku PTT
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Pływający przycisk PTT: pojawia się w rogu ekranu, gdy tylko SDRLink przestaje być widoczny
 Floating PTT key turned off	Pływający przycisk PTT wyłączony
+Rig not connected	Radiostacja niepołączona
 Scan of the extended 27 MHz band	Skanowanie rozszerzonego pasma 27 MHz
 Scan of the 70 cm band	Skanowanie pasma 70 cm
 Resume the scan	Wznów skanowanie

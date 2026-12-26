@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Tastă PTT plutitoare când S
 Screen corner of the floating PTT key	Colțul ecranului pentru tasta PTT plutitoare
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Tastă PTT plutitoare: apare într-un colț al ecranului imediat ce SDRLink nu mai este vizibil
 Floating PTT key turned off	Tastă PTT plutitoare dezactivată
+Rig not connected	Stație neconectată
 Scan of the extended 27 MHz band	Scanarea benzii extinse de 27 MHz
 Scan of the 70 cm band	Scanarea benzii de 70 cm
 Resume the scan	Reluare scanare

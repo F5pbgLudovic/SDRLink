@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Svævende PTT-tast, når SDRL
 Screen corner of the floating PTT key	Skærmhjørne for den svævende PTT-tast
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Svævende PTT-tast: den vises i et hjørne af skærmen, så snart SDRLink ikke længere er synlig
 Floating PTT key turned off	Svævende PTT-tast slået fra
+Rig not connected	Radio ikke forbundet
 Scan of the extended 27 MHz band	Scanning af det udvidede 27 MHz-bånd
 Scan of the 70 cm band	Scanning af 70 cm-båndet
 Resume the scan	Genoptag scanningen

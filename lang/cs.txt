@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Plovoucí tlačítko PTT, kdy
 Screen corner of the floating PTT key	Roh obrazovky pro plovoucí tlačítko PTT
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Plovoucí tlačítko PTT: objeví se v rohu obrazovky, jakmile SDRLink není vidět
 Floating PTT key turned off	Plovoucí tlačítko PTT vypnuto
+Rig not connected	Transceiver nepřipojen
 Scan of the extended 27 MHz band	Skenování rozšířeného pásma 27 MHz
 Scan of the 70 cm band	Skenování pásma 70 cm
 Resume the scan	Pokračovat v prohledávání

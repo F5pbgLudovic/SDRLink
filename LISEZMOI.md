@@ -126,7 +126,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | EQ | égaliseur de la **réception** (WebSDR et poste écouté sur le PC) ou de l'**émission** (micro du PC), couleur arrêté / en marche (depuis la 1.54) |
 | Traduction | marche, **Paramètres** (clé Google gratuite, langue, modèle, voix), lire à voix haute, couper le son reçu pendant la lecture, fenêtre de traduction, couleurs arrêtée / en marche (depuis la 1.62) |
 | Page du WebSDR | **Masquer l'adresse du WebSDR** en tête du menu de la page (depuis la 1.43), **Ouvrir dans le navigateur** (depuis la 1.76) |
-| Ronds partage, +, − sur la page | **position des boutons** (6 places, verticale ou horizontale), **Zoom de la page : automatique**, **Masquer l'adresse du WebSDR** (depuis la 1.43), **Masquer tout SDRLink sauf la page du WebSDR** (depuis la 1.77) |
+| Ronds partage, +, − sur la page | **position des boutons** (6 places, verticale ou horizontale), **Zoom de la page : automatique**, **Masquer l'adresse du WebSDR** (depuis la 1.43), **Masquer tout SDRLink sauf la page du WebSDR** (depuis la 1.77), **Touche PTT flottante quand SDRLink n'est plus visible** (depuis la 1.89) |
 | Barre d'état | 20 derniers messages, types de messages à ne plus afficher |
 
 ## Fichiers de SDRLink
@@ -604,7 +604,7 @@ Le gros bouton **PTT**, à gauche de « RADIO », fait passer le poste en émiss
   - Pendant l'émission, le bouton affiche le temps restant (« ● TX 1:45 »).
   - À l'échéance, SDRLink repasse en réception et l'indique en bas de la fenêtre.
   - Ce délai concerne l'émission lancée par le bouton PTT de SDRLink, pas la pédale ni le micro.
-- **Touche PTT flottante quand SDRLink n'est plus visible** (depuis la 1.75, clic droit sur PTT, non cochée au départ) : dès que le bouton PTT de SDRLink n'est plus visible (fenêtre réduite ou recouverte par un autre logiciel), une simple touche PTT, sans bordure ni rien autour, apparaît dans un **coin de l'écran** et reste **au premier plan** ; elle disparaît quand SDRLink redevient visible. Un clic dessus fait exactement comme le bouton PTT (émission / réception, délai de sécurité, temps restant, couleurs choisies) et ne prend pas le clavier au logiciel en cours. Le coin se choisit dans **Coin de l'écran de la touche PTT flottante** : en haut ou en bas, à gauche ou à droite (en bas à droite au départ), sur l'écran de SDRLink, sans recouvrir la barre des tâches. Le clic droit sur la touche flottante donne les mêmes deux réglages.
+- **Touche PTT flottante quand SDRLink n'est plus visible** (depuis la 1.75, clic droit sur PTT, non cochée au départ) : dès que le bouton PTT de SDRLink n'est plus visible (fenêtre réduite ou recouverte par un autre logiciel), une simple touche PTT, sans bordure ni rien autour, apparaît dans un **coin de l'écran** et reste **au premier plan** ; elle disparaît quand SDRLink redevient visible. Un clic dessus fait exactement comme le bouton PTT (émission / réception, délai de sécurité, temps restant, couleurs choisies) et ne prend pas le clavier au logiciel en cours. Le coin se choisit dans **Coin de l'écran de la touche PTT flottante** : en haut ou en bas, à gauche ou à droite (en bas à droite au départ), sur l'écran de SDRLink, sans recouvrir la barre des tâches. Le clic droit sur la touche flottante donne les mêmes deux réglages. Depuis la 1.89, la case est aussi au **clic droit sur un rond** de la page (partage, +, −), pour la cocher en page du WebSDR seule ; et un clic sur la touche sans poste connecté y affiche **« Poste non connecté »** pendant 3 s.
 - **Micro du PC vers le poste** (depuis la 1.51, clic droit sur PTT) : le micro du PC est envoyé sur la **carte son d'émission du poste**, sans fenêtre et sans rien rejouer sur le PC.
   - **Micro du PC** : le micro à prendre (entrées de Windows). **Carte son d'émission du poste** : la sortie du PC reliée à l'entrée modulation / USB du poste, **la même que celle de Tune** (la changer d'un côté la change de l'autre). La case **Micro du PC vers le poste (« micro » → « carte »)** met l'envoi en marche ou l'arrête ; elle n'est pas cochée au départ, et le choix est gardé après redémarrage.
   - Le micro reste disponible pour les autres logiciels : Windows le partage, SDRLink ne le prend pas pour lui seul.
@@ -1239,6 +1239,8 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.89**
+  - **Touche PTT flottante** : un clic sans poste connecté affiche « Poste non connecté » sur la touche pendant 3 s (en page du WebSDR seule, le message de la barre d'état n'était pas visible) ; la case est aussi au clic droit sur un rond de la page.
 - **1.88**
   - **Moins de ressources** : fenêtre de SDRLink réduite dans la barre des tâches = page du WebSDR plus dessinée (mesuré : 1,8 % du processeur au lieu de 2,9 %, carte graphique presque à zéro) ; le son, la synchro et les décodeurs continuent, aussi en affichage mini. Le rangement du son dans le mélangeur de volume de Windows demande deux fois moins de calcul. Essayé sur une copie de test, pas encore avec le poste pendant que la fenêtre est réduite.
 - **1.87**

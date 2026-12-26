@@ -127,7 +127,7 @@ Overview; each feature is detailed further down in its own section.
 | EQ | **receive** equalizer (WebSDR and rig heard on the PC) or **transmit** equalizer (PC microphone), colour when off / on (since 1.54) |
 | Translation | on, **Settings** (free Google key, language, model, voice), read aloud, mute received audio while reading, translation window, colours when off / on (since 1.62) |
 | WebSDR page | **Hide the WebSDR address** at the top of the page menu (since 1.43), **Open in the browser** (since 1.76) |
-| Share, +, − round buttons on the page | **position of the buttons** (6 places, vertical or horizontal), **Page zoom: automatic**, **Hide the WebSDR address** (since 1.43), **Hide all of SDRLink except the WebSDR page** (since 1.77) |
+| Share, +, − round buttons on the page | **position of the buttons** (6 places, vertical or horizontal), **Page zoom: automatic**, **Hide the WebSDR address** (since 1.43), **Hide all of SDRLink except the WebSDR page** (since 1.77), **Floating PTT key when SDRLink is no longer visible** (since 1.89) |
 | Status bar | last 20 messages, message types to hide |
 
 ## SDRLink files
@@ -605,7 +605,7 @@ The large **PTT** button, to the left of "RIG", puts the rig into transmit over 
   - While transmitting, the button shows the time remaining ("● TX 1:45").
   - When it expires, SDRLink returns to receive and says so at the bottom of the window.
   - This timeout applies to transmissions started with SDRLink's PTT button, not the footswitch or the microphone.
-- **Floating PTT key when SDRLink is no longer visible** (since 1.75, right-click PTT, unticked at first): as soon as SDRLink's PTT button is no longer visible (window minimised or covered by another program), a plain PTT key, with no border and nothing around it, appears in a **screen corner** and stays **on top**; it disappears when SDRLink is visible again. Clicking it does exactly what the PTT button does (transmit / receive, safety timeout, time remaining, chosen colours) and does not take the keyboard away from the current program. The corner is chosen in **Screen corner of the floating PTT key**: top or bottom, left or right (bottom right at first), on SDRLink's screen, without covering the taskbar. Right-clicking the floating key gives the same two settings.
+- **Floating PTT key when SDRLink is no longer visible** (since 1.75, right-click PTT, unticked at first): as soon as SDRLink's PTT button is no longer visible (window minimised or covered by another program), a plain PTT key, with no border and nothing around it, appears in a **screen corner** and stays **on top**; it disappears when SDRLink is visible again. Clicking it does exactly what the PTT button does (transmit / receive, safety timeout, time remaining, chosen colours) and does not take the keyboard away from the current program. The corner is chosen in **Screen corner of the floating PTT key**: top or bottom, left or right (bottom right at first), on SDRLink's screen, without covering the taskbar. Right-clicking the floating key gives the same two settings. Since 1.89, the box is also in the **right-click menu of a round button** of the page (share, +, −), so that it can be ticked in WebSDR page only view; and clicking the key with no rig connected shows **"Rig not connected"** on it for 3 s.
 - **PC microphone to the rig** (since 1.51, right-click PTT): the PC microphone is sent to the **rig transmit sound card**, with no window and nothing played back on the PC.
   - **PC microphone**: the microphone to use (Windows inputs). **Rig transmit sound card**: the PC output connected to the rig's modulation / USB input, **the same as Tune's** (changing it on one side changes it on the other). The box **PC microphone to the rig ("microphone" → "card")** turns it on or off; it is not ticked at first, and the choice is kept after a restart.
   - The microphone stays available to other programs: Windows shares it, SDRLink does not take it for itself.
@@ -1240,6 +1240,8 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.89**
+  - **Floating PTT key**: clicking it with no rig connected shows "Rig not connected" on the key for 3 s (in WebSDR page only view, the status bar message could not be seen); the box is also in the right-click menu of a round button of the page.
 - **1.88**
   - **Fewer resources**: SDRLink window minimized to the taskbar = WebSDR page no longer drawn (measured: 1.8 % of the processor instead of 2.9 %, graphics card almost at zero); sound, sync and decoders go on, also in mini view. Grouping the sound in the Windows volume mixer takes half the work. Tried on a test copy, not yet with the rig while the window is minimized.
 - **1.87**

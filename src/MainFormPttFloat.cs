@@ -25,6 +25,7 @@ namespace SDRLink
             FormClosed += delegate
             {
                 pttFloatTimer.Stop();
+                if (pttFloatNotice != null) { pttFloatNotice.Dispose(); pttFloatNotice = null; }
                 if (pttFloat != null) { pttFloat.Close(); pttFloat.Dispose(); pttFloat = null; }
             };
         }
@@ -47,12 +48,18 @@ namespace SDRLink
             FillPttFloatItems(m.Items);
         }
 
-        void FillPttFloatItems(ToolStripItemCollection items)
+        // 1.89 : la case seule, aussi au clic droit sur un rond de la page (bouton PTT masqué en page du WebSDR seule).
+        ToolStripMenuItem PttFloatMenuItem()
         {
             ToolStripMenuItem on = new ToolStripMenuItem(Lang.T("Touche PTT flottante quand SDRLink n'est plus visible", "Floating PTT key when SDRLink is no longer visible"));
             on.Checked = settings.PttFloat;
             on.Click += delegate { SetPttFloat(!settings.PttFloat); };
-            items.Add(on);
+            return on;
+        }
+
+        void FillPttFloatItems(ToolStripItemCollection items)
+        {
+            items.Add(PttFloatMenuItem());
             ToolStripMenuItem pos = new ToolStripMenuItem(Lang.T("Coin de l'écran de la touche PTT flottante", "Screen corner of the floating PTT key"));
             for (int i = 0; i < 4; i++)
             {
@@ -126,7 +133,7 @@ namespace SDRLink
             {
                 pttFloat = new PttFloatForm();
                 pttFloat.Key.Font = btnPtt.Font;
-                pttFloat.Key.MouseUp += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) SetPttButton(!pttActive); };
+                pttFloat.Key.MouseUp += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) PttFloatClick(); };
                 ContextMenuStrip cm = new ContextMenuStrip();
                 cm.Opening += delegate(object s, System.ComponentModel.CancelEventArgs e)
                 {
@@ -146,12 +153,40 @@ namespace SDRLink
             pttFloat.KeepOnTop();
         }
 
+        // 1.89 : clic sans poste connecté : « Poste non connecté » 3 s sur la touche elle-même, car la barre d'état n'est pas
+        // visible (page du WebSDR seule, fenêtre réduite ou recouverte). Rien d'affiché tant qu'on ne clique pas.
+        Timer pttFloatNotice;
+
+        void PttFloatClick()
+        {
+            bool refused = !pttActive && (worker == null || !rigOnline);
+            SetPttButton(!pttActive);
+            EndPttFloatNotice();
+            if (!refused) return;
+            Log.Write("Touche PTT flottante : clic sans effet, poste non connecté");
+            pttFloatNotice = new Timer { Interval = 3000 };
+            pttFloatNotice.Tick += delegate { EndPttFloatNotice(); };
+            pttFloatNotice.Start();
+            SyncPttFloat();
+            PlacePttFloat();
+        }
+
+        void EndPttFloatNotice()
+        {
+            if (pttFloatNotice == null) return;
+            pttFloatNotice.Dispose();
+            pttFloatNotice = null;
+            SyncPttFloat();
+            PlacePttFloat();
+        }
+
         // Texte et couleurs du bouton PTT recopiés sur la touche flottante (appelé à chaque mise à jour du bouton).
         void SyncPttFloat()
         {
             if (pttFloat == null || pttFloat.IsDisposed) return;
             Label k = pttFloat.Key;
-            if (k.Text != btnPtt.Text) k.Text = btnPtt.Text;
+            string text = pttFloatNotice != null ? Lang.T("Poste non connecté", "Rig not connected") : btnPtt.Text;
+            if (k.Text != text) k.Text = text;
             if (k.BackColor != btnPtt.BackColor) { k.BackColor = btnPtt.BackColor; pttFloat.BackColor = btnPtt.BackColor; }
             if (k.ForeColor != btnPtt.ForeColor) k.ForeColor = btnPtt.ForeColor;
         }
@@ -162,6 +197,7 @@ namespace SDRLink
         {
             if (pttFloat == null || pttFloat.IsDisposed) return;
             Size t = TextRenderer.MeasureText("● TX 00:00", pttFloat.Key.Font);
+            if (pttFloatNotice != null) t.Width = Math.Max(t.Width, TextRenderer.MeasureText(pttFloat.Key.Text, pttFloat.Key.Font).Width);
             Size s = new Size(t.Width + 6, t.Height + 6);
             Rectangle wa = Screen.FromHandle(Handle).WorkingArea;
             int c = settings.PttFloatCorner;

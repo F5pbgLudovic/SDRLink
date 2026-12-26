@@ -123,6 +123,7 @@ namespace SDRLink
             m.Items.Add(HideUrlMenuItem());
             m.Items.Add(new ToolStripSeparator());
             m.Items.Add(PageOnlyMenuItem());
+            m.Items.Add(PttFloatMenuItem());   // 1.89
         }
 
         ToolStripMenuItem HideUrlMenuItem()

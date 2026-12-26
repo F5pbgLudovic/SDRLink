@@ -838,6 +838,7 @@ Floating PTT key when SDRLink is no longer visible	Плаващ бутон PTT, 
 Screen corner of the floating PTT key	Ъгъл на екрана за плаващия бутон PTT
 Floating PTT key: it shows in a screen corner as soon as SDRLink is no longer visible	Плаващ бутон PTT: появява се в ъгъл на екрана, щом SDRLink вече не се вижда
 Floating PTT key turned off	Плаващият бутон PTT е изключен
+Rig not connected	Радиостанцията не е свързана
 Scan of the extended 27 MHz band	Сканиране на разширения обхват 27 MHz
 Scan of the 70 cm band	Сканиране на обхвата 70 cm
 Resume the scan	Продължаване на сканирането
