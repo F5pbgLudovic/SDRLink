@@ -7,7 +7,7 @@ namespace SDRLink
     static class Program
     {
         // Version affichée dans le titre ; à garder identique à AssemblyInfo.cs.
-        public const string Version = "1.89";
+        public const string Version = "1.90";
 
         // Vrai quand cette version vient d'être installée par la mise à jour automatique.
         public static bool JustUpdated;
@@ -22,6 +22,8 @@ namespace SDRLink
             if (args.Length == 3 && args[0] == "--name-endpoint") return AudioEndpoints.SetName(args[1], args[2]);
             // 1.80 : aide sans fenêtre qui range le son de SDRLink sous un seul curseur du mélangeur de volume.
             if (args.Length == 6 && args[0] == "--mixer") return MixerHelper.Run(args);
+            // 1.90 : programme d'écoute des ordres parlés, sans fenêtre, lancé et arrêté par SDRLink.
+            if (args.Length == 4 && args[0] == VoiceEar.Arg) { Lang.Code = args[3]; VoiceEar.Run(args[1], args[2]); return 0; }
             // Lancé par la mise à jour automatique : on attend que l'ancienne version ait fini de se fermer
             // (réglages enregistrés, ports et WebView2 libérés).
             JustUpdated = Updater.AfterUpdate(args);

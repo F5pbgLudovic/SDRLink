@@ -56,6 +56,31 @@ namespace SDRLink
             return s;
         }
 
+        // Le poste fait foi pour le mode aussi (1.90) : un changement de mode du poste arrivé juste après un ordre de SDRLink est pris
+        // pour l'écho de cet ordre ; le WebSDR restait alors dans l'autre mode (7074 : mode de la bande LSB, poste remis en USB par
+        // l'opérateur ou WSJT-X). Après 2 s de désaccord, le WebSDR prend le mode du poste. Trois essais au plus : la page peut ne pas avoir ce mode.
+        DateTime modeApartSince = DateTime.MinValue;
+        string modeApart = "";
+        int modeApartTries;
+
+        void CheckModeSync()
+        {
+            if (worker == null || !rigOnline || Dir != Direction.Both || !chkMode.Checked || sdrKind == "" || rigF <= 0 || scanning) { modeApartSince = DateTime.MinValue; return; }
+            string rig = Modes.ToSdr(rigM), sdr = Modes.SdrFamily(sdrM);
+            if (rig == "" || sdr == "") { modeApartSince = DateTime.MinValue; return; }
+            if (rig == sdr) { modeApartSince = DateTime.MinValue; modeApart = ""; return; }
+            string apart = rig + "|" + sdr;
+            if (apart != modeApart) { modeApart = apart; modeApartTries = 0; modeApartSince = DateTime.MinValue; }
+            DateTime now = DateTime.UtcNow;
+            if (modeApartTries >= 3 || now < ignoreSdrUntil || now < ignoreRigUntil || now < modeClickUntil || now < syncSettleUntil) return;
+            if (modeApartSince == DateTime.MinValue) { modeApartSince = now; return; }
+            if ((now - modeApartSince).TotalSeconds < 2) return;
+            modeApartSince = DateTime.MinValue;
+            modeApartTries++;
+            Log.Write("Synchro : mode du WebSDR recalé sur le poste (" + sdr.ToUpperInvariant() + " -> " + rig.ToUpperInvariant() + ")");
+            PushToSdr();
+        }
+
         // Choix de mode de l'opérateur : retenu pour la bande où l'on se trouve.
         void NoteBandMode(string mode)
         {

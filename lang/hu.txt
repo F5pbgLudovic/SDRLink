@@ -230,6 +230,7 @@ no TCI server on port {0}	nincs TCI-kiszolgáló a(z) {0} porton
 {0} sends no audio over TCI	{0} nem küld hangot TCI-n át
 TCI link closed by {0}	{0} lezárta a TCI-kapcsolatot
 Frequency (kHz):	Frekvencia (kHz):
+Clear	Törlés
 The last 20 stored frequencies (click a line: go back to it)	Az utolsó 20 tárolt frekvencia (kattintás egy sorra: visszatérés oda)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Azonnal tárolja a frekvenciát, az üzemmódot és a futó digitális üzemmódot a Mem listában
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automatikus tárolás a Mem listába, ha a frekvencia ennyi ideig nem változik (0 = soha)
@@ -802,6 +803,22 @@ Open this address?	Megnyitja ezt a címet?
 Favourite “{0}” corrected	„{0}” kedvenc javítva
 No	Nem
 Yes	Igen
+the listening program stops by itself, see the log	a figyelőprogram magától leáll, lásd a naplót
+Listening is getting ready, one moment	A figyelés előkészül, egy pillanat
+Rig transmitting: no spoken order	A rádió ad: nincs hangparancs
+Hold the key while you speak	Tartsa nyomva a billentyűt, amíg beszél
+Not understood	Nem értettem
+Spoken order: speak…	Hangparancs: beszéljen…
+The microphone gives no sound: check that it is not muted	A mikrofon nem ad hangot: ellenőrizze, hogy nincs-e némítva
+I heard nothing	Nem hallottam semmit
+Nothing was changed	Semmi sem változott
+No rig or WebSDR connected	Nincs csatlakoztatva sem rádió, sem WebSDR
+The list of orders is in the "Voice" window	A parancsok listája a „Hang” ablakban van
+Nothing to undo	Nincs mit visszavonni
+Listening not possible: {0}	A figyelés nem lehetséges: {0}
+Say {0} or {1}	Mondja: {0} vagy {1}
+The frequency stayed on {0}	A frekvencia maradt: {0}
+{0}: cannot be used now	{0}: most nem használható
  (right-click: position of the buttons)	 (jobb kattintás: a gombok helye)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Frekvencia megosztása: a vágólapra másolja az erre a WebSDR-re mutató hivatkozást, ezzel a frekvenciával és üzemmóddal. A hivatkozás ugyanott nyitja meg az SDRLinket, vagy felajánlja a hallgatást a böngészőben vagy az SDRLink letöltését
 Zoom in the WebSDR page	A WebSDR-oldal nagyítása
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	A mego
 Share link: {0} kHz {1} on {2}	Megosztási hivatkozás: {0} kHz {1} itt: {2}
 Hide all of SDRLink except the WebSDR page	Az egész SDRLink elrejtése a WebSDR oldal kivételével
 All SDRLink rows are back	Az SDRLink összes sora visszatért
+Press plus again to transmit	Az adáshoz nyomja meg újra a pluszt
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Arányok megtartva: az ablak megtartja a képernyő arányát, és teljes tartalma követi a méretét
 Free proportions: original content size	Szabad arányok: a tartalom eredeti mérete
 Floating PTT key when SDRLink is no longer visible	Lebegő PTT gomb, amikor az SDRLink már nem látható
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuális COM port…
 TCI server…	TCI-kiszolgáló…
 Colour palette	Színpaletta
 Shortcuts	Billentyűparancsok
+Voice	Hang
 Mode	Üzemmód
 Frequency: one step up	Frekvencia: egy lépéssel feljebb
 Frequency: one step down	Frekvencia: egy lépéssel lejjebb
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	A pár létrejött, de a Windows nem hajlandó betölteni a com0com illesztőprogramot (hibakód: {0}). Kattintson a „com0com engedélyezése…” gombra.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eltávolítja a {0} ↔ {1} portpárt?\n\nA {1} portot használó program többé nem tudja megnyitni. A Windows rendszergazdai engedélyt kér.
 Rig sharing on {0}: at the next rig connection	Rádiómegosztás itt: {0}: a rádió következő csatlakozásakor
+Frequency, once it stops moving	Frekvencia, amikor megáll
+Band change	Sávváltás
+Transmit (headphones)	Adás (fejhallgató)
+WebSDR ready	WebSDR kész
+SDRLink messages (bottom line)	Az SDRLink üzenetei (alsó sor)
+SDRLink reached with Alt+Tab	SDRLink kiválasztva Alt+Tab billentyűkkel
+Button or box reached with Tab	A Tab billentyűvel elért gomb vagy mező
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	Az SDRLink hangosan mondja a frekvenciát, az üzemmódot és az üzeneteit: beállítások és parancslista (jobb gomb: a gomb színe)
+Colour when the voice is off	Szín kikapcsolt hangnál
+Colour when the voice is on	Szín bekapcsolt hangnál
+Voice: on or off	Hang: be vagy ki
+Say the frequency	Frekvencia bemondása
+Say the mode	Üzemmód bemondása
+Say the WebSDR volume	A WebSDR hangerejének bemondása
+Say which WebSDR is open	A megnyitott WebSDR bemondása
+Say the rig status	A rádió állapotának bemondása
+Say everything	Minden bemondása
+Silence the voice	A hang elhallgattatása
+Say the list of keys	Billentyűk listájának bemondása
+Say the UTC time	UTC idő bemondása
+Headphones: yes or no	Fejhallgató: igen vagy nem
+Repeat the last sentence	Az utolsó mondat megismétlése
+No WebSDR open	Nincs megnyitott WebSDR
+Scan running	Keresés folyamatban
+Headphones: the voice also speaks while transmitting	Fejhallgató: a hang adás közben is beszél
+Loudspeaker: the voice is silent while transmitting	Hangszóró: a hang adás közben hallgat
+Menu (left of the right Ctrl)	Menü (a jobb Ctrl bal oldalán)
+Right Ctrl	Jobb Ctrl
+List of orders…	Parancsok listája…
+SDRLink: the voice	SDRLink: a hang
+Turn the voice on	A hang bekapcsolása
+Play a sample	Minta meghallgatása
+Silence	Csend
+Sound output:	Hangkimenet:
+Speed:	Sebesség:
+Volume:	Hangerő:
+Voice:	Hang:
+I use headphones: the voice also speaks while transmitting	Fejhallgatót használok: a hang adás közben is beszél
+Announcements: what SDRLink says by itself	Bemondások: amit az SDRLink magától mond
+Spoken orders: hold the key, speak after the beep, release	Hangparancsok: tartsa nyomva a billentyűt, beszéljen a sípszó után, engedje el
+Turn spoken orders on	Hangparancsok bekapcsolása
+Key:	Billentyű:
+Microphone:	Mikrofon:
+Commands (double-click or Enter: try)	Parancsok (dupla kattintás vagy Enter: kipróbálás)
+Command	Parancs
+Key	Billentyű
+Change a key…	Billentyű módosítása…
+Use the suggested keys	A javasolt billentyűk használata
+Windows default microphone	A Windows alapértelmezett mikrofonja
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Hanggal soha nincs adás. A mikrofon csak a billentyű nyomva tartása alatt van nyitva; semmi nem megy ki az internetre. Kapcsolja ki a rádió VOX funkcióját.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Hangszórón a hang adás közben hallgat, mert a mikrofon felvenné. Felvétel (REC) közben is hallgat, kivéve ha Önnek válaszol.
+WebSDR ready: {0}	WebSDR kész: {0}
+Voice not possible: {0}	A hang nem lehetséges: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	A(z) {0} fut: az SDRLink hangja elsőbbséget élvez, és megszakítja.
 wfview is not running on this PC (no wfview.exe program running).	A wfview nem fut ezen a gépen (nem fut wfview.exe program).
 SDRLink: no link with wfview Client	SDRLink: nincs kapcsolat a wfview Clienttel
 Reason found:	Talált ok:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI-kiszolgáló: a rádió hangká
 TCI server: transmit sound card unavailable ({0})	TCI-kiszolgáló: az adási hangkártya nem érhető el ({0})
 Translation — SDRLink	Fordítás — SDRLink
 Read aloud	Felolvasás
-Clear	Törlés
 Settings…	Beállítások…
 listening…	figyelés…
 Translation settings — SDRLink	A fordítás beállításai — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Fordítás erre:
 Gemini model:	Gemini modell:
 (the other one takes over if needed)	(szükség esetén a másik veszi át)
 Read the translation aloud (Windows voice, on the default sound output)	Fordítás felolvasása (Windows-hang, az alapértelmezett hangkimeneten)
-Voice:	Hang:
 Automatic (translation language)	Automatikus (a fordítás nyelve)
-Speed:	Sebesség:
 (-10 slow, 0 normal, 10 fast)	(-10 lassú, 0 normál, 10 gyors)
 paste the key first	előbb illessze be a kulcsot
 testing…	próba…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	{0} nem nevezhető át ({1})
 cannot put the new version in place ({0})	az új verzió nem tehető a helyére ({0})
 SDRLink: update V{0}	SDRLink: frissítés V{0}
 Downloading SDRLink V{0}…	A SDRLink V{0} letöltése…
+Windows speech synthesis is missing	hiányzik a Windows beszédszintézise
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	a választott kimenet a rádió adási hangkártyája: a hang kimenne az éterbe. Válasszon másik kimenetet.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	a választott kimenet a virtuális hangkábel: a hang a dekódoló programba jutna. Válasszon másik kimenetet.
+the sound output is no longer responding	a hangkimenet már nem válaszol
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	nincs Windows-hang ehhez: {0}: Windows Gépház > Idő és nyelv > Beszéd > Hangok hozzáadása
+sound output not possible: {0}	hangkimenet nem lehetséges: {0}
 no Windows speech recognition in a supported language	nincs Windows beszédfelismerés támogatott nyelven
+no microphone in Windows	nincs mikrofon a Windowsban
+this microphone is the sound received from the rig: choose another microphone	ez a mikrofon a rádióból vett hang: válasszon másik mikrofont
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	a mikrofon nem nyitható meg ({0} hiba): ellenőrizze: Windows Gépház > Adatvédelem > Mikrofon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	a Windowsban nincs beszédfelismerés ehhez a nyelvhez: {0}. Windows Gépház > Idő és nyelv > Nyelv > Beállítások > Beszédfelismerés
 unavailable	nem elérhető
 unexpected format	váratlan formátum
 Find WebSDRs near your position	WebSDR-ek keresése az Ön helyzetének közelében

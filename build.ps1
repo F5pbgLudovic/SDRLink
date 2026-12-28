@@ -23,6 +23,8 @@ $digi   = Join-Path $root 'native\sdrlink_digi.dll.gz'     # FT8/FT4/FT2 (ft8_li
 $lidA   = Join-Path $root 'native\sdrlink_lid_avx2.dll.gz'   # détection de langue du scan (whisper.cpp, MIT), fabriquée par native\build-whisper.ps1
 $lidS   = Join-Path $root 'native\sdrlink_lid_sse.dll.gz'    # la même pour les processeurs sans AVX2
 $jsc    = Join-Path $root 'data\js8jsc.bin.gz'               # dictionnaire de compression du texte JS8 (repris de PhoneSDRLink)
+$voix   = Join-Path $root 'data\F5PBG.voix'                  # voix enregistrée F5PBG (1.90), 1931 mots, fabriquée par HamRadioLink (--voix=)
+$mots   = Join-Path $root 'data\voix-mots.txt'               # mots dits par la voix, une colonne par langue
 $c0c64  = Join-Path $root 'vendor\com0com\Setup_com0com_v3.0.0.0_W7_x64_signed.exe'   # com0com (port COM virtuel, 1.49), installateurs signés non modifiés
 $c0c86  = Join-Path $root 'vendor\com0com\Setup_com0com_v3.0.0.0_W7_x86_signed.exe'
 # Reconnaissance vocale de Windows (commande vocale du scan, 1.52) : dans le GAC de .NET 4, présente sur tout Windows.
@@ -43,6 +45,8 @@ $sources = Get-ChildItem (Join-Path $root 'src') -Filter *.cs | ForEach-Object {
     "/resource:$fdv,sdrlink_freedv.dll.gz" `
     "/resource:$digi,sdrlink_digi.dll.gz" `
     "/resource:$jsc,js8jsc.bin.gz" `
+    "/resource:$voix,mots-F5PBG" `
+    "/resource:$mots,voix-mots.txt" `
     "/resource:$lidA,sdrlink_lid_avx2.dll.gz" `
     "/resource:$lidS,sdrlink_lid_sse.dll.gz" `
     "/resource:$c0c64,com0com-x64.exe" `

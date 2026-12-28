@@ -65,6 +65,7 @@ namespace SDRLink
                 b.FlatAppearance.BorderSize = selected ? 3 : 1;
                 b.FlatAppearance.BorderColor = selected ? Color.FromArgb(255, 200, 40) : Color.Gray;
                 tip.SetToolTip(b, "#" + Theme.ToHex(col));
+                b.AccessibleName = Lang.T("Rouge", "Red") + " " + col.R + ", " + Lang.T("Vert", "Green") + " " + col.G + ", " + Lang.T("Bleu", "Blue") + " " + col.B;
                 b.Click += delegate { Chosen = col; Picked = true; Close(); };
                 Controls.Add(b);
             }

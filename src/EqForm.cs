@@ -49,7 +49,7 @@ namespace SDRLink
             presets.Items.Add(Lang.T("Préréglage…", "Preset…")); foreach (string p in PresetNames()) presets.Items.Add(p); presets.SelectedIndex = 0; Controls.Add(presets);
             Button flat = new Button { Text = Lang.T("À plat", "Flat"), Left = 600, Top = 35, Width = 80, Height = 24 }; flat.Click += delegate { Apply(Presets[0]); }; Controls.Add(flat);
             presets.SelectedIndexChanged += delegate { int k = presets.SelectedIndex - 1; if (k >= 0) { Apply(Presets[k]); presets.SelectedIndex = 0; } };
-            plot = new Plot(this) { Left = 10, Top = 68, Width = 740, Height = 200 }; Controls.Add(plot);
+            plot = new Plot(this) { Left = 10, Top = 68, Width = 740, Height = 200, TabStop = false }; Controls.Add(plot);
 
             Panel pb = new Panel { Left = 10, Top = 274, Width = 740, Height = 190 }; Controls.Add(pb);
             for (int i = 0; i < 10; i++)
@@ -59,7 +59,9 @@ namespace SDRLink
                 TrackBar t = new TrackBar { Orientation = Orientation.Vertical, Minimum = -120, Maximum = 120, TickFrequency = 60, SmallChange = 5, LargeChange = 20, Left = x + 10, Top = 24, Width = 45, Height = 140, TickStyle = TickStyle.Both };
                 t.ValueChanged += delegate { if (!loading) Changed(k, t.Value / 10.0); }; t.MouseDown += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Right) t.Value = 0; };
                 pb.Controls.Add(t); tb[i] = t;
-                int f = FxCfg.Freq[i]; pb.Controls.Add(new Label { Left = x, Top = 168, Width = 64, Height = 16, TextAlign = ContentAlignment.MiddleCenter, Text = f >= 1000 ? (f / 1000.0).ToString("0.#") + " kHz" : f + " Hz" });
+                int f = FxCfg.Freq[i];
+                t.AccessibleName = f >= 1000 ? (f / 1000.0).ToString("0.#") + " kHz" : f + " Hz"; t.AccessibleDescription = Db(0); t.ValueChanged += delegate { t.AccessibleDescription = Db(t.Value / 10.0); };      // dits par la voix
+                pb.Controls.Add(new Label { Left = x, Top = 168, Width = 64, Height = 16, TextAlign = ContentAlignment.MiddleCenter, Text = f >= 1000 ? (f / 1000.0).ToString("0.#") + " kHz" : f + " Hz" });
             }
 
             gatePanel = new Panel { Left = 10, Top = 470, Width = 740, Height = 90 }; Controls.Add(gatePanel);
@@ -74,7 +76,7 @@ namespace SDRLink
             nCeil = Num(comp, Lang.T("Plafond limiteur (dB)", "Limiter ceiling (dB)"), 374, -12, 0, 1); nAtt = Num(comp, Lang.T("Attaque (ms)", "Attack (ms)"), 494, 1, 100, 0); nRel = Num(comp, Lang.T("Relâche (ms)", "Release (ms)"), 614, 20, 1500, 0);
 
             status = new Label { Left = 14, Top = 664, Width = 600, Height = 48 }; Controls.Add(status);
-            Button close = new Button { Text = Lang.T("Fermer", "Close"), Left = 650, Top = 680, Width = 100, Height = 28 }; close.Click += delegate { Close(); }; Controls.Add(close);
+            Button close = new Button { Text = Lang.T("Fermer", "Close"), Left = 650, Top = 680, Width = 100, Height = 28 }; close.Click += delegate { Close(); }; Controls.Add(close); CancelButton = close;
             cEq.CheckedChanged += delegate { if (!loading) { cur.EqOn = cEq.Checked; Push(); } };
             cComp.CheckedChanged += delegate { if (!loading) { cur.CompOn = cComp.Checked; Push(); } };
             cGate.CheckedChanged += delegate { if (!loading) { cur.GateOn = cGate.Checked; Push(); } };

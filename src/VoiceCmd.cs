@@ -73,6 +73,7 @@ namespace SDRLink
         void OnRecognized(object sender, SpeechRecognizedEventArgs a)
         {
             if (a.Result == null || a.Result.Confidence < 0.6f) return;
+            if (Voice.Busy) return;   // 1.90 : SDRLink parle lui-même, le micro peut l'entendre
             DateTime now = DateTime.UtcNow;
             if ((now - lastCmd).TotalMilliseconds < 1200) return;   // répétition immédiate
             lastCmd = now;

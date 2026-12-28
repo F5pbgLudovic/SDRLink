@@ -483,6 +483,7 @@ namespace SDRLink
         protected override void WndProc(ref Message msg)
         {
             ProportionSizing(ref msg);
+            VoiceWindow(ref msg);   // 1.90 : arrivée par Alt + Tab
             if (msg.Msg == WM_HOTKEY)
             {
                 int i = msg.WParam.ToInt32() - HotKeyBase;

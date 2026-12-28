@@ -230,6 +230,7 @@ no TCI server on port {0}	ni strežnika TCI na vratih {0}
 {0} sends no audio over TCI	{0} ne pošilja zvoka prek TCI
 TCI link closed by {0}	{0} je zaprl povezavo TCI
 Frequency (kHz):	Frekvenca (kHz):
+Clear	Počisti
 The last 20 stored frequencies (click a line: go back to it)	Zadnjih 20 shranjenih frekvenc (klik na vrstico: vrnitev nanjo)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Takoj shrani frekvenco, način dela in delujoči digitalni način na seznam Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Samodejno shranjevanje na seznam Mem, ko frekvenca toliko časa ostane nespremenjena (0 = nikoli)
@@ -802,6 +803,22 @@ Open this address?	Odprem ta naslov?
 Favourite “{0}” corrected	Priljubljena »{0}« popravljena
 No	Ne
 Yes	Da
+the listening program stops by itself, see the log	program za poslušanje se sam ustavlja, glejte dnevnik
+Listening is getting ready, one moment	Poslušanje se pripravlja, trenutek
+Rig transmitting: no spoken order	Postaja oddaja: brez govorjenih ukazov
+Hold the key while you speak	Med govorjenjem držite tipko
+Not understood	Ni razumljeno
+Spoken order: speak…	Govorjeni ukaz: govorite…
+The microphone gives no sound: check that it is not muted	Mikrofon ne daje zvoka: preverite, da ni utišan
+I heard nothing	Ničesar nisem slišal
+Nothing was changed	Nič ni bilo spremenjeno
+No rig or WebSDR connected	Ni povezane postaje niti WebSDR
+The list of orders is in the "Voice" window	Seznam ukazov je v oknu »Glas«
+Nothing to undo	Ni ničesar za razveljavitev
+Listening not possible: {0}	Poslušanje ni mogoče: {0}
+Say {0} or {1}	Recite {0} ali {1}
+The frequency stayed on {0}	Frekvenca je ostala na {0}
+{0}: cannot be used now	{0}: zdaj ni na voljo
  (right-click: position of the buttons)	 (desni klik: položaj gumbov)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Deli frekvenco: v odložišče kopira povezavo do tega WebSDR s to frekvenco in načinom dela. Povezava odpre SDRLink na istem mestu ali ponudi poslušanje v brskalniku ali prenos SDRLink
 Zoom in the WebSDR page	Povečaj stran WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Poveza
 Share link: {0} kHz {1} on {2}	Povezava za deljenje: {0} kHz {1} na {2}
 Hide all of SDRLink except the WebSDR page	Skrij ves SDRLink razen strani WebSDR
 All SDRLink rows are back	Vse vrstice SDRLink so spet prikazane
+Press plus again to transmit	Za oddajo še enkrat pritisnite plus
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Razmerja ohranjena: okno ohrani razmerje zaslona in vsa njegova vsebina sledi njegovi velikosti
 Free proportions: original content size	Prosta razmerja: izvirna velikost vsebine
 Floating PTT key when SDRLink is no longer visible	Plavajoča tipka PTT, ko SDRLink ni več viden
@@ -920,6 +938,7 @@ Virtual COM port…	Virtualna vrata COM…
 TCI server…	Strežnik TCI…
 Colour palette	Paleta barv
 Shortcuts	Bližnjice
+Voice	Glas
 Mode	Način
 Frequency: one step up	Frekvenca: en korak višje
 Frequency: one step down	Frekvenca: en korak nižje
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Par je ustvarjen, vendar Windows noče naložiti gonilnika com0com (koda napake {0}). Kliknite »Dovoli com0com…«.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstranim par vrat {0} ↔ {1}?\n\nProgram, ki uporablja {1}, je ne bo več mogel odpreti. Windows zahteva skrbniško dovoljenje.
 Rig sharing on {0}: at the next rig connection	Deljenje radia na {0}: ob naslednji povezavi z radiem
+Frequency, once it stops moving	Frekvenca, ko se ustavi
+Band change	Menjava pasu
+Transmit (headphones)	Oddaja (slušalke)
+WebSDR ready	WebSDR pripravljen
+SDRLink messages (bottom line)	Sporočila SDRLink (spodnja vrstica)
+SDRLink reached with Alt+Tab	SDRLink izbran z Alt+Tab
+Button or box reached with Tab	Gumb ali polje, izbrano s tipko Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink na glas pove frekvenco, način in svoja sporočila: nastavitve in seznam ukazov (desni klik: barva gumba)
+Colour when the voice is off	Barva pri izklopljenem glasu
+Colour when the voice is on	Barva pri vklopljenem glasu
+Voice: on or off	Glas: vklop ali izklop
+Say the frequency	Povej frekvenco
+Say the mode	Povej način
+Say the WebSDR volume	Povej glasnost WebSDR
+Say which WebSDR is open	Povej, kateri WebSDR je odprt
+Say the rig status	Povej stanje postaje
+Say everything	Povej vse
+Silence the voice	Utišaj glas
+Say the list of keys	Povej seznam tipk
+Say the UTC time	Povej čas UTC
+Headphones: yes or no	Slušalke: da ali ne
+Repeat the last sentence	Ponovi zadnji stavek
+No WebSDR open	Noben WebSDR ni odprt
+Scan running	Pregledovanje poteka
+Headphones: the voice also speaks while transmitting	Slušalke: glas govori tudi med oddajo
+Loudspeaker: the voice is silent while transmitting	Zvočnik: glas med oddajo molči
+Menu (left of the right Ctrl)	Meni (levo od desnega Ctrl)
+Right Ctrl	Desni Ctrl
+List of orders…	Seznam ukazov…
+SDRLink: the voice	SDRLink: glas
+Turn the voice on	Vklopi glas
+Play a sample	Predvajaj preizkus
+Silence	Tišina
+Sound output:	Zvočni izhod:
+Speed:	Hitrost:
+Volume:	Glasnost:
+Voice:	Glas:
+I use headphones: the voice also speaks while transmitting	Uporabljam slušalke: glas govori tudi med oddajo
+Announcements: what SDRLink says by itself	Obvestila: kaj SDRLink pove sam od sebe
+Spoken orders: hold the key, speak after the beep, release	Govorjeni ukazi: držite tipko, govorite po pisku, spustite
+Turn spoken orders on	Vklopi govorjene ukaze
+Key:	Tipka:
+Microphone:	Mikrofon:
+Commands (double-click or Enter: try)	Ukazi (dvoklik ali Enter: preizkus)
+Command	Ukaz
+Key	Tipka
+Change a key…	Spremeni tipko…
+Use the suggested keys	Uporabi predlagane tipke
+Windows default microphone	Privzeti mikrofon sistema Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Z glasom se nikoli ne oddaja. Mikrofon je odprt samo, ko držite tipko; nič ne gre na internet. Izklopite VOX postaje.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Prek zvočnika glas med oddajo molči: mikrofon bi ga zajel. Molči tudi med snemanjem (REC), razen ko vam odgovarja.
+WebSDR ready: {0}	WebSDR pripravljen: {0}
+Voice not possible: {0}	Glas ni mogoč: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} teče: glas SDRLink ima prednost in ga prekine.
 wfview is not running on this PC (no wfview.exe program running).	wfview na tem računalniku ne teče (noben program wfview.exe ni zagnan).
 SDRLink: no link with wfview Client	SDRLink: ni povezave z wfview Client
 Reason found:	Najdeni vzrok:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	Strežnik TCI: zvočna kartica post
 TCI server: transmit sound card unavailable ({0})	Strežnik TCI: oddajna zvočna kartica ni na voljo ({0})
 Translation — SDRLink	Prevod — SDRLink
 Read aloud	Beri na glas
-Clear	Počisti
 Settings…	Nastavitve…
 listening…	poslušam…
 Translation settings — SDRLink	Nastavitve prevoda — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Prevedi v:
 Gemini model:	Model Gemini:
 (the other one takes over if needed)	(po potrebi prevzame drugi)
 Read the translation aloud (Windows voice, on the default sound output)	Prevod beri na glas (glas Windows, na privzetem zvočnem izhodu)
-Voice:	Glas:
 Automatic (translation language)	Samodejno (jezik prevoda)
-Speed:	Hitrost:
 (-10 slow, 0 normal, 10 fast)	(-10 počasi, 0 običajno, 10 hitro)
 paste the key first	najprej prilepite ključ
 testing…	preizkušam…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	{0} ni mogoče preimenovati ({1})
 cannot put the new version in place ({0})	nove različice ni mogoče postaviti na mesto ({0})
 SDRLink: update V{0}	SDRLink: posodobitev V{0}
 Downloading SDRLink V{0}…	Prenašanje SDRLink V{0}…
+Windows speech synthesis is missing	manjka sinteza govora Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	izbrani izhod je oddajna zvočna kartica postaje: glas bi šel v eter. Izberite drug izhod.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	izbrani izhod je navidezni zvočni kabel: glas bi šel v program za dekodiranje. Izberite drug izhod.
+the sound output is no longer responding	zvočni izhod se ne odziva več
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	ni glasu Windows za jezik {0}: Nastavitve Windows > Čas in jezik > Govor > Dodaj glasove
+sound output not possible: {0}	zvočni izhod ni mogoč: {0}
 no Windows speech recognition in a supported language	ni prepoznavanja govora Windows v podprtem jeziku
+no microphone in Windows	ni mikrofona v sistemu Windows
+this microphone is the sound received from the rig: choose another microphone	ta mikrofon je zvok, sprejet s postaje: izberite drug mikrofon
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofona ni mogoče odpreti (napaka {0}): preverite Nastavitve Windows > Zasebnost > Mikrofon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	v sistemu Windows ni prepoznavanja govora za jezik {0}: Nastavitve Windows > Čas in jezik > Jezik > Možnosti > Prepoznavanje govora
 unavailable	ni na voljo
 unexpected format	nepričakovana oblika
 Find WebSDRs near your position	Iskanje WebSDR blizu vašega položaja

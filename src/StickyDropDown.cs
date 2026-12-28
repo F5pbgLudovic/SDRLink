@@ -34,6 +34,13 @@ namespace SDRLink
             return cb != null && (cb.DroppedDown || (all.TryGetValue(cb, out s) && s.Open));
         }
 
+        // Ligne surlignée dans la liste ouverte (lue par la voix) ; null = liste fermée.
+        public static string Highlight(ComboBox cb)
+        {
+            Sticky s;
+            return cb != null && all.TryGetValue(cb, out s) && s.Open ? s.Line : null;
+        }
+
         [StructLayout(LayoutKind.Sequential)] struct RECT { public int Left, Top, Right, Bottom; }
         [StructLayout(LayoutKind.Sequential)]
         struct COMBOBOXINFO
@@ -61,6 +68,7 @@ namespace SDRLink
             int openedTick;
             bool swallowChar;
             public bool Open;
+            public string Line { get { return list != null && list.SelectedIndex >= 0 ? list.GetItemText(list.SelectedItem) : null; } }
 
             public Sticky(ComboBox cb)
             {

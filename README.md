@@ -1,4 +1,4 @@
-# SDRLink V1.60 — @F5PBG 2026
+# SDRLink V1.90 — @F5PBG 2026
 
 SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le VFO du poste et le poste suit la cascade du WebSDR. Le mode est synchronisé aussi.
 
@@ -33,6 +33,7 @@ SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le V
   - interface en 23 langues européennes ;
   - mode sombre, palette de 64 teintes et couleur de fond au choix (RVB), 7 looks de boutons (Classique, Win3.11, Néon IA, Moderne, Verre, Terminal, Métal), panneau de commande en haut ou sous la page du WebSDR, couleur de chaque bouton au choix (clic droit) et taille du texte réglable ;
   - vérification des mises à jour au démarrage et mise à jour automatique en un clic (empreinte SHA-256 vérifiée, même nom de fichier, ancienne version supprimée), import/export de tous les réglages vers un autre ordinateur, avec import au choix (configuration, WebSDR, mémoires, scan ; ajout ou remplacement), réinitialisation totale ou partielle du programme ;
+  - **la voix** (depuis la 1.90) : SDRLink dit la fréquence, la bande, le mode, ses messages, ses fenêtres et ses menus, avec une voix de Windows ou, en français, la voix enregistrée F5PBG fournie ; **ordres parlés** en tenant une touche (jamais d'émission à la voix) ; tout au clavier avec Tab, + et −, Échap ;
   - historique des 20 derniers messages (clic droit sur la barre d'état).
 
 ## Télécharger
@@ -125,6 +126,7 @@ SDRLink keeps a **WebSDR** locked to your **transceiver**. The WebSDR follows th
   - interface in 23 European languages (menu on the 2nd line);
   - dark mode, 64-shade palette and background colour of your choice (RGB), 7 button looks (Classic, Win3.11, AI Neon, Modern, Glass, Terminal, Metal), control panel at the top or below the WebSDR page, colour of each button of your choice (right-click) and adjustable text size;
   - update check at startup and one-click automatic update (SHA-256 fingerprint checked, same file name, old version deleted), import/export of all settings to another computer, with selective import (configuration, WebSDR, memories, scan; add or replace), full or partial reset of the program;
+  - **the voice** (since 1.90): SDRLink says the frequency, the band, the mode, its messages, its windows and its menus, with a Windows voice or, in French, the supplied recorded voice F5PBG; **spoken orders** while holding a key (never any transmission by voice); everything from the keyboard with Tab, + and −, Esc;
   - history of the last 20 status messages (right-click the status bar).
 
 ### Download

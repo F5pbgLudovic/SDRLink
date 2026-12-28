@@ -111,6 +111,7 @@ Vue d'ensemble ; chaque fonction est détaillée plus bas dans sa propre section
 | Liste des favoris (à côté de l'adresse) | renommer la liste |
 | Notch auto (DNF) | fenêtre du notch : coupure en mode numérique et en FreeDV, **notch aussi sur le son du poste** et **type de notch** (d'origine, adaptatif, spectral) (depuis la 1.50), niveau du type choisi, explication, **Couleurs du bouton…** (notch arrêté / en marche) (depuis la 1.48 ; avant, le clic droit ne donnait que les couleurs) |
 | DNR | **type** (classique, amélioré, IA ; depuis la 1.48), avec son **niveau** de 1 à 10 en sous-menu (clic droit sur le type), **DNR coupé en mode numérique**, **DNR coupé en FreeDV V1 et V2**, **DNR aussi sur le son du poste** (1.48), couleur DNR arrêté / en marche (depuis la 1.46) |
+| Voix | couleur du bouton, voix arrêtée / voix en marche (depuis la 1.90) |
 | Mode ? | couleur du bouton, couleur pendant la recherche (depuis la 1.41) |
 | Couper le son du WebSDR en émission | réceptions dont le son est coupé en émission : WebSDR, ExpertSDR, HDSDR (cases à cocher, toutes cochées au départ) |
 | ⇄ | réceptions que ⇄ laisse coupées (cases à cocher, deux au plus), couleur du bouton (depuis la 1.41) |
@@ -483,6 +484,7 @@ wfview est le logiciel libre de télécommande des postes Icom (et de quelques K
   - tout coupé : le premier est rétabli ; plusieurs sons actifs (sans l'être tous) : tous coupés.
   - **Clic droit** sur ⇄ : cocher les coupures dont ⇄ ne tient pas compte, **deux au plus** (ou « Aucune » pour tout décocher). Une coupure cochée est coupée tout de suite et le reste ; ⇄ ne permute alors qu'entre les réceptions restantes. Avec quatre réceptions, en cocher deux permet de ne permuter qu'entre les deux autres. Quand deux sont cochées, les autres sont grisées : décocher l'une pour en choisir une autre. Le choix est conservé.
 - Couleurs des boutons Mute : **vert, écriture blanche** quand le son passe (comme le bouton de mode choisi), **rouge, écriture blanche** quand il est coupé, gris quand la coupure n'est pas disponible.
+- **Sources retenues** (depuis la 1.90) : à l'arrêt, SDRLink retient les réceptions écoutées et les remet au démarrage suivant. La première fois, seul le WebSDR s'entend. Le poste est remis dès qu'il est connecté, si son volume est télécommandé ; coupé, sa BF est à 0 jusqu'à un clic sur Mute TX, et elle revient à la fermeture de SDRLink. ExpertSDR et HDSDR ne sont remis que s'ils tournent déjà quand SDRLink démarre.
 - **Mute WebSDR** : coupe le son du WebSDR (bouton rouge), un second clic le rétablit au volume réglé.
 - **Mute TX** : coupe le son du **transceiver** en mettant son gain BF à zéro par CAT, puis rétablit le volume au second clic. Le son est aussi rétabli à la déconnexion.
   - **Émetteur commandé par TCI** (depuis la 1.57, clic droit sur Mute TX, non coché au départ) : Mute TX et Volume TX passent par le **serveur TCI** de l'émetteur au lieu de l'interface du poste (CAT, OmniRig, HRD, Hamlib…). Pour un **Brick SDR** ou un **Hermes-Lite** piloté par **Thetis** (serveur TCI activé dans Thetis, version 2.10.2.2 ou plus récente), pour ExpertSDR, ou pour tout émetteur qui a un serveur TCI. SDRLink utilise les commandes TCI standard, communes à tous ces logiciels : `volume:` en dB, de −60 dB (muet, Mute TX) à 0 dB (100 %), et `volume;` pour lire le volume. **Depuis la 1.60**, SDRLink règle de préférence le **volume du récepteur 1** (`rx_volume:0,0,` en dB) : chez Thetis, `volume` est le Master AF, qui ne change pas le son envoyé au **VAC** ; le volume du récepteur 1 agit aussi sur le VAC (son du Brick SDR écouté par le VAC de Thetis). Si le serveur ne connaît pas `rx_volume`, SDRLink garde `volume`. Le journal indique lequel est utilisé. **Port TCI de l'émetteur…** (même clic droit) : port du serveur, 40001 au départ. Le serveur doit tourner sur le même PC. Le journal indique « Volume du poste par TCI : liaison établie » ou « pas de serveur TCI ».
@@ -702,6 +704,64 @@ Bon à savoir :
 - les raccourcis agissent quand la fenêtre de SDRLink est au premier plan, page du WebSDR comprise ; pas dans les autres fenêtres (clavier de fréquence, Mémoires…) ni dans les autres logiciels ;
 - une touche maintenue ne répète que la fréquence, le pas, le volume et le zoom ; PTT, TUNE et les cases ne basculent qu'une fois ;
 - raccourcis et boutons masqués font partie des réglages (Import/Export compris).
+
+## La voix (depuis la 1.90)
+
+Bouton **Voix** (2ᵉ ligne, après **Raccourcis**) : SDRLink parle, pour s'en servir sans regarder l'écran. La voix est arrêtée au départ : cocher **Activer la voix**. Tout se passe sur le PC, sans Internet. Le bouton est **rouge** quand la voix est en marche ; **clic droit** dessus pour choisir ses deux couleurs, voix arrêtée et voix en marche.
+
+- **Voix** : les voix de Windows dans la langue de SDRLink et, en français, **F5PBG**, une vraie voix enregistrée, fournie avec le programme (1931 mots : annonces, fenêtres, menus, langues, noms des cartes son). Quand il lui manque un mot (terme très technique, nom propre), la voix de Windows dit la phrase entière. Aucune voix dans la liste : Paramètres de Windows > Heure et langue > Voix > Ajouter des voix.
+- **Vitesse**, **Volume**, **Sortie son** : la carte son d'émission du poste et le câble audio virtuel sont refusés.
+- **J'écoute au casque** : la voix parle aussi pendant l'émission. Sans cette case, elle se tait dès que le poste émet, car le micro la reprendrait. Pendant un enregistrement (REC), elle ne fait que répondre à vos commandes.
+- **Annonces**, une case chacune : fréquence quand elle ne bouge plus, bande, mode, passage en émission (avec le casque seulement ; le retour en réception n'est jamais dit), WebSDR prêt, messages de la ligne du bas, bouton ou case atteint avec Tab, et « SDRLink » quand on le choisit dans la liste d'**Alt+Tab**. Pendant un scan, la fréquence n'est dite que lorsqu'il s'arrête sur un signal. Un type de message masqué dans la ligne du bas n'est pas dit non plus.
+- **Commandes** : double-clic pour essayer. Les touches ci-dessous sont proposées à la première mise en marche, sauf celles que vous avez déjà données à autre chose ; **Changer une touche…** ouvre la fenêtre **Raccourcis**, rubrique « Voix ».
+
+| Touche | SDRLink dit | Touche | SDRLink dit |
+|---|---|---|---|
+| F5 | la fréquence | F12 | rien : il se tait |
+| F6 | le mode | Maj+F5 | la liste des touches |
+| F7 | le volume du WebSDR | Maj+F6 | l'heure UTC |
+| F8 | le WebSDR ouvert | Maj+F7 | écoute au casque, oui ou non |
+| F9 | l'état du poste | Maj+F11 | la dernière phrase, répétée |
+| F11 | tout | Ctrl+F12 | voix en marche ou arrêtée |
+
+Ces touches agissent quand la fenêtre de SDRLink est devant ; voix arrêtée, elles gardent leur rôle habituel (sauf Ctrl+F12).
+
+### Toutes les fenêtres, au clavier
+
+Une fenêtre qui s'ouvre dit son titre. Dedans, **Tab** avance, **Maj+Tab** recule, et SDRLink dit chaque bouton, case ou champ avec son état. Un **cadre jaune** l'entoure à l'écran ; il s'efface après 30 secondes sans touche ou quand un autre programme passe devant. Les **flèches** changent une valeur, parcourent une liste ou un menu ; **Espace** appuie sur le bouton choisi ; **Échap** ferme le menu ou la fenêtre ouverte, même voix arrêtée ; dans un sous-menu, il revient d'abord au menu précédent. Dans la page du WebSDR, où Tab continue sans être dit, **Échap** ramène sur **Mute WebSDR**. L'ordre « ferme la fenêtre » ferme aussi. Les messages de SDRLink qui attendent une réponse sont lus en entier. Une clé cachée par des points n'est jamais dite. La case **Bouton ou case choisi avec Tab** arrête le tout.
+
+Quand la voix est en marche, les touches **+** et **−** remplacent la souris :
+
+| Où | + | − | + + (deux fois de suite) |
+|---|---|---|---|
+| Fenêtre principale, sur l'élément choisi avec Tab | clic gauche | clic droit | un seul clic |
+| Fenêtre principale, sur un curseur ou un nombre | augmente | diminue | |
+| Menu ou liste déroulante | monte | descend | valide la ligne |
+| Autre fenêtre | élément précédent | élément suivant | appuie, coche, ouvre |
+| Liste, curseur ou nombre d'une fenêtre | monte ou augmente | descend ou diminue | dans une liste : comme un double-clic |
+
+- **PTT** et **TUNE** demandent un second + dans les 4 secondes : SDRLink le dit, et n'émet pas au premier.
+- Si le cadre jaune a disparu, le premier appui dit seulement où l'on est.
+- Dans un champ où l'on écrit, seuls le + et le − du **pavé numérique** agissent ; ceux du clavier principal s'écrivent.
+- **Tab** sort d'une liste ou d'un curseur.
+
+### Avec un lecteur d'écran ou HamRadioLink
+
+- **NVDA, JAWS ou le Narrateur** en marche : la voix de SDRLink est prioritaire, elle l'interrompt quand elle parle, pour ne pas entendre deux messages à la fois. JAWS a une commande pour cela ; pour les autres, SDRLink fait un appui bref sur Ctrl. Pas encore essayé avec les vrais programmes. NVDA se sert du pavé numérique : prendre alors le + et le − du clavier principal, ou mettre NVDA en veille dans SDRLink (NVDA+Maj+S).
+- **HamRadioLink** parle : SDRLink laisse de côté ses annonces (fréquence, bande, mode, messages). Il répond toujours à vos commandes et dit toujours l'élément choisi avec Tab. Quand la fréquence ou le mode change dans les deux programmes, HamRadioLink le dit et SDRLink se tait, pour ne pas l'entendre deux fois. Demande une version de HamRadioLink qui signale qu'elle parle (à partir de la 2.48).
+
+### Les ordres parlés
+
+Dans la fenêtre **Voix**, cocher **Activer les ordres parlés**. Ensuite : **tenir la touche Menu** (à gauche de Ctrl droite), attendre le bip, parler, lâcher. SDRLink exécute l'ordre et répond.
+
+- **Exemples** : « 14 230 », « 7 zéro 74 », « bande des 40 mètres », « monte de 5 kilohertz », « mode U S B », « volume 40 », « notch marche », « coupe le notch », « scan », « fréquence », « état du poste », « aller sur mémoires », « mémoires », « favoris », « clavier de fréquence », « ferme la fenêtre », « annule », « répète », « aide ». **Liste des ordres…** montre tout.
+- **« Aller sur… »** suivi du nom d'un bouton, d'une case, d'une liste ou d'un curseur de la fenêtre le choisit, sans l'actionner : « aller sur P T T », « aller sur la touche tune », « aller sur mode L S B », « aller sur volume », « aller sur bande passante », « aller sur gérer les favoris ». Le nom est celui que dit Tab ; il suffit ensuite d'appuyer sur **+** ou Espace. Un élément masqué ou grisé répond « pas utilisable maintenant ».
+- **Synchro arrêtée** : le poste et le WebSDR ont chacun leur fréquence. Préciser **« radio »** ou **« web S D R »** : « fréquence radio », « 7 zéro 74 web S D R ». Sinon SDRLink demande « Dites radio ou WebSDR » : tenir la touche et répondre d'un mot, ou dire « annule ». Même chose pour les bandes et « monte de… ». La touche F5 dit les deux fréquences.
+- **La touche** agit même si SDRLink n'est pas devant. Un appui bref sur Menu garde son rôle habituel. Autres choix : Ctrl droite, Arrêt défil, Pause, F13 à F16. Sur certains claviers, la touche à gauche de Ctrl droite est Fn ou Windows : choisir alors une autre touche.
+- **Sécurité** : aucun ordre ne fait émettre, et aucun n'est accepté pendant l'émission. Une phrase mal comprise ne change rien ; en cas de doute, SDRLink demande oui ou non. **Couper le VOX du poste** : il prendrait l'ordre pour un appel.
+- **Micro** : ouvert seulement pendant que la touche est tenue ; rien ne part sur Internet et rien n'est enregistré. Le son du WebSDR se tait pendant ce temps, sauf pendant un enregistrement (REC) ou quand le câble SDRLINK est en service.
+- **Langues** : français, anglais, allemand, espagnol, italien, portugais ; dans une autre langue, les ordres sont en anglais. La reconnaissance vocale de Windows doit être installée pour cette langue : Paramètres de Windows > Heure et langue > Langue > Options > Reconnaissance vocale.
+- L'écoute tourne dans un second programme SDRLink.exe, visible dans le Gestionnaire des tâches : c'est normal, il s'arrête avec SDRLink.
 
 ## Notch automatique (DNF)
 
@@ -1239,6 +1299,16 @@ Depuis la 1.25, SDRLink est un **logiciel libre** sous **licence GNU GPL v3** (f
 
 ## Historique des versions
 
+- **1.90**
+  - **La voix** (bouton **Voix**, après **Raccourcis**) : SDRLink dit la fréquence, la bande, le mode, l'émission, le WebSDR ouvert et ses messages, et répond à douze commandes. Voix de Windows dans la langue de SDRLink ou, en français, la voix enregistrée F5PBG (1931 mots, fournie : SDRLink.exe passe à 40 Mo). Arrêtée au départ. Bouton rouge en marche, couleurs au clic droit.
+  - **Ordres parlés** : tenir la touche Menu et parler pour changer de fréquence, de bande, de mode, de volume, etc. Jamais d'émission à la voix. À cocher dans la fenêtre **Voix**.
+  - Toutes les fenêtres et tous les menus se parcourent au clavier et sont dits ; un cadre jaune montre l'élément choisi avec Tab. Le clavier de fréquence et la liste Mem acceptent Tab.
+  - Touches **+** et **−** pour cliquer, parcourir et valider ; **Échap** ferme le menu ou la fenêtre ouverte.
+  - « SDRLink » est dit quand on le choisit avec Alt+Tab.
+  - Le WebSDR ne reste plus dans un autre mode que le poste (WebSDR en LSB avec le poste en USB sur 7074) : en synchro **Bidirectionnelle**, il reprend le mode du poste en quelques secondes. Le mode de la bande n'est mis qu'en changeant de bande.
+  - **Synchro arrêtée** : les ordres de fréquence précisent « radio » ou « web S D R » ; sinon SDRLink le demande.
+  - **Sources écoutées retenues** : au démarrage, SDRLink remet les Mute comme à l'arrêt. La première fois, seul le WebSDR s'entend.
+  - La voix de SDRLink passe avant NVDA, JAWS ou le Narrateur, et laisse parler HamRadioLink.
 - **1.89**
   - **Touche PTT flottante** : un clic sans poste connecté affiche « Poste non connecté » sur la touche pendant 3 s (en page du WebSDR seule, le message de la barre d'état n'était pas visible) ; la case est aussi au clic droit sur un rond de la page.
 - **1.88**

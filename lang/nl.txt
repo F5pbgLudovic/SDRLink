@@ -230,6 +230,7 @@ no TCI server on port {0}	geen TCI-server op poort {0}
 {0} sends no audio over TCI	{0} stuurt geen geluid via TCI
 TCI link closed by {0}	TCI-verbinding gesloten door {0}
 Frequency (kHz):	Frequentie (kHz):
+Clear	Wissen
 The last 20 stored frequencies (click a line: go back to it)	De laatste 20 opgeslagen frequenties (klik op een regel: ga ernaar terug)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Slaat de frequentie, de mode en de lopende digitale mode meteen op in de Mem-lijst
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automatisch opslaan in de Mem-lijst als de frequentie zo lang ongewijzigd blijft (0 = nooit)
@@ -802,6 +803,22 @@ Open this address?	Dit adres openen?
 Favourite “{0}” corrected	Favoriet “{0}” gecorrigeerd
 No	Nee
 Yes	Ja
+the listening program stops by itself, see the log	het luisterprogramma stopt vanzelf, zie het logboek
+Listening is getting ready, one moment	Het luisteren wordt voorbereid, een ogenblik
+Rig transmitting: no spoken order	Set zendt: geen gesproken opdracht
+Hold the key while you speak	Houd de toets vast terwijl u spreekt
+Not understood	Niet begrepen
+Spoken order: speak…	Gesproken opdracht: spreek…
+The microphone gives no sound: check that it is not muted	De microfoon geeft geen geluid: controleer of hij niet gedempt is
+I heard nothing	Ik heb niets gehoord
+Nothing was changed	Er is niets gewijzigd
+No rig or WebSDR connected	Geen set en geen WebSDR verbonden
+The list of orders is in the "Voice" window	De lijst met opdrachten staat in het venster "Stem"
+Nothing to undo	Niets om ongedaan te maken
+Listening not possible: {0}	Luisteren niet mogelijk: {0}
+Say {0} or {1}	Zeg {0} of {1}
+The frequency stayed on {0}	De frequentie is op {0} gebleven
+{0}: cannot be used now	{0}: nu niet bruikbaar
  (right-click: position of the buttons)	 (rechtsklik: positie van de knoppen)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Frequentie delen: kopieert een link naar deze WebSDR met deze frequentie en modus naar het klembord. De link opent SDRLink op dezelfde plek, of biedt aan in de browser te luisteren of SDRLink te downloaden
 Zoom in the WebSDR page	WebSDR-pagina vergroten
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Deelli
 Share link: {0} kHz {1} on {2}	Deellink: {0} kHz {1} op {2}
 Hide all of SDRLink except the WebSDR page	Heel SDRLink verbergen behalve de WebSDR-pagina
 All SDRLink rows are back	Alle regels van SDRLink zijn terug
+Press plus again to transmit	Druk nog eens op plus om te zenden
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Verhoudingen behouden: het venster houdt de verhouding van het scherm en de hele inhoud volgt de grootte
 Free proportions: original content size	Vrije verhoudingen: oorspronkelijke grootte van de inhoud
 Floating PTT key when SDRLink is no longer visible	Zwevende PTT-toets wanneer SDRLink niet meer zichtbaar is
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuele COM-poort…
 TCI server…	TCI-server…
 Colour palette	Kleurenpalet
 Shortcuts	Sneltoetsen
+Voice	Stem
 Mode	Mode
 Frequency: one step up	Frequentie: één stap omhoog
 Frequency: one step down	Frequentie: één stap omlaag
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Het paar is aangemaakt, maar Windows weigert het com0com-stuurprogramma te laden (foutcode {0}). Klik op "com0com toestaan…".
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Poortpaar {0} ↔ {1} verwijderen?\n\nEen programma dat {1} gebruikt, kan deze niet meer openen. Windows vraagt om beheerdersrechten.
 Rig sharing on {0}: at the next rig connection	Rig delen op {0}: bij de volgende rigverbinding
+Frequency, once it stops moving	Frequentie, zodra die stilstaat
+Band change	Bandwissel
+Transmit (headphones)	Zenden (hoofdtelefoon)
+WebSDR ready	WebSDR gereed
+SDRLink messages (bottom line)	Berichten van SDRLink (onderste regel)
+SDRLink reached with Alt+Tab	SDRLink bereikt met Alt+Tab
+Button or box reached with Tab	Knop of vak bereikt met Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink zegt de frequentie, de modus en zijn berichten hardop: instellingen en lijst van opdrachten (rechtsklik: knopkleur)
+Colour when the voice is off	Kleur bij uitgeschakelde stem
+Colour when the voice is on	Kleur bij ingeschakelde stem
+Voice: on or off	Stem: aan of uit
+Say the frequency	Frequentie zeggen
+Say the mode	Modus zeggen
+Say the WebSDR volume	WebSDR-volume zeggen
+Say which WebSDR is open	Geopende WebSDR zeggen
+Say the rig status	Toestand van de transceiver zeggen
+Say everything	Alles zeggen
+Silence the voice	De stem laten zwijgen
+Say the list of keys	Lijst van toetsen zeggen
+Say the UTC time	UTC-tijd zeggen
+Headphones: yes or no	Hoofdtelefoon: ja of nee
+Repeat the last sentence	Laatste zin herhalen
+No WebSDR open	Geen WebSDR geopend
+Scan running	Scan bezig
+Headphones: the voice also speaks while transmitting	Hoofdtelefoon: de stem spreekt ook tijdens het zenden
+Loudspeaker: the voice is silent while transmitting	Luidspreker: de stem zwijgt tijdens het zenden
+Menu (left of the right Ctrl)	Menu (links van de rechter Ctrl)
+Right Ctrl	Rechter Ctrl
+List of orders…	Lijst met opdrachten…
+SDRLink: the voice	SDRLink: de stem
+Turn the voice on	Stem inschakelen
+Play a sample	Voorbeeld beluisteren
+Silence	Stilte
+Sound output:	Geluidsuitgang:
+Speed:	Snelheid:
+Volume:	Volume:
+Voice:	Stem:
+I use headphones: the voice also speaks while transmitting	Ik gebruik een hoofdtelefoon: de stem spreekt ook tijdens het zenden
+Announcements: what SDRLink says by itself	Meldingen: wat SDRLink uit zichzelf zegt
+Spoken orders: hold the key, speak after the beep, release	Gesproken opdrachten: toets vasthouden, spreken na de piep, loslaten
+Turn spoken orders on	Gesproken opdrachten inschakelen
+Key:	Toets:
+Microphone:	Microfoon:
+Commands (double-click or Enter: try)	Opdrachten (dubbelklik of Enter: proberen)
+Command	Opdracht
+Key	Toets
+Change a key…	Een toets wijzigen…
+Use the suggested keys	Voorgestelde toetsen gebruiken
+Windows default microphone	Standaardmicrofoon van Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Nooit zenden met de stem. De microfoon is alleen open terwijl de toets wordt vastgehouden; er gaat niets naar internet. Zet de VOX van de set uit.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Via de luidspreker zwijgt de stem tijdens het zenden: de microfoon zou haar opvangen. Ze zwijgt ook tijdens een opname (REC), behalve om u te antwoorden.
+WebSDR ready: {0}	WebSDR gereed: {0}
+Voice not possible: {0}	Stem niet mogelijk: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} is actief: de stem van SDRLink heeft voorrang en onderbreekt het.
 wfview is not running on this PC (no wfview.exe program running).	wfview draait niet op deze pc (geen programma wfview.exe actief).
 SDRLink: no link with wfview Client	SDRLink: geen verbinding met wfview Client
 Reason found:	Gevonden oorzaak:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI-server: geluidskaart van de tra
 TCI server: transmit sound card unavailable ({0})	TCI-server: zendgeluidskaart niet beschikbaar ({0})
 Translation — SDRLink	Vertaling — SDRLink
 Read aloud	Voorlezen
-Clear	Wissen
 Settings…	Instellingen…
 listening…	luisteren…
 Translation settings — SDRLink	Instellingen van de vertaling — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Vertalen naar:
 Gemini model:	Gemini-model:
 (the other one takes over if needed)	(het andere neemt het zo nodig over)
 Read the translation aloud (Windows voice, on the default sound output)	Vertaling hardop voorlezen (Windows-stem, op de standaard geluidsuitgang)
-Voice:	Stem:
 Automatic (translation language)	Automatisch (taal van de vertaling)
-Speed:	Snelheid:
 (-10 slow, 0 normal, 10 fast)	(-10 langzaam, 0 normaal, 10 snel)
 paste the key first	plak eerst de sleutel
 testing…	testen…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	kan {0} niet hernoemen ({1})
 cannot put the new version in place ({0})	kan de nieuwe versie niet op zijn plaats zetten ({0})
 SDRLink: update V{0}	SDRLink: update V{0}
 Downloading SDRLink V{0}…	SDRLink V{0} downloaden…
+Windows speech synthesis is missing	de spraaksynthese van Windows ontbreekt
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	de gekozen uitgang is de zendgeluidskaart van de transceiver: de stem zou worden uitgezonden. Kies een andere uitgang.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	de gekozen uitgang is de virtuele audiokabel: de stem zou in de decodeersoftware terechtkomen. Kies een andere uitgang.
+the sound output is no longer responding	de geluidsuitgang reageert niet meer
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	geen Windows-stem in {0}: Windows-instellingen > Tijd en taal > Spraak > Stemmen toevoegen
+sound output not possible: {0}	geluidsuitgang niet mogelijk: {0}
 no Windows speech recognition in a supported language	geen Windows-spraakherkenning in een ondersteunde taal
+no microphone in Windows	geen microfoon in Windows
+this microphone is the sound received from the rig: choose another microphone	deze microfoon is het ontvangen geluid van de set: kies een andere microfoon
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	de microfoon kan niet worden geopend (fout {0}): controleer Windows-instellingen > Privacy > Microfoon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	geen spraakherkenning in {0} in Windows: Windows-instellingen > Tijd en taal > Taal > Opties > Spraakherkenning
 unavailable	niet beschikbaar
 unexpected format	onverwacht formaat
 Find WebSDRs near your position	WebSDR's zoeken in de buurt van uw positie

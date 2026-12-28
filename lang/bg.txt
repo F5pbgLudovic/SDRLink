@@ -230,6 +230,7 @@ no TCI server on port {0}	няма TCI сървър на порт {0}
 {0} sends no audio over TCI	{0} не изпраща звук през TCI
 TCI link closed by {0}	Връзката TCI е затворена от {0}
 Frequency (kHz):	Честота (kHz):
+Clear	Изчистване
 The last 20 stored frequencies (click a line: go back to it)	Последните 20 запомнени честоти (щракване върху ред: връщане към нея)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Запомня веднага честотата, режима и работещия цифров режим в списъка Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Автоматично запомняне в списъка Mem, когато честотата остане непроменена това време (0 = никога)
@@ -802,6 +803,22 @@ Open this address?	Да се отвори ли този адрес?
 Favourite “{0}” corrected	Любимото „{0}“ е поправено
 No	Не
 Yes	Да
+the listening program stops by itself, see the log	програмата за слушане спира сама, вижте дневника
+Listening is getting ready, one moment	Слушането се подготвя, един момент
+Rig transmitting: no spoken order	Радиостанцията предава: без гласови команди
+Hold the key while you speak	Дръжте клавиша, докато говорите
+Not understood	Не разбрах
+Spoken order: speak…	Гласова команда: говорете…
+The microphone gives no sound: check that it is not muted	Микрофонът не дава звук: проверете дали не е заглушен
+I heard nothing	Не чух нищо
+Nothing was changed	Нищо не е променено
+No rig or WebSDR connected	Няма свързана радиостанция или WebSDR
+The list of orders is in the "Voice" window	Списъкът на командите е в прозореца „Глас“
+Nothing to undo	Няма нищо за отмяна
+Listening not possible: {0}	Слушането е невъзможно: {0}
+Say {0} or {1}	Кажете {0} или {1}
+The frequency stayed on {0}	Честотата остана на {0}
+{0}: cannot be used now	{0}: сега не може да се използва
  (right-click: position of the buttons)	 (десен клик: позиция на бутоните)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Споделяне на честотата: копира в клипборда връзка към този WebSDR, на тази честота и режим. Връзката отваря SDRLink на същото място или предлага слушане в браузъра или изтегляне на SDRLink
 Zoom in the WebSDR page	Увеличаване на страницата на WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Връ
 Share link: {0} kHz {1} on {2}	Връзка за споделяне: {0} kHz {1} на {2}
 Hide all of SDRLink except the WebSDR page	Скриване на целия SDRLink без страницата на WebSDR
 All SDRLink rows are back	Всички редове на SDRLink са върнати
+Press plus again to transmit	Натиснете плюс още веднъж за предаване
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Пропорциите са запазени: прозорецът пази съотношението на екрана и цялото му съдържание следва размера му
 Free proportions: original content size	Свободни пропорции: оригинален размер на съдържанието
 Floating PTT key when SDRLink is no longer visible	Плаващ бутон PTT, когато SDRLink вече не се вижда
@@ -920,6 +938,7 @@ Virtual COM port…	Виртуален COM порт…
 TCI server…	TCI сървър…
 Colour palette	Цветова палитра
 Shortcuts	Бързи клавиши
+Voice	Глас
 Mode	Режим
 Frequency: one step up	Честота: една стъпка нагоре
 Frequency: one step down	Честота: една стъпка надолу
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Двойката е създадена, но Windows отказва да зареди драйвера com0com (код на грешка {0}). Щракнете върху „Разреши com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Да се премахне ли двойката портове {0} ↔ {1}?\n\nПрограма, която използва {1}, вече няма да може да го отвори. Windows иска администраторско разрешение.
 Rig sharing on {0}: at the next rig connection	Споделяне на трансивъра на {0}: при следващото свързване с трансивъра
+Frequency, once it stops moving	Честота, когато спре да се мени
+Band change	Смяна на обхвата
+Transmit (headphones)	Предаване (слушалки)
+WebSDR ready	WebSDR е готов
+SDRLink messages (bottom line)	Съобщения на SDRLink (долен ред)
+SDRLink reached with Alt+Tab	SDRLink избран с Alt+Tab
+Button or box reached with Tab	Бутон или поле, избрано с Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink казва на глас честотата, режима и съобщенията си: настройки и списък с команди (десен клик: цвят на бутона)
+Colour when the voice is off	Цвят при изключен глас
+Colour when the voice is on	Цвят при включен глас
+Voice: on or off	Глас: включване или изключване
+Say the frequency	Кажи честотата
+Say the mode	Кажи режима
+Say the WebSDR volume	Кажи силата на звука на WebSDR
+Say which WebSDR is open	Кажи кой WebSDR е отворен
+Say the rig status	Кажи състоянието на станцията
+Say everything	Кажи всичко
+Silence the voice	Спри гласа
+Say the list of keys	Кажи списъка на клавишите
+Say the UTC time	Кажи часа UTC
+Headphones: yes or no	Слушалки: да или не
+Repeat the last sentence	Повтори последното изречение
+No WebSDR open	Няма отворен WebSDR
+Scan running	Сканирането е в ход
+Headphones: the voice also speaks while transmitting	Слушалки: гласът говори и при предаване
+Loudspeaker: the voice is silent while transmitting	Високоговорител: гласът мълчи при предаване
+Menu (left of the right Ctrl)	Меню (вляво от десния Ctrl)
+Right Ctrl	Десен Ctrl
+List of orders…	Списък на командите…
+SDRLink: the voice	SDRLink: гласът
+Turn the voice on	Включи гласа
+Play a sample	Прослушване на проба
+Silence	Тишина
+Sound output:	Звуков изход:
+Speed:	Скорост:
+Volume:	Сила на звука:
+Voice:	Глас:
+I use headphones: the voice also speaks while transmitting	Използвам слушалки: гласът говори и при предаване
+Announcements: what SDRLink says by itself	Съобщения: какво казва SDRLink сам
+Spoken orders: hold the key, speak after the beep, release	Гласови команди: дръжте клавиша, говорете след сигнала, пуснете
+Turn spoken orders on	Включване на гласовите команди
+Key:	Клавиш:
+Microphone:	Микрофон:
+Commands (double-click or Enter: try)	Команди (двойно щракване или Enter: проба)
+Command	Команда
+Key	Клавиш
+Change a key…	Смяна на клавиш…
+Use the suggested keys	Използвай предложените клавиши
+Windows default microphone	Микрофон по подразбиране на Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Никога предаване с глас. Микрофонът е отворен само докато държите клавиша; нищо не отива в интернет. Изключете VOX на радиостанцията.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	През високоговорител гласът мълчи при предаване: микрофонът би го уловил. Мълчи и по време на запис (REC), освен за да ви отговори.
+WebSDR ready: {0}	WebSDR е готов: {0}
+Voice not possible: {0}	Гласът е невъзможен: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} работи: гласът на SDRLink е с предимство и го прекъсва.
 wfview is not running on this PC (no wfview.exe program running).	wfview не работи на този компютър (няма стартирана програма wfview.exe).
 SDRLink: no link with wfview Client	SDRLink: няма връзка с wfview Client
 Reason found:	Открита причина:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI сървър: звуковат�
 TCI server: transmit sound card unavailable ({0})	TCI сървър: предавателната звукова карта е недостъпна ({0})
 Translation — SDRLink	Превод — SDRLink
 Read aloud	Четене на глас
-Clear	Изчистване
 Settings…	Настройки…
 listening…	слушане…
 Translation settings — SDRLink	Настройки на превода — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Превод на:
 Gemini model:	Модел Gemini:
 (the other one takes over if needed)	(другият поема при нужда)
 Read the translation aloud (Windows voice, on the default sound output)	Четене на превода на глас (глас на Windows, на звуковия изход по подразбиране)
-Voice:	Глас:
 Automatic (translation language)	Автоматично (езикът на превода)
-Speed:	Скорост:
 (-10 slow, 0 normal, 10 fast)	(-10 бавно, 0 нормално, 10 бързо)
 paste the key first	първо поставете ключа
 testing…	проверка…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	{0} не може да бъде преименуван (
 cannot put the new version in place ({0})	новата версия не може да бъде поставена на мястото ({0})
 SDRLink: update V{0}	SDRLink: обновяване V{0}
 Downloading SDRLink V{0}…	Изтегляне на SDRLink V{0}…
+Windows speech synthesis is missing	липсва синтезът на реч на Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	избраният изход е звуковата карта за предаване на станцията: гласът би излязъл в ефир. Изберете друг изход.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	избраният изход е виртуалният аудиокабел: гласът би отишъл в програмата за декодиране. Изберете друг изход.
+the sound output is no longer responding	звуковият изход вече не отговаря
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	няма глас на Windows за {0}: Настройки на Windows > Час и език > Говор > Добавяне на гласове
+sound output not possible: {0}	звуковият изход е невъзможен: {0}
 no Windows speech recognition in a supported language	няма разпознаване на говор на Windows на поддържан език
+no microphone in Windows	няма микрофон в Windows
+this microphone is the sound received from the rig: choose another microphone	този микрофон е звукът, приет от радиостанцията: изберете друг микрофон
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	микрофонът не може да се отвори (грешка {0}): проверете Настройки на Windows > Поверителност > Микрофон
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	няма разпознаване на реч за {0} в Windows: Настройки на Windows > Час и език > Език > Опции > Разпознаване на реч
 unavailable	недостъпно
 unexpected format	неочакван формат
 Find WebSDRs near your position	Търсене на WebSDR близо до вашето местоположение

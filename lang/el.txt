@@ -230,6 +230,7 @@ no TCI server on port {0}	δεν υπάρχει διακομιστής TCI στ�
 {0} sends no audio over TCI	{0} δεν στέλνει ήχο μέσω TCI
 TCI link closed by {0}	Η σύνδεση TCI έκλεισε ({0})
 Frequency (kHz):	Συχνότητα (kHz):
+Clear	Καθαρισμός
 The last 20 stored frequencies (click a line: go back to it)	Οι τελευταίες 20 αποθηκευμένες συχνότητες (κλικ σε μια γραμμή: επιστροφή σε αυτή)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Αποθηκεύει αμέσως τη συχνότητα, τον τρόπο λειτουργίας και τον ενεργό ψηφιακό τρόπο στη λίστα Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Αυτόματη αποθήκευση στη λίστα Mem όταν η συχνότητα μένει αμετάβλητη για αυτόν τον χρόνο (0 = ποτέ)
@@ -802,6 +803,22 @@ Open this address?	Άνοιγμα αυτής της διεύθυνσης;
 Favourite “{0}” corrected	Το αγαπημένο «{0}» διορθώθηκε
 No	Όχι
 Yes	Ναι
+the listening program stops by itself, see the log	το πρόγραμμα ακρόασης σταματά μόνο του, δείτε το αρχείο καταγραφής
+Listening is getting ready, one moment	Η ακρόαση ετοιμάζεται, μια στιγμή
+Rig transmitting: no spoken order	Ο πομποδέκτης εκπέμπει: χωρίς φωνητικές εντολές
+Hold the key while you speak	Κρατήστε το πλήκτρο όσο μιλάτε
+Not understood	Δεν κατάλαβα
+Spoken order: speak…	Φωνητική εντολή: μιλήστε…
+The microphone gives no sound: check that it is not muted	Το μικρόφωνο δεν δίνει ήχο: ελέγξτε ότι δεν είναι σε σίγαση
+I heard nothing	Δεν άκουσα τίποτα
+Nothing was changed	Δεν άλλαξε τίποτα
+No rig or WebSDR connected	Δεν έχει συνδεθεί πομποδέκτης ή WebSDR
+The list of orders is in the "Voice" window	Η λίστα εντολών είναι στο παράθυρο «Φωνή»
+Nothing to undo	Δεν υπάρχει κάτι για αναίρεση
+Listening not possible: {0}	Αδύνατη η ακρόαση: {0}
+Say {0} or {1}	Πείτε {0} ή {1}
+The frequency stayed on {0}	Η συχνότητα έμεινε στα {0}
+{0}: cannot be used now	{0}: δεν μπορεί να χρησιμοποιηθεί τώρα
  (right-click: position of the buttons)	 (δεξί κλικ: θέση των κουμπιών)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Κοινοποίηση συχνότητας: αντιγράφει στο πρόχειρο έναν σύνδεσμο προς αυτό το WebSDR, με αυτή τη συχνότητα και λειτουργία. Ο σύνδεσμος ανοίγει το SDRLink στο ίδιο σημείο ή προτείνει ακρόαση στον περιηγητή ή λήψη του SDRLink
 Zoom in the WebSDR page	Μεγέθυνση της σελίδας του WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Ο σ�
 Share link: {0} kHz {1} on {2}	Σύνδεσμος κοινοποίησης: {0} kHz {1} στο {2}
 Hide all of SDRLink except the WebSDR page	Απόκρυψη όλου του SDRLink εκτός από τη σελίδα του WebSDR
 All SDRLink rows are back	Όλες οι γραμμές του SDRLink επέστρεψαν
+Press plus again to transmit	Πατήστε ξανά το συν για εκπομπή
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Αναλογίες διατηρημένες: το παράθυρο κρατά την αναλογία της οθόνης και όλο το περιεχόμενό του ακολουθεί το μέγεθός του
 Free proportions: original content size	Ελεύθερες αναλογίες: αρχικό μέγεθος του περιεχομένου
 Floating PTT key when SDRLink is no longer visible	Αιωρούμενο πλήκτρο PTT όταν το SDRLink δεν είναι πλέον ορατό
@@ -920,6 +938,7 @@ Virtual COM port…	Εικονική θύρα COM…
 TCI server…	Διακομιστής TCI…
 Colour palette	Παλέτα χρωμάτων
 Shortcuts	Συντομεύσεις
+Voice	Φωνή
 Mode	Τρόπος
 Frequency: one step up	Συχνότητα: ένα βήμα πάνω
 Frequency: one step down	Συχνότητα: ένα βήμα κάτω
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Το ζεύγος δηλώθηκε, αλλά τα Windows αρνούνται να φορτώσουν το πρόγραμμα οδήγησης com0com (κωδικός σφάλματος {0}). Κάντε κλικ στο «Να επιτραπεί το com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Κατάργηση του ζεύγους θυρών {0} ↔ {1};\n\nΈνα πρόγραμμα που χρησιμοποιεί τη {1} δεν θα μπορεί πλέον να την ανοίξει. Τα Windows ζητούν άδεια διαχειριστή.
 Rig sharing on {0}: at the next rig connection	Κοινή χρήση πομποδέκτη στο {0}: στην επόμενη σύνδεση του πομποδέκτη
+Frequency, once it stops moving	Συχνότητα, όταν σταματήσει να αλλάζει
+Band change	Αλλαγή ζώνης
+Transmit (headphones)	Εκπομπή (ακουστικά)
+WebSDR ready	WebSDR έτοιμο
+SDRLink messages (bottom line)	Μηνύματα του SDRLink (κάτω γραμμή)
+SDRLink reached with Alt+Tab	Επιλογή του SDRLink με Alt+Tab
+Button or box reached with Tab	Κουμπί ή πλαίσιο που επιλέχθηκε με Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	Το SDRLink λέει δυνατά τη συχνότητα, τη λειτουργία και τα μηνύματά του: ρυθμίσεις και λίστα εντολών (δεξί κλικ: χρώμα κουμπιού)
+Colour when the voice is off	Χρώμα με τη φωνή απενεργοποιημένη
+Colour when the voice is on	Χρώμα με τη φωνή ενεργοποιημένη
+Voice: on or off	Φωνή: ενεργή ή ανενεργή
+Say the frequency	Πες τη συχνότητα
+Say the mode	Πες τη λειτουργία
+Say the WebSDR volume	Πες την ένταση του WebSDR
+Say which WebSDR is open	Πες ποιο WebSDR είναι ανοιχτό
+Say the rig status	Πες την κατάσταση του πομποδέκτη
+Say everything	Πες τα όλα
+Silence the voice	Σίγαση της φωνής
+Say the list of keys	Πες τη λίστα πλήκτρων
+Say the UTC time	Πες την ώρα UTC
+Headphones: yes or no	Ακουστικά: ναι ή όχι
+Repeat the last sentence	Επανάληψη της τελευταίας φράσης
+No WebSDR open	Κανένα WebSDR ανοιχτό
+Scan running	Σάρωση σε εξέλιξη
+Headphones: the voice also speaks while transmitting	Ακουστικά: η φωνή μιλά και κατά την εκπομπή
+Loudspeaker: the voice is silent while transmitting	Ηχείο: η φωνή σωπαίνει κατά την εκπομπή
+Menu (left of the right Ctrl)	Μενού (αριστερά από το δεξί Ctrl)
+Right Ctrl	Δεξί Ctrl
+List of orders…	Λίστα εντολών…
+SDRLink: the voice	SDRLink: η φωνή
+Turn the voice on	Ενεργοποίηση της φωνής
+Play a sample	Ακρόαση δείγματος
+Silence	Σιωπή
+Sound output:	Έξοδος ήχου:
+Speed:	Ταχύτητα:
+Volume:	Ένταση:
+Voice:	Φωνή:
+I use headphones: the voice also speaks while transmitting	Χρησιμοποιώ ακουστικά: η φωνή μιλά και κατά την εκπομπή
+Announcements: what SDRLink says by itself	Ανακοινώσεις: τι λέει το SDRLink από μόνο του
+Spoken orders: hold the key, speak after the beep, release	Φωνητικές εντολές: κρατήστε το πλήκτρο, μιλήστε μετά τον ήχο, αφήστε
+Turn spoken orders on	Ενεργοποίηση φωνητικών εντολών
+Key:	Πλήκτρο:
+Microphone:	Μικρόφωνο:
+Commands (double-click or Enter: try)	Εντολές (διπλό κλικ ή Enter: δοκιμή)
+Command	Εντολή
+Key	Πλήκτρο
+Change a key…	Αλλαγή πλήκτρου…
+Use the suggested keys	Χρήση των προτεινόμενων πλήκτρων
+Windows default microphone	Προεπιλεγμένο μικρόφωνο των Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Ποτέ εκπομπή με τη φωνή. Το μικρόφωνο είναι ανοιχτό μόνο όσο κρατάτε το πλήκτρο· τίποτα δεν πηγαίνει στο διαδίκτυο. Κλείστε το VOX του πομποδέκτη.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Από ηχείο, η φωνή σωπαίνει κατά την εκπομπή: θα την έπιανε το μικρόφωνο. Σωπαίνει και κατά την εγγραφή (REC), εκτός αν σας απαντά.
+WebSDR ready: {0}	WebSDR έτοιμο: {0}
+Voice not possible: {0}	Η φωνή δεν είναι δυνατή: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	Το {0} εκτελείται: η φωνή του SDRLink έχει προτεραιότητα και το διακόπτει.
 wfview is not running on this PC (no wfview.exe program running).	Το wfview δεν εκτελείται σε αυτόν τον υπολογιστή (κανένα πρόγραμμα wfview.exe σε εκτέλεση).
 SDRLink: no link with wfview Client	SDRLink: καμία σύνδεση με το wfview Client
 Reason found:	Αιτία που βρέθηκε:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	Διακομιστής TCI: η κά
 TCI server: transmit sound card unavailable ({0})	Διακομιστής TCI: η κάρτα ήχου εκπομπής δεν είναι διαθέσιμη ({0})
 Translation — SDRLink	Μετάφραση — SDRLink
 Read aloud	Ανάγνωση φωναχτά
-Clear	Καθαρισμός
 Settings…	Ρυθμίσεις…
 listening…	ακρόαση…
 Translation settings — SDRLink	Ρυθμίσεις μετάφρασης — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Μετάφραση σε:
 Gemini model:	Μοντέλο Gemini:
 (the other one takes over if needed)	(το άλλο αναλαμβάνει αν χρειαστεί)
 Read the translation aloud (Windows voice, on the default sound output)	Ανάγνωση της μετάφρασης φωναχτά (φωνή των Windows, στην προεπιλεγμένη έξοδο ήχου)
-Voice:	Φωνή:
 Automatic (translation language)	Αυτόματη (γλώσσα της μετάφρασης)
-Speed:	Ταχύτητα:
 (-10 slow, 0 normal, 10 fast)	(-10 αργά, 0 κανονικά, 10 γρήγορα)
 paste the key first	επικολλήστε πρώτα το κλειδί
 testing…	δοκιμή…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	δεν είναι δυνατή η μετονομασία
 cannot put the new version in place ({0})	δεν είναι δυνατή η τοποθέτηση της νέας έκδοσης ({0})
 SDRLink: update V{0}	SDRLink: ενημέρωση V{0}
 Downloading SDRLink V{0}…	Λήψη του SDRLink V{0}…
+Windows speech synthesis is missing	λείπει η σύνθεση ομιλίας των Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	η επιλεγμένη έξοδος είναι η κάρτα ήχου εκπομπής του πομποδέκτη: η φωνή θα έβγαινε στον αέρα. Επιλέξτε άλλη έξοδο.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	η επιλεγμένη έξοδος είναι το εικονικό καλώδιο ήχου: η φωνή θα πήγαινε στο πρόγραμμα αποκωδικοποίησης. Επιλέξτε άλλη έξοδο.
+the sound output is no longer responding	η έξοδος ήχου δεν αποκρίνεται πια
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	καμία φωνή των Windows στα {0}: Ρυθμίσεις των Windows > Ώρα και γλώσσα > Ομιλία > Προσθήκη φωνών
+sound output not possible: {0}	η έξοδος ήχου δεν είναι δυνατή: {0}
 no Windows speech recognition in a supported language	καμία αναγνώριση ομιλίας των Windows σε υποστηριζόμενη γλώσσα
+no microphone in Windows	κανένα μικρόφωνο στα Windows
+this microphone is the sound received from the rig: choose another microphone	αυτό το μικρόφωνο είναι ο ήχος λήψης του πομποδέκτη: επιλέξτε άλλο μικρόφωνο
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	δεν ανοίγει το μικρόφωνο (σφάλμα {0}): ελέγξτε Ρυθμίσεις Windows > Απόρρητο > Μικρόφωνο
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	δεν υπάρχει αναγνώριση ομιλίας για {0} στα Windows: Ρυθμίσεις Windows > Ώρα και γλώσσα > Γλώσσα > Επιλογές > Αναγνώριση ομιλίας
 unavailable	μη διαθέσιμο
 unexpected format	μη αναμενόμενη μορφή
 Find WebSDRs near your position	Αναζήτηση WebSDR κοντά στη θέση σας

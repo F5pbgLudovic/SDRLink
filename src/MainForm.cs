@@ -164,6 +164,7 @@ namespace SDRLink
             // Surveillance de la synchro (toutes les secondes) et délai de sécurité du PTT.
             syncTimer.Interval = 1000;
             syncTimer.Tick += delegate { CheckSync(); CheckPttTimeout(); UpdateDisplays(); if (++esdrPoll % 3 == 0) { FindSoundPrograms(); CheckExpertSdr(); CheckHdsdr(); BwLinkTick(); } else RefreshExpertSdr(); };
+            InitSources();
             syncTimer.Start();
             scanTimer.Tick += delegate { ScanNext(); };
             // 1.86 : mise en page suspendue dans toute la fenêtre pendant la pose des réglages, des textes et des couleurs,
@@ -212,8 +213,13 @@ namespace SDRLink
             Resize += delegate { PageSleep(); if (compactPending && WindowState != FormWindowState.Minimized) ApplyView(); };
             FormClosing += delegate
             {
+                if (!SourcesBusy) KeepSources();
                 syncTimer.Stop();   // plus de surveillance pendant et après la fermeture (contrôles en cours de destruction)
                 StopMixerGrouping();
+                voiceTimer.Stop();
+                OrdersStop();
+                Voice.Stop();
+                Voice.On = false;
                 // Enregistrement en cours : arrêté, et le fichier est proposé avant de quitter.
                 if (recorder != null) StopRecording(true);
                 // Affichage ptt : on revient d'abord à l'affichage d'avant, celui qui est enregistré.
@@ -238,6 +244,7 @@ namespace SDRLink
                 try { if (esdrMutedByUs) SetExpertSdrMute(false); } catch { }
                 try { if (hdsdrMutedByUs) AudioEndpoints.ProcessMute(IsHdsdr, false); } catch { }
                 if (esdrTci != null) { esdrTci.Dispose(); esdrTci = null; }
+                settings.RigAfBack = 0;   // volume du poste rendu par Disconnect
                 SaveUiToSettings();
                 SaveWindowBounds();
                 settings.Save();
@@ -537,6 +544,7 @@ namespace SDRLink
             btnCable.Click += delegate { btnCable.ContextMenuStrip.Show(btnCable, new Point(0, btnCable.Height)); };
             row2.Controls.Add(btnCable);
             BuildShortcutsButton(row2);   // 1.87 : raccourcis clavier et boutons masqués
+            BuildVoiceButton(row2);       // 1.90 : la voix
 
             // Ligne 3 : synchronisation
             FlowLayoutPanel row3 = rowSync = Row();
@@ -1127,6 +1135,8 @@ namespace SDRLink
             AddColorMenu(btnMuteHdsdr, Slot("MuteHdsdrCut", () => Lang.T("Couleur son coupé", "Colour when muted")), Slot("MuteHdsdrOn", () => Lang.T("Couleur son actif", "Colour when the sound is on")));
 
             InitShortcuts();   // 1.87 : tous les boutons existent
+            InitVoice();
+            InitOrders();
 
             Controls.Add(table);
             Controls.Add(strip);
@@ -1977,6 +1987,7 @@ namespace SDRLink
             worker.ShareChanged += delegate(bool on) { BeginInvokeSafe(delegate { UpdateShareButton(); }); };
             rigAfSupported = -1;
             rigMuted = false;
+            srcWait[1] = true;   // Mute TX remis comme il était dès que le volume du poste est connu (1.90)
             // MONI éteint par SDRLink et pas encore rallumé (arrêt brutal) : il sera rallumé si l'option ne le veut plus éteint (1.74).
             worker.MoniSaved = settings.MoniRestore;
             moniWorker = null;
@@ -2428,6 +2439,7 @@ namespace SDRLink
             // Au repos : jaune clair sur fond sombre, bien visible sur tous les écrans et dans les deux thèmes.
             // Rouge aussi quand le poste émet de lui-même (VOX, FreeDV, micro, autre logiciel) : état lu par CAT (1.56).
             bool tx = pttActive || rigTx;
+            VoiceGuards();   // 1.90 : la voix se tait tout de suite au haut-parleur
             string text = "PTT";
             if (tx)
             {
@@ -2873,6 +2885,7 @@ namespace SDRLink
             {
                 Log.Write("WebSDR détecté : " + kind + " " + f + " Hz " + m);
                 StartLog.Mark("WebSDR prêt");
+                VoiceSdrReady();
                 ApplyVolume();
                 if (tapShown) SetPageTap(true);
                 SetPageNotch();
@@ -2955,6 +2968,7 @@ namespace SDRLink
         // (réglage perdu, page lente, clic dans la cascade en mode "Poste → WebSDR") est recalé sur le poste.
         void CheckSync()
         {
+            CheckModeSync();
             // Seulement en "Bidirectionnelle" : en "Poste → WebSDR", on peut maintenant régler le WebSDR seul (molette).
             bool diverged = worker != null && rigOnline && Dir == Direction.Both && sdrKind != "" && rigF > 0 && !WheelActive && !SdrWheelActive
                 && DateTime.UtcNow > ignoreSdrUntil && DateTime.UtcNow > ignoreRigUntil
@@ -3770,7 +3784,7 @@ namespace SDRLink
             UpdateDiversityGains();
             if (web.CoreWebView2 == null) return;
             // Parole FreeDV jouée, diversité, scan avec détection sur la voix (1.74) : page muette.
-            double v = sdrMuted || txPageMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan ? 0 : sdrVolume / 100.0;
+            double v = sdrMuted || txPageMuted || (fdvVoice && fdvSource == 0) || diversity != null || LangScan || orderDuck ? 0 : sdrVolume / 100.0;
             web.CoreWebView2.ExecuteScriptAsync(string.Format(CultureInfo.InvariantCulture,
                 "if (window.__sdrlink) {{ __sdrlink.setVolCouple({0}); {1}__sdrlink.setVolume({2}); }}",
                 settings.VolumeCouple ? "true" : "false",
@@ -3815,7 +3829,7 @@ namespace SDRLink
         bool fdvVoice;               // parole FreeDV en cours
         System.Windows.Forms.Timer fdvTimer;
 
-        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1) || trDucking || LangScan; } }
+        bool RigMonitorMuted { get { return rigMuted || (fdvVoice && fdvSource == 1) || (diversity != null && divSource == 1) || trDucking || orderDuck || LangScan; } }
 
         string FreeDvName { get { return "RADE " + (settings.FreeDvV2 ? "V2" : "V1"); } }
 
@@ -4354,6 +4368,7 @@ namespace SDRLink
         void OnRigAfGain(int pct)
         {
             if (worker == null) return;
+            if (pct == 0 && rigAfSupported != 1 && settings.RigAfBack > 0) { pct = settings.RigAfBack; Log.Write("Volume du poste rendu après un arrêt brutal : " + pct + " %"); worker.SetAfGain(pct); }
             rigAfSupported = pct < 0 ? 0 : 1;
             // Diversité : le 0 est celui que SDRLink a mis ; un autre volume vient du bouton du poste : il règle l'oreille du poste,
             // et le haut-parleur est refait taire.
@@ -4377,6 +4392,7 @@ namespace SDRLink
                 trkRigVolume.Value = Math.Max(0, Math.Min(100, pct));
                 rigVolumeLoading = false;
             }
+            RestoreSource(1);
             UpdateRigVolumeControls();
         }
 
@@ -5979,6 +5995,7 @@ namespace SDRLink
                     if (historyTexts.Count > HistorySize) { historyTimes.RemoveAt(HistorySize); historyTexts.RemoveAt(HistorySize); }
                 }
                 if (settings.HiddenMessages.Contains(MessageKey(text))) return;
+                VoiceStatus(text);
             }
             status.Text = text;
         }

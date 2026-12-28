@@ -89,6 +89,7 @@ namespace SDRLink
 
             AddCmd(G2, "cable", () => Lang.T("Câble SDRLINK ▾", "SDRLINK cable ▾"), btnCable, null, false, true, false);
             AddCmd(G2, "shortcuts", () => Lang.T("Raccourcis", "Shortcuts"), btnShortcuts, delegate { ShowShortcuts(); }, true, false, false);
+            AddCmd(G2, "voice", () => Lang.T("Voix", "Voice"), btnVoice, delegate { ShowVoice(); }, false, false, false);
 
             for (int i = 0; i < 4; i++)
             {
@@ -114,6 +115,7 @@ namespace SDRLink
             AddCmd(G4, "stepup", () => Lang.T("Pas suivant (plus grand)", "Next step (larger)"), null, delegate { StepShortcut(+1); }, false, false, true);
             AddCmd(G4, "stepdown", () => Lang.T("Pas précédent (plus petit)", "Previous step (smaller)"), null, delegate { StepShortcut(-1); }, false, false, true);
             AddCmd(G4, "freqbox", () => Lang.T("Aller dans la case kHz", "Go to the kHz box"), null, delegate { if (cbFreq.CanFocus) { cbFreq.Focus(); cbFreq.SelectAll(); } }, false, false, false);
+            AddCmd(G4, "keypad", () => Lang.T("Fréquence (kHz) :", "Frequency (kHz):").TrimEnd(' ', ':'), null, delegate { ShowFreqKeypad(false); }, false, false, false);
             AddCmd(G4, "qsy", () => "QSY", KeyedButton("Qsy"), null, false, false, false);
             AddCmd(G4, "save", () => "Save", KeyedButton("Save"), null, false, false, false);
             AddCmd(G4, "memories", () => Lang.T("Mémoires", "Memories"), KeyedButton("Memories"), null, false, false, false);
@@ -152,6 +154,7 @@ namespace SDRLink
             AddCmd(G7, "zoomin", () => Lang.T("Zoom de la page : agrandir", "Page zoom: larger"), null, delegate { StepPageZoom(+1); }, false, false, true);
             AddCmd(G7, "zoomout", () => Lang.T("Zoom de la page : réduire", "Page zoom: smaller"), null, delegate { StepPageZoom(-1); }, false, false, true);
             AddCmd(G7, "share", () => Lang.T("Partager la fréquence", "Share the frequency"), null, delegate { ShareFrequency(); }, false, false, false);
+            AddVoiceCmds();   // 1.90
 
             // Raccourcis d'une commande disparue ou devenus interdits : oubliés.
             List<string> drop = new List<string>();
@@ -196,6 +199,7 @@ namespace SDRLink
                 case 3: return Lang.T("Ligne PTT et fréquences", "PTT and frequency row");
                 case 4: return Lang.T("Ligne WebSDR", "WebSDR row");
                 case 5: return Lang.T("Ligne du son", "Audio row");
+                case GVoice: return Lang.T("Voix", "Voice");
                 default: return Lang.T("Page du WebSDR", "WebSDR page");
             }
         }
@@ -362,6 +366,7 @@ namespace SDRLink
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if ((msg.Msg == WM_KEYDOWN || msg.Msg == WM_SYSKEYDOWN) && TryShortcut(keyData, (((long)msg.LParam) & 0x40000000) != 0)) return true;
+            if (msg.Msg == WM_KEYDOWN) VoiceKeyTyped(keyData);
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -370,18 +375,37 @@ namespace SDRLink
         {
             web.KeyDown += delegate(object s, KeyEventArgs e)
             {
+                if (e.KeyData == Keys.Escape && PlusMenu() != null) { EscKey(); e.Handled = true; return; }      // menu ouvert pendant que la page a le clavier
                 if (TryShortcut(e.KeyData, false)) { e.Handled = true; e.SuppressKeyPress = true; }
+                else if (e.KeyData == Keys.Escape) LeavePage();
             };
+        }
+
+        // Échap dans la page du WebSDR : le clavier revient sur « Mute WebSDR » (1.90). La page reçoit aussi la touche ; en plein écran, elle est pour elle seule.
+        void LeavePage()
+        {
+            if (web.CoreWebView2 != null && web.CoreWebView2.ContainsFullScreenElement) return;
+            BeginInvokeSafe(delegate
+            {
+                if (!btnMuteSdr.Visible || !btnMuteSdr.CanFocus) return;
+                btnMuteSdr.Focus();
+                navKeyed = true;
+                vFocus = btnMuteSdr; vFocusState = VoiceStateOf(btnMuteSdr);
+                NavRingWake(); NavMark();
+                if (VoiceWants("tab")) { Voice.Hush(Voice.Info); NavTell(VoiceDescribe(btnMuteSdr)); }
+            });
         }
 
         bool TryShortcut(Keys keyData, bool repeatFlag)
         {
-            if (!settings.ShortcutsOn || settings.Shortcuts.Count == 0) return false;
+            if (settings.Shortcuts.Count == 0) return false;
             if (IsModifierKey(keyData & Keys.KeyCode) || WinKeyDown) return false;
             ShortcutCmd cmd = null;
             foreach (KeyValuePair<string, int> p in settings.Shortcuts)
                 if ((Keys)p.Value == keyData) { cmd = FindCmd(p.Key); break; }
             if (cmd == null || cmd.NoKey) return false;
+            // Touches de la voix (1.90) : elles ne dépendent pas de la case des raccourcis ; voix coupée, elles gardent leur rôle habituel.
+            if (IsVoiceCmd(cmd.Id) ? !settings.VoiceOn && cmd.Id != "v-on" : !settings.ShortcutsOn) return false;
             // Touche maintenue : seules fréquence, pas, volume et zoom se répètent (PTT, Tune… ne basculent qu'une fois).
             DateTime now = DateTime.UtcNow;
             bool repeat = repeatFlag
@@ -399,6 +423,7 @@ namespace SDRLink
             try
             {
                 if (!c.Repeat) Log.Write("Raccourci " + KeysText(k) + " : " + c.Name());
+                VoiceAfterCmd(c);
                 if (c.Run != null) { c.Run(); return; }
                 if (!c.Ctrl.Enabled) { ShowStatus(Lang.F("Raccourci {0} : « {1} » n'est pas utilisable maintenant", "Shortcut {0}: \"{1}\" cannot be used now", KeysText(k), c.Name())); return; }
                 CheckBox box = c.Ctrl as CheckBox;
@@ -412,10 +437,12 @@ namespace SDRLink
 
         class ShortcutWindow : Form
         {
+            public Func<bool> Learning;
             public Func<Keys, bool> KeyHandler;   // true : touche prise (apprentissage en cours)
             protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
             {
                 if ((msg.Msg == WM_KEYDOWN || msg.Msg == WM_SYSKEYDOWN) && KeyHandler != null && KeyHandler(keyData)) return true;
+                if (keyData == Keys.Escape) { Close(); return true; }
                 return base.ProcessCmdKey(ref msg, keyData);
             }
         }
@@ -566,6 +593,7 @@ namespace SDRLink
                 say(Lang.F("Tapez maintenant les touches du raccourci pour « {0} » (Échap : annuler).", "Now type the shortcut keys for \"{0}\" (Esc: cancel).", c.Name()), false);
             };
 
+            f.Learning = () => learning != null;
             f.KeyHandler = delegate(Keys keyData)
             {
                 if (testShortcutLog) Log.Write("Essai fenêtre raccourcis : touche " + keyData + ", contrôle actif " + (f.ActiveControl == null ? "aucun" : f.ActiveControl.GetType().Name));

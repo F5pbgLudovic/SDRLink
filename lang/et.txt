@@ -230,6 +230,7 @@ no TCI server on port {0}	TCI-serverit pordil {0} pole
 {0} sends no audio over TCI	{0} ei saada heli TCI kaudu
 TCI link closed by {0}	{0} sulges TCI-ühenduse
 Frequency (kHz):	Sagedus (kHz):
+Clear	Tühjenda
 The last 20 stored frequencies (click a line: go back to it)	Viimased 20 salvestatud sagedust (klõps real: naase selle juurde)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Salvestab kohe sageduse, režiimi ja töötava digirežiimi Mem-loendisse
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automaatne salvestamine Mem-loendisse, kui sagedus püsib nii kaua muutumatuna (0 = mitte kunagi)
@@ -802,6 +803,22 @@ Open this address?	Kas avada see aadress?
 Favourite “{0}” corrected	Lemmik „{0}” parandatud
 No	Ei
 Yes	Jah
+the listening program stops by itself, see the log	kuulamisprogramm peatub ise, vaadake logi
+Listening is getting ready, one moment	Kuulamist valmistatakse ette, üks hetk
+Rig transmitting: no spoken order	Raadio saadab: häälkäske ei võeta
+Hold the key while you speak	Hoidke rääkimise ajal klahvi all
+Not understood	Ei saanud aru
+Spoken order: speak…	Häälkäsk: rääkige…
+The microphone gives no sound: check that it is not muted	Mikrofon ei anna heli: kontrollige, et see poleks vaigistatud
+I heard nothing	Ma ei kuulnud midagi
+Nothing was changed	Midagi ei muudetud
+No rig or WebSDR connected	Raadio ega WebSDR pole ühendatud
+The list of orders is in the "Voice" window	Käskude loend on aknas „Hääl“
+Nothing to undo	Pole midagi tagasi võtta
+Listening not possible: {0}	Kuulamine pole võimalik: {0}
+Say {0} or {1}	Öelge {0} või {1}
+The frequency stayed on {0}	Sagedus jäi väärtusele {0}
+{0}: cannot be used now	{0}: praegu ei saa kasutada
  (right-click: position of the buttons)	 (paremklõps: nuppude asukoht)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Jaga sagedust: kopeerib lõikelauale lingi sellele WebSDR-ile selle sageduse ja modulatsiooniga. Link avab SDRLinki samas kohas või pakub kuulata brauseris või SDRLink alla laadida
 Zoom in the WebSDR page	Suurenda WebSDR-i lehte
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Jagami
 Share link: {0} kHz {1} on {2}	Jagamislink: {0} kHz {1} aadressil {2}
 Hide all of SDRLink except the WebSDR page	Peida kogu SDRLink peale WebSDR-i lehe
 All SDRLink rows are back	Kõik SDRLinki read on tagasi
+Press plus again to transmit	Saatmiseks vajutage veel kord plussi
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportsioonid säilitatud: aken hoiab ekraani kuvasuhet ja kogu sisu järgib selle suurust
 Free proportions: original content size	Vabad proportsioonid: sisu algne suurus
 Floating PTT key when SDRLink is no longer visible	Hõljuv PTT-nupp, kui SDRLink pole enam nähtav
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuaalne COM-port…
 TCI server…	TCI-server…
 Colour palette	Värvipalett
 Shortcuts	Kiirklahvid
+Voice	Hääl
 Mode	Režiim
 Frequency: one step up	Sagedus: üks samm üles
 Frequency: one step down	Sagedus: üks samm alla
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Paar on loodud, kuid Windows keeldub com0com draiverit laadimast (veakood {0}). Klõpsake „Luba com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Kas eemaldada pordipaar {0} ↔ {1}?\n\nPrograms, mis kasutab porti {1}, ei saa seda enam avada. Windows küsib administraatori luba.
 Rig sharing on {0}: at the next rig connection	Seadme jagamine pordil {0}: seadme järgmisel ühendamisel
+Frequency, once it stops moving	Sagedus, kui see enam ei muutu
+Band change	Laineala vahetus
+Transmit (headphones)	Saatmine (kõrvaklapid)
+WebSDR ready	WebSDR valmis
+SDRLink messages (bottom line)	SDRLinki teated (alumine rida)
+SDRLink reached with Alt+Tab	SDRLink valitud klahvidega Alt+Tab
+Button or box reached with Tab	Tab-klahviga valitud nupp või väli
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink ütleb valjusti sageduse, režiimi ja oma teated: seaded ja käskude loend (paremklõps: nupu värv)
+Colour when the voice is off	Värv, kui hääl on väljas
+Colour when the voice is on	Värv, kui hääl on sees
+Voice: on or off	Hääl: sisse või välja
+Say the frequency	Ütle sagedus
+Say the mode	Ütle režiim
+Say the WebSDR volume	Ütle WebSDR-i helitugevus
+Say which WebSDR is open	Ütle, milline WebSDR on avatud
+Say the rig status	Ütle raadiojaama olek
+Say everything	Ütle kõik
+Silence the voice	Vaigista hääl
+Say the list of keys	Ütle klahvide loend
+Say the UTC time	Ütle UTC aeg
+Headphones: yes or no	Kõrvaklapid: jah või ei
+Repeat the last sentence	Korda viimast lauset
+No WebSDR open	Ühtegi WebSDR-i pole avatud
+Scan running	Skannimine käib
+Headphones: the voice also speaks while transmitting	Kõrvaklapid: hääl räägib ka saatmise ajal
+Loudspeaker: the voice is silent while transmitting	Kõlar: hääl vaikib saatmise ajal
+Menu (left of the right Ctrl)	Menüü (paremast Ctrl-ist vasakul)
+Right Ctrl	Parem Ctrl
+List of orders…	Käskude loend…
+SDRLink: the voice	SDRLink: hääl
+Turn the voice on	Lülita hääl sisse
+Play a sample	Kuula näidist
+Silence	Vaikus
+Sound output:	Heliväljund:
+Speed:	Kiirus:
+Volume:	Helitugevus:
+Voice:	Hääl:
+I use headphones: the voice also speaks while transmitting	Kasutan kõrvaklappe: hääl räägib ka saatmise ajal
+Announcements: what SDRLink says by itself	Teated: mida SDRLink ise ütleb
+Spoken orders: hold the key, speak after the beep, release	Häälkäsud: hoidke klahvi, rääkige pärast piiksu, laske lahti
+Turn spoken orders on	Lülita häälkäsud sisse
+Key:	Klahv:
+Microphone:	Mikrofon:
+Commands (double-click or Enter: try)	Käsud (topeltklõps või Enter: proovi)
+Command	Käsk
+Key	Klahv
+Change a key…	Muuda klahvi…
+Use the suggested keys	Kasuta pakutud klahve
+Windows default microphone	Windowsi vaikemikrofon
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Häälega ei saadeta kunagi. Mikrofon on avatud ainult klahvi all hoidmise ajal; midagi ei lähe internetti. Lülitage raadio VOX välja.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Kõlariga vaikib hääl saatmise ajal: mikrofon püüaks selle kinni. Ta vaikib ka salvestamise (REC) ajal, välja arvatud teile vastates.
+WebSDR ready: {0}	WebSDR valmis: {0}
+Voice not possible: {0}	Hääl pole võimalik: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} töötab: SDRLinki hääl on eelistatud ja katkestab selle.
 wfview is not running on this PC (no wfview.exe program running).	wfview ei tööta selles arvutis (ükski wfview.exe programm ei tööta).
 SDRLink: no link with wfview Client	SDRLink: ühendus wfview Clientiga puudub
 Reason found:	Leitud põhjus:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI-server: raadiojaama helikaart p
 TCI server: transmit sound card unavailable ({0})	TCI-server: saate helikaart pole saadaval ({0})
 Translation — SDRLink	Tõlge — SDRLink
 Read aloud	Loe ette
-Clear	Tühjenda
 Settings…	Seaded…
 listening…	kuulan…
 Translation settings — SDRLink	Tõlke seaded — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Tõlgi keelde:
 Gemini model:	Gemini mudel:
 (the other one takes over if needed)	(vajadusel võtab teine üle)
 Read the translation aloud (Windows voice, on the default sound output)	Loe tõlge ette (Windowsi hääl, vaikimisi heliväljundis)
-Voice:	Hääl:
 Automatic (translation language)	Automaatne (tõlke keel)
-Speed:	Kiirus:
 (-10 slow, 0 normal, 10 fast)	(-10 aeglane, 0 tavaline, 10 kiire)
 paste the key first	kleepige esmalt võti
 testing…	proovin…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	faili {0} ei saa ümber nimetada ({1})
 cannot put the new version in place ({0})	uut versiooni ei saa õigesse kohta panna ({0})
 SDRLink: update V{0}	SDRLink: uuendus V{0}
 Downloading SDRLink V{0}…	SDRLink V{0} allalaadimine…
+Windows speech synthesis is missing	Windowsi kõnesüntees puudub
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	valitud väljund on raadiojaama saatmise helikaart: hääl läheks eetrisse. Valige teine väljund.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	valitud väljund on virtuaalne helikaabel: hääl läheks dekodeerimisprogrammi. Valige teine väljund.
+the sound output is no longer responding	heliväljund ei vasta enam
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	Windowsi häält pole keeles {0}: Windowsi sätted > Aeg ja keel > Kõne > Lisa hääli
+sound output not possible: {0}	heliväljund pole võimalik: {0}
 no Windows speech recognition in a supported language	toetatud keeles Windowsi kõnetuvastust pole
+no microphone in Windows	Windowsis pole mikrofoni
+this microphone is the sound received from the rig: choose another microphone	see mikrofon on raadiost vastuvõetud heli: valige teine mikrofon
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofoni ei saa avada (viga {0}): kontrollige Windowsi sätted > Privaatsus > Mikrofon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	Windowsis pole kõnetuvastust keelele {0}: Windowsi sätted > Kellaaeg ja keel > Keel > Suvandid > Kõnetuvastus
 unavailable	pole saadaval
 unexpected format	ootamatu vorming
 Find WebSDRs near your position	Otsi WebSDR-e teie asukoha lähedal

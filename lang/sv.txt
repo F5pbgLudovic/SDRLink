@@ -230,6 +230,7 @@ no TCI server on port {0}	ingen TCI-server på port {0}
 {0} sends no audio over TCI	{0} skickar inget ljud över TCI
 TCI link closed by {0}	TCI-länken stängd av {0}
 Frequency (kHz):	Frekvens (kHz):
+Clear	Rensa
 The last 20 stored frequencies (click a line: go back to it)	De senaste 20 sparade frekvenserna (klicka på en rad: gå tillbaka till den)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Sparar genast frekvensen, moden och den aktiva digitala moden i Mem-listan
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automatisk sparning i Mem-listan när frekvensen är oförändrad så länge (0 = aldrig)
@@ -802,6 +803,22 @@ Open this address?	Öppna den här adressen?
 Favourite “{0}” corrected	Favoriten ”{0}” rättad
 No	Nej
 Yes	Ja
+the listening program stops by itself, see the log	lyssningsprogrammet stannar av sig självt, se loggen
+Listening is getting ready, one moment	Lyssningen förbereds, ett ögonblick
+Rig transmitting: no spoken order	Radion sänder: inga röstkommandon
+Hold the key while you speak	Håll ned tangenten medan du talar
+Not understood	Förstod inte
+Spoken order: speak…	Röstkommando: tala…
+The microphone gives no sound: check that it is not muted	Mikrofonen ger inget ljud: kontrollera att den inte är avstängd
+I heard nothing	Jag hörde ingenting
+Nothing was changed	Inget ändrades
+No rig or WebSDR connected	Ingen radio eller WebSDR ansluten
+The list of orders is in the "Voice" window	Listan över kommandon finns i fönstret "Röst"
+Nothing to undo	Inget att ångra
+Listening not possible: {0}	Lyssning inte möjlig: {0}
+Say {0} or {1}	Säg {0} eller {1}
+The frequency stayed on {0}	Frekvensen låg kvar på {0}
+{0}: cannot be used now	{0}: kan inte användas nu
  (right-click: position of the buttons)	 (högerklicka: knapparnas placering)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Dela frekvensen: kopierar en länk till denna WebSDR, med denna frekvens och mod, till urklipp. Länken öppnar SDRLink på samma ställe, eller erbjuder att lyssna i webbläsaren eller ladda ner SDRLink
 Zoom in the WebSDR page	Zooma in WebSDR-sidan
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Delnin
 Share link: {0} kHz {1} on {2}	Delningslänk: {0} kHz {1} på {2}
 Hide all of SDRLink except the WebSDR page	Dölj hela SDRLink utom WebSDR-sidan
 All SDRLink rows are back	Alla SDRLink-rader är tillbaka
+Press plus again to transmit	Tryck på plus igen för att sända
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proportioner bibehållna: fönstret behåller skärmens förhållande och hela innehållet följer dess storlek
 Free proportions: original content size	Fria proportioner: innehållets ursprungliga storlek
 Floating PTT key when SDRLink is no longer visible	Flytande PTT-knapp när SDRLink inte längre syns
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuell COM-port…
 TCI server…	TCI-server…
 Colour palette	Färgpalett
 Shortcuts	Kortkommandon
+Voice	Röst
 Mode	Trafiksätt
 Frequency: one step up	Frekvens: ett steg upp
 Frequency: one step down	Frekvens: ett steg ner
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Paret är skapat, men Windows vägrar läsa in com0com-drivrutinen (felkod {0}). Klicka på ”Tillåt com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Ta bort portparet {0} ↔ {1}?\n\nEtt program som använder {1} kan inte längre öppna den. Windows ber om administratörsbehörighet.
 Rig sharing on {0}: at the next rig connection	Radiodelning på {0}: vid nästa radioanslutning
+Frequency, once it stops moving	Frekvens, när den har stannat
+Band change	Bandbyte
+Transmit (headphones)	Sändning (hörlurar)
+WebSDR ready	WebSDR klar
+SDRLink messages (bottom line)	Meddelanden från SDRLink (nedersta raden)
+SDRLink reached with Alt+Tab	SDRLink valt med Alt+Tab
+Button or box reached with Tab	Knapp eller ruta vald med Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink säger frekvensen, trafiksättet och sina meddelanden högt: inställningar och kommandolista (högerklick: knappens färg)
+Colour when the voice is off	Färg när rösten är av
+Colour when the voice is on	Färg när rösten är på
+Voice: on or off	Röst: på eller av
+Say the frequency	Säg frekvensen
+Say the mode	Säg trafiksättet
+Say the WebSDR volume	Säg WebSDR-volymen
+Say which WebSDR is open	Säg vilken WebSDR som är öppen
+Say the rig status	Säg radions status
+Say everything	Säg allt
+Silence the voice	Tysta rösten
+Say the list of keys	Säg listan över tangenter
+Say the UTC time	Säg UTC-tiden
+Headphones: yes or no	Hörlurar: ja eller nej
+Repeat the last sentence	Upprepa den senaste meningen
+No WebSDR open	Ingen WebSDR öppen
+Scan running	Skanning pågår
+Headphones: the voice also speaks while transmitting	Hörlurar: rösten talar även under sändning
+Loudspeaker: the voice is silent while transmitting	Högtalare: rösten är tyst under sändning
+Menu (left of the right Ctrl)	Meny (till vänster om höger Ctrl)
+Right Ctrl	Höger Ctrl
+List of orders…	Lista över kommandon…
+SDRLink: the voice	SDRLink: rösten
+Turn the voice on	Slå på rösten
+Play a sample	Lyssna på ett prov
+Silence	Tystnad
+Sound output:	Ljudutgång:
+Speed:	Hastighet:
+Volume:	Volym:
+Voice:	Röst:
+I use headphones: the voice also speaks while transmitting	Jag använder hörlurar: rösten talar även under sändning
+Announcements: what SDRLink says by itself	Meddelanden: vad SDRLink säger av sig självt
+Spoken orders: hold the key, speak after the beep, release	Röstkommandon: håll ned tangenten, tala efter pipet, släpp
+Turn spoken orders on	Slå på röstkommandon
+Key:	Tangent:
+Microphone:	Mikrofon:
+Commands (double-click or Enter: try)	Kommandon (dubbelklick eller Enter: prova)
+Command	Kommando
+Key	Tangent
+Change a key…	Ändra en tangent…
+Use the suggested keys	Använd de föreslagna tangenterna
+Windows default microphone	Windows standardmikrofon
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Aldrig sändning med rösten. Mikrofonen är öppen bara medan tangenten hålls ned; inget går ut på internet. Stäng av radions VOX.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	I högtalare är rösten tyst under sändning: mikrofonen skulle fånga upp den. Den är också tyst under en inspelning (REC), utom för att svara dig.
+WebSDR ready: {0}	WebSDR klar: {0}
+Voice not possible: {0}	Rösten är inte möjlig: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} är igång: SDRLinks röst har företräde och avbryter det.
 wfview is not running on this PC (no wfview.exe program running).	wfview körs inte på den här datorn (inget wfview.exe-program körs).
 SDRLink: no link with wfview Client	SDRLink: ingen förbindelse med wfview Client
 Reason found:	Funnen orsak:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI-server: radions ljudkort är in
 TCI server: transmit sound card unavailable ({0})	TCI-server: sändningsljudkortet är inte tillgängligt ({0})
 Translation — SDRLink	Översättning — SDRLink
 Read aloud	Läs upp
-Clear	Rensa
 Settings…	Inställningar…
 listening…	lyssnar…
 Translation settings — SDRLink	Inställningar för översättning — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Översätt till:
 Gemini model:	Gemini-modell:
 (the other one takes over if needed)	(den andra tar över vid behov)
 Read the translation aloud (Windows voice, on the default sound output)	Läs upp översättningen (Windows-röst, på standardljudutgången)
-Voice:	Röst:
 Automatic (translation language)	Automatisk (översättningens språk)
-Speed:	Hastighet:
 (-10 slow, 0 normal, 10 fast)	(-10 långsamt, 0 normalt, 10 snabbt)
 paste the key first	klistra in nyckeln först
 testing…	testar…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	kan inte byta namn på {0} ({1})
 cannot put the new version in place ({0})	kan inte lägga den nya versionen på plats ({0})
 SDRLink: update V{0}	SDRLink: uppdatering V{0}
 Downloading SDRLink V{0}…	Hämtar SDRLink V{0}…
+Windows speech synthesis is missing	Windows talsyntes saknas
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	den valda utgången är radions ljudkort för sändning: rösten skulle gå ut i etern. Välj en annan utgång.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	den valda utgången är den virtuella ljudkabeln: rösten skulle gå in i avkodningsprogrammet. Välj en annan utgång.
+the sound output is no longer responding	ljudutgången svarar inte längre
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	ingen Windows-röst på {0}: Windows-inställningar > Tid och språk > Tal > Lägg till röster
+sound output not possible: {0}	ljudutgången är inte möjlig: {0}
 no Windows speech recognition in a supported language	ingen Windows taligenkänning på ett språk som stöds
+no microphone in Windows	ingen mikrofon i Windows
+this microphone is the sound received from the rig: choose another microphone	den här mikrofonen är det mottagna ljudet från radion: välj en annan mikrofon
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofonen kan inte öppnas (fel {0}): kontrollera Windows-inställningar > Sekretess > Mikrofon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	ingen taligenkänning på {0} i Windows: Windows-inställningar > Tid och språk > Språk > Alternativ > Taligenkänning
 unavailable	ej tillgänglig
 unexpected format	oväntat format
 Find WebSDRs near your position	Sök WebSDR nära din position

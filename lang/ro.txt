@@ -230,6 +230,7 @@ no TCI server on port {0}	niciun server TCI pe portul {0}
 {0} sends no audio over TCI	{0} nu trimite sunet prin TCI
 TCI link closed by {0}	Legătura TCI a fost închisă de {0}
 Frequency (kHz):	Frecvență (kHz):
+Clear	Șterge
 The last 20 stored frequencies (click a line: go back to it)	Ultimele 20 de frecvențe memorate (clic pe un rând: revenire la ea)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Memorează imediat frecvența, modul și modul digital pornit în lista Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Memorare automată în lista Mem când frecvența rămâne neschimbată atât timp (0 = niciodată)
@@ -802,6 +803,22 @@ Open this address?	Deschideți această adresă?
 Favourite “{0}” corrected	Favoritul „{0}” a fost corectat
 No	Nu
 Yes	Da
+the listening program stops by itself, see the log	programul de ascultare se oprește singur, vedeți jurnalul
+Listening is getting ready, one moment	Ascultarea se pregătește, un moment
+Rig transmitting: no spoken order	Stația emite: fără ordine vorbite
+Hold the key while you speak	Țineți tasta în timp ce vorbiți
+Not understood	Neînțeles
+Spoken order: speak…	Ordin vorbit: vorbiți…
+The microphone gives no sound: check that it is not muted	Microfonul nu dă niciun sunet: verificați dacă nu este dezactivat
+I heard nothing	Nu am auzit nimic
+Nothing was changed	Nu s-a schimbat nimic
+No rig or WebSDR connected	Nicio stație și niciun WebSDR conectat
+The list of orders is in the "Voice" window	Lista ordinelor este în fereastra „Voce”
+Nothing to undo	Nimic de anulat
+Listening not possible: {0}	Ascultare imposibilă: {0}
+Say {0} or {1}	Spuneți {0} sau {1}
+The frequency stayed on {0}	Frecvența a rămas pe {0}
+{0}: cannot be used now	{0}: nu se poate folosi acum
  (right-click: position of the buttons)	 (clic dreapta: poziția butoanelor)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Partajează frecvența: copiază în clipboard un link către acest WebSDR, cu această frecvență și acest mod. Linkul deschide SDRLink în același loc sau propune ascultarea în browser ori descărcarea SDRLink
 Zoom in the WebSDR page	Mărește pagina WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Linkul
 Share link: {0} kHz {1} on {2}	Link de partajare: {0} kHz {1} pe {2}
 Hide all of SDRLink except the WebSDR page	Ascunde tot SDRLink în afară de pagina WebSDR
 All SDRLink rows are back	Toate rândurile SDRLink au revenit
+Press plus again to transmit	Apăsați încă o dată plus pentru a emite
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporții păstrate: fereastra păstrează raportul ecranului și tot conținutul ei îi urmează dimensiunea
 Free proportions: original content size	Proporții libere: dimensiunea originală a conținutului
 Floating PTT key when SDRLink is no longer visible	Tastă PTT plutitoare când SDRLink nu mai este vizibil
@@ -920,6 +938,7 @@ Virtual COM port…	Port COM virtual…
 TCI server…	Server TCI…
 Colour palette	Paleta de culori
 Shortcuts	Comenzi rapide
+Voice	Voce
 Mode	Mod
 Frequency: one step up	Frecvență: un pas mai sus
 Frequency: one step down	Frecvență: un pas mai jos
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Perechea este declarată, dar Windows refuză să încarce driverul com0com (cod de eroare {0}). Faceți clic pe „Permite com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eliminați perechea de porturi {0} ↔ {1}?\n\nUn program care folosește {1} nu îl va mai putea deschide. Windows cere permisiunea administratorului.
 Rig sharing on {0}: at the next rig connection	Partajarea stației pe {0}: la următoarea conectare a stației
+Frequency, once it stops moving	Frecvența, când nu se mai mișcă
+Band change	Schimbarea benzii
+Transmit (headphones)	Emisie (căști)
+WebSDR ready	WebSDR gata
+SDRLink messages (bottom line)	Mesajele SDRLink (linia de jos)
+SDRLink reached with Alt+Tab	SDRLink ales cu Alt+Tab
+Button or box reached with Tab	Buton sau casetă aleasă cu Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink spune cu voce tare frecvența, modul și mesajele sale: setări și lista comenzilor (clic dreapta: culoarea butonului)
+Colour when the voice is off	Culoare cu vocea oprită
+Colour when the voice is on	Culoare cu vocea pornită
+Voice: on or off	Voce: pornit sau oprit
+Say the frequency	Spune frecvența
+Say the mode	Spune modul
+Say the WebSDR volume	Spune volumul WebSDR
+Say which WebSDR is open	Spune ce WebSDR este deschis
+Say the rig status	Spune starea stației
+Say everything	Spune tot
+Silence the voice	Oprește vocea
+Say the list of keys	Spune lista tastelor
+Say the UTC time	Spune ora UTC
+Headphones: yes or no	Căști: da sau nu
+Repeat the last sentence	Repetă ultima frază
+No WebSDR open	Niciun WebSDR deschis
+Scan running	Scanare în curs
+Headphones: the voice also speaks while transmitting	Căști: vocea vorbește și în timpul emisiei
+Loudspeaker: the voice is silent while transmitting	Difuzor: vocea tace în timpul emisiei
+Menu (left of the right Ctrl)	Meniu (la stânga lui Ctrl dreapta)
+Right Ctrl	Ctrl dreapta
+List of orders…	Lista ordinelor…
+SDRLink: the voice	SDRLink: vocea
+Turn the voice on	Pornește vocea
+Play a sample	Ascultă o probă
+Silence	Liniște
+Sound output:	Ieșire audio:
+Speed:	Viteză:
+Volume:	Volum:
+Voice:	Voce:
+I use headphones: the voice also speaks while transmitting	Folosesc căști: vocea vorbește și în timpul emisiei
+Announcements: what SDRLink says by itself	Anunțuri: ce spune SDRLink de la sine
+Spoken orders: hold the key, speak after the beep, release	Ordine vorbite: țineți tasta, vorbiți după semnal, eliberați
+Turn spoken orders on	Activează ordinele vorbite
+Key:	Tastă:
+Microphone:	Microfon:
+Commands (double-click or Enter: try)	Comenzi (dublu clic sau Enter: încercare)
+Command	Comandă
+Key	Tastă
+Change a key…	Schimbă o tastă…
+Use the suggested keys	Folosește tastele propuse
+Windows default microphone	Microfonul implicit Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Niciodată emisie prin voce. Microfonul este deschis doar cât timp tasta este ținută; nimic nu pleacă pe internet. Opriți VOX-ul stației.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	La difuzor, vocea tace în timpul emisiei: microfonul ar prelua-o. Tace și în timpul unei înregistrări (REC), în afară de răspunsurile pentru dvs.
+WebSDR ready: {0}	WebSDR gata: {0}
+Voice not possible: {0}	Voce imposibilă: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} rulează: vocea SDRLink are prioritate și îl întrerupe.
 wfview is not running on this PC (no wfview.exe program running).	wfview nu rulează pe acest PC (niciun program wfview.exe în execuție).
 SDRLink: no link with wfview Client	SDRLink: nicio legătură cu wfview Client
 Reason found:	Cauza găsită:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	Server TCI: placa de sunet a stați
 TCI server: transmit sound card unavailable ({0})	Server TCI: placa de sunet de emisie indisponibilă ({0})
 Translation — SDRLink	Traducere — SDRLink
 Read aloud	Citește cu voce tare
-Clear	Șterge
 Settings…	Setări…
 listening…	ascult…
 Translation settings — SDRLink	Setările traducerii — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Tradu în:
 Gemini model:	Model Gemini:
 (the other one takes over if needed)	(celălalt preia la nevoie)
 Read the translation aloud (Windows voice, on the default sound output)	Citește traducerea cu voce tare (voce Windows, pe ieșirea audio implicită)
-Voice:	Voce:
 Automatic (translation language)	Automată (limba traducerii)
-Speed:	Viteză:
 (-10 slow, 0 normal, 10 fast)	(-10 lent, 0 normal, 10 rapid)
 paste the key first	lipiți mai întâi cheia
 testing…	încercare…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	{0} nu poate fi redenumit ({1})
 cannot put the new version in place ({0})	noua versiune nu poate fi pusă în loc ({0})
 SDRLink: update V{0}	SDRLink: actualizare V{0}
 Downloading SDRLink V{0}…	Se descarcă SDRLink V{0}…
+Windows speech synthesis is missing	lipsește sinteza vocală Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	ieșirea aleasă este placa de sunet de emisie a stației: vocea ar pleca în eter. Alegeți altă ieșire.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	ieșirea aleasă este cablul audio virtual: vocea ar ajunge în programul de decodare. Alegeți altă ieșire.
+the sound output is no longer responding	ieșirea audio nu mai răspunde
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	nicio voce Windows în {0}: Setări Windows > Oră și limbă > Vorbire > Adăugare voci
+sound output not possible: {0}	ieșire audio imposibilă: {0}
 no Windows speech recognition in a supported language	nicio recunoaștere vocală Windows într-o limbă acceptată
+no microphone in Windows	niciun microfon în Windows
+this microphone is the sound received from the rig: choose another microphone	acest microfon este sunetul primit de la stație: alegeți alt microfon
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	microfonul nu poate fi deschis (eroare {0}): verificați Setări Windows > Confidențialitate > Microfon
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	nicio recunoaștere vocală în {0} în Windows: Setări Windows > Oră și limbă > Limbă > Opțiuni > Recunoaștere vocală
 unavailable	indisponibil
 unexpected format	format neașteptat
 Find WebSDRs near your position	Caută WebSDR-uri lângă poziția dvs.

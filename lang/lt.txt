@@ -230,6 +230,7 @@ no TCI server on port {0}	nėra TCI serverio prievade {0}
 {0} sends no audio over TCI	{0} nesiunčia garso per TCI
 TCI link closed by {0}	{0} uždarė TCI ryšį
 Frequency (kHz):	Dažnis (kHz):
+Clear	Išvalyti
 The last 20 stored frequencies (click a line: go back to it)	Paskutiniai 20 įrašytų dažnių (spustelėjus eilutę: grįžti į jį)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Iš karto įrašo dažnį, moduliaciją ir veikiančią skaitmeninę moduliaciją į sąrašą Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automatinis įrašymas į sąrašą Mem, kai dažnis tiek laiko nesikeičia (0 = niekada)
@@ -802,6 +803,22 @@ Open this address?	Atverti šį adresą?
 Favourite “{0}” corrected	Mėgstamas „{0}“ pataisytas
 No	Ne
 Yes	Taip
+the listening program stops by itself, see the log	klausymo programa pati sustoja, žr. žurnalą
+Listening is getting ready, one moment	Klausymas ruošiamas, akimirką
+Rig transmitting: no spoken order	Radijo stotis siunčia: be balso komandų
+Hold the key while you speak	Kalbėdami laikykite klavišą
+Not understood	Nesupratau
+Spoken order: speak…	Balso komanda: kalbėkite…
+The microphone gives no sound: check that it is not muted	Mikrofonas neduoda garso: patikrinkite, ar jis nenutildytas
+I heard nothing	Nieko neišgirdau
+Nothing was changed	Niekas nepakeista
+No rig or WebSDR connected	Neprijungta nei radijo stotis, nei WebSDR
+The list of orders is in the "Voice" window	Komandų sąrašas yra lange „Balsas“
+Nothing to undo	Nėra ką atšaukti
+Listening not possible: {0}	Klausymas neįmanomas: {0}
+Say {0} or {1}	Sakykite {0} arba {1}
+The frequency stayed on {0}	Dažnis liko {0}
+{0}: cannot be used now	{0}: dabar negalima naudoti
  (right-click: position of the buttons)	 (dešinysis spustelėjimas: mygtukų padėtis)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Bendrinti dažnį: nukopijuoja į iškarpinę nuorodą į šį WebSDR su šiuo dažniu ir režimu. Nuoroda atidaro SDRLink toje pačioje vietoje arba siūlo klausytis naršyklėje ar atsisiųsti SDRLink
 Zoom in the WebSDR page	Padidinti WebSDR puslapį
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Bendri
 Share link: {0} kHz {1} on {2}	Bendrinimo nuoroda: {0} kHz {1} – {2}
 Hide all of SDRLink except the WebSDR page	Slėpti visą SDRLink, išskyrus WebSDR puslapį
 All SDRLink rows are back	Visos SDRLink eilutės grįžo
+Press plus again to transmit	Norėdami siųsti, dar kartą paspauskite pliusą
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijos išlaikomos: langas išlaiko ekrano kraštinių santykį, o visas jo turinys seka jo dydį
 Free proportions: original content size	Laisvos proporcijos: pradinis turinio dydis
 Floating PTT key when SDRLink is no longer visible	Slankusis PTT mygtukas, kai SDRLink nebematomas
@@ -920,6 +938,7 @@ Virtual COM port…	Virtualus COM prievadas…
 TCI server…	TCI serveris…
 Colour palette	Spalvų paletė
 Shortcuts	Spartieji klavišai
+Voice	Balsas
 Mode	Režimas
 Frequency: one step up	Dažnis: vienu žingsniu aukščiau
 Frequency: one step down	Dažnis: vienu žingsniu žemiau
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pora sukurta, bet Windows atsisako įkelti com0com tvarkyklę (klaidos kodas {0}). Spustelėkite „Leisti com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Pašalinti prievadų porą {0} ↔ {1}?\n\nProgama, naudojanti {1}, nebegalės jo atidaryti. Windows prašo administratoriaus leidimo.
 Rig sharing on {0}: at the next rig connection	Dalijimasis radijo stotimi per {0}: kito radijo stoties prijungimo metu
+Frequency, once it stops moving	Dažnis, kai nustoja keistis
+Band change	Juostos keitimas
+Transmit (headphones)	Siuntimas (ausinės)
+WebSDR ready	WebSDR paruoštas
+SDRLink messages (bottom line)	SDRLink pranešimai (apatinė eilutė)
+SDRLink reached with Alt+Tab	SDRLink pasirinktas su Alt+Tab
+Button or box reached with Tab	Tab klavišu pasirinktas mygtukas ar laukas
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink garsiai sako dažnį, režimą ir savo pranešimus: nustatymai ir komandų sąrašas (dešinysis spustelėjimas: mygtuko spalva)
+Colour when the voice is off	Spalva, kai balsas išjungtas
+Colour when the voice is on	Spalva, kai balsas įjungtas
+Voice: on or off	Balsas: įjungti arba išjungti
+Say the frequency	Pasakyti dažnį
+Say the mode	Pasakyti režimą
+Say the WebSDR volume	Pasakyti WebSDR garsumą
+Say which WebSDR is open	Pasakyti, kuris WebSDR atidarytas
+Say the rig status	Pasakyti radijo stoties būseną
+Say everything	Pasakyti viską
+Silence the voice	Nutildyti balsą
+Say the list of keys	Pasakyti klavišų sąrašą
+Say the UTC time	Pasakyti UTC laiką
+Headphones: yes or no	Ausinės: taip arba ne
+Repeat the last sentence	Pakartoti paskutinį sakinį
+No WebSDR open	Neatidarytas joks WebSDR
+Scan running	Vyksta skenavimas
+Headphones: the voice also speaks while transmitting	Ausinės: balsas kalba ir siunčiant
+Loudspeaker: the voice is silent while transmitting	Garsiakalbis: siunčiant balsas tyli
+Menu (left of the right Ctrl)	Meniu (kairėje nuo dešiniojo Ctrl)
+Right Ctrl	Dešinysis Ctrl
+List of orders…	Komandų sąrašas…
+SDRLink: the voice	SDRLink: balsas
+Turn the voice on	Įjungti balsą
+Play a sample	Išklausyti pavyzdį
+Silence	Tyla
+Sound output:	Garso išvestis:
+Speed:	Greitis:
+Volume:	Garsumas:
+Voice:	Balsas:
+I use headphones: the voice also speaks while transmitting	Naudoju ausines: balsas kalba ir siunčiant
+Announcements: what SDRLink says by itself	Pranešimai: ką SDRLink sako pats
+Spoken orders: hold the key, speak after the beep, release	Balso komandos: laikykite klavišą, kalbėkite po signalo, atleiskite
+Turn spoken orders on	Įjungti balso komandas
+Key:	Klavišas:
+Microphone:	Mikrofonas:
+Commands (double-click or Enter: try)	Komandos (dukart spustelėkite arba Enter: išbandyti)
+Command	Komanda
+Key	Klavišas
+Change a key…	Keisti klavišą…
+Use the suggested keys	Naudoti siūlomus klavišus
+Windows default microphone	Numatytasis Windows mikrofonas
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Balsu niekada nesiunčiama. Mikrofonas atidarytas tik laikant klavišą; niekas nepatenka į internetą. Išjunkite radijo stoties VOX.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Per garsiakalbį siunčiant balsas tyli: mikrofonas jį pagautų. Jis tyli ir įrašant (REC), išskyrus atsakymus jums.
+WebSDR ready: {0}	WebSDR paruoštas: {0}
+Voice not possible: {0}	Balsas neįmanomas: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} veikia: SDRLink balsas turi pirmenybę ir jį nutraukia.
 wfview is not running on this PC (no wfview.exe program running).	wfview šiame kompiuteryje neveikia (neveikia jokia wfview.exe programa).
 SDRLink: no link with wfview Client	SDRLink: nėra ryšio su wfview Client
 Reason found:	Rasta priežastis:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI serveris: radijo stoties garso 
 TCI server: transmit sound card unavailable ({0})	TCI serveris: siuntimo garso plokštė nepasiekiama ({0})
 Translation — SDRLink	Vertimas — SDRLink
 Read aloud	Skaityti garsiai
-Clear	Išvalyti
 Settings…	Nustatymai…
 listening…	klausomasi…
 Translation settings — SDRLink	Vertimo nustatymai — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Versti į:
 Gemini model:	Gemini modelis:
 (the other one takes over if needed)	(prireikus perima kitas)
 Read the translation aloud (Windows voice, on the default sound output)	Skaityti vertimą garsiai (Windows balsas, numatytojoje garso išvestyje)
-Voice:	Balsas:
 Automatic (translation language)	Automatinis (vertimo kalba)
-Speed:	Greitis:
 (-10 slow, 0 normal, 10 fast)	(-10 lėtai, 0 įprastai, 10 greitai)
 paste the key first	pirmiausia įklijuokite raktą
 testing…	tikrinama…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	negalima pervadinti {0} ({1})
 cannot put the new version in place ({0})	negalima padėti naujos versijos į vietą ({0})
 SDRLink: update V{0}	SDRLink: naujinimas V{0}
 Downloading SDRLink V{0}…	Atsisiunčiama SDRLink V{0}…
+Windows speech synthesis is missing	trūksta Windows kalbos sintezės
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	pasirinkta išvestis yra radijo stoties siuntimo garso plokštė: balsas patektų į eterį. Pasirinkite kitą išvestį.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	pasirinkta išvestis yra virtualus garso kabelis: balsas patektų į dekodavimo programą. Pasirinkite kitą išvestį.
+the sound output is no longer responding	garso išvestis nebeatsako
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	nėra Windows balso kalba {0}: Windows parametrai > Laikas ir kalba > Kalba > Pridėti balsų
+sound output not possible: {0}	garso išvestis neįmanoma: {0}
 no Windows speech recognition in a supported language	nėra „Windows“ kalbos atpažinimo palaikoma kalba
+no microphone in Windows	sistemoje Windows nėra mikrofono
+this microphone is the sound received from the rig: choose another microphone	šis mikrofonas yra iš radijo stoties priimamas garsas: pasirinkite kitą mikrofoną
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofono atidaryti nepavyko (klaida {0}): patikrinkite Windows parametrai > Privatumas > Mikrofonas
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	sistemoje Windows nėra kalbos atpažinimo kalbai {0}: Windows parametrai > Laikas ir kalba > Kalba > Parinktys > Kalbos atpažinimas
 unavailable	nepasiekiama
 unexpected format	netikėtas formatas
 Find WebSDRs near your position	Ieškoti WebSDR netoli jūsų vietos

@@ -112,6 +112,7 @@ Overview; each feature is detailed further down in its own section.
 | Favorites list (next to the address) | rename the list |
 | Auto notch (DNF) | notch window: off in digital modes and FreeDV, **notch also on the rig audio** and **notch type** (original, adaptive, spectral) (since 1.50), level of the chosen type, explanation, **Button colours…** (notch off / on) (since 1.48; before, right-click only gave the colours) |
 | DNR | **type** (classic, improved, AI; since 1.48), with its **level** 1 to 10 in a submenu (right-click the type), **DNR off in digital modes**, **DNR off in FreeDV V1 and V2**, **DNR also on the rig audio** (1.48), colour when DNR is off / on (since 1.46) |
+| Voice | button colour, voice off / voice on (since 1.90) |
 | Mode? | button colour, colour while searching (since 1.41) |
 | Mute WebSDR while transmitting | receivers muted while transmitting: WebSDR, ExpertSDR, HDSDR (check boxes, all ticked at the start) |
 | ⇄ | receivers that ⇄ keeps muted (check boxes, two at most), button colour (since 1.41) |
@@ -484,6 +485,7 @@ To the right of the WebSDR volume:
   - everything muted: the first is restored; several sources active (but not all): all muted.
   - **Right-click** ⇄: tick the mutes that ⇄ ignores, **two at most** (or "None" to untick them all). A ticked mute is muted at once and stays muted; ⇄ then only switches between the remaining receivers. With four receivers, ticking two lets you switch between the other two only. When two are ticked, the others are greyed out: untick one to choose another. The choice is kept.
 - Mute button colours: **green with white text** when the audio is passing (like the selected mode button), **red with white text** when it is muted, grey when muting is not available.
+- **Sources remembered** (since 1.90): when it closes, SDRLink remembers which receivers you were listening to and restores them at the next start. The first time, only the WebSDR is heard. The rig is restored as soon as it is connected, if its volume is remotely controlled; when muted, its AF gain stays at 0 until you click Mute TRX, and comes back when SDRLink closes. ExpertSDR and HDSDR are restored only if they are already running when SDRLink starts.
 - **Mute WebSDR**: mutes the WebSDR audio (red button); a second click restores it at the set volume.
 - **Mute TRX**: mutes the **transceiver** audio by setting its AF gain to zero over CAT, then restores the volume on the second click. The audio is also restored on disconnection.
   - **Transceiver controlled by TCI** (since 1.57, right-click Mute TRX, unticked at first): Mute TRX and TRX volume go through the transceiver's **TCI server** instead of the rig interface (CAT, OmniRig, HRD, Hamlib…). For a **Brick SDR** or a **Hermes-Lite** run by **Thetis** (TCI server enabled in Thetis, version 2.10.2.2 or later), for ExpertSDR, or for any transceiver with a TCI server. SDRLink uses the standard TCI commands, common to all these programs: `volume:` in dB, from −60 dB (muted, Mute TRX) to 0 dB (100 %), and `volume;` to read the volume. **Since 1.60**, SDRLink preferably sets the **receiver 1 volume** (`rx_volume:0,0,` in dB): in Thetis, `volume` is the Master AF, which does not change the sound sent to the **VAC**; the receiver 1 volume also acts on the VAC (Brick SDR heard through the Thetis VAC). If the server does not know `rx_volume`, SDRLink keeps `volume`. The log says which one is used. **Transceiver TCI port…** (same right-click): server port, 40001 at first. The server must run on the same PC. The log says "Volume du poste par TCI : liaison établie" (link up) or "pas de serveur TCI" (no TCI server).
@@ -703,6 +705,64 @@ Good to know:
 - shortcuts work while the SDRLink window is in front, WebSDR page included; not in the other windows (frequency keypad, Memories…) nor in other programs;
 - a key held down repeats only the frequency, step, volume and zoom; PTT, TUNE and the boxes toggle only once;
 - shortcuts and hidden buttons are part of the settings (Import/Export included).
+
+## The voice (since 1.90)
+
+**Voice** button (2nd row, after **Shortcuts**): SDRLink speaks, so that it can be used without looking at the screen. The voice is off at first: tick **Turn the voice on**. Everything happens on the PC, without Internet. The button is **red** when the voice is on; **right-click** it to choose its two colours, voice off and voice on.
+
+- **Voice**: the Windows voices in SDRLink's language and, in French only, **F5PBG**, a real recorded voice supplied with the program (1931 words: announcements, windows, menus, languages, sound card names). When it lacks a word (very technical term, proper name), the Windows voice says the whole sentence. No voice in the list: Windows Settings > Time & language > Speech > Add voices.
+- **Speed**, **Volume**, **Sound output**: the rig's transmit sound card and the virtual audio cable are refused.
+- **I use headphones**: the voice also speaks while transmitting. Without this box it goes silent as soon as the rig transmits, because the microphone would pick it up. During a recording (REC) it only answers your commands.
+- **Announcements**, one box each: frequency once it stops moving, band, mode, start of transmission (with headphones only; the return to receive is never spoken), WebSDR ready, messages of the bottom line, button or box reached with Tab, and "SDRLink" when you pick it in the **Alt+Tab** list. During a scan the frequency is only said when the scan stops on a signal. A kind of message hidden in the bottom line is not spoken either.
+- **Commands**: double-click to try. The keys below are suggested the first time the voice is turned on, except those you already gave to something else; **Change a key…** opens the **Shortcuts** window, "Voice" group.
+
+| Key | SDRLink says | Key | SDRLink says |
+|---|---|---|---|
+| F5 | the frequency | F12 | nothing: it goes silent |
+| F6 | the mode | Shift+F5 | the list of keys |
+| F7 | the WebSDR volume | Shift+F6 | the UTC time |
+| F8 | which WebSDR is open | Shift+F7 | headphones, yes or no |
+| F9 | the rig status | Shift+F11 | the last sentence again |
+| F11 | everything | Ctrl+F12 | voice on or off |
+
+These keys work when the SDRLink window is in front; with the voice off they keep their usual role (except Ctrl+F12).
+
+### Every window, from the keyboard
+
+A window that opens says its title. Inside it, **Tab** moves forward, **Shift+Tab** moves back, and SDRLink says each button, box or field with its state. A **yellow frame** surrounds it on the screen; it goes away after 30 seconds without a key or when another program comes to the front. The **arrow keys** change a value or move through a list or a menu; **Space** presses the chosen button; **Esc** closes the open menu or window, even with the voice off; in a submenu it first goes back to the previous menu. In the WebSDR page, where Tab goes on without being spoken, **Esc** brings you back to **Mute WebSDR**. The order "close the window" also closes it. SDRLink messages waiting for an answer are read in full. A key hidden by dots is never spoken. The box **Button or box reached with Tab** turns all this off.
+
+When the voice is on, the **+** and **−** keys replace the mouse:
+
+| Where | + | − | + + (twice in a row) |
+|---|---|---|---|
+| Main window, on the element reached with Tab | left click | right click | a single click |
+| Main window, on a slider or a number | increases | decreases | |
+| Menu or drop-down list | up | down | runs the line |
+| Other window | previous element | next element | presses, ticks, opens |
+| List, slider or number in a window | up or increases | down or decreases | in a list: like a double-click |
+
+- **PTT** and **TUNE** need a second + within 4 seconds: SDRLink says so, and does not transmit on the first one.
+- If the yellow frame has gone, the first press only says where you are.
+- In a field where you type, only the + and − of the **numeric keypad** act; those of the main keyboard are typed.
+- **Tab** leaves a list or a slider.
+
+### With a screen reader or HamRadioLink
+
+- **NVDA, JAWS or Narrator** running: the SDRLink voice has priority and interrupts it when it speaks, so that you do not hear two messages at once. JAWS has a command for this; for the others SDRLink makes a short press on Ctrl. Not yet tried with the real programs. NVDA uses the numeric keypad: use the + and − of the main keyboard then, or put NVDA to sleep in SDRLink (NVDA+Shift+S).
+- **HamRadioLink** speaking: SDRLink skips its announcements (frequency, band, mode, messages). It still answers your commands and still says the element reached with Tab. When the frequency or the mode changes in both programs, HamRadioLink says it and SDRLink keeps quiet, so that you do not hear it twice. Needs a version of HamRadioLink that signals when it speaks (from 2.48).
+
+### Spoken orders
+
+In the **Voice** window, tick **Turn spoken orders on**. Then: **hold the Menu key** (left of the right Ctrl), wait for the beep, speak, release. SDRLink carries out the order and answers.
+
+- **Examples**: "14 230", "7 0 74", "go to 40 meters", "up 5 kilohertz", "mode U S B", "volume 40", "notch on", "turn off the notch", "frequency", "memories", "favorites", "frequency keypad", "close the window", "undo", "help". **List of orders…** shows them all.
+- **"Go to…"** followed by the name of a button, box, list or slider of the window selects it without pressing it: "go to P T T", "go to tune", "go to L S B mode", "go to volume", "go to bandwidth", "go to manage favorites". Then press **+** or Space. A hidden or greyed element answers "cannot be used now".
+- **Sync off**: the rig and the WebSDR each have their own frequency. Add **"radio"** or **"web S D R"**: "frequency radio", "7 0 74 web S D R". Otherwise SDRLink asks which one: hold the key and answer in one word, or say "cancel". The same goes for bands and "up…". The F5 key says both frequencies.
+- **The key** works even when SDRLink is not in front. A short press on Menu keeps its usual role. Other choices: right Ctrl, Scroll Lock, Pause, F13 to F16. On some keyboards the key left of the right Ctrl is Fn or Windows: choose another key then.
+- **Safety**: no order makes the rig transmit, and none is accepted while transmitting. A sentence not understood changes nothing; when in doubt, SDRLink asks yes or no. **Turn the rig's VOX off**: it would take the order for a call.
+- **Microphone**: open only while the key is held; nothing goes over the Internet and nothing is recorded. The WebSDR audio is silent meanwhile, except during a recording (REC) or when the SDRLINK cable is in use.
+- **Languages**: English, French, German, Spanish, Italian, Portuguese; in any other language the orders are in English. Windows speech recognition must be installed for that language: Windows Settings > Time & language > Language > Options > Speech recognition.
+- Listening runs in a second SDRLink.exe program, visible in Task Manager: this is normal, it stops with SDRLink.
 
 ## Automatic notch (DNF)
 
@@ -1240,6 +1300,16 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.90**
+  - **The voice** (**Voice** button, after **Shortcuts**): SDRLink says the frequency, the band, the mode, the start of transmission, the open WebSDR and its messages, and answers twelve commands. Windows voices in SDRLink's language or, in French, the recorded voice F5PBG (1931 words, supplied: SDRLink.exe grows to 40 MB). Off at first. Red button when on, colours by right-click.
+  - **Spoken orders**: hold the Menu key and speak to change the frequency, band, mode, volume, etc. Never any transmission by voice. To be ticked in the **Voice** window.
+  - Every window and menu can be used from the keyboard and is spoken; a yellow frame shows the element reached with Tab. The frequency keypad and the Mem list accept Tab.
+  - **+** and **−** keys to click, move and confirm; **Esc** closes the open menu or window.
+  - "SDRLink" is spoken when you pick it with Alt+Tab.
+  - The WebSDR no longer stays in another mode than the rig (WebSDR on LSB with the rig on USB at 7074): with **both ways** sync, it takes the rig's mode back within a few seconds. The mode of the band is only set when changing band.
+  - **Sync off**: frequency orders say "radio" or "web S D R"; otherwise SDRLink asks.
+  - **Sources remembered**: at start, SDRLink restores the Mute buttons as they were when it closed. The first time, only the WebSDR is heard.
+  - The SDRLink voice goes before NVDA, JAWS or Narrator, and lets HamRadioLink speak.
 - **1.89**
   - **Floating PTT key**: clicking it with no rig connected shows "Rig not connected" on the key for 3 s (in WebSDR page only view, the status bar message could not be seen); the box is also in the right-click menu of a round button of the page.
 - **1.88**

@@ -68,7 +68,8 @@ namespace SDRLink
         public RoundButton()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
-            SetStyle(ControlStyles.StandardClick | ControlStyles.StandardDoubleClick | ControlStyles.Selectable, false);
+            SetStyle(ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, false);
+            SetStyle(ControlStyles.Selectable, true);      // 1.90 : Tab et flèches pour choisir, Espace pour appuyer
             Tag = Theme.Custom;
             Cursor = Cursors.Hand;
             hold.Tick += delegate
@@ -109,6 +110,15 @@ namespace SDRLink
         }
 
         protected override void OnTextChanged(EventArgs e) { base.OnTextChanged(e); Invalidate(); }
+        protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Invalidate(); ScrollableControl p = Parent as ScrollableControl; if (p != null) p.ScrollControlIntoView(this); }
+        protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); Invalidate(); }
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.KeyCode != Keys.Space && e.KeyCode != Keys.Enter) return;
+            e.Handled = true;
+            OnClick(EventArgs.Empty);
+        }
 
         protected override void Dispose(bool disposing) { if (disposing) hold.Dispose(); base.Dispose(disposing); }
 
@@ -136,7 +146,7 @@ namespace SDRLink
             RectangleF r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
             using (GraphicsPath p = Rounded(r, Math.Max(4f, Font.Height * 0.55f)))
             using (SolidBrush b = new SolidBrush(fill))
-            using (Pen pen = new Pen(Edge))
+            using (Pen pen = Focused && ShowFocusCues ? new Pen(Theme.Fore, 2f) : new Pen(Edge))
             {
                 g.FillPath(b, p);
                 g.DrawPath(pen, p);
@@ -163,7 +173,7 @@ namespace SDRLink
     }
 
     // Clavier de fréquence (kHz), comme celui de PhoneSDRLink : 7 8 9 / 4 5 6 / 1 2 3 / . 0 ⌫, puis Mem, Store, Auto, puis Annuler et OK.
-    public class FreqKeypad : Form
+    public class FreqKeypad : Form, INavSay
     {
         public static readonly int[] AutoMinutes = { 0, 1, 2, 3, 5, 10, 15, 20, 30 };
         public const long MinHz = 1000, MaxHz = 99999999999;   // 1 kHz à 100 GHz
@@ -208,6 +218,7 @@ namespace SDRLink
                 string k = keys[i];
                 RoundButton b = new RoundButton { Text = k, Font = keyFont };
                 b.SetBounds(pad + (i % 3) * (kw + gap), y + (i / 3) * (kh + gap), kw, kh);
+                if (k == "⌫") b.AccessibleName = Lang.T("Effacer", "Clear"); else if (k == ".") b.AccessibleName = SpeechText.Raw("virgule");
                 b.Click += delegate { Key(k); };
                 if (k == "⌫") b.LongPress += delegate { txt.Length = 0; fresh = false; Refresh2(); };
                 Controls.Add(b);
@@ -337,6 +348,8 @@ namespace SDRLink
             ResultHz = hz;
             DialogResult = DialogResult.OK;
         }
+
+        public string NavSay { get { return shown.Text + " kHz"; } }
 
         // Clavier du PC : chiffres, point ou virgule, retour arrière, Suppr (tout effacer), Entrée (OK), Échap (Annuler).
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

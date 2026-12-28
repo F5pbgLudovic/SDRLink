@@ -107,6 +107,8 @@ namespace SDRLink
         public bool KeepProportions = true;                // Look > redimensionner en conservant les proportions (1.58 ; coché par défaut depuis la 1.83)
         public bool KeepAwake;                             // Look > empêcher l'écran de l'ordinateur de passer en veille (1.66)
         public bool RigMonitorMoniOff;                     // clic droit sur Mute TX (1.74) : MONI éteint pendant l'écoute du poste sur le PC
+        public int MutedSources = 14;                      // 1.90 : réceptions coupées à l'arrêt, remises au démarrage (1 WebSDR, 2 poste, 4 ExpertSDR, 8 HDSDR) ; au départ, seul le WebSDR s'entend
+        public int RigAfBack;                              // 1.90 : volume du poste à rendre après un arrêt brutal, BF à 0 (0 : rien à rendre)
         public bool MoniRestore;                           // 1.74 : MONI éteint par SDRLink, à rallumer
         public bool RigMonitorMuteRig;                     // clic droit sur Mute TX (1.68) : BF du poste à 0 pendant l'écoute du poste sur le PC
         public bool HamRadioLink;                          // Interface « HamRadioLink » choisie (Interface = 3, même protocole que HRD, 1.68)
@@ -197,6 +199,14 @@ namespace SDRLink
         public bool ShortcutsOn = true;
         public Dictionary<string, int> Shortcuts = new Dictionary<string, int>();
         public List<string> HiddenCmds = new List<string>();
+        // 1.90 : la voix (fenêtre « Voix ») ; VoiceMute : annonces refusées ; VoiceKeysGiven : touches proposées déjà posées une fois
+        public bool VoiceOn, VoicePhones, VoiceKeysGiven;
+        public string VoiceId = "", VoiceOutId = "", VoiceOutName = "";
+        public int VoiceSpeed = 1, VoiceVolume = 80;
+        public List<string> VoiceMute = new List<string>();
+        public bool OrdersOn;                       // ordres parlés ; touche : code de Windows (0x5D = Menu)
+        public int OrdersKey = 0x5D;
+        public string OrdersMicId = "", OrdersMicName = "", OrdersLang = "";
         public bool WebLossless;   // 1.82 : son sans perte (lossless) sur UberSDR   // 1.82 : curseur Volume WebSDR couplé au volume de la page du WebSDR
         // Recherche des WebSDR lancée une seule fois, au premier démarrage (pas encore de fichier de réglages).
         public bool FirstSearchDone;
@@ -401,6 +411,8 @@ namespace SDRLink
                     case "KeepAwake": s.KeepAwake = v == "1"; break;
                     case "RigMonitorMuteRig": s.RigMonitorMuteRig = v == "1"; break;
                     case "RigMonitorMoniOff": s.RigMonitorMoniOff = v == "1"; break;
+                    case "MutedSources": s.MutedSources = Int(v, 14) & 15; break;
+                    case "RigAfBack": s.RigAfBack = Math.Max(0, Math.Min(100, Int(v, 0))); break;
                     case "MoniRestore": s.MoniRestore = v == "1"; break;
                     case "HamRadioLink": s.HamRadioLink = v == "1"; break;
                     case "PageBtnPos": { int p = Int(v, MainForm.PageBtnDefault); s.PageBtnPos = (p & 7) < MainForm.PageBtnPlaces && p >= 0 && p < 16 ? p : MainForm.PageBtnDefault; } break;
@@ -508,6 +520,20 @@ namespace SDRLink
                     }
                     break;
                     case "HiddenCmd": if (v != "" && !s.HiddenCmds.Contains(v)) s.HiddenCmds.Add(v); break;
+                    case "VoiceOn": s.VoiceOn = v == "1"; break;
+                    case "VoicePhones": s.VoicePhones = v == "1"; break;
+                    case "VoiceKeysGiven": s.VoiceKeysGiven = v == "1"; break;
+                    case "VoiceId": s.VoiceId = v; break;
+                    case "VoiceOutId": s.VoiceOutId = v; break;
+                    case "VoiceOutName": s.VoiceOutName = v; break;
+                    case "VoiceSpeed": s.VoiceSpeed = Math.Max(-8, Math.Min(8, Int(v, 1))); break;
+                    case "VoiceVolume": s.VoiceVolume = Math.Max(5, Math.Min(100, Int(v, 80))); break;
+                    case "VoiceMute": foreach (string vk in v.Split(',')) if (vk != "" && !s.VoiceMute.Contains(vk)) s.VoiceMute.Add(vk); break;
+                    case "OrdersOn": s.OrdersOn = v == "1"; break;
+                    case "OrdersKey": s.OrdersKey = Int(v, 0x5D); break;
+                    case "OrdersMicId": s.OrdersMicId = v; break;
+                    case "OrdersMicName": s.OrdersMicName = v; break;
+                    case "OrdersLang": s.OrdersLang = v; break;
                     case "RigBoost": s.RigBoost = Boost(Int(v, 0)); break;
                     case "FirstSearch": s.FirstSearchDone = v != "0"; break;
                     case "CheckUpdates": s.CheckUpdates = v != "0"; break;
@@ -665,6 +691,8 @@ namespace SDRLink
             Line(sb, "KeepAwake", KeepAwake ? 1 : 0);
             Line(sb, "RigMonitorMuteRig", RigMonitorMuteRig ? 1 : 0);
             Line(sb, "RigMonitorMoniOff", RigMonitorMoniOff ? 1 : 0);
+            Line(sb, "MutedSources", MutedSources);
+            Line(sb, "RigAfBack", RigAfBack);
             Line(sb, "MoniRestore", MoniRestore ? 1 : 0);
             Line(sb, "HamRadioLink", HamRadioLink ? 1 : 0);
             Line(sb, "PageBtnPos", PageBtnPos);
@@ -755,6 +783,20 @@ namespace SDRLink
             Line(sb, "ShortcutsOn", ShortcutsOn ? 1 : 0);
             foreach (KeyValuePair<string, int> p in Shortcuts) Line(sb, "Shortcut", p.Key + "|" + p.Value.ToString(CultureInfo.InvariantCulture));
             foreach (string h in HiddenCmds) Line(sb, "HiddenCmd", h);
+            Line(sb, "VoiceOn", VoiceOn ? 1 : 0);
+            Line(sb, "VoicePhones", VoicePhones ? 1 : 0);
+            Line(sb, "VoiceKeysGiven", VoiceKeysGiven ? 1 : 0);
+            Line(sb, "VoiceId", VoiceId);
+            Line(sb, "VoiceOutId", VoiceOutId);
+            Line(sb, "VoiceOutName", VoiceOutName);
+            Line(sb, "VoiceSpeed", VoiceSpeed);
+            Line(sb, "VoiceVolume", VoiceVolume);
+            Line(sb, "VoiceMute", string.Join(",", VoiceMute.ToArray()));
+            Line(sb, "OrdersOn", OrdersOn ? 1 : 0);
+            Line(sb, "OrdersKey", OrdersKey);
+            Line(sb, "OrdersMicId", OrdersMicId);
+            Line(sb, "OrdersMicName", OrdersMicName);
+            Line(sb, "OrdersLang", OrdersLang);
             Line(sb, "RigBoost", RigBoost);
             Line(sb, "FirstSearch", FirstSearchDone ? 1 : 0);
             Line(sb, "CheckUpdates", CheckUpdates ? 1 : 0);

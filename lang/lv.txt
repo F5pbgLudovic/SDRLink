@@ -230,6 +230,7 @@ no TCI server on port {0}	nav TCI servera portā {0}
 {0} sends no audio over TCI	{0} nesūta skaņu pa TCI
 TCI link closed by {0}	{0} aizvēra TCI saiti
 Frequency (kHz):	Frekvence (kHz):
+Clear	Notīrīt
 The last 20 stored frequencies (click a line: go back to it)	Pēdējās 20 saglabātās frekvences (klikšķis uz rindas: atgriezties pie tās)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Uzreiz saglabā frekvenci, režīmu un strādājošo digitālo režīmu sarakstā Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automātiska saglabāšana sarakstā Mem, kad frekvence tik ilgi nemainās (0 = nekad)
@@ -802,6 +803,22 @@ Open this address?	Atvērt šo adresi?
 Favourite “{0}” corrected	Izlase “{0}” labota
 No	Nē
 Yes	Jā
+the listening program stops by itself, see the log	klausīšanās programma pati apstājas, skatiet žurnālu
+Listening is getting ready, one moment	Klausīšanās tiek sagatavota, mirkli
+Rig transmitting: no spoken order	Radiostacija raida: bez balss komandām
+Hold the key while you speak	Turiet taustiņu, kamēr runājat
+Not understood	Nesapratu
+Spoken order: speak…	Balss komanda: runājiet…
+The microphone gives no sound: check that it is not muted	Mikrofons nedod skaņu: pārbaudiet, vai tas nav izslēgts
+I heard nothing	Es neko nedzirdēju
+Nothing was changed	Nekas netika mainīts
+No rig or WebSDR connected	Nav pievienota ne radiostacija, ne WebSDR
+The list of orders is in the "Voice" window	Komandu saraksts ir logā „Balss”
+Nothing to undo	Nav ko atsaukt
+Listening not possible: {0}	Klausīšanās nav iespējama: {0}
+Say {0} or {1}	Sakiet {0} vai {1}
+The frequency stayed on {0}	Frekvence palika {0}
+{0}: cannot be used now	{0}: pašlaik nav izmantojams
  (right-click: position of the buttons)	 (labais klikšķis: pogu novietojums)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Kopīgot frekvenci: starpliktuvē nokopē saiti uz šo WebSDR ar šo frekvenci un režīmu. Saite atver SDRLink tajā pašā vietā vai piedāvā klausīties pārlūkā vai lejupielādēt SDRLink
 Zoom in the WebSDR page	Palielināt WebSDR lapu
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Kopīg
 Share link: {0} kHz {1} on {2}	Kopīgošanas saite: {0} kHz {1} vietnē {2}
 Hide all of SDRLink except the WebSDR page	Paslēpt visu SDRLink, izņemot WebSDR lapu
 All SDRLink rows are back	Visas SDRLink rindas ir atgriezušās
+Press plus again to transmit	Lai raidītu, vēlreiz nospiediet plus
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcijas saglabātas: logs saglabā ekrāna malu attiecību, un viss tā saturs seko tā izmēram
 Free proportions: original content size	Brīvas proporcijas: satura sākotnējais izmērs
 Floating PTT key when SDRLink is no longer visible	Peldoša PTT poga, kad SDRLink vairs nav redzams
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuālais COM ports…
 TCI server…	TCI serveris…
 Colour palette	Krāsu palete
 Shortcuts	Īsinājumtaustiņi
+Voice	Balss
 Mode	Režīms
 Frequency: one step up	Frekvence: vienu soli augstāk
 Frequency: one step down	Frekvence: vienu soli zemāk
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pāris ir izveidots, bet Windows atsakās ielādēt com0com draiveri (kļūdas kods {0}). Noklikšķiniet uz “Atļaut com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Vai noņemt portu pāri {0} ↔ {1}?\n\nProgramma, kas izmanto {1}, to vairs nevarēs atvērt. Windows pieprasa administratora atļauju.
 Rig sharing on {0}: at the next rig connection	Radiostacijas koplietošana uz {0}: nākamajā radiostacijas savienojumā
+Frequency, once it stops moving	Frekvence, kad tā apstājas
+Band change	Joslas maiņa
+Transmit (headphones)	Raidīšana (austiņas)
+WebSDR ready	WebSDR gatavs
+SDRLink messages (bottom line)	SDRLink ziņojumi (apakšējā rinda)
+SDRLink reached with Alt+Tab	SDRLink izvēlēts ar Alt+Tab
+Button or box reached with Tab	Ar Tab izvēlēta poga vai lauks
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink skaļi saka frekvenci, režīmu un savus ziņojumus: iestatījumi un komandu saraksts (labais klikšķis: pogas krāsa)
+Colour when the voice is off	Krāsa, kad balss ir izslēgta
+Colour when the voice is on	Krāsa, kad balss ir ieslēgta
+Voice: on or off	Balss: ieslēgt vai izslēgt
+Say the frequency	Pateikt frekvenci
+Say the mode	Pateikt režīmu
+Say the WebSDR volume	Pateikt WebSDR skaļumu
+Say which WebSDR is open	Pateikt, kurš WebSDR ir atvērts
+Say the rig status	Pateikt raidītāja stāvokli
+Say everything	Pateikt visu
+Silence the voice	Apklusināt balsi
+Say the list of keys	Pateikt taustiņu sarakstu
+Say the UTC time	Pateikt UTC laiku
+Headphones: yes or no	Austiņas: jā vai nē
+Repeat the last sentence	Atkārtot pēdējo teikumu
+No WebSDR open	Nav atvērts neviens WebSDR
+Scan running	Notiek skenēšana
+Headphones: the voice also speaks while transmitting	Austiņas: balss runā arī raidīšanas laikā
+Loudspeaker: the voice is silent while transmitting	Skaļrunis: balss klusē raidīšanas laikā
+Menu (left of the right Ctrl)	Izvēlne (pa kreisi no labā Ctrl)
+Right Ctrl	Labais Ctrl
+List of orders…	Komandu saraksts…
+SDRLink: the voice	SDRLink: balss
+Turn the voice on	Ieslēgt balsi
+Play a sample	Noklausīties paraugu
+Silence	Klusums
+Sound output:	Skaņas izeja:
+Speed:	Ātrums:
+Volume:	Skaļums:
+Voice:	Balss:
+I use headphones: the voice also speaks while transmitting	Lietoju austiņas: balss runā arī raidīšanas laikā
+Announcements: what SDRLink says by itself	Paziņojumi: ko SDRLink saka pats
+Spoken orders: hold the key, speak after the beep, release	Balss komandas: turiet taustiņu, runājiet pēc signāla, atlaidiet
+Turn spoken orders on	Ieslēgt balss komandas
+Key:	Taustiņš:
+Microphone:	Mikrofons:
+Commands (double-click or Enter: try)	Komandas (dubultklikšķis vai Enter: izmēģināt)
+Command	Komanda
+Key	Taustiņš
+Change a key…	Mainīt taustiņu…
+Use the suggested keys	Lietot ieteiktos taustiņus
+Windows default microphone	Windows noklusējuma mikrofons
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Ar balsi nekad netiek raidīts. Mikrofons ir atvērts tikai, kamēr tiek turēts taustiņš; nekas nenonāk internetā. Izslēdziet radiostacijas VOX.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Skaļrunī balss klusē raidīšanas laikā: mikrofons to uztvertu. Tā klusē arī ieraksta (REC) laikā, izņemot atbildes jums.
+WebSDR ready: {0}	WebSDR gatavs: {0}
+Voice not possible: {0}	Balss nav iespējama: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} darbojas: SDRLink balsij ir priekšroka, un tā to pārtrauc.
 wfview is not running on this PC (no wfview.exe program running).	wfview šajā datorā nedarbojas (nedarbojas neviena programma wfview.exe).
 SDRLink: no link with wfview Client	SDRLink: nav savienojuma ar wfview Client
 Reason found:	Atrastais iemesls:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	TCI serveris: raidītāja skaņas k
 TCI server: transmit sound card unavailable ({0})	TCI serveris: raidīšanas skaņas karte nav pieejama ({0})
 Translation — SDRLink	Tulkojums — SDRLink
 Read aloud	Lasīt skaļi
-Clear	Notīrīt
 Settings…	Iestatījumi…
 listening…	klausās…
 Translation settings — SDRLink	Tulkojuma iestatījumi — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Tulkot uz:
 Gemini model:	Gemini modelis:
 (the other one takes over if needed)	(vajadzības gadījumā pārņem otrs)
 Read the translation aloud (Windows voice, on the default sound output)	Lasīt tulkojumu skaļi (Windows balss, noklusējuma skaņas izejā)
-Voice:	Balss:
 Automatic (translation language)	Automātiski (tulkojuma valoda)
-Speed:	Ātrums:
 (-10 slow, 0 normal, 10 fast)	(-10 lēni, 0 parasti, 10 ātri)
 paste the key first	vispirms ielīmējiet atslēgu
 testing…	pārbauda…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	nevar pārdēvēt {0} ({1})
 cannot put the new version in place ({0})	nevar ielikt jauno versiju vietā ({0})
 SDRLink: update V{0}	SDRLink: atjauninājums V{0}
 Downloading SDRLink V{0}…	Lejupielādē SDRLink V{0}…
+Windows speech synthesis is missing	trūkst Windows runas sintēzes
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	izvēlētā izeja ir raidītāja raidīšanas skaņas karte: balss nonāktu ēterā. Izvēlieties citu izeju.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	izvēlētā izeja ir virtuālais audio kabelis: balss nonāktu dekodēšanas programmā. Izvēlieties citu izeju.
+the sound output is no longer responding	skaņas izeja vairs neatbild
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	nav Windows balss valodā {0}: Windows iestatījumi > Laiks un valoda > Runa > Pievienot balsis
+sound output not possible: {0}	skaņas izeja nav iespējama: {0}
 no Windows speech recognition in a supported language	nav Windows runas atpazīšanas atbalstītā valodā
+no microphone in Windows	sistēmā Windows nav mikrofona
+this microphone is the sound received from the rig: choose another microphone	šis mikrofons ir no radiostacijas uztvertā skaņa: izvēlieties citu mikrofonu
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofonu nevar atvērt (kļūda {0}): pārbaudiet Windows iestatījumi > Konfidencialitāte > Mikrofons
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	sistēmā Windows nav runas atpazīšanas valodai {0}: Windows iestatījumi > Laiks un valoda > Valoda > Opcijas > Runas atpazīšana
 unavailable	nav pieejams
 unexpected format	negaidīts formāts
 Find WebSDRs near your position	Meklēt WebSDR jūsu atrašanās vietas tuvumā

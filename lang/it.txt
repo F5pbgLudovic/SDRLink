@@ -230,6 +230,7 @@ no TCI server on port {0}	nessun server TCI sulla porta {0}
 {0} sends no audio over TCI	{0} non invia audio via TCI
 TCI link closed by {0}	Collegamento TCI chiuso da {0}
 Frequency (kHz):	Frequenza (kHz):
+Clear	Cancella
 The last 20 stored frequencies (click a line: go back to it)	Le ultime 20 frequenze memorizzate (clic su una riga: tornarci)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Memorizza subito la frequenza, il modo e il modo digitale in funzione nella lista Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Memorizzazione automatica nella lista Mem quando la frequenza resta invariata per questo tempo (0 = mai)
@@ -802,6 +803,22 @@ Open this address?	Aprire questo indirizzo?
 Favourite “{0}” corrected	Preferito «{0}» corretto
 No	No
 Yes	Sì
+the listening program stops by itself, see the log	il programma di ascolto si ferma da solo, vedere il registro
+Listening is getting ready, one moment	L'ascolto si prepara, un momento
+Rig transmitting: no spoken order	Radio in trasmissione: nessun ordine vocale
+Hold the key while you speak	Tenga premuto il tasto mentre parla
+Not understood	Non ho capito
+Spoken order: speak…	Ordine vocale: parli…
+The microphone gives no sound: check that it is not muted	Il microfono non dà alcun suono: controlli che non sia disattivato
+I heard nothing	Non ho sentito nulla
+Nothing was changed	Non è stato cambiato nulla
+No rig or WebSDR connected	Nessuna radio né WebSDR collegati
+The list of orders is in the "Voice" window	L'elenco degli ordini è nella finestra «Voce»
+Nothing to undo	Nulla da annullare
+Listening not possible: {0}	Ascolto impossibile: {0}
+Say {0} or {1}	Dica {0} o {1}
+The frequency stayed on {0}	La frequenza è rimasta su {0}
+{0}: cannot be used now	{0}: non utilizzabile ora
  (right-click: position of the buttons)	 (clic destro: posizione dei pulsanti)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Condividi la frequenza: copia negli appunti un link a questo WebSDR, con questa frequenza e modo. Il link apre SDRLink nello stesso punto, oppure propone di ascoltare nel browser o di scaricare SDRLink
 Zoom in the WebSDR page	Ingrandisci la pagina del WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Link d
 Share link: {0} kHz {1} on {2}	Link di condivisione: {0} kHz {1} su {2}
 Hide all of SDRLink except the WebSDR page	Nascondi tutto SDRLink tranne la pagina del WebSDR
 All SDRLink rows are back	Tutte le righe di SDRLink sono tornate
+Press plus again to transmit	Prema ancora più per trasmettere
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporzioni mantenute: la finestra conserva il rapporto dello schermo e tutto il suo contenuto ne segue la dimensione
 Free proportions: original content size	Proporzioni libere: dimensione originale del contenuto
 Floating PTT key when SDRLink is no longer visible	Tasto PTT mobile quando SDRLink non è più visibile
@@ -920,6 +938,7 @@ Virtual COM port…	Porta COM virtuale…
 TCI server…	Server TCI…
 Colour palette	Tavolozza dei colori
 Shortcuts	Scorciatoie
+Voice	Voce
 Mode	Modo
 Frequency: one step up	Frequenza: un passo più su
 Frequency: one step down	Frequenza: un passo più giù
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	La coppia è dichiarata, ma Windows rifiuta di caricare il driver com0com (codice di errore {0}). Fare clic su «Consenti com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Rimuovere la coppia di porte {0} ↔ {1}?\n\nUn programma che usa {1} non potrà più aprirla. Windows chiede il permesso di amministratore.
 Rig sharing on {0}: at the next rig connection	Condivisione del rig su {0}: alla prossima connessione del rig
+Frequency, once it stops moving	Frequenza, quando si ferma
+Band change	Cambio di banda
+Transmit (headphones)	Trasmissione (cuffie)
+WebSDR ready	WebSDR pronto
+SDRLink messages (bottom line)	Messaggi di SDRLink (riga in basso)
+SDRLink reached with Alt+Tab	SDRLink scelto con Alt+Tab
+Button or box reached with Tab	Pulsante o casella raggiunti con Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink dice ad alta voce la frequenza, il modo e i suoi messaggi: impostazioni ed elenco dei comandi (clic destro: colore del pulsante)
+Colour when the voice is off	Colore con la voce disattivata
+Colour when the voice is on	Colore con la voce attivata
+Voice: on or off	Voce: attiva o disattiva
+Say the frequency	Di' la frequenza
+Say the mode	Di' il modo
+Say the WebSDR volume	Di' il volume del WebSDR
+Say which WebSDR is open	Di' quale WebSDR è aperto
+Say the rig status	Di' lo stato della radio
+Say everything	Di' tutto
+Silence the voice	Fai tacere la voce
+Say the list of keys	Di' l'elenco dei tasti
+Say the UTC time	Di' l'ora UTC
+Headphones: yes or no	Cuffie: sì o no
+Repeat the last sentence	Ripeti l'ultima frase
+No WebSDR open	Nessun WebSDR aperto
+Scan running	Scansione in corso
+Headphones: the voice also speaks while transmitting	Cuffie: la voce parla anche durante la trasmissione
+Loudspeaker: the voice is silent while transmitting	Altoparlante: la voce tace durante la trasmissione
+Menu (left of the right Ctrl)	Menu (a sinistra di Ctrl destro)
+Right Ctrl	Ctrl destro
+List of orders…	Elenco degli ordini…
+SDRLink: the voice	SDRLink: la voce
+Turn the voice on	Attiva la voce
+Play a sample	Ascolta una prova
+Silence	Silenzio
+Sound output:	Uscita audio:
+Speed:	Velocità:
+Volume:	Volume:
+Voice:	Voce:
+I use headphones: the voice also speaks while transmitting	Uso le cuffie: la voce parla anche durante la trasmissione
+Announcements: what SDRLink says by itself	Annunci: ciò che SDRLink dice da solo
+Spoken orders: hold the key, speak after the beep, release	Ordini vocali: tenere il tasto, parlare dopo il bip, lasciare
+Turn spoken orders on	Attiva gli ordini vocali
+Key:	Tasto:
+Microphone:	Microfono:
+Commands (double-click or Enter: try)	Comandi (doppio clic o Invio: prova)
+Command	Comando
+Key	Tasto
+Change a key…	Cambia un tasto…
+Use the suggested keys	Metti i tasti proposti
+Windows default microphone	Microfono predefinito di Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Mai trasmissione a voce. Il microfono è aperto solo mentre si tiene il tasto; nulla va su Internet. Spenga il VOX della radio.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Con l'altoparlante la voce tace durante la trasmissione: il microfono la riprenderebbe. Tace anche durante una registrazione (REC), salvo per risponderle.
+WebSDR ready: {0}	WebSDR pronto: {0}
+Voice not possible: {0}	Voce impossibile: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} è in funzione: la voce di SDRLink ha la priorità e lo interrompe.
 wfview is not running on this PC (no wfview.exe program running).	wfview non è avviato su questo PC (nessun programma wfview.exe in esecuzione).
 SDRLink: no link with wfview Client	SDRLink: nessun collegamento con wfview Client
 Reason found:	Causa trovata:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	Server TCI: scheda audio dell'appar
 TCI server: transmit sound card unavailable ({0})	Server TCI: scheda audio di trasmissione non disponibile ({0})
 Translation — SDRLink	Traduzione — SDRLink
 Read aloud	Leggi ad alta voce
-Clear	Cancella
 Settings…	Impostazioni…
 listening…	in ascolto…
 Translation settings — SDRLink	Impostazioni della traduzione — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Tradurre in:
 Gemini model:	Modello Gemini:
 (the other one takes over if needed)	(l'altro subentra se serve)
 Read the translation aloud (Windows voice, on the default sound output)	Leggere la traduzione ad alta voce (voce di Windows, sull'uscita audio predefinita)
-Voice:	Voce:
 Automatic (translation language)	Automatica (lingua della traduzione)
-Speed:	Velocità:
 (-10 slow, 0 normal, 10 fast)	(-10 lenta, 0 normale, 10 veloce)
 paste the key first	incollare prima la chiave
 testing…	prova…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	impossibile rinominare {0} ({1})
 cannot put the new version in place ({0})	impossibile mettere la nuova versione al suo posto ({0})
 SDRLink: update V{0}	SDRLink: aggiornamento V{0}
 Downloading SDRLink V{0}…	Download di SDRLink V{0}…
+Windows speech synthesis is missing	manca la sintesi vocale di Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	l'uscita scelta è la scheda audio di trasmissione della radio: la voce andrebbe in onda. Scelga un'altra uscita.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	l'uscita scelta è il cavo audio virtuale: la voce andrebbe nel programma di decodifica. Scelga un'altra uscita.
+the sound output is no longer responding	l'uscita audio non risponde più
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	nessuna voce di Windows in {0}: Impostazioni di Windows > Data/ora e lingua > Voce > Aggiungi voci
+sound output not possible: {0}	uscita audio impossibile: {0}
 no Windows speech recognition in a supported language	nessun riconoscimento vocale di Windows in una lingua supportata
+no microphone in Windows	nessun microfono in Windows
+this microphone is the sound received from the rig: choose another microphone	questo microfono è il suono ricevuto dalla radio: scelga un altro microfono
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	impossibile aprire il microfono (errore {0}): controlli Impostazioni di Windows > Privacy > Microfono
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	nessun riconoscimento vocale in {0} in Windows: Impostazioni di Windows > Data/ora e lingua > Lingua > Opzioni > Riconoscimento vocale
 unavailable	non disponibile
 unexpected format	formato imprevisto
 Find WebSDRs near your position	Cerca WebSDR vicini alla tua posizione

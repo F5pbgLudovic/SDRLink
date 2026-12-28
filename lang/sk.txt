@@ -230,6 +230,7 @@ no TCI server on port {0}	žiadny server TCI na porte {0}
 {0} sends no audio over TCI	{0} neposiela zvuk cez TCI
 TCI link closed by {0}	Spojenie TCI zatvorené ({0})
 Frequency (kHz):	Kmitočet (kHz):
+Clear	Vymazať
 The last 20 stored frequencies (click a line: go back to it)	Posledných 20 uložených frekvencií (kliknutie na riadok: návrat naň)
 Stores the frequency, the mode and the running digital mode in the Mem list right away	Okamžite uloží frekvenciu, druh prevádzky a bežiaci digitálny druh prevádzky do zoznamu Mem
 Automatic storing in the Mem list when the frequency stays unchanged for this time (0 = never)	Automatické ukladanie do zoznamu Mem, keď sa frekvencia počas tohto času nezmení (0 = nikdy)
@@ -802,6 +803,22 @@ Open this address?	Otvoriť túto adresu?
 Favourite “{0}” corrected	Obľúbená položka „{0}“ opravená
 No	Nie
 Yes	Áno
+the listening program stops by itself, see the log	program na počúvanie sa sám zastavuje, pozrite denník
+Listening is getting ready, one moment	Počúvanie sa pripravuje, okamih
+Rig transmitting: no spoken order	Rádio vysiela: bez hlasových príkazov
+Hold the key while you speak	Pri hovorení držte kláves
+Not understood	Nerozumené
+Spoken order: speak…	Hlasový príkaz: hovorte…
+The microphone gives no sound: check that it is not muted	Mikrofón nedáva žiadny zvuk: overte, či nie je stlmený
+I heard nothing	Nič som nepočul
+Nothing was changed	Nič sa nezmenilo
+No rig or WebSDR connected	Nie je pripojené rádio ani WebSDR
+The list of orders is in the "Voice" window	Zoznam príkazov je v okne „Hlas“
+Nothing to undo	Nie je čo vrátiť
+Listening not possible: {0}	Počúvanie nie je možné: {0}
+Say {0} or {1}	Povedzte {0} alebo {1}
+The frequency stayed on {0}	Frekvencia zostala na {0}
+{0}: cannot be used now	{0}: teraz sa nedá použiť
  (right-click: position of the buttons)	 (pravé tlačidlo: poloha tlačidiel)
 Share the frequency: copies to the clipboard a link to this WebSDR, on this frequency and mode. The link opens SDRLink at the same spot, or offers to listen in the browser or to download SDRLink	Zdieľať frekvenciu: skopíruje do schránky odkaz na tento WebSDR s touto frekvenciou a režimom. Odkaz otvorí SDRLink na rovnakom mieste, alebo ponúkne počúvanie v prehliadači či stiahnutie SDRLink
 Zoom in the WebSDR page	Zväčšiť stránku WebSDR
@@ -832,6 +849,7 @@ Share link copied to the clipboard ({0} kHz {1}): paste it into a message	Odkaz 
 Share link: {0} kHz {1} on {2}	Odkaz na zdieľanie: {0} kHz {1} na {2}
 Hide all of SDRLink except the WebSDR page	Skryť celý SDRLink okrem stránky WebSDR
 All SDRLink rows are back	Všetky riadky SDRLink sú späť
+Press plus again to transmit	Na vysielanie stlačte plus ešte raz
 Proportions kept: the window keeps the screen ratio and all its content follows its size	Proporcie zachované: okno drží pomer strán obrazovky a celý jeho obsah sleduje jeho veľkosť
 Free proportions: original content size	Voľné proporcie: pôvodná veľkosť obsahu
 Floating PTT key when SDRLink is no longer visible	Plávajúce tlačidlo PTT, keď SDRLink už nie je vidieť
@@ -920,6 +938,7 @@ Virtual COM port…	Virtuálny port COM…
 TCI server…	Server TCI…
 Colour palette	Paleta farieb
 Shortcuts	Skratky
+Voice	Hlas
 Mode	Druh prevádzky
 Frequency: one step up	Frekvencia: o krok vyššie
 Frequency: one step down	Frekvencia: o krok nižšie
@@ -1083,6 +1102,60 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pár je vytvorený, ale Windows odmieta načítať ovládač com0com (kód chyby {0}). Kliknite na „Povoliť com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstrániť dvojicu portov {0} ↔ {1}?\n\nProgram používajúci {1} ho už nebude môcť otvoriť. Windows požiada o povolenie správcu.
 Rig sharing on {0}: at the next rig connection	Zdieľanie rádia na {0}: pri ďalšom pripojení rádia
+Frequency, once it stops moving	Frekvencia, keď sa ustáli
+Band change	Zmena pásma
+Transmit (headphones)	Vysielanie (slúchadlá)
+WebSDR ready	WebSDR pripravený
+SDRLink messages (bottom line)	Správy SDRLink (spodný riadok)
+SDRLink reached with Alt+Tab	SDRLink vybraný pomocou Alt+Tab
+Button or box reached with Tab	Tlačidlo alebo pole vybrané klávesom Tab
+SDRLink says the frequency, the mode and its messages aloud: settings and list of commands (right-click: button colour)	SDRLink hovorí nahlas frekvenciu, druh prevádzky a svoje správy: nastavenia a zoznam príkazov (pravé tlačidlo: farba tlačidla)
+Colour when the voice is off	Farba pri vypnutom hlase
+Colour when the voice is on	Farba pri zapnutom hlase
+Voice: on or off	Hlas: zapnúť alebo vypnúť
+Say the frequency	Povedať frekvenciu
+Say the mode	Povedať druh prevádzky
+Say the WebSDR volume	Povedať hlasitosť WebSDR
+Say which WebSDR is open	Povedať, ktorý WebSDR je otvorený
+Say the rig status	Povedať stav rádia
+Say everything	Povedať všetko
+Silence the voice	Umlčať hlas
+Say the list of keys	Povedať zoznam klávesov
+Say the UTC time	Povedať čas UTC
+Headphones: yes or no	Slúchadlá: áno alebo nie
+Repeat the last sentence	Zopakovať poslednú vetu
+No WebSDR open	Nie je otvorený žiadny WebSDR
+Scan running	Skenovanie prebieha
+Headphones: the voice also speaks while transmitting	Slúchadlá: hlas hovorí aj pri vysielaní
+Loudspeaker: the voice is silent while transmitting	Reproduktor: hlas pri vysielaní mlčí
+Menu (left of the right Ctrl)	Menu (vľavo od pravého Ctrl)
+Right Ctrl	Pravý Ctrl
+List of orders…	Zoznam príkazov…
+SDRLink: the voice	SDRLink: hlas
+Turn the voice on	Zapnúť hlas
+Play a sample	Prehrať ukážku
+Silence	Ticho
+Sound output:	Zvukový výstup:
+Speed:	Rýchlosť:
+Volume:	Hlasitosť:
+Voice:	Hlas:
+I use headphones: the voice also speaks while transmitting	Používam slúchadlá: hlas hovorí aj pri vysielaní
+Announcements: what SDRLink says by itself	Hlásenia: čo SDRLink hovorí sám od seba
+Spoken orders: hold the key, speak after the beep, release	Hlasové príkazy: držať kláves, hovoriť po pípnutí, pustiť
+Turn spoken orders on	Zapnúť hlasové príkazy
+Key:	Kláves:
+Microphone:	Mikrofón:
+Commands (double-click or Enter: try)	Príkazy (dvojité kliknutie alebo Enter: vyskúšať)
+Command	Príkaz
+Key	Kláves
+Change a key…	Zmeniť kláves…
+Use the suggested keys	Použiť navrhnuté klávesy
+Windows default microphone	Predvolený mikrofón Windows
+Never any transmission by voice. The microphone is open only while the key is held; nothing goes over the Internet. Turn the rig's VOX off.	Hlasom sa nikdy nevysiela. Mikrofón je otvorený len pri držaní klávesu; nič nejde na internet. Vypnite VOX rádia.
+On a loudspeaker the voice is silent while transmitting: the microphone would pick it up. It is also silent during a recording (REC), except to answer you.	Cez reproduktor hlas pri vysielaní mlčí: mikrofón by ho zachytil. Mlčí aj počas nahrávania (REC), okrem odpovedí na vaše príkazy.
+WebSDR ready: {0}	WebSDR pripravený: {0}
+Voice not possible: {0}	Hlas nie je možný: {0}
+{0} is running: the SDRLink voice has priority and interrupts it.	{0} beží: hlas SDRLink má prednosť a preruší ho.
 wfview is not running on this PC (no wfview.exe program running).	wfview na tomto PC nebeží (žiadny spustený program wfview.exe).
 SDRLink: no link with wfview Client	SDRLink: žiadne spojenie s wfview Client
 Reason found:	Zistená príčina:
@@ -1237,7 +1310,6 @@ TCI server: rig sound card unavailable ({0})	Server TCI: zvuková karta transcei
 TCI server: transmit sound card unavailable ({0})	Server TCI: vysielacia zvuková karta nie je dostupná ({0})
 Translation — SDRLink	Preklad — SDRLink
 Read aloud	Čítať nahlas
-Clear	Vymazať
 Settings…	Nastavenia…
 listening…	počúvam…
 Translation settings — SDRLink	Nastavenia prekladu — SDRLink
@@ -1250,9 +1322,7 @@ Translate into:	Prekladať do:
 Gemini model:	Model Gemini:
 (the other one takes over if needed)	(v prípade potreby prevezme druhý)
 Read the translation aloud (Windows voice, on the default sound output)	Čítať preklad nahlas (hlas Windows, na predvolenom zvukovom výstupe)
-Voice:	Hlas:
 Automatic (translation language)	Automaticky (jazyk prekladu)
-Speed:	Rýchlosť:
 (-10 slow, 0 normal, 10 fast)	(-10 pomaly, 0 normálne, 10 rýchlo)
 paste the key first	najprv vložte kľúč
 testing…	skúšam…
@@ -1278,7 +1348,17 @@ cannot rename {0} ({1})	nedá sa premenovať {0} ({1})
 cannot put the new version in place ({0})	novú verziu nemožno umiestniť na miesto ({0})
 SDRLink: update V{0}	SDRLink: aktualizácia V{0}
 Downloading SDRLink V{0}…	Sťahovanie SDRLink V{0}…
+Windows speech synthesis is missing	chýba syntéza reči Windows
+the chosen output is the rig's transmit sound card: the voice would go on the air. Choose another output.	zvolený výstup je zvuková karta na vysielanie rádia: hlas by išiel do éteru. Zvoľte iný výstup.
+the chosen output is the virtual audio cable: the voice would go into the decoding software. Choose another output.	zvolený výstup je virtuálny zvukový kábel: hlas by išiel do dekódovacieho programu. Zvoľte iný výstup.
+the sound output is no longer responding	zvukový výstup prestal odpovedať
+no Windows voice in {0}: Windows Settings > Time & language > Speech > Add voices	žiadny hlas Windows v jazyku {0}: Nastavenia Windows > Čas a jazyk > Reč > Pridať hlasy
+sound output not possible: {0}	zvukový výstup nie je možný: {0}
 no Windows speech recognition in a supported language	žiadne rozpoznávanie reči Windows v podporovanom jazyku
+no microphone in Windows	žiadny mikrofón vo Windows
+this microphone is the sound received from the rig: choose another microphone	tento mikrofón je zvuk prijímaný z rádia: vyberte iný mikrofón
+the microphone cannot be opened (error {0}): check Windows Settings > Privacy > Microphone	mikrofón sa nedá otvoriť (chyba {0}): overte Nastavenia Windows > Ochrana osobných údajov > Mikrofón
+no speech recognition in {0} in Windows: Windows Settings > Time & language > Language > Options > Speech recognition	vo Windows nie je rozpoznávanie reči pre jazyk {0}: Nastavenia Windows > Čas a jazyk > Jazyk > Možnosti > Rozpoznávanie reči
 unavailable	nedostupné
 unexpected format	neočakávaný formát
 Find WebSDRs near your position	Hľadať WebSDR blízko vašej polohy
