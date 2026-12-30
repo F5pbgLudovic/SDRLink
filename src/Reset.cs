@@ -24,7 +24,7 @@ namespace SDRLink
         {
             switch (key)
             {
-                case "Color": case "RecColor": case "DarkBase": case "LightBase": return Colors;
+                case "Color": case "RecColor": case "DarkBase": case "LightBase": case "UrlBold": return Colors;
             }
             return SettingsImport.Category(key);   // Config, WebSdr, Mems ou Scan : mêmes numéros
         }

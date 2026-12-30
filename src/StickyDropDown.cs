@@ -14,6 +14,7 @@ namespace SDRLink
     // - un nouveau clic sur la liste déroulante (sa flèche) ; un clic moins de 350 ms après l'ouverture est un rebond : ignoré ;
     // - le choix d'une ligne (clic, ou ↑ ↓ puis Entrée) ;
     // - Échap, F4 ou Alt+↑ ;
+    // - un clic dans la zone où l'on écrit, ou la frappe elle-même (1.91 : la liste se mélangeait aux propositions de recherche) ;
     // - la liste déroulante cachée ou désactivée, ou la fenêtre fermée.
     // Rien d'autre ne la ferme : ni la page, ni les minuteurs, ni le passage dans une autre fenêtre ; elle suit la fenêtre
     // quand celle-ci bouge. La molette fait défiler la liste ouverte.
@@ -58,7 +59,7 @@ namespace SDRLink
 
         sealed class Sticky : NativeWindow
         {
-            const int WM_KEYDOWN = 0x0100, WM_SYSKEYDOWN = 0x0104, WM_CHAR = 0x0102, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONDBLCLK = 0x0203,
+            const int WM_KEYDOWN = 0x0100, WM_SYSKEYDOWN = 0x0104, WM_CHAR = 0x0102, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONDBLCLK = 0x0203, WM_RBUTTONDOWN = 0x0204,
                       WM_MOUSEWHEEL = 0x020A, CB_SHOWDROPDOWN = 0x014F;
             readonly ComboBox cb;
             readonly EditHook edit;
@@ -77,6 +78,7 @@ namespace SDRLink
                 cb.HandleCreated += delegate { Hook(); };
                 cb.HandleDestroyed += delegate { Close(false); edit.ReleaseHandle(); ReleaseHandle(); };
                 if (cb.IsHandleCreated) Hook();
+                cb.TextUpdate += delegate { Close(true); };   // frappe ou collage seulement (pas les changements faits par le programme)
                 cb.VisibleChanged += delegate { if (!cb.Visible) Close(true); };
                 cb.EnabledChanged += delegate { if (!cb.Enabled) Close(true); };
                 cb.Disposed += delegate { Close(false); all.Remove(cb); };
@@ -123,6 +125,9 @@ namespace SDRLink
                 if (Key(ref m)) return;
                 base.WndProc(ref m);
             }
+
+            // Clic dans la zone de texte : la liste se referme, puis le clic place le curseur comme d'habitude.
+            public void EditClick(int msg) { if (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONDBLCLK || msg == WM_RBUTTONDOWN) Close(true); }
 
             // Clavier et molette de la liste déroulante (ou de sa zone de texte) : vrai si le message est pris.
             public bool Key(ref Message m)
@@ -176,8 +181,8 @@ namespace SDRLink
                 }
                 list.Font = cb.Font;
                 if (!list.IsHandleCreated) { IntPtr h = list.Handle; }   // hauteur des lignes juste dès la 1re fois
-                list.BackColor = Theme.InputBack;
-                list.ForeColor = Theme.InputFore;
+                list.BackColor = cb.BackColor;   // couleurs de la liste déroulante (thème, ou choisies au clic droit sur « WebSDR : », 1.91)
+                list.ForeColor = cb.ForeColor;
                 popup.BackColor = Theme.Border;
                 list.BeginUpdate();
                 list.Items.Clear();
@@ -245,6 +250,7 @@ namespace SDRLink
             protected override void WndProc(ref Message m)
             {
                 if (owner.Key(ref m)) return;
+                owner.EditClick(m.Msg);
                 base.WndProc(ref m);
             }
         }

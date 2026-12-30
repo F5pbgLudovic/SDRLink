@@ -546,7 +546,6 @@ WebSDR offset (Hz):	WebSDR-offset (Hz):
 restore after (ms):	gjenopprett etter (ms):
 kHz:	kHz:
 Step:	Steg:
-WebSDR:	WebSDR:
 TRX volume:	Riggvolum:
 TRX volume on PC:	Riggvolum på PC:
 HDSDR volume:	HDSDR-volum:
@@ -812,6 +811,8 @@ Spoken order: speak…	Talt kommando: snakk…
 The microphone gives no sound: check that it is not muted	Mikrofonen gir ingen lyd: kontroller at den ikke er dempet
 I heard nothing	Jeg hørte ingenting
 Nothing was changed	Ingenting ble endret
+RIG	rigg
+No WebSDR open	Ingen WebSDR åpen
 No rig or WebSDR connected	Ingen radio eller WebSDR tilkoblet
 The list of orders is in the "Voice" window	Listen over kommandoer er i vinduet «Stemme»
 Nothing to undo	Ingenting å angre
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: koble til radioen først
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: velg radioens sendelydkort først (høyreklikk på Tune)
 Rig VFO controlled by SDRLink:	Riggens VFO styrt av SDRLink:
 VFO B (rigs with two VFOs)	VFO B (rigger med to VFO-er)
-RIG	rigg
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Deler radioen med et annet program (WSJT-X, loggprogram…) via en virtuell COM-port (com0com-par): SDRLink beholder radioens egentlige port og videresender det andre programmets kommandoer. Installasjon av com0com og oppretting av par fra vinduet
 Create a COM port pair	Opprett et COM-portpar
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	To COM-porter koblet sammen: SDRLink åpner den første, det andre programmet ditt den andre. Bare ledige numre tilbys; OmniRig kobler seg bare til opptil COM20. Windows ber om administratortillatelse.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Paret er opprettet, men Windows nekter å laste com0com-driveren (feilkode {0}). Klikk på «Tillat com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Fjerne portparet {0} ↔ {1}?\n\nEt program som bruker {1}, kan ikke lenger åpne den. Windows ber om administratortillatelse.
 Rig sharing on {0}: at the next rig connection	Radiodeling på {0}: ved neste radiotilkobling
+Bold text	Fet skrift
+Colour of "WebSDR:"	Farge på «WebSDR:»
+List background colour	Listens bakgrunnsfarge
+List text colour	Listens tekstfarge
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Frekvens, når den står stille
 Band change	Båndskifte
 Transmit (headphones)	Sending (hodetelefoner)
@@ -1124,7 +1129,6 @@ Say the list of keys	Si listen over taster
 Say the UTC time	Si UTC-tiden
 Headphones: yes or no	Hodetelefoner: ja eller nei
 Repeat the last sentence	Gjenta den siste setningen
-No WebSDR open	Ingen WebSDR åpen
 Scan running	Skanning pågår
 Headphones: the voice also speaks while transmitting	Hodetelefoner: stemmen snakker også under sending
 Loudspeaker: the voice is silent while transmitting	Høyttaler: stemmen er stille under sending

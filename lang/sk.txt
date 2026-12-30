@@ -546,7 +546,6 @@ WebSDR offset (Hz):	Posun WebSDR (Hz):
 restore after (ms):	obnoviť po (ms):
 kHz:	kHz:
 Step:	Krok:
-WebSDR:	WebSDR:
 TRX volume:	Hlasitosť TRX:
 TRX volume on PC:	Hlasitosť TRX na PC:
 HDSDR volume:	Hlasitosť HDSDR:
@@ -812,6 +811,8 @@ Spoken order: speak…	Hlasový príkaz: hovorte…
 The microphone gives no sound: check that it is not muted	Mikrofón nedáva žiadny zvuk: overte, či nie je stlmený
 I heard nothing	Nič som nepočul
 Nothing was changed	Nič sa nezmenilo
+RIG	transceiver
+No WebSDR open	Nie je otvorený žiadny WebSDR
 No rig or WebSDR connected	Nie je pripojené rádio ani WebSDR
 The list of orders is in the "Voice" window	Zoznam príkazov je v okne „Hlas“
 Nothing to undo	Nie je čo vrátiť
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: najprv pripojte rádio
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: najprv vyberte zvukovú kartu vysielania rádia (pravý klik na Tune)
 Rig VFO controlled by SDRLink:	VFO transceivera riadené programom SDRLink:
 VFO B (rigs with two VFOs)	VFO B (transceivery s dvoma VFO)
-RIG	transceiver
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Zdieľa rádio s iným programom (WSJT-X, denník…) cez virtuálny port COM (dvojica com0com): SDRLink si ponecháva skutočný port rádia a odovzdáva príkazy druhého programu. Inštalácia com0com a vytvorenie dvojice z okna
 Create a COM port pair	Vytvoriť pár portov COM
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Dva navzájom prepojené porty COM: SDRLink otvorí prvý, váš ďalší program druhý. Ponúkajú sa len voľné čísla; OmniRig sa pripojí len do COM20. Windows požiada o povolenie správcu.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pár je vytvorený, ale Windows odmieta načítať ovládač com0com (kód chyby {0}). Kliknite na „Povoliť com0com…“.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Odstrániť dvojicu portov {0} ↔ {1}?\n\nProgram používajúci {1} ho už nebude môcť otvoriť. Windows požiada o povolenie správcu.
 Rig sharing on {0}: at the next rig connection	Zdieľanie rádia na {0}: pri ďalšom pripojení rádia
+Bold text	Tučné písmo
+Colour of "WebSDR:"	Farba „WebSDR:“
+List background colour	Farba pozadia zoznamu
+List text colour	Farba textu zoznamu
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Frekvencia, keď sa ustáli
 Band change	Zmena pásma
 Transmit (headphones)	Vysielanie (slúchadlá)
@@ -1124,7 +1129,6 @@ Say the list of keys	Povedať zoznam klávesov
 Say the UTC time	Povedať čas UTC
 Headphones: yes or no	Slúchadlá: áno alebo nie
 Repeat the last sentence	Zopakovať poslednú vetu
-No WebSDR open	Nie je otvorený žiadny WebSDR
 Scan running	Skenovanie prebieha
 Headphones: the voice also speaks while transmitting	Slúchadlá: hlas hovorí aj pri vysielaní
 Loudspeaker: the voice is silent while transmitting	Reproduktor: hlas pri vysielaní mlčí

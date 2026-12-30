@@ -100,8 +100,8 @@ namespace SDRLink
             }
             list.Font = box.Font;
             if (!list.IsHandleCreated) { IntPtr h = list.Handle; }   // fenêtre créée (sans l'afficher) : hauteur des lignes juste dès la 1re fois
-            list.BackColor = Theme.InputBack;
-            list.ForeColor = Theme.InputFore;
+            list.BackColor = box.BackColor;   // couleurs de la barre (choisies au clic droit sur « WebSDR : », 1.91)
+            list.ForeColor = box.ForeColor;
             popup.BackColor = Theme.Border;
             list.BeginUpdate();
             list.Items.Clear();

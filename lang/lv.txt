@@ -546,7 +546,6 @@ WebSDR offset (Hz):	WebSDR nobīde (Hz):
 restore after (ms):	atjaunot pēc (ms):
 kHz:	kHz:
 Step:	Solis:
-WebSDR:	WebSDR:
 TRX volume:	TRX skaļums:
 TRX volume on PC:	TRX skaļums datorā:
 HDSDR volume:	HDSDR skaļums:
@@ -812,6 +811,8 @@ Spoken order: speak…	Balss komanda: runājiet…
 The microphone gives no sound: check that it is not muted	Mikrofons nedod skaņu: pārbaudiet, vai tas nav izslēgts
 I heard nothing	Es neko nedzirdēju
 Nothing was changed	Nekas netika mainīts
+RIG	raiduztvērējs
+No WebSDR open	Nav atvērts neviens WebSDR
 No rig or WebSDR connected	Nav pievienota ne radiostacija, ne WebSDR
 The list of orders is in the "Voice" window	Komandu saraksts ir logā „Balss”
 Nothing to undo	Nav ko atsaukt
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: vispirms pievienojiet radiostaciju
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: vispirms izvēlieties radiostacijas raidīšanas skaņas karti (labais klikšķis uz Tune)
 Rig VFO controlled by SDRLink:	Radiostacijas VFO, ko vada SDRLink:
 VFO B (rigs with two VFOs)	VFO B (radiostacijas ar diviem VFO)
-RIG	raiduztvērējs
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Koplieto radiostaciju ar citu programmu (WSJT-X, žurnāla programma…) caur virtuālo COM portu (com0com pāris): SDRLink patur radiostacijas īsto portu un pārsūta otras programmas komandas. com0com instalēšana un pāra izveide no loga
 Create a COM port pair	Izveidot COM portu pāri
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Divi savstarpēji savienoti COM porti: SDRLink atver pirmo, jūsu otra programma – otro. Tiek piedāvāti tikai brīvie numuri; OmniRig savienojas tikai līdz COM20. Windows prasa administratora atļauju.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pāris ir izveidots, bet Windows atsakās ielādēt com0com draiveri (kļūdas kods {0}). Noklikšķiniet uz “Atļaut com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Vai noņemt portu pāri {0} ↔ {1}?\n\nProgramma, kas izmanto {1}, to vairs nevarēs atvērt. Windows pieprasa administratora atļauju.
 Rig sharing on {0}: at the next rig connection	Radiostacijas koplietošana uz {0}: nākamajā radiostacijas savienojumā
+Bold text	Treknraksts
+Colour of "WebSDR:"	„WebSDR:” krāsa
+List background colour	Saraksta fona krāsa
+List text colour	Saraksta teksta krāsa
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Frekvence, kad tā apstājas
 Band change	Joslas maiņa
 Transmit (headphones)	Raidīšana (austiņas)
@@ -1124,7 +1129,6 @@ Say the list of keys	Pateikt taustiņu sarakstu
 Say the UTC time	Pateikt UTC laiku
 Headphones: yes or no	Austiņas: jā vai nē
 Repeat the last sentence	Atkārtot pēdējo teikumu
-No WebSDR open	Nav atvērts neviens WebSDR
 Scan running	Notiek skenēšana
 Headphones: the voice also speaks while transmitting	Austiņas: balss runā arī raidīšanas laikā
 Loudspeaker: the voice is silent while transmitting	Skaļrunis: balss klusē raidīšanas laikā

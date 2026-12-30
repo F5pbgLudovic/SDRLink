@@ -546,7 +546,6 @@ WebSDR offset (Hz):	Decalaj WebSDR (Hz):
 restore after (ms):	revenire după (ms):
 kHz:	kHz:
 Step:	Pas:
-WebSDR:	WebSDR:
 TRX volume:	Volum TRX:
 TRX volume on PC:	Volum TRX pe PC:
 HDSDR volume:	Volum HDSDR:
@@ -812,6 +811,8 @@ Spoken order: speak…	Ordin vorbit: vorbiți…
 The microphone gives no sound: check that it is not muted	Microfonul nu dă niciun sunet: verificați dacă nu este dezactivat
 I heard nothing	Nu am auzit nimic
 Nothing was changed	Nu s-a schimbat nimic
+RIG	stație
+No WebSDR open	Niciun WebSDR deschis
 No rig or WebSDR connected	Nicio stație și niciun WebSDR conectat
 The list of orders is in the "Voice" window	Lista ordinelor este în fereastra „Voce”
 Nothing to undo	Nimic de anulat
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: conectați mai întâi stația
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: alegeți mai întâi placa de sunet de emisie a stației (clic dreapta pe Tune)
 Rig VFO controlled by SDRLink:	VFO al stației controlat de SDRLink:
 VFO B (rigs with two VFOs)	VFO B (stații cu două VFO)
-RIG	stație
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Partajează stația cu alt program (WSJT-X, program de jurnal…) printr-un port COM virtual (pereche com0com): SDRLink păstrează portul real al stației și transmite comenzile celuilalt program. Instalarea com0com și crearea perechii din fereastră
 Create a COM port pair	Creează o pereche de porturi COM
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Două porturi COM legate între ele: SDRLink îl deschide pe primul, celălalt program pe al doilea. Sunt propuse doar numerele libere; OmniRig se conectează doar până la COM20. Windows cere permisiunea de administrator.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Perechea este declarată, dar Windows refuză să încarce driverul com0com (cod de eroare {0}). Faceți clic pe „Permite com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Eliminați perechea de porturi {0} ↔ {1}?\n\nUn program care folosește {1} nu îl va mai putea deschide. Windows cere permisiunea administratorului.
 Rig sharing on {0}: at the next rig connection	Partajarea stației pe {0}: la următoarea conectare a stației
+Bold text	Text aldin
+Colour of "WebSDR:"	Culoarea „WebSDR:”
+List background colour	Culoarea fundalului listei
+List text colour	Culoarea textului listei
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Frecvența, când nu se mai mișcă
 Band change	Schimbarea benzii
 Transmit (headphones)	Emisie (căști)
@@ -1124,7 +1129,6 @@ Say the list of keys	Spune lista tastelor
 Say the UTC time	Spune ora UTC
 Headphones: yes or no	Căști: da sau nu
 Repeat the last sentence	Repetă ultima frază
-No WebSDR open	Niciun WebSDR deschis
 Scan running	Scanare în curs
 Headphones: the voice also speaks while transmitting	Căști: vocea vorbește și în timpul emisiei
 Loudspeaker: the voice is silent while transmitting	Difuzor: vocea tace în timpul emisiei

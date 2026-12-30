@@ -112,6 +112,7 @@ namespace SDRLink
         public bool MoniRestore;                           // 1.74 : MONI éteint par SDRLink, à rallumer
         public bool RigMonitorMuteRig;                     // clic droit sur Mute TX (1.68) : BF du poste à 0 pendant l'écoute du poste sur le PC
         public bool HamRadioLink;                          // Interface « HamRadioLink » choisie (Interface = 3, même protocole que HRD, 1.68)
+        public bool UrlBold;                               // « WebSDR : » en caractères gras (1.91)
         public bool HideUrl;                               // adresse du WebSDR masquée par des étoiles (1.43)
         public bool PageOnly;                              // 1.77 : toutes les lignes masquées, page du WebSDR seule (clic droit sur un rond)
         public int PageBtnPos = MainForm.PageBtnDefault;   // ronds partage, +, − sur la page (MainForm.PlacePageButtons)
@@ -405,6 +406,7 @@ namespace SDRLink
                             s.Memories.DigiPowers[q[0] + "|" + q[1]] = pw;
                     }
                     break;
+                    case "UrlBold": s.UrlBold = v == "1"; break;
                     case "HideUrl": s.HideUrl = v == "1"; break;
                     case "PageOnly": s.PageOnly = v == "1"; break;
                     case "KeepProportions": s.KeepProportions = v == "1"; break;
@@ -685,6 +687,7 @@ namespace SDRLink
             foreach (KeyValuePair<string, int> p in Memories.DigiPreamps) Line(sb, "MemDigiPre", p.Key + "|" + p.Value.ToString(CultureInfo.InvariantCulture));
             foreach (KeyValuePair<string, int> p in Memories.DigiPowers) Line(sb, "MemDigiPwr", p.Key + "|" + p.Value.ToString(CultureInfo.InvariantCulture));
             Line(sb, "PowerLimit", Powers.Limit);
+            Line(sb, "UrlBold", UrlBold ? 1 : 0);
             Line(sb, "HideUrl", HideUrl ? 1 : 0);
             Line(sb, "PageOnly", PageOnly ? 1 : 0);
             Line(sb, "KeepProportions", KeepProportions ? 1 : 0);

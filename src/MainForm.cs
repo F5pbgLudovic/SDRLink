@@ -819,7 +819,7 @@ namespace SDRLink
                 if (urlSuggest.HandleKey(e.KeyCode)) { e.Handled = e.SuppressKeyPress = true; return; }
                 if (e.KeyCode == Keys.Enter) { NavigateFromBar(); e.SuppressKeyPress = true; }
             };
-            rowUrl.Controls.Add(Lbl("WebSDR :", "WebSDR:"));
+            BuildUrlLabel(rowUrl);
             rowUrl.Controls.Add(cbUrl);
 
             // Liste de favoris affichée dans la liste déroulante des WebSDR (clic droit : renommer).
@@ -1353,7 +1353,8 @@ namespace SDRLink
             else settings.Colors[key] = rgb & 0xFFFFFF;
             Log.Write("Couleur " + key + " : " + (rgb < 0 ? "par défaut" : (rgb & 0xFFFFFF).ToString("X6")));
             settings.Save();
-            RefreshColors();
+            if (key == "UrlLabel" || key == "UrlBack" || key == "UrlText") UpdateUrlLook();   // seule la ligne WebSDR change : immédiat
+            else RefreshColors();
         }
 
         // Remet toutes les couleurs réglables (thème, état des boutons, couleurs choisies).
@@ -1373,6 +1374,7 @@ namespace SDRLink
             UpdatePttButton();
             UpdateMuteButtons();
             UpdateFreqColors();
+            UpdateUrlLook();
             shownModeFamily = null;   // force la remise en couleur des boutons de mode
             UpdateDisplays();
         }
@@ -1595,6 +1597,7 @@ namespace SDRLink
             UpdateConnectButton();
             UpdateCableButton();
             UpdateFreqColors();
+            UpdateUrlLook();
             shownModeFamily = null;     // force la remise en couleur des boutons de mode
             ResumeLayout();
             btnPalette.Invalidate();
@@ -5858,6 +5861,7 @@ namespace SDRLink
                 Font = new Font(baseFormFont.FontFamily, baseFormFont.Size * g, baseFormFont.Style);
                 foreach (KeyValuePair<Control, Font> kv in baseFonts) kv.Key.Font = new Font(kv.Value.FontFamily, kv.Value.Size * g, kv.Value.Style);
                 foreach (KeyValuePair<ToolStripItem, Font> kv in baseItemFonts) kv.Key.Font = new Font(kv.Value.FontFamily, kv.Value.Size * g, kv.Value.Style);
+                UrlLabelFont();
             };
             setFonts(f);
             foreach (KeyValuePair<Control, Size> kv in baseSizes)

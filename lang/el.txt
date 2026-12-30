@@ -546,7 +546,6 @@ WebSDR offset (Hz):	Μετατόπιση WebSDR (Hz):
 restore after (ms):	επαναφορά μετά (ms):
 kHz:	kHz:
 Step:	Βήμα:
-WebSDR:	WebSDR:
 TRX volume:	Ένταση TRX:
 TRX volume on PC:	Ένταση TRX στον Η/Υ:
 HDSDR volume:	Ένταση HDSDR:
@@ -812,6 +811,8 @@ Spoken order: speak…	Φωνητική εντολή: μιλήστε…
 The microphone gives no sound: check that it is not muted	Το μικρόφωνο δεν δίνει ήχο: ελέγξτε ότι δεν είναι σε σίγαση
 I heard nothing	Δεν άκουσα τίποτα
 Nothing was changed	Δεν άλλαξε τίποτα
+RIG	πομποδέκτης
+No WebSDR open	Κανένα WebSDR ανοιχτό
 No rig or WebSDR connected	Δεν έχει συνδεθεί πομποδέκτης ή WebSDR
 The list of orders is in the "Voice" window	Η λίστα εντολών είναι στο παράθυρο «Φωνή»
 Nothing to undo	Δεν υπάρχει κάτι για αναίρεση
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: συνδέστε πρώτα τον πομπο�
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: επιλέξτε πρώτα την κάρτα ήχου εκπομπής του πομποδέκτη (δεξί κλικ στο Tune)
 Rig VFO controlled by SDRLink:	VFO του πομποδέκτη που ελέγχεται από το SDRLink:
 VFO B (rigs with two VFOs)	VFO B (πομποδέκτες με δύο VFO)
-RIG	πομποδέκτης
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Μοιράζεται τον πομποδέκτη με άλλο πρόγραμμα (WSJT-X, πρόγραμμα ημερολογίου…) μέσω εικονικής θύρας COM (ζεύγος com0com): το SDRLink κρατά την πραγματική θύρα του πομποδέκτη και προωθεί τις εντολές του άλλου προγράμματος. Εγκατάσταση com0com και δημιουργία ζεύγους από το παράθυρο
 Create a COM port pair	Δημιουργία ζεύγους θυρών COM
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Δύο θύρες COM συνδεδεμένες μεταξύ τους: το SDRLink ανοίγει την πρώτη, το άλλο πρόγραμμά σας τη δεύτερη. Προτείνονται μόνο ελεύθεροι αριθμοί· το OmniRig συνδέεται μόνο έως COM20. Τα Windows ζητούν άδεια διαχειριστή.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Το ζεύγος δηλώθηκε, αλλά τα Windows αρνούνται να φορτώσουν το πρόγραμμα οδήγησης com0com (κωδικός σφάλματος {0}). Κάντε κλικ στο «Να επιτραπεί το com0com…».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Κατάργηση του ζεύγους θυρών {0} ↔ {1};\n\nΈνα πρόγραμμα που χρησιμοποιεί τη {1} δεν θα μπορεί πλέον να την ανοίξει. Τα Windows ζητούν άδεια διαχειριστή.
 Rig sharing on {0}: at the next rig connection	Κοινή χρήση πομποδέκτη στο {0}: στην επόμενη σύνδεση του πομποδέκτη
+Bold text	Έντονη γραφή
+Colour of "WebSDR:"	Χρώμα του «WebSDR:»
+List background colour	Χρώμα φόντου της λίστας
+List text colour	Χρώμα κειμένου της λίστας
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Συχνότητα, όταν σταματήσει να αλλάζει
 Band change	Αλλαγή ζώνης
 Transmit (headphones)	Εκπομπή (ακουστικά)
@@ -1124,7 +1129,6 @@ Say the list of keys	Πες τη λίστα πλήκτρων
 Say the UTC time	Πες την ώρα UTC
 Headphones: yes or no	Ακουστικά: ναι ή όχι
 Repeat the last sentence	Επανάληψη της τελευταίας φράσης
-No WebSDR open	Κανένα WebSDR ανοιχτό
 Scan running	Σάρωση σε εξέλιξη
 Headphones: the voice also speaks while transmitting	Ακουστικά: η φωνή μιλά και κατά την εκπομπή
 Loudspeaker: the voice is silent while transmitting	Ηχείο: η φωνή σωπαίνει κατά την εκπομπή

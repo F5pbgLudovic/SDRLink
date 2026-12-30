@@ -109,6 +109,7 @@ Overview; each feature is detailed further down in its own section.
 | FM (mode button) | WebSDR **FM squelch**: window with a level slider 0 to 10, also set with the mouse wheel (since 1.64); colours: see USB, LSB… |
 | kHz entry | remove the value from the history, remove all |
 | Memories | store the current frequency, button colour |
+| "WebSDR:" (start of the address row) | **Bold text**, **Colour of "WebSDR:"**, **List background colour**, **List text colour** (since 1.91) |
 | Favorites list (next to the address) | rename the list |
 | Auto notch (DNF) | notch window: off in digital modes and FreeDV, **notch also on the rig audio** and **notch type** (original, adaptive, spectral) (since 1.50), level of the chosen type, explanation, **Button colours…** (notch off / on) (since 1.48; before, right-click only gave the colours) |
 | DNR | **type** (classic, improved, AI; since 1.48), with its **level** 1 to 10 in a submenu (right-click the type), **DNR off in digital modes**, **DNR off in FreeDV V1 and V2**, **DNR also on the rig audio** (1.48), colour when DNR is off / on (since 1.46) |
@@ -313,7 +314,8 @@ The type is detected automatically (shown in brackets):
 ## Favorites
 
 - The drop-down list in the WebSDR bar shows the favorites by **name**. Choosing one opens the WebSDR.
-- **Lists that stay open** (since 1.56): the **WebSDR** list, the favorite **lists** menu and the **second WebSDR** box (diversity) no longer close by themselves (on Windows 11 especially, they closed as soon as opened and you had to click several times). An open list only closes with a **new click** on the arrow, the **choice** of a line (click, or ↓ / ↑ then **Enter**), **Esc**, **F4** or **Alt+↑**. **Debounce**: a second click less than 0.35 s after opening is ignored. Neither the WebSDR page, nor a click elsewhere, nor another window closes it; it follows the window when moved, and the mouse wheel scrolls it. Before, only the lists menu was opened again if it closed less than 0.5 s after being opened (1.41).
+- **Lists that stay open** (since 1.56): the **WebSDR** list, the favorite **lists** menu and the **second WebSDR** box (diversity) no longer close by themselves (on Windows 11 especially, they closed as soon as opened and you had to click several times). An open list only closes with a **new click** on the arrow, the **choice** of a line (click, or ↓ / ↑ then **Enter**), **Esc**, **F4** or **Alt+↑**, and, since 1.91, a **click in the box where you type** or **typing** itself: only the search suggestions then stay on screen. **Debounce**: a second click less than 0.35 s after opening is ignored. Neither the WebSDR page, nor a click elsewhere, nor another window closes it; it follows the window when moved, and the mouse wheel scrolls it. Before, only the lists menu was opened again if it closed less than 0.5 s after being opened (1.41).
+- **WebSDR bar colours** (since 1.91): **right-click "WebSDR:"**, at the start of the row. **Bold text** makes this text bold; three submenus choose the colour of "WebSDR:", and of the list **background** and **text**: **Default**, 15 colours, or **Other colour…** for your own. The list colours apply to the box, the open list and the suggestions. If only the background is chosen, the text turns black or white so that it stays readable.
 - **Suggestions while typing** (since 1.19): as soon as you type a word (two letters at least) in the WebSDR bar, the WebSDRs whose **name or address contains that word** are shown just below, as in a search engine. **One of the words** typed is enough ("twente", "kiwi", "brittany"…), regardless of capitals and accents; the best matches are at the top. A **click** on a suggestion opens the WebSDR; with the keyboard, **↓ / ↑** to choose, **Enter** to open, **Esc** to close. Only the WebSDRs of the **list chosen** in the menu on the right are suggested. The **arrow** of the drop-down list always shows **all** the WebSDRs of the list, even if text is typed. A full address typed then **Enter** (without choosing a suggestion) opens as before.
 - **Favorite lists**: from 1 to **10 lists** (4 at the start: "HF", List 2, List 3 and "To sort", since 1.83) to sort the WebSDRs.
   - The menu just to the right of the WebSDR list chooses the list shown.
@@ -1300,6 +1302,9 @@ Since 1.25, SDRLink is **free software** under the **GNU GPL v3 licence** (`LICE
 
 ## Version history
 
+- **1.91**
+  - **Right-click "WebSDR:"**, at the start of the address row: bold text, colour of "WebSDR:", background and text colours of the WebSDR list (box, open list and suggestions).
+  - The WebSDR list opened with the arrow closes as soon as you click in the box where you type or start typing: it no longer gets mixed up with the search suggestions. The same goes for the second WebSDR box.
 - **1.90**
   - **The voice** (**Voice** button, after **Shortcuts**): SDRLink says the frequency, the band, the mode, the start of transmission, the open WebSDR and its messages, and answers twelve commands. Windows voices in SDRLink's language or, in French, the recorded voice F5PBG (1931 words, supplied: SDRLink.exe grows to 40 MB). Off at first. Red button when on, colours by right-click.
   - **Spoken orders**: hold the Menu key and speak to change the frequency, band, mode, volume, etc. Never any transmission by voice. To be ticked in the **Voice** window.

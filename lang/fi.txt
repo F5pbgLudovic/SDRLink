@@ -546,7 +546,6 @@ WebSDR offset (Hz):	WebSDR-siirtymä (Hz):
 restore after (ms):	palautusviive (ms):
 kHz:	kHz:
 Step:	Askel:
-WebSDR:	WebSDR:
 TRX volume:	TRX-voimakkuus:
 TRX volume on PC:	TRX-voimakkuus PC:llä:
 HDSDR volume:	HDSDR:n äänenvoimakkuus:
@@ -812,6 +811,8 @@ Spoken order: speak…	Puhekomento: puhu…
 The microphone gives no sound: check that it is not muted	Mikrofonista ei tule ääntä: tarkista, ettei sitä ole mykistetty
 I heard nothing	En kuullut mitään
 Nothing was changed	Mitään ei muutettu
+RIG	radio
+No WebSDR open	Ei avointa WebSDR:ää
 No rig or WebSDR connected	Radiota tai WebSDR:ää ei ole yhdistetty
 The list of orders is in the "Voice" window	Komentoluettelo on ikkunassa ”Ääni”
 Nothing to undo	Ei mitään kumottavaa
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune: yhdistä ensin radio
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune: valitse ensin radion lähetysäänikortti (napsauta Tunea hiiren oikealla)
 Rig VFO controlled by SDRLink:	SDRLinkin ohjaama radion VFO:
 VFO B (rigs with two VFOs)	VFO B (radiot, joissa on kaksi VFO:ta)
-RIG	radio
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Jakaa radion toisen ohjelman (WSJT-X, lokiohjelma…) kanssa virtuaalisen COM-portin (com0com-pari) kautta: SDRLink pitää radion oikean portin ja välittää toisen ohjelman komennot. com0com-asennus ja parin luonti ikkunasta
 Create a COM port pair	Luo COM-porttipari
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Kaksi toisiinsa yhdistettyä COM-porttia: SDRLink avaa ensimmäisen, toinen ohjelmasi toisen. Vain vapaita numeroita tarjotaan; OmniRig yhdistää vain COM20:een asti. Windows pyytää järjestelmänvalvojan lupaa.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	Pari on luotu, mutta Windows kieltäytyy lataamasta com0com-ajuria (virhekoodi {0}). Napsauta ”Salli com0com…”.
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Poistetaanko porttipari {0} ↔ {1}?\n\nOhjelma, joka käyttää porttia {1}, ei enää voi avata sitä. Windows pyytää järjestelmänvalvojan lupaa.
 Rig sharing on {0}: at the next rig connection	Radion jako portissa {0}: seuraavassa radioyhteydessä
+Bold text	Lihavoitu teksti
+Colour of "WebSDR:"	Tekstin ”WebSDR:” väri
+List background colour	Luettelon taustaväri
+List text colour	Luettelon tekstin väri
+WebSDR:	WebSDR:
 Frequency, once it stops moving	Taajuus, kun se pysähtyy
 Band change	Alueen vaihto
 Transmit (headphones)	Lähetys (kuulokkeet)
@@ -1124,7 +1129,6 @@ Say the list of keys	Sano näppäinluettelo
 Say the UTC time	Sano UTC-aika
 Headphones: yes or no	Kuulokkeet: kyllä tai ei
 Repeat the last sentence	Toista viimeinen lause
-No WebSDR open	Ei avointa WebSDR:ää
 Scan running	Haku käynnissä
 Headphones: the voice also speaks while transmitting	Kuulokkeet: ääni puhuu myös lähetyksen aikana
 Loudspeaker: the voice is silent while transmitting	Kaiutin: ääni on hiljaa lähetyksen aikana

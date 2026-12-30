@@ -1,4 +1,4 @@
-# SDRLink V1.90 — @F5PBG 2026
+# SDRLink V1.91 — @F5PBG 2026
 
 SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le VFO du poste et le poste suit la cascade du WebSDR. Le mode est synchronisé aussi.
 
@@ -24,7 +24,7 @@ SDRLink garde un **WebSDR** calé sur votre **transceiver**. Le WebSDR suit le V
   - écoute en diversité (bouton Diversité, notch auto et DNR compris) : le WebSDR dans une oreille, le poste, ExpertSDR ou HDSDR dans l'autre, le son local retardé automatiquement pour tomber en même temps que le WebSDR ; ou **deux WebSDR**, un dans chaque oreille (le second écouté sans être affiché, calé tout seul) ;
   - affichages réduit, mini et ptt (bouton PTT seul, avec la case Avant plan) ; fenêtre redimensionnable en conservant les proportions (tout suit sa taille, comme le plein écran en plus petit) ; écran de l'ordinateur empêché de passer en veille au choix (Look, depuis la 1.66) ;
   - propositions pendant la frappe dans la barre WebSDR (nom ou adresse, liste choisie) ;
-  - favoris en 10 listes maximum avec vérification des liens et des doublons, export/import compatible Firefox par listes, recherche des WebSDR proches de votre position (ordinateur, locator ou coordonnées), listes déroulantes qui restent ouvertes jusqu'à un nouveau clic ;
+  - favoris en 10 listes maximum avec vérification des liens et des doublons, export/import compatible Firefox par listes, recherche des WebSDR proches de votre position (ordinateur, locator ou coordonnées), listes déroulantes qui restent ouvertes jusqu'à un nouveau clic, aux couleurs de votre choix (clic droit sur « WebSDR : ») ;
   - volume du WebSDR, du poste, d'ExpertSDR (Mute ExpertSDR, par Windows ou TCI ; ColibrinanoLink aussi, Mute partagé avec ColibrinanoLink 1.39) et de HDSDR (Mute HDSDR, par Windows), son du poste aussi sur le PC au choix (clic droit sur Mute TX) avec son propre curseur « Volume TX sur PC » ; tous les volumes au pas de 1 % (molette, flèches, clic) ;
   - câble audio SDRLINK pour WSJT-X, notch automatique (DNF) en trois types : d'origine, adaptatif (NLMS) et spectral (FFT), et réducteur de bruit **DNR** en trois types : classique, amélioré (voix moins déformée) et **IA** (réseau de neurones RNNoise intégré, sans site externe), notch et DNR chacun de niveau 1 à 10, appliqués aussi au son du poste joué par SDRLink (coupés au choix en mode numérique et en FreeDV) ;
   - bande passante de réception et pas de la molette (dès 10 Hz) retenus pour chaque mode ;
@@ -117,7 +117,7 @@ SDRLink keeps a **WebSDR** locked to your **transceiver**. The WebSDR follows th
   - diversity listening (Diversity button, auto notch and DNR included): the WebSDR in one ear, the rig, ExpertSDR or HDSDR in the other, the local audio delayed automatically to match the WebSDR; or **two WebSDRs**, one in each ear (the second one heard without being displayed, aligned by itself);
   - reduced, mini and PTT (PTT button only, with the Always on top box) views; window resizable keeping the proportions (everything follows its size, like the full-screen view, only smaller); computer screen kept from going to sleep if you wish (Look, since 1.66);
   - suggestions while typing in the WebSDR bar (name or address, chosen list);
-  - favorites in up to 10 lists with dead-link and duplicate checks, Firefox-compatible export/import by list, search for WebSDRs near your position (computer, locator or coordinates), drop-down lists that stay open until a new click;
+  - favorites in up to 10 lists with dead-link and duplicate checks, Firefox-compatible export/import by list, search for WebSDRs near your position (computer, locator or coordinates), drop-down lists that stay open until a new click, in the colours of your choice (right-click "WebSDR:");
   - WebSDR, rig, ExpertSDR (Mute ExpertSDR, through Windows or TCI; ColibrinanoLink too, Mute shared with ColibrinanoLink 1.39) and HDSDR volume (Mute HDSDR, through Windows), rig audio also on the PC if wanted (right-click Mute TRX) with its own "TRX volume on PC" slider; every volume in 1 % steps (wheel, arrows, click);
   - SDRLINK audio cable for WSJT-X, automatic notch (DNF) in three types: original, adaptive (NLMS) and spectral (FFT), and **DNR** noise reduction in three types: classic, improved (less voice distortion) and **AI** (built-in RNNoise neural network, no external website), notch and DNR each with level 1 to 10, also applied to the rig audio played by SDRLink (optionally off in digital modes and FreeDV);
   - receive bandwidth and wheel step (from 10 Hz) kept for each mode;

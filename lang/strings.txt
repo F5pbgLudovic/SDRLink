@@ -546,7 +546,6 @@ WebSDR offset (Hz):	Décalage WebSDR (Hz) :
 restore after (ms):	rétablir après (ms) :
 kHz:	kHz :
 Step:	Pas :
-WebSDR:	WebSDR :
 TRX volume:	Volume TX :
 TRX volume on PC:	Volume TX sur PC :
 HDSDR volume:	Volume HDSDR :
@@ -812,6 +811,8 @@ Spoken order: speak…	Ordre parlé : parlez…
 The microphone gives no sound: check that it is not muted	Le micro ne donne aucun son : vérifiez qu'il n'est pas coupé
 I heard nothing	Je n'ai rien entendu
 Nothing was changed	Rien n'a été changé
+RIG	RADIO
+No WebSDR open	Aucun WebSDR ouvert
 No rig or WebSDR connected	Aucun poste ni WebSDR connecté
 The list of orders is in the "Voice" window	La liste des ordres est dans la fenêtre « Voix »
 Nothing to undo	Rien à annuler
@@ -1062,7 +1063,6 @@ Tune: connect the rig first	Tune : connectez d'abord le poste
 Tune: first choose the rig's transmit sound card (right-click Tune)	Tune : choisissez d'abord la carte son d'émission du poste (clic droit sur Tune)
 Rig VFO controlled by SDRLink:	VFO du poste commandé par SDRLink :
 VFO B (rigs with two VFOs)	VFO B (postes à deux VFO)
-RIG	RADIO
 Shares the rig with another program (WSJT-X, logging program…) through a virtual COM port (com0com pair): SDRLink keeps the rig's real port and passes on the other program's commands. com0com installation and pair creation from the window	Partage du poste avec un autre logiciel (WSJT-X, logiciel de journal…) par un port COM virtuel (paire com0com) : SDRLink garde le vrai port du poste et passe les commandes de l'autre logiciel. Installation de com0com et création d'une paire depuis la fenêtre
 Create a COM port pair	Créer une paire de ports COM
 Two COM ports linked together: SDRLink opens the first one, your other program the second one. Only free numbers are offered; OmniRig only connects up to COM20. Windows asks for administrator permission.	Deux ports COM reliés entre eux : SDRLink ouvre le premier, votre autre logiciel le second. Seuls les numéros libres sont proposés ; OmniRig ne se connecte que jusqu'à COM20. Windows demande l'autorisation d'administrateur.
@@ -1102,6 +1102,11 @@ In your other program: port {0}, same rig model as in SDRLink (the baud rate doe
 The pair is declared, but Windows refuses to load the com0com driver (error code {0}). Click "Allow com0com…".	La paire est déclarée, mais Windows refuse de charger le pilote com0com (code d'erreur {0}). Cliquez sur « Autoriser com0com… ».
 Remove the port pair {0} ↔ {1}?\n\nA program that uses {1} will no longer be able to open it. Windows asks for administrator permission.	Supprimer la paire de ports {0} ↔ {1} ?\n\nUn logiciel qui utilise {1} ne pourra plus l'ouvrir. Windows demande l'autorisation d'administrateur.
 Rig sharing on {0}: at the next rig connection	Partage du poste sur {0} : à la prochaine connexion du poste
+Bold text	Caractères gras
+Colour of "WebSDR:"	Couleur de « WebSDR : »
+List background colour	Couleur du fond de la liste
+List text colour	Couleur du texte de la liste
+WebSDR:	WebSDR :
 Frequency, once it stops moving	Fréquence, quand elle ne bouge plus
 Band change	Changement de bande
 Transmit (headphones)	Émission (écoute au casque)
@@ -1124,7 +1129,6 @@ Say the list of keys	Dire la liste des touches
 Say the UTC time	Dire l'heure UTC
 Headphones: yes or no	Écoute au casque : oui ou non
 Repeat the last sentence	Répéter la dernière phrase
-No WebSDR open	Aucun WebSDR ouvert
 Scan running	Scan en cours
 Headphones: the voice also speaks while transmitting	Écoute au casque : la voix parle aussi pendant l'émission
 Loudspeaker: the voice is silent while transmitting	Écoute au haut-parleur : la voix se tait pendant l'émission
